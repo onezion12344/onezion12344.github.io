@@ -131,9 +131,9 @@
       },
       "highlights": [
         {
-          "en": "Part A papers at production grade: close to real DSE papers, usable as mock exams, far cheaper than writing by hand.",
-          "zh-Hant": "Paper 3 Part A 試卷達到生產級：與真實 DSE 卷相近，可用作模擬考試，製作成本比人手出卷低得多。",
-          "zh-Hans": "Paper 3 Part A 试卷达到生产级：与真实 DSE 卷相近，可用作模拟考试，制作成本比人工出卷低得多。"
+          "en": "Part A papers at production grade: close to real DSE papers, usable as mock exams, far cheaper than writing by hand; plus automatic marking of students' answer sheets from photos.",
+          "zh-Hant": "Paper 3 Part A 試卷達到生產級：與真實 DSE 卷相近，可用作模擬考試，製作成本比人手出卷低得多；另做了按相片自動批改學生答卷。",
+          "zh-Hans": "Paper 3 Part A 试卷达到生产级：与真实 DSE 卷相近，可用作模拟考试，制作成本比人工出卷低得多；另做了按照片自动批改学生答卷。"
         },
         {
           "en": "The site's content system, so the team publishes classes and updates without a developer.",

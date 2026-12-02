@@ -155,14 +155,14 @@
       }
     ],
     "summary": {
-      "en": "A production system for DSE English Paper 3 Part A papers, built for a DSE tutoring team: the papers now read close enough to the real exam to use as mock exams, and cost far less to produce than writing them by hand. Second, the website the team shows to parents, which it writes and publishes on its own without waiting on a developer.",
-      "zh-Hant": "為一個 DSE 補習團隊做的 DSE 英文 Paper 3 Part A 出卷生產線：出來的卷已經做到生產級，同真 DSE 卷好接近，可以直接用來模考，成本比人手出卷低得多。第二部分係團隊畀家長睇嘅網站，內容由團隊自己寫自己出，唔使等開發者。",
-      "zh-Hans": "为一个 DSE 补习团队做的 DSE 英文 Paper 3 Part A 出卷生产线：产出的卷子已达到生产级，和真实 DSE 卷子很接近，可以直接用来模考，成本比人工出卷低得多。第二部分是团队给家长看的网站，内容由团队自己写自己发，不用等开发者。"
+      "en": "A production system for DSE English Paper 3 Part A papers, built for a DSE tutoring team: the papers now read close enough to the real exam to use as mock exams, and cost far less to produce than writing them by hand. Each run delivers the full set (question book, marking scheme, listening audio and an interactive tapescript), and I built automatic marking for students' answer sheets. Second, the website the team shows to parents, which it writes and publishes on its own without waiting on a developer.",
+      "zh-Hant": "為一個 DSE 補習團隊做的 DSE 英文 Paper 3 Part A 出卷生產線：出來的卷已經做到生產級，同真 DSE 卷好接近，可以直接用來模考，成本比人手出卷低得多。每次產出一整套（試卷、評分參考、聆聽錄音、互動 tapescript），我仲做咗學生答卷嘅自動批改。第二部分係團隊畀家長睇嘅網站，內容由團隊自己寫自己出，唔使等開發者。",
+      "zh-Hans": "为一个 DSE 补习团队做的 DSE 英文 Paper 3 Part A 出卷生产线：产出的卷子已达到生产级，和真实 DSE 卷子很接近，可以直接用来模考，成本比人工出卷低得多。每次产出一整套（试卷、评分参考、听力录音、互动 tapescript），我还做了学生答卷的自动批改。第二部分是团队给家长看的网站，内容由团队自己写自己发，不用等开发者。"
     },
     "what": {
-      "en": "Two things for a Hong Kong DSE tutoring team. First, the production system behind its course products, which generates DSE English Paper 3 Part A papers close enough to the real exam to sit as mock exams. Second, its public site — who teaches, what each class covers, how to get in touch — on a content system the team updates itself.",
-      "zh-Hant": "為香港一個 DSE 補習團隊做的兩件事。第一，課程產品背後的生產系統，產出與真實考卷相近、可作模擬考試的 DSE 英文 Paper 3 Part A 試卷。第二，團隊的對外網站——誰任教、每堂課教甚麼、怎樣聯絡——背後是一套由團隊自己更新的內容系統。",
-      "zh-Hans": "为香港一个 DSE 补习团队做的两件事。第一，课程产品背后的生产系统，产出与真实考卷相近、可作模拟考试的 DSE 英文 Paper 3 Part A 试卷。第二，团队的对外网站——谁任教、每堂课教什么、怎样联系——背后是一套由团队自己更新的内容系统。"
+      "en": "Two things for a Hong Kong DSE tutoring team. First, the production system behind its course products, which generates DSE English Paper 3 Part A papers close enough to the real exam to sit as mock exams, with their marking scheme, recording and tapescript, and then marks the students' answer sheets automatically. Second, its public site (who teaches, what each class covers, how to get in touch) on a content system the team updates itself.",
+      "zh-Hant": "為香港一個 DSE 補習團隊做的兩件事。第一，課程產品背後的生產系統，產出與真實考卷相近、可作模擬考試的 DSE 英文 Paper 3 Part A 試卷，連同評分參考、錄音與 tapescript，再自動批改學生的答卷。第二，團隊的對外網站——誰任教、每堂課教甚麼、怎樣聯絡——背後是一套由團隊自己更新的內容系統。",
+      "zh-Hans": "为香港一个 DSE 补习团队做的两件事。第一，课程产品背后的生产系统，产出与真实考卷相近、可作模拟考试的 DSE 英文 Paper 3 Part A 试卷，连同评分参考、录音与 tapescript，再自动批改学生的答卷。第二，团队的对外网站——谁任教、每堂课教什么、怎样联系——背后是一套由团队自己更新的内容系统。"
     },
     "why": {
       "en": "Parents and students choose a tutor on trust. The site has to carry that trust on real class photography, and the team should not have to wait on a developer every time a class changes.",
@@ -173,6 +173,16 @@
         "en": "Paper 3 Part A papers at production grade: close to real DSE papers, usable as mock exams, and much cheaper to produce than writing them by hand.",
         "zh-Hant": "Paper 3 Part A 試卷達到生產級：與真實 DSE 卷相近，可用作模擬考試，製作成本比人手出卷低得多。",
         "zh-Hans": "Paper 3 Part A 试卷达到生产级：与真实 DSE 卷相近，可用作模拟考试，制作成本比人工出卷低得多。"
+      },
+      {
+        "en": "Automatic marking I built: a teacher uploads photos of the answer sheets; a vision model transcribes each answer without correcting it, multiple-choice is checked in code, short answers are judged against the marking scheme, and the teacher can override any score. Questions the judges disagree on are flagged for a person.",
+        "zh-Hant": "我做的自動批改：老師上傳答卷相片，視覺模型逐題轉錄答案、不作任何更正；選擇題由程式直接比對，短答題按評分參考判分，老師可以改任何一題的分數。判分有分歧的題目會標出來交人處理。",
+        "zh-Hans": "我做的自动批改：老师上传答卷照片，视觉模型逐题转录答案、不做任何更正；选择题由程序直接比对，短答题按评分参考判分，老师可以改任何一题的分数。判分有分歧的题目会标出来交人处理。"
+      },
+      {
+        "en": "Each run ships the full set: question book, marking scheme, listening audio, and an interactive tapescript where every line plays from its timestamp.",
+        "zh-Hant": "每次產出一整套：試卷、評分參考、聆聽錄音，以及每一句都可以由時間點播放的互動 tapescript。",
+        "zh-Hans": "每次产出一整套：试卷、评分参考、听力录音，以及每一句都可以从时间点播放的互动 tapescript。"
       },
       {
         "en": "A design system built to stay consistent and reusable, and to follow the brand's philosophy rather than a template's.",
@@ -213,6 +223,134 @@
         "zh-Hans": "系统生成的 DSE 英文 Paper 3 Part A 模拟卷：封面与 Task 1"
       },
       "more": [
+        {
+          "src": "/assets/shots/wewrites-p3a-task1-map.jpg",
+          "width": 928,
+          "height": 1184,
+          "gallery": true,
+          "alt": {
+            "en": "Task 1 page with an apiary map",
+            "zh-Hant": "Task 1：蜂場地圖頁",
+            "zh-Hans": "Task 1：蜂场地图页"
+          },
+          "caption": {
+            "en": "Task 1: apiary map and course reviews",
+            "zh-Hant": "Task 1：蜂場地圖與課程評價",
+            "zh-Hans": "Task 1：蜂场地图与课程评价"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-task2.jpg",
+          "width": 928,
+          "height": 1088,
+          "gallery": true,
+          "alt": {
+            "en": "Task 2 page with a transect diagram",
+            "zh-Hant": "Task 2：樣線圖題目頁",
+            "zh-Hans": "Task 2：样线图题目页"
+          },
+          "caption": {
+            "en": "Task 2: wild-bee survey, transect diagram and multiple choice",
+            "zh-Hant": "Task 2：野蜂調查、樣線圖與選擇題",
+            "zh-Hans": "Task 2：野蜂调查、样线图与选择题"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-task3.jpg",
+          "width": 928,
+          "height": 1139,
+          "gallery": true,
+          "alt": {
+            "en": "Task 3 page: museum notes",
+            "zh-Hant": "Task 3：博物館筆記頁",
+            "zh-Hans": "Task 3：博物馆笔记页"
+          },
+          "caption": {
+            "en": "Task 3: honey museum notes and multiple choice",
+            "zh-Hant": "Task 3：蜂蜜博物館筆記與選擇題",
+            "zh-Hans": "Task 3：蜂蜜博物馆笔记与选择题"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-task4.jpg",
+          "width": 928,
+          "height": 825,
+          "gallery": true,
+          "alt": {
+            "en": "Task 4 page: podcast notes",
+            "zh-Hant": "Task 4：播客筆記頁",
+            "zh-Hans": "Task 4：播客笔记页"
+          },
+          "caption": {
+            "en": "Task 4: notes on a podcast about a beekeeper's memoir",
+            "zh-Hant": "Task 4：一集講養蜂人回憶錄的播客筆記",
+            "zh-Hans": "Task 4：一期讲养蜂人回忆录的播客笔记"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-marking-scheme.jpg",
+          "width": 928,
+          "height": 1080,
+          "gallery": true,
+          "alt": {
+            "en": "Marking scheme page with answers in red",
+            "zh-Hant": "評分參考：紅字答案",
+            "zh-Hans": "评分参考：红字答案"
+          },
+          "caption": {
+            "en": "Marking scheme: Task 1 with the accepted answers in red",
+            "zh-Hant": "評分參考：Task 1，紅字為接受答案",
+            "zh-Hans": "评分参考：Task 1，红字为接受答案"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-player.jpg",
+          "width": 1045,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "Interactive tapescript page with audio player and annotation legend",
+            "zh-Hant": "互動 tapescript：播放器與標註圖例",
+            "zh-Hans": "互动 tapescript：播放器与标注图例"
+          },
+          "caption": {
+            "en": "Listening player: click any line to play from it; 135 lines, 39 min (audio not included in this screenshot)",
+            "zh-Hant": "聆聽播放器：點任何一句就由那裡播放；135 句、39 分鐘（截圖未載入錄音）",
+            "zh-Hans": "听力播放器：点任何一句就从那里播放；135 句、39 分钟（截图未载入录音）"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-p3a-tapescript.jpg",
+          "width": 1045,
+          "height": 1060,
+          "gallery": true,
+          "alt": {
+            "en": "Tapescript lines coloured by role: answer, cue, distractor",
+            "zh-Hant": "Tapescript：按作用上色（答案、提示、干擾）",
+            "zh-Hans": "Tapescript：按作用上色（答案、提示、干扰）"
+          },
+          "caption": {
+            "en": "Tapescript: each sentence coloured by what it does (answer, cue, distractor, filler)",
+            "zh-Hant": "Tapescript：每句按作用上色（答案、提示、干擾、填充）",
+            "zh-Hans": "Tapescript：每句按作用上色（答案、提示、干扰、填充）"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-auto-marking.jpg",
+          "width": 1209,
+          "height": 705,
+          "gallery": true,
+          "alt": {
+            "en": "Automatic marking review screen with demo data",
+            "zh-Hant": "自動批改覆核頁（示範資料）",
+            "zh-Hans": "自动批改复核页（示范数据）"
+          },
+          "caption": {
+            "en": "Automatic marking: per-question scores against the answer key, editable by the teacher (demo data)",
+            "zh-Hant": "自動批改：逐題對照答案給分，老師可改（示範資料）",
+            "zh-Hans": "自动批改：逐题对照答案给分，老师可改（示范数据）"
+          }
+        },
         {
           "src": "/assets/shots/we-writes.jpg",
           "width": 1280,

@@ -147,19 +147,39 @@ function projectRow(project, lang) {
 function stillBlock(project, lang) {
   const m = project.media;
   if (!m?.poster) return "";
+  const more = m.more ?? [];
+  const fig = (x) => `
+      <figure class="still">
+        <img src="${esc(x.src)}" width="${x.width ?? 1280}" height="${
+          x.height ?? 720
+        }" loading="lazy" decoding="async" alt="${esc(loc(x.alt, lang))}">
+      </figure>`;
+  // A gallery of further pages: each thumbnail opens the full image.
+  const gallery = more.filter((x) => x.gallery);
+  const galleryHtml = gallery.length
+    ? `
+      <div class="still-gallery">${gallery
+        .map(
+          (x) => `
+        <figure>
+          <a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" width="${
+            x.width ?? 1280
+          }" height="${x.height ?? 720}" loading="lazy" decoding="async" alt="${esc(loc(x.alt, lang))}"></a>${
+            x.caption ? `
+          <figcaption>${esc(loc(x.caption, lang))}</figcaption>` : ""
+          }
+        </figure>`,
+        )
+        .join("")}
+      </div>`
+    : "";
   return `<figure class="still">
         <img src="${esc(m.poster)}" width="${m.width ?? 1280}" height="${
           m.height ?? 720
         }" loading="lazy" decoding="async" alt="${esc(m.alt ? loc(m.alt, lang) : loc(project.title, lang))}">
-      </figure>${(m.more ?? [])
-        .map(
-          (x) => `
-      <figure class="still">
-        <img src="${esc(x.src)}" width="${x.width ?? 1280}" height="${
-            x.height ?? 720
-          }" loading="lazy" decoding="async" alt="${esc(loc(x.alt, lang))}">
-      </figure>`,
-        )
+      </figure>${galleryHtml}${more
+        .filter((x) => !x.gallery)
+        .map(fig)
         .join("")}`;
 }
 
