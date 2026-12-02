@@ -150,8 +150,17 @@ function stillBlock(project, lang) {
   return `<figure class="still">
         <img src="${esc(m.poster)}" width="${m.width ?? 1280}" height="${
           m.height ?? 720
-        }" loading="lazy" decoding="async" alt="${esc(loc(project.title, lang))}">
-      </figure>`;
+        }" loading="lazy" decoding="async" alt="${esc(m.alt ? loc(m.alt, lang) : loc(project.title, lang))}">
+      </figure>${(m.more ?? [])
+        .map(
+          (x) => `
+      <figure class="still">
+        <img src="${esc(x.src)}" width="${x.width ?? 1280}" height="${
+            x.height ?? 720
+          }" loading="lazy" decoding="async" alt="${esc(loc(x.alt, lang))}">
+      </figure>`,
+        )
+        .join("")}`;
 }
 
 function entryMeta(lang, { start, end, endLabel, expectedEnd, location, result }) {

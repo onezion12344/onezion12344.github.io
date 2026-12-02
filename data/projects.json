@@ -204,9 +204,26 @@
       }
     ],
     "media": {
-      "poster": "/assets/shots/we-writes.jpg",
+      "poster": "/assets/shots/dse-paper-3-part-a.jpg",
       "width": 1280,
-      "height": 720
+      "height": 720,
+      "alt": {
+        "en": "Cover and Task 1 of a generated DSE English Paper 3 Part A mock paper",
+        "zh-Hant": "系統生成的 DSE 英文 Paper 3 Part A 模擬卷：封面與 Task 1",
+        "zh-Hans": "系统生成的 DSE 英文 Paper 3 Part A 模拟卷：封面与 Task 1"
+      },
+      "more": [
+        {
+          "src": "/assets/shots/we-writes.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": {
+            "en": "wewrites.ai, the team's public site",
+            "zh-Hant": "wewrites.ai，團隊的對外網站",
+            "zh-Hans": "wewrites.ai，团队的对外网站"
+          }
+        }
+      ]
     }
   },
   {
