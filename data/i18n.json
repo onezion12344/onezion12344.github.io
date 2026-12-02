@@ -416,6 +416,10 @@
       "en": "Selected work",
       "zh-Hant": "部分作品",
       "zh-Hans": "部分作品"
+    },
+    "status.prototype": {
+      "en": "prototype",
+      "zh-Hant": "原型"
     }
   }
 }

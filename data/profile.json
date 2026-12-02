@@ -54,14 +54,16 @@
   },
   "now": [
     {
-      "date": "2026-11",
+      "date": "2026-12",
       "title": {
-        "en": "Personal OS",
-        "zh-Hant": "Personal OS"
+        "en": "Integrated Personal Agent",
+        "zh-Hant": "整合式個人 Agent",
+        "zh-Hans": "整合式个人 Agent"
       },
       "body": {
-        "en": "A private control plane for personal agents — six layers from input to memory to execution. Local only, reachable over Tailscale, 669 contract tests green as of 2026-11-05.",
-        "zh-Hant": "個人 Agent 的私有控制面——由輸入、記憶到執行共六層。只在本地運行，經 Tailscale 存取；截至 2026-11-05，669 個契約測試全綠。"
+        "en": "Four parts in one agent: phone connector and orchestration in use, the personal-context wiki in progress, and a reply drafter for messaging apps at design stage.",
+        "zh-Hant": "一個 Agent 四個部分：手機連接器和編排已在用，個人上下文 Wiki 進行中，訊息回覆起草仍在設計階段。",
+        "zh-Hans": "一个 Agent 四个部分：手机连接器和编排已在使用，个人上下文 Wiki 正在做，消息回复起草还在设计阶段。"
       }
     },
     {

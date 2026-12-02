@@ -1,5 +1,99 @@
 [
   {
+    "id": "integrated-personal-agent",
+    "slug": "integrated-personal-agent",
+    "group": "flagship",
+    "rank": 1,
+    "year": 2026,
+    "featured": true,
+    "status": "local",
+    "visibility": "private-local",
+    "cv": true,
+    "title": {
+      "en": "Integrated Personal Agent",
+      "zh-Hant": "整合式個人 Agent",
+      "zh-Hans": "整合式个人 Agent"
+    },
+    "role": {
+      "en": "Design, build",
+      "zh-Hant": "設計、開發",
+      "zh-Hans": "设计、开发"
+    },
+    "tags": [
+      "Agents",
+      "Android",
+      "Swift",
+      "Personal context"
+    ],
+    "links": [],
+    "summary": {
+      "en": "One personal agent in four connected parts: the phone as a private sensor, a wiki of personal context, a main agent with specialised departments, and a reply drafter for messaging apps. Phone connector and orchestration in use; wiki in progress; reply drafter at design stage.",
+      "zh-Hant": "一個個人 Agent，拆成四個接埋一齊嘅部分：手機做私人感應器、Wiki 存個人上下文、主 Agent 帶住幾個專責「部門」，仲有訊息回覆起草。手機連接器同編排用緊；Wiki 做緊；回覆起草仲喺設計階段。",
+      "zh-Hans": "一个个人 Agent，拆成四个相连的部分：手机当私人传感器，Wiki 存个人上下文，主 Agent 带着几个专职“部门”，再加上消息回复起草。手机连接器和编排已在使用；Wiki 正在做；回复起草还在设计阶段。"
+    },
+    "what": {
+      "en": "Four parts that feed one another. The phone connector captures what happens; the wiki turns it into personal context; the orchestration layer acts on that context; the communications layer is how the agent helps me answer other people. Each part is its own codebase, connected through small local interfaces.",
+      "zh-Hant": "四個互相供料的部分。手機連接器負責採集，Wiki 把採集到的內容變成個人上下文，編排層根據這些上下文辦事，通訊層則是 Agent 幫我回覆別人的地方。每個部分各自一個程式庫，經小型本地介面連接。",
+      "zh-Hans": "四个互相供料的部分。手机连接器负责采集，Wiki 把采集到的内容变成个人上下文，编排层根据这些上下文办事，通信层则是 Agent 帮我回复别人的地方。每个部分各自一个代码库，通过小型本地接口连接。"
+    },
+    "why": {
+      "en": "A bot is only as useful as what it knows about you. Most agent products add more bots; the missing piece is personal context that stays current and stays under the owner's control.",
+      "zh-Hant": "Bot 好不好用，取決於它有多了解你。多數 Agent 產品都在加更多 Bot；真正缺的，是保持更新、而且由本人掌控的個人上下文。",
+      "zh-Hans": "Bot 好不好用，取决于它有多了解你。多数 Agent 产品都在加更多 Bot；真正缺的，是保持更新、并且由本人掌控的个人上下文。"
+    },
+    "challenge": {
+      "en": "Connecting the scenarios that do not want to be connected: a phone that may not read the clipboard in the background, a messaging app with no open API, and life data that arrives in no fixed format. Each needed its own route rather than one generic integration.",
+      "zh-Hant": "打通本來不想被打通的場景：不准在背景讀剪貼簿的手機、沒有開放 API 的通訊軟件，以及沒有固定格式的生活資料。每一樣都要自己找一條路，沒有一套通用整合可以包辦。",
+      "zh-Hans": "打通本来不想被打通的场景：不允许在后台读剪贴板的手机、没有开放 API 的通讯软件，以及没有固定格式的生活数据。每一样都得单独找一条路，没有一套通用集成能包办。"
+    },
+    "highlights": [
+      {
+        "en": "Phone connector (PhoneClip): photos reach the Mac clipboard in 1–3 seconds over Tailscale or the LAN, with no third-party server. Recordings are transcribed, and the album becomes searchable through OCR and scene tags computed on the Mac, so the index never leaves the machine.",
+        "zh-Hant": "手機連接器（PhoneClip）：相片經 Tailscale 或區域網絡 1–3 秒到 Mac 剪貼簿，不經第三方伺服器。錄音會轉成文字；相簿靠 Mac 本機計算的 OCR 和場景標籤變得可搜尋，索引不離開本機。",
+        "zh-Hans": "手机连接器（PhoneClip）：照片经 Tailscale 或局域网 1–3 秒到 Mac 剪贴板，不经第三方服务器。录音会转成文字；相册靠 Mac 本机计算的 OCR 和场景标签变得可搜索，索引不离开本机。"
+      },
+      {
+        "en": "Wiki (in progress): a main agent turns scattered files into observations, and subagents distil those into insights. Regular sources come in through connectors; irregular ones through a skill the agent is taught first.",
+        "zh-Hant": "Wiki（進行中）：主 Agent 先把零散檔案整理成觀察，再由子 Agent 提煉成洞察。有規律的來源經連接器接入；沒規律的，先教 Agent 一個技能再接入。",
+        "zh-Hans": "Wiki（进行中）：主 Agent 先把零散文件整理成观察，再由子 Agent 提炼成洞察。有规律的来源经连接器接入；没规律的，先教 Agent 一个技能再接入。"
+      },
+      {
+        "en": "Agent orchestration: one main agent with specialised departments, in use for my freelance setup.",
+        "zh-Hant": "Agent 編排：一個主 Agent 帶多個專責部門，已用於我的接案工作流程。",
+        "zh-Hans": "Agent 编排：一个主 Agent 带多个专职部门，已用于我的接单工作流程。"
+      },
+      {
+        "en": "Communications (design stage, nothing built yet): a browser extension that reads WhatsApp, Telegram, email and freelance-platform threads, drafts a reply, and fills the send box only after I confirm. It faces the people I talk to; agent-to-agent routing is a separate, built project, Comms Broker.",
+        "zh-Hant": "通訊（設計階段，未開始做）：一個瀏覽器擴充功能，讀取 WhatsApp、Telegram、電郵和接案平台的對話，起草回覆，我確認後才填入發送框。它面向跟我對話的人；Agent 之間的路由是另一個已完成的項目 Comms Broker。",
+        "zh-Hans": "通信（设计阶段，尚未开始做）：一个浏览器插件，读取 WhatsApp、Telegram、邮件和接单平台的对话，起草回复，我确认后才填入发送框。它面向和我对话的人；Agent 之间的路由是另一个已完成的项目 Comms Broker。"
+      },
+      {
+        "en": "One hard scenario already connected: WeChat messages reach the agent through an owner-bound bot on my own ARM server, live since 2026-12-01.",
+        "zh-Hant": "已打通的一個難點：微信訊息經我自己 ARM 伺服器上一個只認機主的 Bot 送到 Agent，2026-12-01 起運行。",
+        "zh-Hans": "已打通的一个难点：微信消息经我自己 ARM 服务器上一个只认机主的 Bot 送到 Agent，2026-12-01 起运行。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "PhoneClip v1.4.11; 106 commits since 2026-11-20",
+          "zh-Hant": "PhoneClip v1.4.11；2026-11-20 起 106 個 commit",
+          "zh-Hans": "PhoneClip v1.4.11；2026-11-20 起 106 个 commit"
+        },
+        "source": "phoneclip repository (private), 2026-12-02"
+      },
+      {
+        "text": {
+          "en": "WeChat bridge logged in and owner-bound",
+          "zh-Hant": "微信橋接已登入並綁定機主",
+          "zh-Hans": "微信桥接已登录并绑定机主"
+        },
+        "source": "bridge driver log, 2026-12-01"
+      }
+    ],
+    "media": null
+  },
+  {
     "id": "wewrites",
     "slug": "we-writes",
     "group": "internship",
@@ -55,7 +149,7 @@
     "slug": "mac-closed-awake",
     "group": "flagship",
     
-    "rank": 2,"year": 2026,
+    "rank": 3,"year": 2026,
     "featured": true,
     "status": "live",
     "visibility": "public",
@@ -105,7 +199,7 @@
     "slug": "double-check",
     "group": "flagship",
     
-    "rank": 3,"year": 2026,
+    "rank": 4,"year": 2026,
     "featured": true,
     "status": "live",
     "visibility": "public",
@@ -154,8 +248,8 @@
     "slug": "personal-os",
     "group": "flagship",
     
-    "rank": 1,"year": 2026,
-    "featured": true,
+    "rank": 2,"year": 2026,
+    "featured": false,
     "status": "local",
     "visibility": "private-local",
     "cv": true,
@@ -336,7 +430,7 @@
     "slug": "model-gateway",
     "group": "flagship",
     
-    "rank": 4,"year": 2026,
+    "rank": 5,"year": 2026,
     "featured": false,
     "status": "local",
     "visibility": "private-local",
@@ -376,9 +470,9 @@
     "id": "comms-broker",
     "slug": "comms-broker",
     "group": "flagship",
-    "rank": 5,"year": 2026,
+    "rank": 6,"year": 2026,
     "featured": false,
-    "cv": true,
+    "cv": false,
     "status": "local",
     "visibility": "private-local",
     "title": { "en": "Comms Broker", "zh-Hant": "Comms Broker" },
@@ -582,6 +676,154 @@
     ],
     "evidence": [
       { "text": { "en": "Public repository and reference list on every page", "zh-Hant": "公開倉庫，每頁附參考文獻" }, "source": "gh api, 2026-11-06" }
+    ],
+    "media": null
+  }
+,
+  {
+    "id": "zionnoice",
+    "slug": "zionnoice",
+    "group": "personal",
+    "year": 2026,
+    "featured": false,
+    "status": "local",
+    "visibility": "private-local",
+    "title": {
+      "en": "ZionNoice",
+      "zh-Hant": "ZionNoice"
+    },
+    "role": {
+      "en": "Author",
+      "zh-Hant": "作者"
+    },
+    "tags": [
+      "Android",
+      "Audio",
+      "GPL-3.0"
+    ],
+    "links": [],
+    "summary": {
+      "en": "A brown-noise app for sleep, built on the open-source Noice (GPL-3.0) instead of around its paywall: brown noise matched to a measured spectrum, a sleep timer, and 88 unit tests.",
+      "zh-Hant": "一個陪瞓覺嘅棕噪音 App，喺開源嘅 Noice（GPL-3.0）上面自己做，唔係繞過佢嘅付費牆：按實測頻譜校準嘅棕噪音、睡眠定時，88 個單元測試。",
+      "zh-Hans": "一个助眠的棕噪音 App，在开源的 Noice（GPL-3.0）基础上自己做，而不是绕过它的付费墙：按实测频谱校准的棕噪音、睡眠定时，88 个单元测试。"
+    },
+    "what": {
+      "en": "An Android app based on Noice's GPL-3.0 source. Its generator synthesises brown noise matched to a measured spectrum (about −5.5 dB per octave, all nine octave bands within about 0.5 dB) with decorrelated stereo. The sleep timer offers 15 to 120 minutes, all night, or a custom 1 to 720 minutes, and shows when playback will stop.",
+      "zh-Hant": "以 Noice 的 GPL-3.0 原始碼為基礎的 Android App。內置產生器按實測頻譜合成棕噪音（約每倍頻程 −5.5 dB，九個倍頻帶誤差都在約 0.5 dB 內），左右聲道去相關。睡眠定時可選 15 至 120 分鐘、整晚，或自訂 1 至 720 分鐘，並顯示幾點停止。",
+      "zh-Hans": "以 Noice 的 GPL-3.0 源码为基础的 Android App。内置生成器按实测频谱合成棕噪音（约每倍频程 −5.5 dB，九个倍频带误差都在约 0.5 dB 内），左右声道去相关。睡眠定时可选 15 到 120 分钟、整晚，或自定义 1 到 720 分钟，并显示几点停止。"
+    },
+    "why": {
+      "en": "I sleep with brown noise on. The features I wanted were small, and the licence lets me build them myself.",
+      "zh-Hant": "我睡覺時會開棕噪音。想要的功能都不大，而授權容許我自己做。",
+      "zh-Hans": "我睡觉时会开棕噪音。想要的功能都不大，而许可证允许我自己做。"
+    },
+    "challenge": {
+      "en": "Matching the sound by measurement rather than by copying: measure the target spectrum and stereo correlation, then reproduce them with a generator.",
+      "zh-Hant": "用量度而不是複製去對準聲音：先量目標頻譜和聲道相關度，再用產生器重現。",
+      "zh-Hans": "用测量而不是复制去对准声音：先测目标频谱和声道相关度，再用生成器重现。"
+    },
+    "highlights": [
+      {
+        "en": "88 unit tests, 0 failures, across debug and release builds (2026-12-02).",
+        "zh-Hant": "88 個單元測試，debug 與 release 版本 0 失敗（2026-12-02）。",
+        "zh-Hans": "88 个单元测试，debug 与 release 版本 0 失败（2026-12-02）。"
+      },
+      {
+        "en": "Sleep timer input is validated: empty, zero, negative and out-of-range values are rejected inline.",
+        "zh-Hant": "睡眠定時的輸入會驗證：空值、零、負數和超出範圍都會即時拒絕。",
+        "zh-Hans": "睡眠定时的输入会校验：空值、零、负数和超出范围都会即时拒绝。"
+      },
+      {
+        "en": "Personal build; not published.",
+        "zh-Hant": "自用版本，未公開發佈。",
+        "zh-Hans": "自用版本，未公开发布。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "88 unit tests, 0 failures",
+          "zh-Hant": "88 個單元測試，0 失敗",
+          "zh-Hans": "88 个单元测试，0 失败"
+        },
+        "source": "ZionNoice build report, 2026-12-02"
+      },
+      {
+        "text": {
+          "en": "Spectrum slope −5.5 dB/octave, 30 Hz–16 kHz",
+          "zh-Hant": "頻譜斜率每倍頻程 −5.5 dB，30 Hz–16 kHz",
+          "zh-Hans": "频谱斜率每倍频程 −5.5 dB，30 Hz–16 kHz"
+        },
+        "source": "ZionNoice 0.3.0 report, 2026-12-02"
+      }
+    ],
+    "media": null
+  },
+  {
+    "id": "side-sleep-ear-cover",
+    "slug": "side-sleep-ear-cover",
+    "group": "personal",
+    "year": 2026,
+    "featured": false,
+    "status": "prototype",
+    "visibility": "public",
+    "title": {
+      "en": "Side-sleep ear cover",
+      "zh-Hant": "側睡耳罩",
+      "zh-Hans": "侧睡耳罩"
+    },
+    "role": {
+      "en": "Design",
+      "zh-Hant": "設計",
+      "zh-Hans": "设计"
+    },
+    "tags": [
+      "Hardware",
+      "3D printing",
+      "Parametric CAD"
+    ],
+    "links": [],
+    "summary": {
+      "en": "A hollow cover worn over the ear, so earbuds are not pressed in when you sleep on your side. The shape is generated from parameters in Python; first TPU prints are next.",
+      "zh-Hant": "一個戴喺耳仔外面嘅空心罩，側瞓時耳機唔會被壓入耳。外形由 Python 按參數生成；下一步係第一批 TPU 打印。",
+      "zh-Hans": "一个戴在耳朵外面的空心罩，侧睡时耳机不会被压进耳朵。外形由 Python 按参数生成；下一步是第一批 TPU 打印。"
+    },
+    "what": {
+      "en": "A palm-sized TPU shell, 160 × 93 × 34.5 mm and about 34 g, that holds the pillow away from the ear. Because the geometry comes from parameters, the size can change without redrawing it.",
+      "zh-Hant": "一個手掌大小的 TPU 外殼，160 × 93 × 34.5 mm，約 34 g，把枕頭撐離耳朵。幾何由參數生成，改尺寸不用重畫。",
+      "zh-Hans": "一个手掌大小的 TPU 外壳，160 × 93 × 34.5 mm，约 34 g，把枕头撑离耳朵。几何由参数生成，改尺寸不用重画。"
+    },
+    "why": {
+      "en": "Sleeping on my side with earbuds in hurts. The closest products I found are pillows with a hole cut in them; nothing covers the ear itself.",
+      "zh-Hant": "戴著耳機側睡會痛。我找到最接近的產品是中間開洞的枕頭，沒有一款是直接罩住耳朵的。",
+      "zh-Hans": "戴着耳机侧睡会疼。我找到的最接近的产品是中间开洞的枕头，没有一款是直接罩住耳朵的。"
+    },
+    "challenge": {
+      "en": "How it stays on. An elastic strap and a cloth headband with a pocket are both being tried; neither is settled.",
+      "zh-Hant": "點樣戴得穩。彈性帶和有口袋的布頭帶兩種都在試，未定。",
+      "zh-Hans": "怎么戴得稳。弹力带和带口袋的布头带两种都在试，还没定。"
+    },
+    "highlights": [
+      {
+        "en": "Python script → STL: 9,344 triangles, no degenerate faces.",
+        "zh-Hant": "Python 腳本 → STL：9,344 個三角面，沒有退化面。",
+        "zh-Hans": "Python 脚本 → STL：9,344 个三角面，没有退化面。"
+      },
+      {
+        "en": "Not printed yet; designed for TPU, slightly firmer than a pillow.",
+        "zh-Hant": "未打印；按 TPU 設計，比枕頭稍硬。",
+        "zh-Hans": "尚未打印；按 TPU 设计，比枕头稍硬。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "160 × 93 × 34.5 mm, 28.3 cm³, about 34 g in TPU",
+          "zh-Hant": "160 × 93 × 34.5 mm，28.3 cm³，TPU 約 34 g",
+          "zh-Hans": "160 × 93 × 34.5 mm，28.3 cm³，TPU 约 34 g"
+        },
+        "source": "ear-cover-v2-palm.py output, 2026-12-02"
+      }
     ],
     "media": null
   }
