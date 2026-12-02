@@ -73,8 +73,9 @@
         "zh-Hant": "WeWrites"
       },
       "body": {
-        "en": "Engineer at a DSE tutoring team: the public site and content system, which the team updates without a developer, plus the DSE Paper 3 Part A production system behind its course products.",
-        "zh-Hant": "DSE 補習團隊的工程師：負責對外網站與內容系統，團隊不用開發者也能自行更新；同時負責課程產品背後的 DSE Paper 3 Part A 生產系統。"
+        "en": "Engineer at a DSE tutoring team: the DSE Paper 3 Part A production system behind its course products — papers close to the real exam, usable as mocks, far cheaper to produce — plus the public site the team updates without a developer.",
+        "zh-Hant": "DSE 補習團隊的工程師：負責課程產品背後的 DSE Paper 3 Part A 生產系統——試卷與真實考卷相近、可作模考、成本低得多；同時負責團隊不用開發者也能自行更新的對外網站。",
+        "zh-Hans": "DSE 补习团队的工程师：负责课程产品背后的 DSE Paper 3 Part A 生产系统——试卷与真实考卷相近、可作模考、成本低得多；同时负责团队不用开发者也能自行更新的对外网站。"
       }
     },
     {

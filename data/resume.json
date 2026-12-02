@@ -68,18 +68,18 @@
     {
       "org": {
         "en": "Independent",
-        "zh-Hant": "\u81ea\u7531\u5de5\u4f5c",
-        "zh-Hans": "\u81ea\u7531\u5de5\u4f5c"
+        "zh-Hant": "自由工作",
+        "zh-Hans": "自由工作"
       },
       "title": {
         "en": "Automation and data work",
-        "zh-Hant": "\u81ea\u52d5\u5316\u8207\u8cc7\u6599\u5de5\u4f5c",
-        "zh-Hans": "\u81ea\u52a8\u5316\u4e0e\u6570\u636e\u5de5\u4f5c"
+        "zh-Hant": "自動化與資料工作",
+        "zh-Hans": "自动化与数据工作"
       },
       "location": {
         "en": "Hong Kong",
-        "zh-Hant": "\u9999\u6e2f",
-        "zh-Hans": "\u9999\u6e2f"
+        "zh-Hant": "香港",
+        "zh-Hans": "香港"
       },
       "start": "2026-10",
       "end": "present",
@@ -91,13 +91,54 @@
       "highlights": [
         {
           "en": "Built the delivery kit for Excel and CSV reconciliation: 24 self-checks, 20,000 rows reconciled in 0.48 s, GBK and UTF-8 both handled.",
-          "zh-Hant": "\u70ba Excel \u8207 CSV \u5c0d\u5e33\u505a\u4e86\u4ea4\u4ed8\u5de5\u5177\uff1a24 \u9805\u81ea\u6aa2\uff0c\u5169\u842c\u884c 0.48 \u79d2\u5b8c\u6210\uff0cGBK \u8207 UTF-8 \u90fd\u8655\u7406\u3002",
-          "zh-Hans": "\u4e3a Excel \u4e0e CSV \u5bf9\u8d26\u505a\u4e86\u4ea4\u4ed8\u5de5\u5177\uff1a24 \u9879\u81ea\u68c0\uff0c\u4e24\u4e07\u884c 0.48 \u79d2\u5b8c\u6210\uff0cGBK \u4e0e UTF-8 \u90fd\u5904\u7406\u3002"
+          "zh-Hant": "為 Excel 與 CSV 對帳做了交付工具：24 項自檢，兩萬行 0.48 秒完成，GBK 與 UTF-8 都處理。",
+          "zh-Hans": "为 Excel 与 CSV 对账做了交付工具：24 项自检，两万行 0.48 秒完成，GBK 与 UTF-8 都处理。"
         },
         {
-          "en": "Built the intake: a broker over ten freelance platforms, plus a daily loop that ranks new listings and drafts a scope before review.",
-          "zh-Hant": "\u505a\u4e86\u63a5\u55ae\u90a3\u4e00\u7aef\uff1a\u8986\u84cb\u5341\u500b\u81ea\u7531\u5de5\u4f5c\u5e73\u53f0\u7684\u4e2d\u7e7c\uff0c\u52a0\u4e0a\u6bcf\u65e5\u8ff4\u5708\uff0c\u5148\u66ff\u6211\u6392\u5e8f\u65b0\u59d4\u8a17\u4e26\u8349\u64ec\u7bc4\u570d\u3002",
-          "zh-Hans": "\u505a\u4e86\u63a5\u5355\u90a3\u4e00\u7aef\uff1a\u8986\u76d6\u5341\u4e2a\u81ea\u7531\u5de5\u4f5c\u5e73\u53f0\u7684\u4e2d\u7ee7\uff0c\u52a0\u4e0a\u6bcf\u65e5\u5faa\u73af\uff0c\u5148\u66ff\u6211\u6392\u5e8f\u65b0\u59d4\u6258\u5e76\u8349\u62df\u8303\u56f4\u3002"
+          "en": "Built the intake on my own Integrated Personal Agent (main agent plus per-task departments): a broker over ten freelance platforms and a daily loop that ranks new listings and drafts a scope.",
+          "zh-Hant": "接單那一端跑在我自己的整合式個人 Agent 上（主 Agent 加按任務分工的部門）：覆蓋十個自由工作平台的中繼，加上每日迴圈，先替我排序新委託並草擬範圍。",
+          "zh-Hans": "接单那一端跑在我自己的整合式个人 Agent 上（主 Agent 加按任务分工的部门）：覆盖十个自由工作平台的中继，加上每日循环，先替我排序新委托并草拟范围。"
+        }
+      ],
+      "link": {
+        "label": {
+          "en": "Integrated Personal Agent (Personal OS)",
+          "zh-Hant": "整合式個人 Agent（Personal OS）",
+          "zh-Hans": "整合式个人 Agent（Personal OS）"
+        },
+        "url": "https://onezion12344.github.io/projects/integrated-personal-agent/"
+      }
+    },
+    {
+      "org": {
+        "en": "WeWrites",
+        "zh-Hant": "WeWrites"
+      },
+      "title": {
+        "en": "Engineer, internship",
+        "zh-Hant": "工程師（實習）"
+      },
+      "location": {
+        "en": "Hong Kong",
+        "zh-Hant": "香港"
+      },
+      "start": "2026-06",
+      "end": "present",
+      "summary": {
+        "en": "Built the DSE English Paper 3 Part A production system behind a tutoring team's courses, and its site, wewrites.ai.",
+        "zh-Hant": "為 DSE 補習團隊建立課程產品背後的 DSE 英文 Paper 3 Part A 生產系統，以及 wewrites.ai 對外網站。",
+        "zh-Hans": "为 DSE 补习团队建立课程产品背后的 DSE 英文 Paper 3 Part A 生产系统，以及 wewrites.ai 对外网站。"
+      },
+      "highlights": [
+        {
+          "en": "Part A papers at production grade: close to real DSE papers, usable as mock exams, far cheaper than writing by hand.",
+          "zh-Hant": "Paper 3 Part A 試卷達到生產級：與真實 DSE 卷相近，可用作模擬考試，製作成本比人手出卷低得多。",
+          "zh-Hans": "Paper 3 Part A 试卷达到生产级：与真实 DSE 卷相近，可用作模拟考试，制作成本比人工出卷低得多。"
+        },
+        {
+          "en": "The site's content system, so the team publishes classes and updates without a developer.",
+          "zh-Hant": "對外網站與內容系統，讓團隊不用等開發者就能發佈課程與更新。",
+          "zh-Hans": "对外网站与内容系统，让团队不用等开发者就能发布课程与更新。"
         }
       ]
     },
@@ -124,36 +165,8 @@
         {
           "en": "Built the Qoder adapter (17 tests), so the agent drives Qoder's SDK end to end.",
           "zh-Hant": "建立 Qoder 適配器（17 個測試），讓 agent 端到端驅動 Qoder 的 SDK。"
-        },
-        {
-          "en": "Built a per-role company view: an LLM summariser plus a kanban for each role, with 16 tests.",
-          "zh-Hant": "建立按角色劃分的公司視圖：LLM 摘要器與每個角色的看板，16 個測試。"
-        },
-        {
-          "en": "Entered the Qoder track, “one person = one engineering team”.",
-          "zh-Hant": "參加 Qoder 賽道「一個人＝一支工程團隊」。"
         }
       ]
-    },
-    {
-      "org": {
-        "en": "WeWrites",
-        "zh-Hant": "WeWrites"
-      },
-      "title": {
-        "en": "Engineer, internship",
-        "zh-Hant": "工程師（實習）"
-      },
-      "location": {
-        "en": "Hong Kong",
-        "zh-Hant": "香港"
-      },
-      "start": "2026-06",
-      "end": "present",
-      "summary": {
-        "en": "The public site and content system for a DSE tutoring team, live at wewrites.ai — built so the team publishes classes and updates without waiting on a developer, plus the DSE Paper 3 Part A production system behind its course products.",
-        "zh-Hant": "DSE 補習團隊的對外網站與內容系統，已在 wewrites.ai 上線——讓團隊不用等開發者就能發佈課程與更新，同時負責課程產品背後的 DSE Paper 3 Part A 生產系統。"
-      }
     },
     {
       "org": {

@@ -903,6 +903,21 @@ for (const langMeta of LANGS) {
     write(fileFor(lang, p), html);
     generated.push(fileFor(lang, p));
   }
+  // Old slugs of merged projects: a small redirect page, so earlier links keep working.
+  for (const proj of projects) {
+    for (const alias of proj.aliases ?? []) {
+      const to = urlFor(lang, `projects/${proj.slug}/`);
+      const html = `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8"><title>${esc(
+        loc(proj.title, lang),
+      )}</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(
+        canonical(lang, `projects/${proj.slug}/`),
+      )}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(
+        to,
+      )}">${esc(loc(proj.title, lang))}</a></p></body></html>\n`;
+      write(fileFor(lang, `projects/${alias}/`), html);
+      generated.push(fileFor(lang, `projects/${alias}/`));
+    }
+  }
 }
 
 write("404.html", render404());
