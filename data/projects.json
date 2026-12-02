@@ -400,8 +400,10 @@
     },
     "tags": [
       "Swift",
+      "SwiftUI",
       "macOS",
-      "Menu bar"
+      "Menu bar",
+      "Focus"
     ],
     "links": [
       {
@@ -410,6 +412,13 @@
           "zh-Hant": "產品頁"
         },
         "url": "https://onezion12344.github.io/mac-closed-awake/"
+      },
+      {
+        "label": {
+          "en": "Launch film",
+          "zh-Hant": "宣傳片"
+        },
+        "url": "https://onezion12344.github.io/mac-closed-awake/#video"
       },
       {
         "label": {
@@ -427,50 +436,56 @@
       }
     ],
     "summary": {
-      "en": "A small menu-bar app that keeps a Mac awake after the lid closes, so a long build or a deploy does not die because you walked away. The whole app is one menu — a timer, a forever mode, a memory readout — and the hard part is the lid, the one state macOS treats as a reason to sleep.",
-      "zh-Hant": "一個選單列小工具：合埋蓋之後，Mac 照樣唔會瞓，長時間編譯或者部署都唔會因為你行開咗就斷。整個 app 就係一個選單——計時、永久模式、記憶體讀數——最麻煩嘅位正正係個蓋，因為合蓋係 macOS 唯一認定「應該瞓」嘅狀態。",
-      "zh-Hans": "一个小菜单栏工具：合盖之后，Mac 照样不睡，长时间编译或部署就不会因为你走开而断。整个 app 就是一个菜单——计时、永久模式、内存读数——最麻烦的地方恰恰是盖子，因为合盖是 macOS 唯一认定“该睡”的状态。"
+      "en": "A native macOS menu-bar app that keeps the Mac awake with the lid closed — and a small control room for focus. Native 2.0 is AppKit + SwiftUI: a resizable dashboard, Focus Shield, per-app memory freeze, scheduler control and disk cleanup.",
+      "zh-Hant": "一個原生 macOS 選單列工具：合上蓋之後 Mac 照樣唔會瞓，而家仲多咗一個專注控制台。Native 2.0 用 AppKit + SwiftUI：可調大小嘅面板、專注護盾、逐個 App 凍結記憶體、調度控制同磁碟清理。"
     },
     "what": {
-      "en": "A macOS menu-bar app with a timer, a forever mode, a memory panel and quiet cleanup. It holds the machine awake with the lid shut.",
-      "zh-Hant": "macOS 選單列小工具：計時器、永久模式、記憶體面板，以及安靜的清理。合上蓋也讓機器保持清醒。"
+      "en": "Native 2.0 replaced the Electron shell with AppKit + SwiftUI. The dashboard has Timer, Memory & Heat, Core, Focus, Disk, Sleep blockers and Settings tabs; the app idles at 0.0% CPU with no helper process. Focus Shield blocks or vaults distracting apps during a session and asks a math, wait or typing challenge to reopen them — no password, no Accessibility permission.",
+      "zh-Hant": "Native 2.0 用 AppKit + SwiftUI 取代 Electron。面板有計時、記憶體與溫度、核心、專注、磁碟、睡眠阻擋同設定；整個 app 閒置 0.0% CPU，冇常駐輔助程序。專注護盾喺會話期間封鎖或封存令人分心嘅 App，再開要過算術、等待或打字挑戰——唔使密碼，亦唔使輔助功能權限。"
     },
     "why": {
       "en": "Long builds and deploys fail when the Mac sleeps, and closing the lid is how a laptop is normally carried. It should not be how work gets killed.",
       "zh-Hant": "Mac 一睡，長時間的編譯與部署就斷；而合上蓋本來就是攜帶筆記簿的常態，不應該成為工作中斷的原因。"
     },
     "challenge": {
-      "en": "Shipping a menu-bar utility that a stranger can actually install: a versioned release, a Homebrew cask, and a landing page that explains it in one screen.",
-      "zh-Hant": "把選單列小工具做到陌生人真的裝得起來：有版本號的發佈、Homebrew cask，以及一屏就講清楚的產品頁。"
+      "en": "Shipping a menu-bar utility a stranger can actually install — and making a native rewrite that stays small, fast and permission-light: a versioned release, a Homebrew cask, a one-screen landing page, and a Focus Shield that hides apps without requesting Accessibility or Screen Recording.",
+      "zh-Hant": "把選單列工具做到陌生人真係裝得起來，同時做一個細、快、少權限嘅原生重寫：有版本號嘅發佈、Homebrew cask、一屏講清楚嘅產品頁，同一個唔使輔助功能或螢幕錄影權限嘅專注護盾。"
     },
     "highlights": [
       {
-        "en": "51 commits, tagged through v1.7.0.",
-        "zh-Hant": "51 個 commit，版本標籤至 v1.7.0。"
+        "en": "Native 2.0: AppKit + SwiftUI; idle CPU 0.0%; dashboard opens in 0.70–1.06 s with 77 stale pids (down from 5.46–5.50 s).",
+        "zh-Hant": "Native 2.0：AppKit + SwiftUI；閒置 CPU 0.0%；77 個殘留 pid 下 0.70–1.06 秒開面板（原本 5.46–5.50 秒）。"
       },
       {
-        "en": "Installable through a Homebrew cask.",
-        "zh-Hant": "可經 Homebrew cask 安裝。"
+        "en": "Focus Shield: block or vault distracting apps with math / wait / typing challenges; no password or Accessibility permission.",
+        "zh-Hant": "專注護盾：封鎖或封存分心 App，用算術／等待／打字挑戰解鎖；唔使密碼，亦唔使輔助功能權限。"
       },
       {
-        "en": "Its own landing page, with the install line and a mascot.",
-        "zh-Hant": "有自己的產品頁，附安裝指令與吉祥物。"
+        "en": "173 tests across 30 suites; 2.2.0 build; Homebrew cask and a 30-second launch film.",
+        "zh-Hant": "30 個測試套件共 173 個測試；2.2.0 建置；Homebrew cask 同 30 秒宣傳片。"
       }
     ],
     "evidence": [
       {
         "text": {
-          "en": "51 commits, tagged through v1.7.0, installable via Homebrew cask",
-          "zh-Hant": "51 個 commit，版本標籤至 v1.7.0，可經 Homebrew cask 安裝"
+          "en": "173 tests in 30 suites; 2.2.0 build",
+          "zh-Hant": "30 個套件共 173 個測試；2.2.0 建置"
         },
-        "source": "portfolio, measured 2026-10-31"
+        "source": "local build, 2026-12-02"
       },
       {
         "text": {
-          "en": "Public repository and separate Homebrew tap",
-          "zh-Hant": "公開倉庫，另設 Homebrew tap"
+          "en": "Idle CPU 0.0%; launch 0.70–1.06 s with 77 stale pids",
+          "zh-Hant": "閒置 CPU 0.0%；77 個殘留 pid 下 0.70–1.06 秒啟動"
         },
-        "source": "gh api, 2026-11-06"
+        "source": "docs/PITFALLS.md, 2026-12-02"
+      },
+      {
+        "text": {
+          "en": "Launch film: 1920×1080 / 30 fps / 30 s; HyperFrames check 0 errors",
+          "zh-Hant": "宣傳片：1920×1080 / 30 fps / 30 秒；HyperFrames 檢查 0 錯誤"
+        },
+        "source": "OpenMotion render, 2026-12-02"
       }
     ],
     "media": {
