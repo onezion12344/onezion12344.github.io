@@ -152,6 +152,22 @@
           "zh-Hant": "wewrites.ai"
         },
         "url": "https://wewrites.ai/"
+      },
+      {
+        "label": {
+          "en": "Marking Deck",
+          "zh-Hant": "登分台",
+          "zh-Hans": "登分台"
+        },
+        "url": "https://dse.onezion.top/marking"
+      },
+      {
+        "label": {
+          "en": "3-minute tour",
+          "zh-Hant": "三分鐘導覽",
+          "zh-Hans": "三分钟导览"
+        },
+        "url": "https://dse.onezion.top/tour.html"
       }
     ],
     "summary": {
@@ -215,18 +231,18 @@
     ],
     "media": {
       "poster": "/assets/shots/dse-paper-3-part-a.jpg",
-      "width": 1280,
-      "height": 720,
+      "width": 1800,
+      "height": 1029,
       "alt": {
-        "en": "Cover and Task 1 of a generated DSE English Paper 3 Part A mock paper",
-        "zh-Hant": "系統生成的 DSE 英文 Paper 3 Part A 模擬卷：封面與 Task 1",
-        "zh-Hans": "系统生成的 DSE 英文 Paper 3 Part A 模拟卷：封面与 Task 1"
+        "en": "A printed DSE English Paper 3 mock paper on a dark desk",
+        "zh-Hant": "放喺深色桌面嘅 DSE 英文 Paper 3 模擬卷印刷本",
+        "zh-Hans": "放在深色桌面上的 DSE 英文 Paper 3 模拟卷印刷本"
       },
       "more": [
         {
           "src": "/assets/shots/wewrites-p3a-task1-map.jpg",
-          "width": 928,
-          "height": 1184,
+          "width": 1400,
+          "height": 1825,
           "gallery": true,
           "alt": {
             "en": "Task 1 page with an apiary map",
@@ -241,8 +257,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task2.jpg",
-          "width": 928,
-          "height": 1088,
+          "width": 1400,
+          "height": 1825,
           "gallery": true,
           "alt": {
             "en": "Task 2 page with a transect diagram",
@@ -257,8 +273,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task3.jpg",
-          "width": 928,
-          "height": 1139,
+          "width": 1400,
+          "height": 1825,
           "gallery": true,
           "alt": {
             "en": "Task 3 page: museum notes",
@@ -273,8 +289,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task4.jpg",
-          "width": 928,
-          "height": 825,
+          "width": 1400,
+          "height": 1825,
           "gallery": true,
           "alt": {
             "en": "Task 4 page: podcast notes",
@@ -289,18 +305,18 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-marking-scheme.jpg",
-          "width": 928,
-          "height": 1080,
+          "width": 1400,
+          "height": 1825,
           "gallery": true,
           "alt": {
-            "en": "Marking scheme page with answers in red",
-            "zh-Hant": "評分參考：紅字答案",
-            "zh-Hans": "评分参考：红字答案"
+            "en": "Marking scheme page with accepted answers and red marker ticks",
+            "zh-Hant": "評分參考：接受答案與紅色批改記號",
+            "zh-Hans": "评分参考：接受答案与红色批改记号"
           },
           "caption": {
-            "en": "Marking scheme: Task 1 with the accepted answers in red",
-            "zh-Hant": "評分參考：Task 1，紅字為接受答案",
-            "zh-Hans": "评分参考：Task 1，红字为接受答案"
+            "en": "Marking scheme: Task 1 with accepted answers and red marker ticks",
+            "zh-Hant": "評分參考：Task 1，接受答案與紅色批改記號",
+            "zh-Hans": "评分参考：Task 1，接受答案与红色批改记号"
           }
         },
         {
@@ -337,18 +353,18 @@
         },
         {
           "src": "/assets/shots/wewrites-auto-marking.jpg",
-          "width": 1209,
-          "height": 705,
+          "width": 1532,
+          "height": 1150,
           "gallery": true,
           "alt": {
-            "en": "Automatic marking review screen with demo data",
-            "zh-Hant": "自動批改覆核頁（示範資料）",
-            "zh-Hans": "自动批改复核页（示范数据）"
+            "en": "Marking Deck: per-question scores and the scanned answer sheet side by side (demo data)",
+            "zh-Hant": "登分台：逐題分數與答卷原卷並排（示範資料）",
+            "zh-Hans": "登分台：逐题分数与答卷原卷并排（示范数据）"
           },
           "caption": {
-            "en": "Automatic marking: per-question scores against the answer key, editable by the teacher (demo data)",
-            "zh-Hant": "自動批改：逐題對照答案給分，老師可改（示範資料）",
-            "zh-Hans": "自动批改：逐题对照答案给分，老师可改（示范数据）"
+            "en": "Marking Deck: per-question scores against the answer key, the scanned answer sheet beside them, editable by the teacher (demo data)",
+            "zh-Hant": "登分台：逐題對照答案給分，旁邊係掃描答卷，老師可改（示範資料）",
+            "zh-Hans": "登分台：逐题对照答案给分，旁边是扫描答卷，老师可改（示范数据）"
           }
         },
         {
