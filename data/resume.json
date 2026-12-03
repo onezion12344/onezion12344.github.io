@@ -68,6 +68,50 @@
     {
       "org": {
         "en": "Independent",
+        "zh-Hant": "獨立開發",
+        "zh-Hans": "独立开发"
+      },
+      "title": {
+        "en": "MacClosedAwake — macOS agent control plane",
+        "zh-Hant": "MacClosedAwake — macOS Agent 控制面",
+        "zh-Hans": "MacClosedAwake — macOS Agent 控制面"
+      },
+      "location": {
+        "en": "Hong Kong",
+        "zh-Hant": "香港",
+        "zh-Hans": "香港"
+      },
+      "start": "2026-11",
+      "end": "present",
+      "summary": {
+        "en": "A macOS control plane for agent work, designed from my own hardware and the way I actually run Claude Code and Codex.",
+        "zh-Hant": "面向 Agent 工作的 macOS 控制面。從我自己使用的硬體、以及每天執行 Claude Code / Codex 的真實方式出發設計。",
+        "zh-Hans": "面向 Agent 工作的 macOS 控制面。从我自己使用的硬件、以及每天运行 Claude Code / Codex 的真实方式出发设计。"
+      },
+      "highlights": [
+        {
+          "en": "Per-app Eco/Full scheduling follows the whole process tree; Auto routes the front app to Full and background agents to Eco. 173 tests / 30 suites; 2.2 shipped.",
+          "zh-Hant": "按 App 的 Eco/Full 調度會跟隨整棵進程樹；Auto 讓前台應用走 Full、後台 Agent 走 Eco。173 個測試 / 30 個套件；2.2 已發布。",
+          "zh-Hans": "按 App 的 Eco/Full 调度会跟随整棵进程树；Auto 让前台应用走 Full、后台 Agent 走 Eco。173 个测试 / 30 个套件；2.2 已发布。"
+        },
+        {
+          "en": "Designed end-to-end — AppKit/SwiftUI app, landing page and 48-second film. A bet that agent-aware scheduling becomes an OS default.",
+          "zh-Hant": "端到端設計：AppKit/SwiftUI 應用、產品頁與 48 秒宣傳片。一個判斷：Agent 感知的調度會成為作業系統的預設能力。",
+          "zh-Hans": "端到端设计：AppKit/SwiftUI 应用、产品页与 48 秒宣传片。一个判断：Agent 感知的调度会成为操作系统的默认能力。"
+        }
+      ],
+      "link": {
+        "label": {
+          "en": "Landing page · Film",
+          "zh-Hant": "產品頁 · 宣傳片",
+          "zh-Hans": "产品页 · 宣传片"
+        },
+        "url": "https://onezion12344.github.io/mac-closed-awake/"
+      }
+    },
+    {
+      "org": {
+        "en": "Independent",
         "zh-Hant": "自由工作",
         "zh-Hans": "自由工作"
       },
