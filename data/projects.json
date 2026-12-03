@@ -231,18 +231,18 @@
     ],
     "media": {
       "poster": "/assets/shots/dse-paper-3-part-a.jpg",
-      "width": 1800,
-      "height": 1029,
+      "width": 1280,
+      "height": 720,
       "alt": {
-        "en": "A printed DSE English Paper 3 mock paper on a dark desk",
-        "zh-Hant": "放喺深色桌面嘅 DSE 英文 Paper 3 模擬卷印刷本",
-        "zh-Hans": "放在深色桌面上的 DSE 英文 Paper 3 模拟卷印刷本"
+        "en": "Cover and Task 1 of a generated DSE English Paper 3 Part A mock paper",
+        "zh-Hant": "系統生成的 DSE 英文 Paper 3 Part A 模擬卷：封面與 Task 1",
+        "zh-Hans": "系统生成的 DSE 英文 Paper 3 Part A 模拟卷：封面与 Task 1"
       },
       "more": [
         {
           "src": "/assets/shots/wewrites-p3a-task1-map.jpg",
-          "width": 1400,
-          "height": 1825,
+          "width": 928,
+          "height": 1184,
           "gallery": true,
           "alt": {
             "en": "Task 1 page with an apiary map",
@@ -257,8 +257,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task2.jpg",
-          "width": 1400,
-          "height": 1825,
+          "width": 928,
+          "height": 1088,
           "gallery": true,
           "alt": {
             "en": "Task 2 page with a transect diagram",
@@ -273,8 +273,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task3.jpg",
-          "width": 1400,
-          "height": 1825,
+          "width": 928,
+          "height": 1139,
           "gallery": true,
           "alt": {
             "en": "Task 3 page: museum notes",
@@ -289,8 +289,8 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-task4.jpg",
-          "width": 1400,
-          "height": 1825,
+          "width": 928,
+          "height": 825,
           "gallery": true,
           "alt": {
             "en": "Task 4 page: podcast notes",
@@ -305,18 +305,18 @@
         },
         {
           "src": "/assets/shots/wewrites-p3a-marking-scheme.jpg",
-          "width": 1400,
-          "height": 1825,
+          "width": 928,
+          "height": 1080,
           "gallery": true,
           "alt": {
-            "en": "Marking scheme page with accepted answers and red marker ticks",
-            "zh-Hant": "評分參考：接受答案與紅色批改記號",
-            "zh-Hans": "评分参考：接受答案与红色批改记号"
+            "en": "Marking scheme page with answers in red",
+            "zh-Hant": "評分參考：紅字答案",
+            "zh-Hans": "评分参考：红字答案"
           },
           "caption": {
-            "en": "Marking scheme: Task 1 with accepted answers and red marker ticks",
-            "zh-Hant": "評分參考：Task 1，接受答案與紅色批改記號",
-            "zh-Hans": "评分参考：Task 1，接受答案与红色批改记号"
+            "en": "Marking scheme: Task 1 with the accepted answers in red",
+            "zh-Hant": "評分參考：Task 1，紅字為接受答案",
+            "zh-Hans": "评分参考：Task 1，红字为接受答案"
           }
         },
         {
@@ -365,6 +365,38 @@
             "en": "Marking Deck: per-question scores against the answer key, the scanned answer sheet beside them, editable by the teacher (demo data)",
             "zh-Hant": "登分台：逐題對照答案給分，旁邊係掃描答卷，老師可改（示範資料）",
             "zh-Hans": "登分台：逐题对照答案给分，旁边是扫描答卷，老师可改（示范数据）"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-marking-deck-main.jpg",
+          "width": 1200,
+          "height": 950,
+          "gallery": true,
+          "alt": {
+            "en": "Marking Deck: the class score table, one row per student, one column per test (demo data)",
+            "zh-Hant": "登分台：全班成績總表，一行一個學生，一列一次測驗（示範資料）",
+            "zh-Hans": "登分台：全班成绩总表，一行一个学生，一列一次测验（示范数据）"
+          },
+          "caption": {
+            "en": "The Marking Deck: one table for the whole class — graded, awaiting confirmation, not yet entered",
+            "zh-Hant": "登分台：全班一張表——已登分、待你確認、未登分",
+            "zh-Hans": "登分台：全班一张表——已登分、待你确认、未登分"
+          }
+        },
+        {
+          "src": "/assets/shots/wewrites-marking-deck-tour.jpg",
+          "width": 1250,
+          "height": 1125,
+          "gallery": true,
+          "alt": {
+            "en": "Marking Deck tour page: what it does, by role",
+            "zh-Hant": "登分台導覽頁：按身份看它能做什麼",
+            "zh-Hans": "登分台导览页：按身份看它能做什么"
+          },
+          "caption": {
+            "en": "The public 3-minute tour: 99.9% automatic, 0.1% decided by the teacher",
+            "zh-Hant": "公開三分鐘導覽：99.9% 自動，0.1% 由老師拍板",
+            "zh-Hans": "公开三分钟导览：99.9% 自动，0.1% 由老师拍板"
           }
         },
         {
