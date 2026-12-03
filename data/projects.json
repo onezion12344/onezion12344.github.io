@@ -131,28 +131,22 @@
     "featured": true,
     "status": "live",
     "visibility": "public",
+    "cv": true,
     "title": {
-      "en": "WeWrites — DSE Paper 3 Part A and site",
-      "zh-Hant": "WeWrites——DSE Paper 3 Part A 與網站",
-      "zh-Hans": "WeWrites——DSE Paper 3 Part A 与网站"
+      "en": "WeWrites — Paper generation and marking",
+      "zh-Hant": "WeWrites——出卷與批改",
+      "zh-Hans": "WeWrites——出卷与批改"
     },
     "role": {
       "en": "Engineer",
       "zh-Hant": "工程師"
     },
     "tags": [
-      "Content system",
-      "Bilingual",
+      "Paper generation",
+      "Automatic marking",
       "Education"
     ],
     "links": [
-      {
-        "label": {
-          "en": "wewrites.ai",
-          "zh-Hant": "wewrites.ai"
-        },
-        "url": "https://wewrites.ai/"
-      },
       {
         "label": {
           "en": "Marking Deck",
@@ -171,18 +165,19 @@
       }
     ],
     "summary": {
-      "en": "A production system for DSE English Paper 3 Part A papers, built for a DSE tutoring team: the papers now read close enough to the real exam to use as mock exams, and cost far less to produce than writing them by hand. Each run delivers the full set (question book, marking scheme, listening audio and an interactive tapescript), and I built automatic marking for students' answer sheets. Second, the website the team shows to parents, which it writes and publishes on its own without waiting on a developer.",
-      "zh-Hant": "為一個 DSE 補習團隊做的 DSE 英文 Paper 3 Part A 出卷生產線：出來的卷已經做到生產級，同真 DSE 卷好接近，可以直接用來模考，成本比人手出卷低得多。每次產出一整套（試卷、評分參考、聆聽錄音、互動 tapescript），我仲做咗學生答卷嘅自動批改。第二部分係團隊畀家長睇嘅網站，內容由團隊自己寫自己出，唔使等開發者。",
-      "zh-Hans": "为一个 DSE 补习团队做的 DSE 英文 Paper 3 Part A 出卷生产线：产出的卷子已达到生产级，和真实 DSE 卷子很接近，可以直接用来模考，成本比人工出卷低得多。每次产出一整套（试卷、评分参考、听力录音、互动 tapescript），我还做了学生答卷的自动批改。第二部分是团队给家长看的网站，内容由团队自己写自己发，不用等开发者。"
+      "en": "A production system for DSE English Paper 3 Part A, built for a DSE tutoring team. Each run generates the full set — question book, marking scheme, listening audio and an interactive tapescript — close enough to the real exam to sit as mock exams, and far cheaper than writing them by hand. It then marks students' answer sheets automatically.",
+      "zh-Hant": "為一個 DSE 補習團隊做的 DSE 英文 Paper 3 Part A 出卷生產線。每次產出一整套——試卷、評分參考、聆聽錄音、互動 tapescript——同真 DSE 卷好接近，可以直接用來模考，成本比人手出卷低得多。之後仲會自動批改學生答卷。",
+      "zh-Hans": "为一个 DSE 补习团队做的 DSE 英文 Paper 3 Part A 出卷生产线。每次产出一整套——试卷、评分参考、听力录音、互动 tapescript——和真实 DSE 卷子很接近，可以直接用来模考，成本比人工出卷低得多。之后还会自动批改学生答卷。"
     },
     "what": {
-      "en": "Two things for a Hong Kong DSE tutoring team. First, the production system behind its course products, which generates DSE English Paper 3 Part A papers close enough to the real exam to sit as mock exams, with their marking scheme, recording and tapescript, and then marks the students' answer sheets automatically. Second, its public site (who teaches, what each class covers, how to get in touch) on a content system the team updates itself.",
-      "zh-Hant": "為香港一個 DSE 補習團隊做的兩件事。第一，課程產品背後的生產系統，產出與真實考卷相近、可作模擬考試的 DSE 英文 Paper 3 Part A 試卷，連同評分參考、錄音與 tapescript，再自動批改學生的答卷。第二，團隊的對外網站——誰任教、每堂課教甚麼、怎樣聯絡——背後是一套由團隊自己更新的內容系統。",
-      "zh-Hans": "为香港一个 DSE 补习团队做的两件事。第一，课程产品背后的生产系统，产出与真实考卷相近、可作模拟考试的 DSE 英文 Paper 3 Part A 试卷，连同评分参考、录音与 tapescript，再自动批改学生的答卷。第二，团队的对外网站——谁任教、每堂课教什么、怎样联系——背后是一套由团队自己更新的内容系统。"
+      "en": "The production system behind the team's course products. It generates DSE English Paper 3 Part A papers with their marking scheme, recording and tapescript, then marks the students' answer sheets: a teacher uploads photos, a vision model transcribes each answer without correcting it, multiple-choice is checked in code, short answers are judged against the marking scheme, and the teacher can override any score. The Marking Deck is where the teacher reviews the few questions the system is unsure about.",
+      "zh-Hant": "團隊課程產品背後嘅生產系統。產出 DSE 英文 Paper 3 Part A 試卷，連同評分參考、錄音與 tapescript，再自動批改學生答卷：老師上傳相片，視覺模型逐題轉錄答案、不作任何更正，選擇題由程式比對，短答題按評分參考判分，老師可以改任何一題。系統唔肯定嘅少數題目，喺登分台交返老師睇。",
+      "zh-Hans": "团队课程产品背后的生产系统。产出 DSE 英文 Paper 3 Part A 试卷，连同评分参考、录音与 tapescript，再自动批改学生答卷：老师上传照片，视觉模型逐题转录答案、不做任何更正，选择题由程序比对，短答题按评分参考判分，老师可以改任何一题。系统不确定的少数题目，在登分台交回老师看。"
     },
     "why": {
-      "en": "Parents and students choose a tutor on trust. The site has to carry that trust on real class photography, and the team should not have to wait on a developer every time a class changes.",
-      "zh-Hant": "家長與學生選補習，靠的是信任。網站要用真實的課堂相片承住這份信任，而團隊每次改課程都不應該等開發者。"
+      "en": "Mock exams are only useful if they read like the real paper, and hand-writing them does not scale. Marking is where a teacher's time goes; the system should do the bulk and leave only the genuinely uncertain questions to a person.",
+      "zh-Hant": "模擬卷要似真卷才有用，而人手出卷根本做唔到大規模。批改先係最食老師時間嘅地方；系統應該做大部分，只留真正唔肯定嘅題目交人。",
+      "zh-Hans": "模拟卷要像真卷才有用，而人工出卷根本做不了大规模。批改才是最吃老师时间的地方；系统应该做大部分，只留真正不确定的题目交给人。"
     },
     "highlights": [
       {
@@ -191,42 +186,32 @@
         "zh-Hans": "Paper 3 Part A 试卷达到生产级：与真实 DSE 卷相近，可用作模拟考试，制作成本比人工出卷低得多。"
       },
       {
-        "en": "Automatic marking I built: a teacher uploads photos of the answer sheets; a vision model transcribes each answer without correcting it, multiple-choice is checked in code, short answers are judged against the marking scheme, and the teacher can override any score. Questions the judges disagree on are flagged for a person.",
-        "zh-Hant": "我做的自動批改：老師上傳答卷相片，視覺模型逐題轉錄答案、不作任何更正；選擇題由程式直接比對，短答題按評分參考判分，老師可以改任何一題的分數。判分有分歧的題目會標出來交人處理。",
-        "zh-Hans": "我做的自动批改：老师上传答卷照片，视觉模型逐题转录答案、不做任何更正；选择题由程序直接比对，短答题按评分参考判分，老师可以改任何一题的分数。判分有分歧的题目会标出来交人处理。"
+        "en": "Automatic marking: a vision model transcribes each answer without correcting it, multiple-choice is checked in code, short answers are judged against the marking scheme, and the teacher can override any score. Questions the judges disagree on are flagged for a person.",
+        "zh-Hant": "自動批改：視覺模型逐題轉錄答案、不作任何更正；選擇題由程式直接比對，短答題按評分參考判分，老師可以改任何一題的分數。判分有分歧的題目會標出來交人處理。",
+        "zh-Hans": "自动批改：视觉模型逐题转录答案、不做任何更正；选择题由程序直接比对，短答题按评分参考判分，老师可以改任何一题的分数。判分有分歧的题目会标出来交人处理。"
       },
       {
         "en": "Each run ships the full set: question book, marking scheme, listening audio, and an interactive tapescript where every line plays from its timestamp.",
         "zh-Hant": "每次產出一整套：試卷、評分參考、聆聽錄音，以及每一句都可以由時間點播放的互動 tapescript。",
         "zh-Hans": "每次产出一整套：试卷、评分参考、听力录音，以及每一句都可以从时间点播放的互动 tapescript。"
-      },
-      {
-        "en": "A design system built to stay consistent and reusable, and to follow the brand's philosophy rather than a template's.",
-        "zh-Hant": "設計系統維持一致、可重用，並跟隨品牌理念，而不是套用範本。"
-      },
-      {
-        "en": "Content and components link to one another as a graph, which makes dependencies easier to manage.",
-        "zh-Hant": "內容與元件以圖譜互相連結，依賴關係因此更易管理。"
-      },
-      {
-        "en": "Milestone pages are generated from available sources and fact-checked automatically.",
-        "zh-Hant": "里程碑頁面按現有來源自動生成，並自動核查事實。"
       }
     ],
     "evidence": [
       {
         "text": {
-          "en": "Live at wewrites.ai",
-          "zh-Hant": "在 wewrites.ai 上線"
+          "en": "Marking Deck live",
+          "zh-Hant": "登分台上線",
+          "zh-Hans": "登分台上线"
         },
-        "source": "owner, 2026-11-07"
+        "source": "owner, 2026-12-03"
       },
       {
         "text": {
-          "en": "Dark editorial layout built to survive real class photos rather than placeholders",
-          "zh-Hant": "深色編輯式版面，為真實課堂相片而設，而非佔位圖"
+          "en": "Papers close enough to the real exam to use as mock exams",
+          "zh-Hant": "試卷與真實考卷相近，可用作模擬考試",
+          "zh-Hans": "试卷与真实考卷相近，可用作模拟考试"
         },
-        "source": "portfolio, measured 2026-10-31"
+        "source": "owner, 2026-11-07"
       }
     ],
     "media": {
@@ -398,18 +383,101 @@
             "zh-Hant": "公開三分鐘導覽：99.9% 自動，0.1% 由老師拍板",
             "zh-Hans": "公开三分钟导览：99.9% 自动，0.1% 由老师拍板"
           }
-        },
-        {
-          "src": "/assets/shots/we-writes.jpg",
-          "width": 1280,
-          "height": 720,
-          "alt": {
-            "en": "wewrites.ai, the team's public site",
-            "zh-Hant": "wewrites.ai，團隊的對外網站",
-            "zh-Hans": "wewrites.ai，团队的对外网站"
-          }
         }
       ]
+    }
+  },
+  {
+    "id": "wewrites-site",
+    "slug": "we-writes-site",
+    "group": "internship",
+    "year": 2026,
+    "featured": false,
+    "status": "live",
+    "visibility": "public",
+    "cv": false,
+    "title": {
+      "en": "WeWrites — Brand site",
+      "zh-Hant": "WeWrites——品牌網站",
+      "zh-Hans": "WeWrites——品牌网站"
+    },
+    "role": {
+      "en": "Engineer",
+      "zh-Hant": "工程師"
+    },
+    "tags": [
+      "Content system",
+      "Bilingual",
+      "Web"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "wewrites.ai",
+          "zh-Hant": "wewrites.ai"
+        },
+        "url": "https://wewrites.ai/"
+      }
+    ],
+    "summary": {
+      "en": "The public site the team shows to parents — who teaches, what each class covers, how to get in touch — on a content system it writes and publishes on its own without waiting on a developer.",
+      "zh-Hant": "團隊畀家長睇嘅對外網站——誰任教、每堂課教甚麼、怎樣聯絡——背後係一套由團隊自己寫自己出嘅內容系統，唔使等開發者。",
+      "zh-Hans": "团队给家长看的对外网站——谁任教、每堂课教什么、怎样联系——背后是一套由团队自己写自己发的内容系统，不用等开发者。"
+    },
+    "what": {
+      "en": "The team's public site: courses, teachers, milestones and contact, in English and Chinese. It runs on a content system the team updates itself, so a class change does not wait on a developer.",
+      "zh-Hant": "團隊嘅對外網站：課程、老師、里程碑與聯絡方式，中英雙語。背後係一套由團隊自己更新嘅內容系統，改一堂課唔使等開發者。",
+      "zh-Hans": "团队的对外网站：课程、老师、里程碑与联系方式，中英双语。背后是一套由团队自己更新的内容系统，改一堂课不用等开发者。"
+    },
+    "why": {
+      "en": "Parents and students choose a tutor on trust. The site has to carry that trust on real class photography, and the team should not have to wait on a developer every time a class changes.",
+      "zh-Hant": "家長與學生選補習，靠的是信任。網站要用真實的課堂相片承住這份信任，而團隊每次改課程都不應該等開發者。",
+      "zh-Hans": "家长与学生选补习，靠的是信任。网站要用真实的课堂照片承载这份信任，而团队每次改课程都不应该等开发者。"
+    },
+    "highlights": [
+      {
+        "en": "A design system built to stay consistent and reusable, and to follow the brand's philosophy rather than a template's.",
+        "zh-Hant": "設計系統維持一致、可重用，並跟隨品牌理念，而不是套用範本。",
+        "zh-Hans": "设计系统保持一致、可重用，并跟随品牌理念，而不是套用模板。"
+      },
+      {
+        "en": "Content and components link to one another as a graph, which makes dependencies easier to manage.",
+        "zh-Hant": "內容與元件以圖譜互相連結，依賴關係因此更易管理。",
+        "zh-Hans": "内容与组件以图谱互相链接，依赖关系因此更易管理。"
+      },
+      {
+        "en": "Milestone pages are generated from available sources.",
+        "zh-Hant": "里程碑頁面按現有來源自動生成。",
+        "zh-Hans": "里程碑页面按现有来源自动生成。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "Live at wewrites.ai",
+          "zh-Hant": "在 wewrites.ai 上線",
+          "zh-Hans": "在 wewrites.ai 上线"
+        },
+        "source": "owner, 2026-11-07"
+      },
+      {
+        "text": {
+          "en": "Dark editorial layout built to survive real class photos rather than placeholders",
+          "zh-Hant": "深色編輯式版面，為真實課堂相片而設，而非佔位圖",
+          "zh-Hans": "深色编辑式版面，为真实课堂照片而设，而非占位图"
+        },
+        "source": "portfolio, measured 2026-10-31"
+      }
+    ],
+    "media": {
+      "poster": "/assets/shots/we-writes.jpg",
+      "width": 1280,
+      "height": 720,
+      "alt": {
+        "en": "wewrites.ai, the team's public site",
+        "zh-Hant": "wewrites.ai，團隊的對外網站",
+        "zh-Hans": "wewrites.ai，团队的对外网站"
+      }
     }
   },
   {
