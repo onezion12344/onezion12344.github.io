@@ -420,6 +420,11 @@
     "status.prototype": {
       "en": "prototype",
       "zh-Hant": "原型"
+    },
+    "visibility.private": {
+      "en": "private deployment",
+      "zh-Hant": "私有部署",
+      "zh-Hans": "私有部署"
     }
   }
 }

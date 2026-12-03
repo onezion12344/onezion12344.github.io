@@ -139,16 +139,16 @@
           "zh-Hans": "为 Excel 与 CSV 对账做了交付工具：24 项自检，两万行 0.48 秒完成，GBK 与 UTF-8 都处理。"
         },
         {
-          "en": "Built the intake on my own Integrated Personal Agent (main agent plus per-task departments): a broker over ten freelance platforms and a daily loop that ranks new listings and drafts a scope.",
-          "zh-Hant": "接單那一端跑在我自己的整合式個人 Agent 上（主 Agent 加按任務分工的部門）：覆蓋十個自由工作平台的中繼，加上每日迴圈，先替我排序新委託並草擬範圍。",
-          "zh-Hans": "接单那一端跑在我自己的整合式个人 Agent 上（主 Agent 加按任务分工的部门）：覆盖十个自由工作平台的中继，加上每日循环，先替我排序新委托并草拟范围。"
+          "en": "Built freelance intake on onezion Connect, my self-hosted personal agent. A daily workflow shortlists new requests and drafts a proposed scope for review.",
+          "zh-Hant": "用我自行部署的個人 Agent onezion Connect 搭建接案流程，每天篩選新委託並起草工作範圍供審閱。",
+          "zh-Hans": "用我自行部署的个人 Agent onezion Connect 搭建接单流程，每天筛选新委托并起草工作范围供审阅。"
         }
       ],
       "link": {
         "label": {
-          "en": "Integrated Personal Agent (Personal OS)",
-          "zh-Hant": "整合式個人 Agent（Personal OS）",
-          "zh-Hans": "整合式个人 Agent（Personal OS）"
+          "en": "onezion Connect",
+          "zh-Hant": "onezion Connect",
+          "zh-Hans": "onezion Connect"
         },
         "url": "https://onezion12344.github.io/projects/integrated-personal-agent/"
       }

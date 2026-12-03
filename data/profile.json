@@ -56,14 +56,14 @@
     {
       "date": "2026-12",
       "title": {
-        "en": "Integrated Personal Agent",
-        "zh-Hant": "整合式個人 Agent",
-        "zh-Hans": "整合式个人 Agent"
+        "en": "onezion Connect",
+        "zh-Hant": "onezion Connect",
+        "zh-Hans": "onezion Connect"
       },
       "body": {
-        "en": "Four parts in one agent: phone connector and orchestration in use, the personal-context wiki in progress, and a reply drafter for messaging apps at design stage.",
-        "zh-Hant": "一個 Agent 四個部分：手機連接器和編排已在用，個人上下文 Wiki 進行中，訊息回覆起草仍在設計階段。",
-        "zh-Hans": "一个 Agent 四个部分：手机连接器和编排已在使用，个人上下文 Wiki 正在做，消息回复起草还在设计阶段。"
+        "en": "My self-hosted personal agent. PhoneClip captures the material I choose to bring in, a Personal Wiki gives it context, and a cloud COO coordinates specialised agents through Orca. I review outgoing work before it is sent.",
+        "zh-Hant": "我自行部署的個人 Agent。PhoneClip 採集我選擇帶入的素材，Personal Wiki 將素材整理成可查的脈絡，雲端 COO 透過 Orca 協調專責 Agent。對外發送前由我審閱。",
+        "zh-Hans": "我自行部署的个人 Agent。PhoneClip 采集我选择带入的素材，Personal Wiki 将素材整理成可查的上下文，云端 COO 通过 Orca 协调专职 Agent。对外发送前由我审阅。"
       }
     },
     {
