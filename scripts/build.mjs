@@ -258,7 +258,10 @@ function renderHome(lang) {
           </div>
         </div>
         <div class="hero-intro">
-          <p class="lede">${esc(loc(profile.bio[0], lang))}</p>
+          ${profile.bio
+            .filter((paragraph) => paragraph[lang])
+            .map((paragraph) => `<p class="lede">${esc(loc(paragraph, lang))}</p>`)
+            .join("\n          ")}
           ${profile.bioNote ? `<p class="bio-note">${esc(loc(profile.bioNote, lang))}</p>` : ""}
           <ul class="lede-points" role="list">
             ${profile.bioPoints
