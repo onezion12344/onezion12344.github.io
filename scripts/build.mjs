@@ -158,7 +158,7 @@ function stillBlock(project, lang) {
   const gallery = more.filter((x) => x.gallery);
   const galleryHtml = gallery.length
     ? `
-      <div class="still-gallery">${gallery
+      <div class="still-gallery${m.galleryLayout === "interfaces" ? " still-gallery--interfaces" : ""}">${gallery
         .map(
           (x) => `
         <figure>
@@ -177,6 +177,7 @@ function stillBlock(project, lang) {
         <img src="${esc(m.poster)}" width="${m.width ?? 1280}" height="${
           m.height ?? 720
         }" loading="lazy" decoding="async" alt="${esc(m.alt ? loc(m.alt, lang) : loc(project.title, lang))}">
+        ${m.caption ? `<figcaption>${esc(loc(m.caption, lang))}</figcaption>` : ""}
       </figure>${galleryHtml}${more
         .filter((x) => !x.gallery)
         .map(fig)

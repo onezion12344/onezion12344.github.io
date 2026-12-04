@@ -98,7 +98,57 @@
     ],
     "aliases": [
       "personal-os"
-    ]
+    ],
+    "media": {
+      "poster": "/assets/shots/personal-wiki-dashboard.png",
+      "width": 2120,
+      "height": 1580,
+      "alt": {
+        "en": "Native Personal Wiki Dashboard with source health and the five-stage Wiki pipeline.",
+        "zh-Hant": "Personal Wiki 原生 Dashboard，顯示來源健康狀態與五層 Wiki 流程。",
+        "zh-Hans": "Personal Wiki 原生 Dashboard，显示来源健康状态与五层 Wiki 流程。"
+      },
+      "caption": {
+        "en": "Personal Wiki Dashboard on macOS, shown with sample data.",
+        "zh-Hant": "macOS 上的 Personal Wiki Dashboard，畫面使用示例資料。",
+        "zh-Hans": "macOS 上的 Personal Wiki Dashboard，画面使用示例数据。"
+      },
+      "galleryLayout": "interfaces",
+      "more": [
+        {
+          "src": "/assets/shots/onezion-connect-browser-demo.jpg",
+          "width": 1280,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "OneZion Connect browser prototype with a completed sample transfer.",
+            "zh-Hant": "OneZion Connect 網頁原型顯示一筆已完成的示例傳輸。",
+            "zh-Hans": "OneZion Connect 网页原型显示一笔已完成的示例传输。"
+          },
+          "caption": {
+            "en": "OneZion Connect browser prototype showing a sample file transfer.",
+            "zh-Hant": "OneZion Connect 網頁原型中的示例檔案傳輸。",
+            "zh-Hans": "OneZion Connect 网页原型中的示例文件传输。"
+          }
+        },
+        {
+          "src": "/assets/shots/onezion-connect-mac-transfer.png",
+          "width": 688,
+          "height": 164,
+          "gallery": true,
+          "alt": {
+            "en": "OneZion Connect Mac notification confirming that a phone photo was copied.",
+            "zh-Hant": "OneZion Connect 在 Mac 上顯示手機照片已複製。",
+            "zh-Hans": "OneZion Connect 在 Mac 上显示手机照片已复制。"
+          },
+          "caption": {
+            "en": "OneZion Connect confirms a photo transfer on the Mac.",
+            "zh-Hant": "OneZion Connect 在 Mac 上確認照片已傳送。",
+            "zh-Hans": "OneZion Connect 在 Mac 上确认照片已传送。"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "wewrites",
