@@ -156,6 +156,22 @@
           }
         },
         {
+          "src": "/assets/shots/orca-git-worktrees-chat.png",
+          "width": 2046,
+          "height": 1220,
+          "gallery": true,
+          "alt": {
+            "en": "A completed Orca chat on macOS, with a sample question and answer about Git worktrees.",
+            "zh-Hant": "macOS 上已完成的 Orca 對話，顯示關於 Git worktree 的示範問答。",
+            "zh-Hans": "macOS 上已完成的 Orca 对话，显示关于 Git worktree 的示例问答。"
+          },
+          "caption": {
+            "en": "A real Orca session on my Mac, shown with a general question about Git worktrees.",
+            "zh-Hant": "Mac 上的 Orca 真實對話，示範問題關於 Git worktree。",
+            "zh-Hans": "Mac 上的 Orca 真实对话，示例问题关于 Git worktree。"
+          }
+        },
+        {
           "src": "/assets/shots/onezion-connect-mac-transfer.png",
           "width": 688,
           "height": 164,
