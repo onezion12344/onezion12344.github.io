@@ -89,6 +89,14 @@
       },
       {
         "text": {
+          "en": "Asked how the Wiki architecture is divided. A local MCP search of the original note found it and read its conclusion, which describes a Markdown vault, a collector and an agent router. The test used an index limited to this one note.",
+          "zh-Hant": "詢問 Wiki 架構分為哪些層。本機 MCP 搜尋找到了原始筆記，並讀取其結論，當中說明 Markdown 筆記庫、採集器和 Agent 路由器。測試索引只包含這一篇原始筆記。",
+          "zh-Hans": "询问 Wiki 架构分为哪些层。本机 MCP 搜索找到了原始笔记，并读取其结论，其中说明了 Markdown 笔记库、采集器和 Agent 路由器。测试索引只包含这一篇原始笔记。"
+        },
+        "source": "Personal Wiki local MCP · original architecture note, 24 Oct 2026"
+      },
+      {
+        "text": {
           "en": "Cloud COO and Mac-side Orca verified in the same workflow.",
           "zh-Hant": "雲端 COO 與 Mac 端 Orca 已在同一套流程中驗證。",
           "zh-Hans": "云端 COO 与 Mac 端 Orca 已在同一套流程中验证。"
@@ -100,8 +108,37 @@
       "personal-os"
     ],
     "media": {
+      "poster": "/assets/shots/personal-wiki-obsidian-architecture.png",
+      "width": 2048,
+      "height": 1338,
+      "alt": {
+        "en": "The original Personal Wiki architecture note in Obsidian Reading view, showing the vault, collector and router.",
+        "zh-Hant": "在 Obsidian 閱讀模式中開啟的 Personal Wiki 原始架構筆記，畫面可見筆記庫、採集器和路由器。",
+        "zh-Hans": "在 Obsidian 阅读模式中打开的 Personal Wiki 原始架构笔记，画面可见笔记库、采集器和路由器。"
+      },
+      "caption": {
+        "en": "An excerpt from the original Personal Wiki architecture note, opened in Obsidian Reading view.",
+        "zh-Hant": "Personal Wiki 原始架構筆記的節錄，以 Obsidian 閱讀模式開啟。",
+        "zh-Hans": "Personal Wiki 原始架构笔记的节选，以 Obsidian 阅读模式打开。"
+      },
       "galleryLayout": "interfaces",
       "more": [
+        {
+          "src": "/assets/shots/personal-wiki-orca-local-recall.png",
+          "width": 1180,
+          "height": 998,
+          "gallery": true,
+          "alt": {
+            "en": "An Orca terminal showing a Personal Wiki MCP search result and the conclusion section read from its source note.",
+            "zh-Hant": "Orca 終端顯示 Personal Wiki MCP 的搜尋結果，以及從原始筆記讀取的結論段落。",
+            "zh-Hans": "Orca 终端显示 Personal Wiki MCP 的搜索结果，以及从原始笔记读取的结论段落。"
+          },
+          "caption": {
+            "en": "Local MCP retrieval in Orca’s terminal. The question points back to the conclusion in the original note above.",
+            "zh-Hant": "在 Orca 終端執行本機 MCP 檢索，結果指向上方原始筆記的結論段落。",
+            "zh-Hans": "在 Orca 终端执行本机 MCP 检索，结果指向上方原始笔记的结论段落。"
+          }
+        },
         {
           "src": "/assets/shots/onezion-connect-android.png",
           "width": 1205,
