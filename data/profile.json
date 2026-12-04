@@ -9,9 +9,9 @@
     "zh-Hans": "港大 · 文学士及工学学士（AI 与数据科学）"
   },
   "tagline": {
-    "en": "I build small, complete tools — and write down why they hold up.",
-    "zh-Hant": "我做嘅工具都細但完整，仲會寫清楚佢為咩成立。",
-    "zh-Hans": "我做的工具都小而完整，也会写清楚它为什么成立。"
+    "en": "I am very curious and observant about daily life. Whenever I feel inspired or motivated, I build small or big tools to make things easier.",
+    "zh-Hant": "我對生活充滿好奇心，常常細心觀察。每當我受到啟發或激勵，我就會做一些或大或小的工具，讓生活阻力更少。",
+    "zh-Hans": "我对生活充满好奇心，常常细心观察。每当我受到启发或激励，我就会做一些或大或小的工具，让生活阻力更少。"
   },
   "location": {
     "en": "Hong Kong",
@@ -25,11 +25,16 @@
   },
   "bio": [
     {
-      "en": "I'm a second-year student at HKU, reading a five-year double degree — AI and Data Science on one side, AI and Humanities on the other. Most of what I build sits between the two.",
-      "zh-Hant": "我係港大 year two 嘅學生仔，而家讀緊一個五年制雙學位——一邊係 AI 同數據科學，另一邊係 AI 同人文。我大部分作品，都係喺兩邊中間做出嚟嘅。",
-      "zh-Hans": "我是港大二年级的学生，现在读的是五年制双学位——一边是 AI 与数据科学，另一边是 AI 与人文。我大多数作品，都落在两边之间。"
+      "en": "I'm a second-year HKU student combining Humanities and Engineering in AI & Data Science — my dream programme, because I get to build things while staying critical and philosophical.",
+      "zh-Hant": "我係港大二年級學生，喺 AI 同數據科學入面結合人文同工程。呢個係我夢寐以求嘅課程：既可動手做工程，亦可保持批判思考同哲學。",
+      "zh-Hans": "我是港大二年级学生，在 AI 与数据科学里把人文和工程结合起来。这是我梦寐以求的课程：既能动手做工程，也保留批判思考与哲学。"
     }
   ],
+  "bioNote": {
+    "en": "MBTI called me INTP two years ago. Accuracy uncertain; overthinking confirmed.",
+    "zh-Hant": "兩年前 MBTI 話我係 INTP。準唔準好難講；諗太多，就肯定。",
+    "zh-Hans": "两年前 MBTI 说我是 INTP。准不准不好说；想太多，倒是确定。"
+  },
   "bioPoints": [
     {
       "en": "Ask whether the frame is right before asking how to build inside it. A fast answer to the wrong question is still wrong.",

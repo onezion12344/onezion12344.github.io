@@ -214,6 +214,17 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 .hero-intro { margin: 0 0 var(--sp-5); }
 .hero-intro .lede { margin-bottom: var(--sp-3); }
 
+.bio-note {
+  display: inline-block;
+  max-width: 60ch;
+  margin: calc(var(--sp-3) * -1) 0 var(--sp-4);
+  color: var(--muted);
+  font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive;
+  font-size: .9375rem;
+  line-height: 1.5;
+  transform: rotate(-1deg);
+}
+
 .lede-points {
   list-style: none;
   margin: 0;
