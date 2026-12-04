@@ -518,6 +518,33 @@ function renderProjectIndex(lang) {
   });
 }
 
+function projectWriteup(writeup, lang) {
+  return `<div class="prose project-writeup" lang="en">
+          <p class="proj-links">${writeup.links.map(({ label, url }) =>
+            `<a class="btn" href="${esc(url)}">${esc(label)}</a>`).join("")}</p>
+          <h2>${esc(writeup.heading)}</h2>
+          ${paragraphs(writeup.intro, lang)}
+          ${writeup.sections.map(({ heading, body }) => `<section>
+            <h3>${esc(heading)}</h3>
+            ${paragraphs(body, lang)}
+          </section>`).join("\n          ")}
+          ${paragraphs(writeup.closing, lang)}
+        </div>`;
+}
+
+function projectOverview(project, lang) {
+  return `<h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.what", lang))}</h2>
+          <p>${esc(loc(project.what, lang))}</p>
+          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.why", lang))}</h2>
+          <p>${esc(loc(project.why, lang))}</p>
+          ${project.challenge ? `<h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(
+            t(strings, "project.challenge", lang),
+          )}</h2><p>${esc(loc(project.challenge, lang))}</p>` : ""}
+          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.highlights", lang))}</h2>
+          <ul class="highlight-list">${project.highlights.map((h) =>
+            `<li class="highlight"><p>${esc(loc(h, lang))}</p></li>`).join("")}</ul>`;
+}
+
 function renderProject(project, lang) {
   const title = loc(project.title, lang);
   const description = loc(project.summary, lang);
@@ -543,7 +570,7 @@ function renderProject(project, lang) {
           t(strings, "project.back", lang),
         )}</a></p>
         <h1>${esc(title)}</h1>
-        <p class="lede">${esc(description)}</p>
+        ${project.writeup ? "" : `<p class="lede">${esc(description)}</p>`}
         <dl class="facts">
           <div><dt>${esc(t(strings, "project.year", lang))}</dt><dd>${project.year}</dd></div>
           <div><dt>${esc(t(strings, "project.role", lang))}</dt><dd>${esc(
@@ -558,22 +585,10 @@ function renderProject(project, lang) {
           )}</span></dd></div>
         </dl>
         ${links}
+        ${project.writeup ? projectWriteup(project.writeup, lang) : ""}
         ${stillBlock(project, lang)}
         <div class="prose">
-          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.what", lang))}</h2>
-          <p>${esc(loc(project.what, lang))}</p>
-          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.why", lang))}</h2>
-          <p>${esc(loc(project.why, lang))}</p>
-          ${
-            project.challenge
-              ? `<h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.challenge", lang))}</h2>
-          <p>${esc(loc(project.challenge, lang))}</p>`
-              : ""
-          }
-          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.highlights", lang))}</h2>
-          <ul class="highlight-list">${project.highlights
-            .map((h) => `<li class="highlight"><p>${esc(loc(h, lang))}</p></li>`)
-            .join("")}</ul>
+          ${project.writeup ? "" : projectOverview(project, lang)}
           <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.evidence", lang))}</h2>
           <ul class="evidence">${project.evidence
             .map(

@@ -175,6 +175,72 @@
           }
         }
       ]
+    },
+    "writeup": {
+      "heading": "My solutions to four frontier issues of personal agents",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://onezion12344.github.io/projects/integrated-personal-agent/"
+        },
+        {
+          "label": "CV",
+          "url": "https://onezion12344.github.io/cv/en.html"
+        },
+        {
+          "label": "All Projects",
+          "url": "/projects/"
+        }
+      ],
+      "intro": [
+        "I’m a second-year HKU student studying in Arts in AI and Humanities and Engineering in AI and Data Science.",
+        "This project explores four common issues that I encountered when using Personal Agentic AI for their lives and works: collecting data, building personal context, loop engineering, and taking actions. These are common directions that companies explore nowadays to define the next generation of personal agents, and I hope I have contributed with my understanding of software-hardware integration, motivated by my daily needs and inspired by frontier solutions in the industry."
+      ],
+      "sections": [
+        {
+          "heading": "Capture.",
+          "body": [
+            "On my phone, OneZion Connect turns my existing phone into a private sensor. Customized recorder records all-day in the background without draining battery. Photos and videos, recordings, SMS, and personal files are ingested by local multimodal models, so that they are indexed for easy accessing and understood for personal wiki building. I design these to replace dedicated AI hardwares to record audio and video, making use of the compute and sensors on existing phones, and ensuring privacy with on-device processing.",
+            "I'm also planning to take inspirations from recording devices. When my phone captures me speaking, it might start to record or capture an image if it sees light. I'm planning to make them easy to run and durable enough so that they don't impact the battery.",
+            "OneZion Connect has an MCP hosted on my phone for cloud agents to fetch.",
+            "On my mac, screen activities, WeChat (and other IMs), emails, calendar, file system, projects, and more are aggregated."
+          ]
+        },
+        {
+          "heading": "Memory.",
+          "body": [
+            "Unlike common flat memory systems, I adopt a mix of LLM Wiki and RAG to recall and maintain personal contexts accurately, with a self-evolving structure. The Wiki comes with five layers: Raw Data, Observations (basically some summaries with on-device models), Knowledge (structural insights distilled from Observations), Reflections (self-evolving layer that runs weekly, reviewing the methodology and performance of the wiki processing), and Core (long term facts about the person). With MCPs and hooks, agents are injected with relevant previews of wiki entries, and then they can choose to expand as they want, saving context window with their agentic choices of what to look at.",
+            "The periodic processing of wiki is called dreaming. As mentioned above, there are different levels of dreaming.",
+            "As external personal agents (like Meta Muse) might have their own process of dreaming and structure of memory, tools are exposed to them so that they can write in their insights directly into Raw, Obs and Knowledge, and ask for approval for writing Reflections and Cores.",
+            "These centralized context helps agents recall information, reflect and connect dots, give proactive suggestions, and have an internal task list."
+          ]
+        },
+        {
+          "heading": "Orchestration",
+          "body": [
+            "I self host my agent on VPS around Orca, a feature-rich, open-sourced, constantly updated ADE that integrates bots, orchestration, mobile app, IM, remote, git, TUI, GUI, and more.",
+            "I use a tiered orchestration layer for all my personal matters and projects.",
+            "Bots are agents with persistent states that are constantly accessed. I put them both in Orca and IMs. COO (Chief Operation Officer) is the main one (I would be the CEO of my OPC). It seldom executes by itself unless it wants to align the plan with me. More of the time, it spawns subagents. I'm also considering creating bots for my work and life matters that I have to do every day.",
+            "Project-based agents have persistence states, but they are not constantly accessed. COO manages them based on my input, tasks gathered from my inboxes, and my wiki. It makes it visible in Orca UI when they are created and removes them when they are done, without deleting them. When not accessed for a while, repos are moved to github privated repo to save storage.",
+            "Timeline-based agents are created under timeline-based directories that handles one-time tasks. They are pretty much disposable. Tasks like replying to an email, starting a registration, or submitting an online form goes to this.",
+            "Just like in the wiki structure, reflection also work here. Based on their activities, projects get promoted or demoted, and COO would reflect on its methodology of orchestration.",
+            "Skills are also created or modified for commonly used actions or when they no longer work.",
+            "COO (or its sidecar) also decides which model to choose from my catalog for each task, balancing performance, speed, and cost. It's managed through a centralized LLM proxy.",
+            "I am planning to use the system to automate some freelancing jobs that I will take in the future, and start an OPC then."
+          ]
+        },
+        {
+          "heading": "Reach.",
+          "body": [
+            "For OneZion Connect, It also enables me to have constant access to my phone's ADB bridge and accessibility features, so that agents in the cloud can drive it. I also build custom shortcuts for my phone and utilize the APIs. For example, sending sms, calling using my numbers, and sending wechats. These actions are possible after I have rooted my device.",
+            "One design I’m exploring is a browser extension that drafts a reply in the messaging page I already use. After I approve the draft, it fills the compose box, and I decide whether to send.",
+            "Another design is a broker UI. I manage all messaging through a centralized broker, And the broker communicates with the chat interface I build through API to mimic the real chatting scattered in the apps."
+          ]
+        }
+      ],
+      "closing": [
+        "I’ll give a short demo of these ideas. I hope to contribute to a substantial AI project with an industry team, ideally in Hong Kong, Shenzhen, or remotely."
+      ]
     }
   },
   {

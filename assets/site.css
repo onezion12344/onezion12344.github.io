@@ -245,6 +245,8 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 .prose { max-width: 68ch; }
 .prose p { margin: 0 0 var(--sp-4); }
 .prose h2.marker { margin-top: 48px; }
+.project-writeup { margin-bottom: var(--sp-6); }
+.project-writeup h3 { font: 400 1.25rem/1.3 var(--serif); margin: var(--sp-5) 0 var(--sp-2); }
 
 /* Highlights: each claim may carry a short clip that shows the claim. */
 .highlight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
