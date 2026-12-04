@@ -28,7 +28,32 @@
       "macOS",
       "Cloud"
     ],
-    "links": [],
+    "links": [
+      {
+        "label": {
+          "en": "ULTIMATE CONNECT (Kiroween 2026)",
+          "zh-Hant": "ULTIMATE CONNECT（Kiroween 2026）",
+          "zh-Hans": "ULTIMATE CONNECT（Kiroween 2026）"
+        },
+        "url": "https://onezion12344.github.io/ultimate-connect/story.html"
+      },
+      {
+        "label": {
+          "en": "Live demo",
+          "zh-Hant": "線上試玩",
+          "zh-Hans": "在线试玩"
+        },
+        "url": "https://onezion12344.github.io/ultimate-connect/"
+      },
+      {
+        "label": {
+          "en": "Source code (MIT)",
+          "zh-Hant": "原始碼（MIT）",
+          "zh-Hans": "源代码（MIT）"
+        },
+        "url": "https://github.com/onezion12344/ultimate-connect"
+      }
+    ],
     "summary": {
       "en": "A personal agent I deploy and run myself, across my own cloud server and Mac. OneZion Connect captures context from my phone and computer, Personal Wiki turns it into reusable memory, and a COO bot running on Orca plans the work and delegates it to project bots and temporary workers. Results come back in the tools I already use.",
       "zh-Hant": "我自己部署、自己運行的個人 Agent，橫跨自己的雲端主機和 Mac。OneZion Connect 從手機和電腦採集脈絡，Personal Wiki 把它整理成可重用的記憶，跑在 Orca 上的 COO Bot 負責規劃並把工作分派給項目 Bot 和臨時 Worker，結果回到我平時使用的工具。",
