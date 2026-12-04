@@ -56,14 +56,14 @@
     {
       "date": "2026-12",
       "title": {
-        "en": "Integrated Personal Agent",
-        "zh-Hant": "整合式個人 Agent",
-        "zh-Hans": "整合式个人 Agent"
+        "en": "OneZion Connect",
+        "zh-Hant": "OneZion Connect",
+        "zh-Hans": "OneZion Connect"
       },
       "body": {
-        "en": "A self-hosted personal agent built around four problems I run into in everyday work. OneZion Connect captures context on my phone and Mac, Personal Wiki makes it reusable, a cloud COO delegates work, and device and messaging integrations bring results back to the apps I use.",
-        "zh-Hant": "我自行部署的個人 Agent，圍繞日常工作遇到的四個問題。OneZion Connect 負責手機與 Mac 之間的採集，Personal Wiki 整理可重用的脈絡，雲端 COO 分派工作，裝置和訊息整合則把結果帶回我平時使用的 App。",
-        "zh-Hans": "我自行部署的个人 Agent，围绕日常工作遇到的四个问题。OneZion Connect 负责手机与 Mac 之间的采集，Personal Wiki 整理可复用的上下文，云端 COO 分派工作，设备和消息集成则把结果带回我平时使用的 App。"
+        "en": "A personal agent I deploy and run myself, across my own cloud server and Mac. OneZion Connect captures context from my phone and computer, Personal Wiki turns it into reusable memory, and a COO bot running on Orca plans the work and delegates it to project bots and temporary workers. Results come back in the tools I already use.",
+        "zh-Hant": "我自己部署、自己運行的個人 Agent，橫跨自己的雲端主機和 Mac。OneZion Connect 從手機和電腦採集脈絡，Personal Wiki 把它整理成可重用的記憶，跑在 Orca 上的 COO Bot 負責規劃並把工作分派給項目 Bot 和臨時 Worker，結果回到我平時使用的工具。",
+        "zh-Hans": "我自己部署、自己运行的个人 Agent，横跨自己的云端主机和 Mac。OneZion Connect 从手机和电脑采集上下文，Personal Wiki 把它整理成可复用的记忆，跑在 Orca 上的 COO Bot 负责规划并把工作分派给项目 Bot 和临时 Worker，结果回到我平时使用的工具。"
       }
     },
     {

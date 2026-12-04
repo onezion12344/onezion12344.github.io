@@ -10,9 +10,9 @@
     "visibility": "private",
     "cv": true,
     "title": {
-      "en": "Integrated Personal Agent",
-      "zh-Hant": "整合式個人 Agent",
-      "zh-Hans": "整合式个人 Agent"
+      "en": "OneZion Connect",
+      "zh-Hant": "OneZion Connect",
+      "zh-Hans": "OneZion Connect"
     },
     "role": {
       "en": "Design, build",
@@ -25,18 +25,19 @@
       "Personal Wiki",
       "Orca",
       "Android",
-      "macOS"
+      "macOS",
+      "Cloud"
     ],
     "links": [],
     "summary": {
-      "en": "A self-hosted personal agent built around four problems I run into in everyday work. OneZion Connect captures context on my phone and Mac, Personal Wiki makes it reusable, a cloud COO delegates work, and device and messaging integrations bring results back to the apps I use.",
-      "zh-Hant": "我自行部署的個人 Agent，圍繞日常工作遇到的四個問題。OneZion Connect 負責手機與 Mac 之間的採集，Personal Wiki 整理可重用的脈絡，雲端 COO 分派工作，裝置和訊息整合則把結果帶回我平時使用的 App。",
-      "zh-Hans": "我自行部署的个人 Agent，围绕日常工作遇到的四个问题。OneZion Connect 负责手机与 Mac 之间的采集，Personal Wiki 整理可复用的上下文，云端 COO 分派工作，设备和消息集成则把结果带回我平时使用的 App。"
+      "en": "A personal agent I deploy and run myself, across my own cloud server and Mac. OneZion Connect captures context from my phone and computer, Personal Wiki turns it into reusable memory, and a COO bot running on Orca plans the work and delegates it to project bots and temporary workers. Results come back in the tools I already use.",
+      "zh-Hant": "我自己部署、自己運行的個人 Agent，橫跨自己的雲端主機和 Mac。OneZion Connect 從手機和電腦採集脈絡，Personal Wiki 把它整理成可重用的記憶，跑在 Orca 上的 COO Bot 負責規劃並把工作分派給項目 Bot 和臨時 Worker，結果回到我平時使用的工具。",
+      "zh-Hans": "我自己部署、自己运行的个人 Agent，横跨自己的云端主机和 Mac。OneZion Connect 从手机和电脑采集上下文，Personal Wiki 把它整理成可复用的记忆，跑在 Orca 上的 COO Bot 负责规划并把工作分派给项目 Bot 和临时 Worker，结果回到我平时使用的工具。"
     },
     "what": {
-      "en": "I built the system around my Android phone, Mac and a cloud server I manage. I use the phone and Mac to collect material, a Wiki to consolidate and retrieve it, and a self-hosted coordinator to delegate work. The system’s scope runs from capturing a source to deciding how to act on it.",
-      "zh-Hant": "我用 Android 手機、Mac 和自行管理的雲端主機搭建這套系統。手機和 Mac 負責採集，Wiki 負責整理和查找，自行部署的協調 Agent 負責派工。整套流程從採集原始資料延伸到決定如何使用它。",
-      "zh-Hans": "我用 Android 手机、Mac 和自行管理的云端主机搭建这套系统。手机和 Mac 负责采集，Wiki 负责整理和查找，自行部署的协调 Agent 负责派工。整套流程从采集原始资料延伸到决定如何使用它。"
+      "en": "The system runs on hardware I control: an Android phone, a Mac and a cloud server. Orca is the agent runtime, so I no longer build my own harness. A persistent COO bot on the server keeps the long-lived identities, routes work to project bots and temporary workers, and reports back in Orca or in chat. The scope runs from capturing a source to deciding how to act on it.",
+      "zh-Hant": "整套系統跑在我自己控制的硬件上：一部 Android 手機、一台 Mac，和一台雲端主機。Orca 是 Agent 的運行時，我不再自己造 harness。伺服器上常駐的 COO Bot 保存長期身份，把工作分派給項目 Bot 和臨時 Worker，並在 Orca 或聊天裡回報。流程由採集一份原始資料，一直延伸到決定如何行動。",
+      "zh-Hans": "整套系统跑在我自己控制的硬件上：一部 Android 手机、一台 Mac，和一台云端主机。Orca 是 Agent 的运行时，我不再自己造 harness。服务器上常驻的 COO Bot 保存长期身份，把工作分派给项目 Bot 和临时 Worker，并在 Orca 或聊天里汇报。流程从采集一份原始资料，一直延伸到决定如何行动。"
     },
     "why": {
       "en": "My context is already spread across my phone, notes and apps. I wanted to reuse the sensors and compute I carry every day, and give an agent enough relevant context to help without bringing every source into each session.",
@@ -60,9 +61,9 @@
         "zh-Hans": "记忆。Personal Wiki 把 LLM Wiki 与检索结合，我用五层来组织它。Raw Data 保存原始资料，Observations 整理观察，Knowledge 提炼洞察，Reflections 回顾处理方式，Core 保存长期事实。Agent 先看短预览，再通过只读 MCP 接口查阅全文。每晚的反思会检查矛盾，也会检查每次会话带入多少上下文。"
       },
       {
-        "en": "Orchestration. A self-hosted cloud COO running on OpenCode delegates across three types of agents. Persistent bots handle recurring responsibilities, project agents keep state over the life of a project, and temporary agents handle one-off tasks. I open and steer my local agent sessions in the Orca desktop app.",
-        "zh-Hant": "編排。雲端 COO 以 OpenCode 運行，負責分派工作。常駐 Bot 處理重複職責，項目 Agent 保留整個項目的狀態，臨時 Agent 處理一次性事項。我在 Orca 桌面 App 開啟和操作本機 Agent 工作階段。",
-        "zh-Hans": "编排。云端 COO 以 OpenCode 运行，负责分派工作。常驻 Bot 处理重复职责，项目 Agent 保留整个项目的状态，临时 Agent 处理一次性事项。我在 Orca 桌面 App 打开和操作本地 Agent 会话。"
+        "en": "Orchestration. The agent system runs on Orca, an agent runtime I deploy myself, rather than a harness I wrote. A persistent COO bot on my cloud server plans and routes the work. Recurring responsibilities stay with bots, each project keeps its own workspace, and one-off tasks get a temporary workspace that is hidden the next day. The same bot identities answer in Orca and in my messaging apps, and the Mac is a second pair of hands for local and GUI work.",
+        "zh-Hant": "編排。Agent 系統跑在我自行部署的 Orca 上，而不是我自己寫的 harness。雲端主機上常駐的 COO Bot 負責規劃和分派：重複的職責留在 Bot，每個項目有自己的工作區，一次性任務用臨時工作區、第二天自動隱藏。同一批 Bot 身份同時在 Orca 和訊息 App 裡回應；Mac 負責本機和圖形界面的工作。",
+        "zh-Hans": "编排。Agent 系统跑在我自行部署的 Orca 上，而不是我自己写的 harness。云端主机上常驻的 COO Bot 负责规划和分派：重复的职责留在 Bot，每个项目有自己的工作区，一次性任务用临时工作区、第二天自动隐藏。同一批 Bot 身份同时在 Orca 和消息 App 里回应；Mac 负责本地和图形界面的工作。"
       },
       {
         "en": "Reach. I am testing a phone integration that lets an agent perform a limited set of actions on a device I own and have opted in. For messaging, I am exploring a browser extension that drafts replies in the pages I already use and fills the compose box after I approve the draft. I decide whether to send. A second design would bring several messaging channels into one interface.",
@@ -97,15 +98,17 @@
       },
       {
         "text": {
-          "en": "Cloud COO and Mac-side Orca verified in the same workflow.",
-          "zh-Hant": "雲端 COO 與 Mac 端 Orca 已在同一套流程中驗證。",
-          "zh-Hans": "云端 COO 与 Mac 端 Orca 已在同一套流程中验证。"
+          "en": "A persistent cloud COO bot on Orca and a Mac-side agent verified in the same workflow.",
+          "zh-Hant": "雲端常駐的 Orca COO Bot 與 Mac 端 Agent 已在同一套流程中驗證。",
+          "zh-Hans": "云端常驻的 Orca COO Bot 与 Mac 端 Agent 已在同一套流程中验证。"
         },
         "source": "Deployment verification · December 2026"
       }
     ],
     "aliases": [
-      "personal-os"
+      "personal-os",
+      "Integrated Personal Agent",
+      "整合式個人 Agent"
     ],
     "media": {
       "poster": "/assets/shots/personal-wiki-obsidian-architecture.png",
