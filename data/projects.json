@@ -89,11 +89,11 @@
       },
       {
         "text": {
-          "en": "Asked how the Wiki architecture is divided. A local MCP search of the original note found it and read its conclusion, which describes a Markdown vault, a collector and an agent router. The test used an index limited to this one note.",
-          "zh-Hant": "詢問 Wiki 架構分為哪些層。本機 MCP 搜尋找到了原始筆記，並讀取其結論，當中說明 Markdown 筆記庫、採集器和 Agent 路由器。測試索引只包含這一篇原始筆記。",
-          "zh-Hans": "询问 Wiki 架构分为哪些层。本机 MCP 搜索找到了原始笔记，并读取其结论，其中说明了 Markdown 笔记库、采集器和 Agent 路由器。测试索引只包含这一篇原始笔记。"
+          "en": "Asked how the Wiki architecture is divided. Local MCP retrieved the conclusion from the original note, and Granite 4.2 3B answered with the three layers and cited that section. The test index contained one original note.",
+          "zh-Hant": "詢問 Wiki 架構分為哪些層。本機 MCP 從原始筆記找出結論，Granite 4.2 3B 回答了三層架構並引用該段。測試索引包含一篇原始筆記。",
+          "zh-Hans": "询问 Wiki 架构分为哪些层。本机 MCP 从原始笔记找出结论，Granite 4.2 3B 回答了三层架构并引用该段。测试索引包含一篇原始笔记。"
         },
-        "source": "Personal Wiki local MCP · original architecture note, 24 Oct 2026"
+        "source": "Personal Wiki local MCP and Granite 4.2 3B · original architecture note, 24 Oct 2026"
       },
       {
         "text": {
@@ -124,19 +124,19 @@
       "galleryLayout": "interfaces",
       "more": [
         {
-          "src": "/assets/shots/personal-wiki-orca-local-recall.png",
-          "width": 1180,
-          "height": 998,
+          "src": "/assets/shots/personal-wiki-orca-cited-ai-answer.png",
+          "width": 1145,
+          "height": 1117,
           "gallery": true,
           "alt": {
-            "en": "An Orca terminal showing a Personal Wiki MCP search result and the conclusion section read from its source note.",
-            "zh-Hant": "Orca 終端顯示 Personal Wiki MCP 的搜尋結果，以及從原始筆記讀取的結論段落。",
-            "zh-Hans": "Orca 终端显示 Personal Wiki MCP 的搜索结果，以及从原始笔记读取的结论段落。"
+            "en": "Orca terminal showing a Personal Wiki question, the retrieved architecture note, and a three-part AI answer with its source below.",
+            "zh-Hant": "Orca 終端顯示 Personal Wiki 的提問、檢索到的架構筆記，以及附有來源的三點 AI 回答。",
+            "zh-Hans": "Orca 终端显示 Personal Wiki 的提问、检索到的架构笔记，以及附有来源的三点 AI 回答。"
           },
           "caption": {
-            "en": "Local MCP retrieval in Orca’s terminal. The question points back to the conclusion in the original note above.",
-            "zh-Hant": "在 Orca 終端執行本機 MCP 檢索，結果指向上方原始筆記的結論段落。",
-            "zh-Hans": "在 Orca 终端执行本机 MCP 检索，结果指向上方原始笔记的结论段落。"
+            "en": "In Orca’s terminal, Personal Wiki retrieves the original architecture note. Granite 4.2 3B answers on the Mac and cites the note’s conclusion below the answer.",
+            "zh-Hant": "在 Orca 終端中，Personal Wiki 檢索原始架構筆記，由 Mac 上的 Granite 4.2 3B 回答，並在回答下方標出原筆記的結論段落。",
+            "zh-Hans": "在 Orca 终端中，Personal Wiki 检索原始架构笔记，由 Mac 上的 Granite 4.2 3B 回答，并在回答下方标出原笔记的结论段落。"
           }
         },
         {
@@ -153,22 +153,6 @@
             "en": "OneZion Connect on a OnePlus phone. The Send screen supports files, photos, clipboard text and typed text.",
             "zh-Hant": "OnePlus 手機上的 OneZion Connect。可在傳送頁選擇檔案、相片或剪貼簿文字，也可直接輸入文字。",
             "zh-Hans": "OnePlus 手机上运行的 OneZion Connect。发送页可以选择文件、照片和剪贴板文字，也可以直接输入文字。"
-          }
-        },
-        {
-          "src": "/assets/shots/orca-git-worktrees-chat.png",
-          "width": 2046,
-          "height": 1220,
-          "gallery": true,
-          "alt": {
-            "en": "A completed Orca chat on macOS, with a sample question and answer about Git worktrees.",
-            "zh-Hant": "macOS 上已完成的 Orca 對話，顯示關於 Git worktree 的示範問答。",
-            "zh-Hans": "macOS 上已完成的 Orca 对话，显示关于 Git worktree 的示例问答。"
-          },
-          "caption": {
-            "en": "A real Orca session on my Mac, shown with a general question about Git worktrees.",
-            "zh-Hant": "Mac 上的 Orca 真實對話，示範問題關於 Git worktree。",
-            "zh-Hans": "Mac 上的 Orca 真实对话，示例问题关于 Git worktree。"
           }
         },
         {
