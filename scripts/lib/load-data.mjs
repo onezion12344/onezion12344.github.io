@@ -39,6 +39,7 @@ export function loadData() {
 
   const profile = addSimplified(readJson("profile.json"), "profile", problems);
   const resume = addSimplified(readJson("resume.json"), "resume", problems);
+  resume.experience.sort((a, b) => b.start.localeCompare(a.start));
   const projects = addSimplified(readJson("projects.json"), "projects", problems);
   const hire = addSimplified(readJson("hire.json"), "hire", problems);
   const i18n = addSimplified(readJson("i18n.json"), "i18n", problems);

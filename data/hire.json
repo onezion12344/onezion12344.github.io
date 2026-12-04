@@ -5,14 +5,14 @@
     "zh-Hans": "香港 · GMT+8"
   },
   "heading": {
-    "en": "AI drafts it. I sign it off.",
-    "zh-Hant": "AI 寫第一稿，我簽收。",
-    "zh-Hans": "AI 写第一稿，我签收。"
+    "en": "Freelance automation and data work",
+    "zh-Hant": "自動化與資料處理接案",
+    "zh-Hans": "自动化与数据处理接单"
   },
   "lede": {
-    "en": "You could paste this into a chat window and get something back in ten seconds. The ten seconds are not the expensive part — the hour afterwards is: working out which rows were guessed, which numbers came from nowhere, and who answers when it is wrong. I take that hour — I check the output row by row, and when it is wrong, the responsibility is mine, not the model's.",
-    "zh-Hant": "你可以將件嘢掟入聊天視窗，十秒就有嘢返嚟。貴嘅從來唔係嗰十秒，係之後嗰個鐘：搞清楚邊幾行係佢估嘅、邊個數字唔知從邊度嚟，同埋出錯時搵邊個。嗰個鐘由我嚟做——逐行核對；出咗錯，係我嘅責任，唔係個模型嘅。",
-    "zh-Hans": "你可以把这件事丢进聊天窗口，十秒就有东西回来。贵的从来不是那十秒，而是之后那一小时：弄清哪几行是它猜的、哪个数字不知从何而来，以及出错时找谁。那一小时由我来做——逐行核对；出了错，责任在我，不在模型。"
+    "en": "I’m starting a freelance practice for small, clearly scoped jobs. I can reconcile spreadsheets, extract data from PDFs or build a repeatable automation. We agree on the price, deliverable and acceptance criteria before I start.",
+    "zh-Hant": "我剛開始獨立承接規模較小、範圍明確的委託。我可以整理和對帳表格、從 PDF 擷取資料，或建立可重複執行的自動化流程。開工前會先談好價格、交付內容和驗收標準。",
+    "zh-Hans": "我刚开始独立承接规模较小、范围明确的委托。我可以整理和核对表格、从 PDF 提取数据，或搭建可重复运行的自动化流程。开工前会先谈好价格、交付内容和验收标准。"
   },
   "stats": [
     {

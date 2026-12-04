@@ -12,17 +12,16 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { BuildError, LANGS, esc, fileFor, loc, t } from "./lib/render.mjs";
+import { BuildError, LANGS, canonical, esc, fileFor, loc, t } from "./lib/render.mjs";
 import { DIST, loadData } from "./lib/load-data.mjs";
 import { checkLinks } from "./lib/verify.mjs";
 
 const { profile, resume, projects, strings } = loadData();
 
 const isTodo = (v) => v === "TODO(owner)";
+const experienceUrl = (lang, url) => url.startsWith("/") ? canonical(lang, url.slice(1)) : url;
 
-// Which builds get a line on the CV is a per-project flag, not "everything
-// featured": the homepage shows four, and the CV wants the ones that carry a
-// demonstrable number. Ordered by the same rank the project index uses.
+// The CV includes selected work in the same rank order as the project index.
 const cvProjects = projects
   .filter((p) => p.cv)
   .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
@@ -128,7 +127,7 @@ function markdown(lang) {
       for (const h of e.highlights) push(`- ${loc(h, lang)}`);
       push("");
     }
-    if (e.link) push(`[${loc(e.link.label, lang)}](${e.link.url})`, "");
+    if (e.link) push(`[${loc(e.link.label, lang)}](${experienceUrl(lang, e.link.url)})`, "");
   }
 
   if (resume.awards.length) {
@@ -217,7 +216,7 @@ function printHtml(lang) {
         ${e.highlights?.length ? `<ul>${li(e.highlights)}</ul>` : ""}
         ${
           e.link
-            ? `<p class="meta link"><a href="${esc(e.link.url)}" rel="noopener">${esc(
+            ? `<p class="meta link"><a href="${esc(experienceUrl(lang, e.link.url))}" rel="noopener">${esc(
                 loc(e.link.label, lang),
               )}</a></p>`
             : ""

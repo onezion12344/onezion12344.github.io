@@ -149,8 +149,8 @@ function header({ strings, lang, path, profile, home = false }) {
     `<a href="${esc(urlFor(lang, "projects/"))}"${
       path.startsWith("projects") ? ' aria-current="page"' : ""
     }>${esc(t(strings, "nav.projects", lang))}</a>`,
-    `<a href="${esc(urlFor(lang, "hire/"))}"${path === "hire/" ? ' aria-current="page"' : ""}>${esc(
-      t(strings, "nav.hire", lang),
+    `<a href="${esc(urlFor(lang, "#business"))}">${esc(
+      t(strings, "nav.business", lang),
     )}</a>`,
   ].join("");
 

@@ -33,6 +33,9 @@ const { profile, resume, projects, hire, strings, reviewed, todos } = loadData()
 // -------------------------------------------------------------- small helpers
 
 const isTodo = (v) => v === "TODO(owner)";
+const byProjectRank = (a, b) => (a.rank ?? 99) - (b.rank ?? 99);
+const featuredProjects = projects.filter((p) => p.group === "flagship").sort(byProjectRank);
+const experienceUrl = (lang, url) => url.startsWith("/") ? urlFor(lang, url.slice(1)) : url;
 const paragraphs = (list, lang) =>
   list.map((p) => `<p>${esc(loc(p, lang))}</p>`).join("\n        ");
 
@@ -146,7 +149,7 @@ function projectRow(project, lang) {
 // of its page.
 function stillBlock(project, lang) {
   const m = project.media;
-  if (!m?.poster) return "";
+  if (!m) return "";
   const more = m.more ?? [];
   const fig = (x) => `
       <figure class="still">
@@ -161,7 +164,7 @@ function stillBlock(project, lang) {
       <div class="still-gallery${m.galleryLayout === "interfaces" ? " still-gallery--interfaces" : ""}">${gallery
         .map(
           (x) => `
-        <figure>
+        <figure${x.height > x.width ? ' class="portrait-still"' : ""}>
           <a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" width="${
             x.width ?? 1280
           }" height="${x.height ?? 720}" loading="lazy" decoding="async" alt="${esc(loc(x.alt, lang))}"></a>${
@@ -173,12 +176,13 @@ function stillBlock(project, lang) {
         .join("")}
       </div>`
     : "";
-  return `<figure class="still">
+  const poster = m.poster ? `<figure class="still">
         <img src="${esc(m.poster)}" width="${m.width ?? 1280}" height="${
           m.height ?? 720
         }" loading="lazy" decoding="async" alt="${esc(m.alt ? loc(m.alt, lang) : loc(project.title, lang))}">
         ${m.caption ? `<figcaption>${esc(loc(m.caption, lang))}</figcaption>` : ""}
-      </figure>${galleryHtml}${more
+      </figure>` : "";
+  return `${poster}${galleryHtml}${more
         .filter((x) => !x.gallery)
         .map(fig)
         .join("")}`;
@@ -203,10 +207,6 @@ function entryMeta(lang, { start, end, endLabel, expectedEnd, location, result }
 
 function renderHome(lang) {
   const meta = metaFor(lang, "home");
-  const featured = projects.filter((p) => p.featured);
-  if (featured.length !== 4) {
-    throw new BuildError(`Expected exactly 4 featured projects, found ${featured.length}`);
-  }
   const contacts = [
     profile.email
       ? `<li><a href="mailto:${esc(profile.email)}"><span class="contact-name">${esc(
@@ -227,8 +227,19 @@ function renderHome(lang) {
   const routes = [
     { path: "projects/", label: t(strings, "nav.projects", lang), solid: true },
     { path: "cv/", label: t(strings, "nav.cv", lang), solid: false },
-    { path: "hire/", label: t(strings, "nav.hire", lang), solid: false },
+    { path: "#business", label: t(strings, "nav.business", lang), solid: false },
   ];
+  const business = resume.experience
+    .filter((e) => e.business)
+    .map((e) => `<li class="business-entry">
+          <div>
+            <h3>${esc(loc(e.business, lang))}</h3>
+            <p class="entry-meta">${esc(entryMeta(lang, e))}</p>
+            <p>${esc(loc(e.summary, lang))}</p>
+          </div>
+          <a class="btn" href="${esc(experienceUrl(lang, e.link.url))}">${esc(loc(e.link.label, lang))} →</a>
+        </li>`)
+    .join("\n        ");
 
   const body = `<section class="section hero" id="about">
       <div class="wrap">
@@ -267,11 +278,20 @@ function renderHome(lang) {
       </div>
     </section>
 
+    <section class="section" id="business">
+      <div class="wrap">
+        ${marker(strings, "section.business", lang)}
+        <ul class="business-list">
+        ${business}
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="flagship">
       <div class="wrap-wide">
         ${marker(strings, "section.work", lang)}
         <div class="work-grid">
-        ${featured.map((p) => featuredCard(p, lang)).join("\n        ")}
+        ${featuredProjects.map((p) => featuredCard(p, lang)).join("\n        ")}
         </div>
         <p class="more"><a class="btn" href="${esc(
           urlFor(lang, "projects/"),
@@ -286,13 +306,6 @@ function renderHome(lang) {
         <ul class="contacts">
           ${contacts}
         </ul>
-        <div class="hire-cta">
-          <h3>${esc(t(strings, "home.hireHeading", lang))}</h3>
-          <p>${esc(t(strings, "home.hireBody", lang))}</p>
-          <p class="more"><a class="btn" href="${esc(
-            urlFor(lang, "hire/"),
-          )}">${esc(t(strings, "home.hireCta", lang))} →</a></p>
-        </div>
       </div>
     </section>`;
 
@@ -352,7 +365,7 @@ function renderCv(lang) {
           }
           ${
             e.link
-              ? `<p class="entry-link"><a href="${esc(e.link.url)}" rel="noopener">${esc(
+              ? `<p class="entry-link"><a href="${esc(experienceUrl(lang, e.link.url))}" rel="noopener">${esc(
                   loc(e.link.label, lang),
                 )}</a></p>`
               : ""
@@ -464,9 +477,9 @@ const GROUP_ORDER = ["flagship", "internship", "personal"];
 function projectIndexGroups(lang) {
   return GROUP_ORDER.map((key) => ({
     key,
-    items: projects
-      .filter((p) => (p.group || "personal") === key)
-      .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)),
+    items: key === "flagship"
+      ? featuredProjects
+      : projects.filter((p) => (p.group || "personal") === key).sort(byProjectRank),
   }))
     .filter((g) => g.items.length)
     .map(
@@ -999,7 +1012,7 @@ const biggest = sizes.sort((a, b) => b.kb - a.kb)[0];
 
 const report = [
   `Built ${generated.length} pages for ${LANGS.length} languages into dist/.`,
-  `Projects: ${projects.length} (${projects.filter((p) => p.featured).length} featured).`,
+  `Projects: ${projects.length} (${featuredProjects.length} featured).`,
   `Largest page with CSS: ${biggest.rel} at ${biggest.kb.toFixed(1)} KB.`,
   `Internal links: ${internalFails.length} broken in generated pages.`,
   `Legacy pages: ${legacyWarns.length} pre-existing unresolved internal links.`,

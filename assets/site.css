@@ -334,6 +334,10 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
   gap: var(--sp-4);
 }
 
+@media (min-width: 1024px) {
+  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .work-card {
   display: block;
   text-decoration: none;
@@ -539,6 +543,7 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
   align-items: start;
 }
 .still-gallery--interfaces img { aspect-ratio: auto; }
+.still-gallery--interfaces .portrait-still { max-width: 280px; }
 @media (max-width: 720px) {
   .still-gallery {
     grid-template-columns: none;
@@ -895,14 +900,26 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 
 .btn-solid:hover { background: none; color: var(--text); }
 
-.hire-cta {
-  margin-top: var(--sp-6);
-  padding-top: var(--sp-4);
+.business-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.business-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-4) 0;
   border-top: 1px solid var(--line);
 }
 
-.hire-cta h3 { font: 400 1.25rem/1.3 var(--serif); margin: 0 0 var(--sp-2); }
-.hire-cta p { margin: 0 0 var(--sp-3); color: var(--muted); max-width: 62ch; }
+.business-entry > div { flex: 1 1 28rem; min-width: 0; }
+.business-entry h3 { font: 400 1.375rem/1.2 var(--serif); margin: 0 0 var(--sp-2); }
+.business-entry p { margin: 0 0 var(--sp-2); max-width: 62ch; }
+.business-entry p:last-child { margin-bottom: 0; }
 
 /* ---------- responsive ---------- */
 

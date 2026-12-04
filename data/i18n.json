@@ -42,8 +42,9 @@
       "zh-Hant": "{title} — Harry OneZion"
     },
     "meta.title.hire": {
-      "en": "Hire — Harry OneZion",
-      "zh-Hant": "服務 — Harry OneZion"
+      "en": "Freelancing — Harry OneZion",
+      "zh-Hant": "自由接案 — Harry OneZion",
+      "zh-Hans": "自由接单 — Harry OneZion"
     },
     "meta.desc.hire": {
       "en": "Fixed-price spreadsheet cleanup, PDF-to-Excel, invoice folders, MCP servers, scrapers and AI workflows. Price and acceptance written before the job starts: HK$100–1,800.",
@@ -76,8 +77,9 @@
       "zh-Hant": "項目"
     },
     "nav.hire": {
-      "en": "Hire",
-      "zh-Hant": "服務"
+      "en": "Freelancing",
+      "zh-Hant": "自由接案",
+      "zh-Hans": "自由接单"
     },
     "section.about": {
       "en": "about",
@@ -122,21 +124,6 @@
     "home.projectsCount": {
       "en": "{n} projects, all self-run",
       "zh-Hant": "{n} 個項目，全部自己做"
-    },
-    "home.hireHeading": {
-      "en": "One-off data work?",
-      "zh-Hant": "一次性嘅資料工作？",
-      "zh-Hans": "一次性的数据工作？"
-    },
-    "home.hireBody": {
-      "en": "A spreadsheet to clean, a pile of PDFs to turn into rows, a folder you redo every month — or an MCP server, a scraper, an AI workflow. Fixed price and a written acceptance test before I start.",
-      "zh-Hant": "要整理嘅表格、要變成一行行資料嘅一批 PDF、每個月重做一次嘅目錄；再往外一點，係 MCP 伺服器、網站爬蟲、AI 工作流。開工前先有定價同寫清嘅驗收標準。",
-      "zh-Hans": "要整理的表格、要变成一行行数据的一批 PDF、每个月重做一次的文件夹；再往外一点，是 MCP 服务器、网站爬虫、AI 工作流。开工前先有定价和写清的验收标准。"
-    },
-    "home.hireCta": {
-      "en": "Prices and how it works",
-      "zh-Hant": "價錢同流程",
-      "zh-Hans": "价钱与流程"
     },
     "hire.doneLabel": {
       "en": "Done means",
@@ -425,6 +412,16 @@
       "en": "private deployment",
       "zh-Hant": "私有部署",
       "zh-Hans": "私有部署"
+    },
+    "nav.business": {
+      "en": "Business",
+      "zh-Hant": "業務",
+      "zh-Hans": "业务"
+    },
+    "section.business": {
+      "en": "business",
+      "zh-Hant": "業務",
+      "zh-Hans": "业务"
     }
   }
 }

@@ -116,9 +116,9 @@
         "zh-Hans": "自由工作"
       },
       "title": {
-        "en": "Automation and data work",
-        "zh-Hant": "自動化與資料工作",
-        "zh-Hans": "自动化与数据工作"
+        "en": "Freelance automation and data work",
+        "zh-Hant": "自由接案 · 自動化與資料處理",
+        "zh-Hans": "自由接单 · 自动化与数据处理"
       },
       "location": {
         "en": "Hong Kong",
@@ -128,9 +128,9 @@
       "start": "2026-10",
       "end": "present",
       "summary": {
-        "en": "Just starting out — fixed-scope automation and data work, taken on my own from October 2026. The delivery kit came first; the intake that finds the work came second.",
-        "zh-Hant": "只是剛剛起步：自 2026 年 10 月起自己接的固定範圍自動化與資料工作。先做交付工具，再做找工作那一端。",
-        "zh-Hans": "只是刚刚起步：自 2026 年 10 月起自己接的固定范围自动化与数据工作。先做交付工具，再做找工作那一端。"
+        "en": "I’m starting an independent practice for fixed-scope data work and automation, including spreadsheet reconciliation, PDF extraction and AI workflows.",
+        "zh-Hant": "我剛開始獨立承接範圍明確的資料處理和自動化項目，包括表格對帳、PDF 資料擷取和 AI 工作流程。",
+        "zh-Hans": "我刚开始独立承接范围明确的数据处理和自动化项目，包括表格对账、PDF 数据提取和 AI 工作流。"
       },
       "highlights": [
         {
@@ -146,11 +146,16 @@
       ],
       "link": {
         "label": {
-          "en": "Integrated Personal Agent",
-          "zh-Hant": "整合式個人 Agent",
-          "zh-Hans": "整合式个人 Agent"
+          "en": "Freelancing details",
+          "zh-Hant": "接案詳情",
+          "zh-Hans": "接单详情"
         },
-        "url": "https://onezion12344.github.io/projects/integrated-personal-agent/"
+        "url": "/hire/"
+      },
+      "business": {
+        "en": "Freelancing",
+        "zh-Hant": "自由接案",
+        "zh-Hans": "自由接单"
       }
     },
     {
@@ -184,7 +189,20 @@
           "zh-Hant": "對外網站與內容系統，讓團隊不用等開發者就能發佈課程與更新。",
           "zh-Hans": "对外网站与内容系统，让团队不用等开发者就能发布课程与更新。"
         }
-      ]
+      ],
+      "business": {
+        "en": "WeWrites · Engineer",
+        "zh-Hant": "WeWrites · 工程師",
+        "zh-Hans": "WeWrites · 工程师"
+      },
+      "link": {
+        "label": {
+          "en": "WeWrites site",
+          "zh-Hant": "WeWrites 網站",
+          "zh-Hans": "WeWrites 网站"
+        },
+        "url": "https://wewrites.ai/"
+      }
     },
     {
       "org": {

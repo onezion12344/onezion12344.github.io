@@ -100,21 +100,24 @@
       "personal-os"
     ],
     "media": {
-      "poster": "/assets/shots/personal-wiki-dashboard.png",
-      "width": 2120,
-      "height": 1580,
-      "alt": {
-        "en": "Native Personal Wiki Dashboard with source health and the five-stage Wiki pipeline.",
-        "zh-Hant": "Personal Wiki 原生 Dashboard，顯示來源健康狀態與五層 Wiki 流程。",
-        "zh-Hans": "Personal Wiki 原生 Dashboard，显示来源健康状态与五层 Wiki 流程。"
-      },
-      "caption": {
-        "en": "Personal Wiki Dashboard on macOS, shown with sample data.",
-        "zh-Hant": "macOS 上的 Personal Wiki Dashboard，畫面使用示例資料。",
-        "zh-Hans": "macOS 上的 Personal Wiki Dashboard，画面使用示例数据。"
-      },
       "galleryLayout": "interfaces",
       "more": [
+        {
+          "src": "/assets/shots/onezion-connect-android.png",
+          "width": 1205,
+          "height": 2594,
+          "gallery": true,
+          "alt": {
+            "en": "OneZion Connect Send screen with controls for files, photos, clipboard and text.",
+            "zh-Hant": "OneZion Connect 的傳送頁，顯示檔案、相片、剪貼簿和文字選項。",
+            "zh-Hans": "OneZion Connect 的发送页，显示文件、照片、剪贴板和文字选项。"
+          },
+          "caption": {
+            "en": "OneZion Connect on a OnePlus phone. The Send screen supports files, photos, clipboard text and typed text.",
+            "zh-Hant": "OnePlus 手機上的 OneZion Connect。可在傳送頁選擇檔案、相片或剪貼簿文字，也可直接輸入文字。",
+            "zh-Hans": "OnePlus 手机上运行的 OneZion Connect。发送页可以选择文件、照片和剪贴板文字，也可以直接输入文字。"
+          }
+        },
         {
           "src": "/assets/shots/onezion-connect-mac-transfer.png",
           "width": 688,
@@ -137,7 +140,7 @@
   {
     "id": "wewrites",
     "slug": "we-writes",
-    "group": "internship",
+    "group": "flagship",
     "year": 2026,
     "featured": true,
     "status": "live",
@@ -396,14 +399,15 @@
           }
         }
       ]
-    }
+    },
+    "rank": 5
   },
   {
     "id": "wewrites-site",
     "slug": "we-writes-site",
-    "group": "internship",
+    "group": "flagship",
     "year": 2026,
-    "featured": false,
+    "featured": true,
     "status": "live",
     "visibility": "public",
     "cv": false,
@@ -489,7 +493,8 @@
         "zh-Hant": "wewrites.ai，團隊的對外網站",
         "zh-Hans": "wewrites.ai，团队的对外网站"
       }
-    }
+    },
+    "rank": 6
   },
   {
     "id": "mac-closed-awake",
@@ -954,7 +959,7 @@
     "group": "flagship",
     "rank": 4,
     "year": 2026,
-    "featured": false,
+    "featured": true,
     "status": "local",
     "visibility": "private-local",
     "cv": true,
@@ -1017,7 +1022,7 @@
   {
     "id": "comms-broker",
     "slug": "comms-broker",
-    "group": "flagship",
+    "group": "personal",
     "rank": 5,
     "year": 2026,
     "featured": false,
