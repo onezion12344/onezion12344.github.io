@@ -10,9 +10,9 @@
     "visibility": "private",
     "cv": true,
     "title": {
-      "en": "onezion Connect",
-      "zh-Hant": "onezion Connect",
-      "zh-Hans": "onezion Connect"
+      "en": "Integrated Personal Agent",
+      "zh-Hant": "整合式個人 Agent",
+      "zh-Hans": "整合式个人 Agent"
     },
     "role": {
       "en": "Design, build",
@@ -21,83 +21,81 @@
     },
     "tags": [
       "Personal agents",
+      "OneZion Connect",
+      "Personal Wiki",
       "Orca",
-      "OpenCode",
       "Android",
-      "macOS",
-      "Self-hosted"
+      "macOS"
     ],
     "links": [],
     "summary": {
-      "en": "My self-hosted personal agent. PhoneClip captures the material I choose to bring in, a Personal Wiki gives it context, and a cloud COO coordinates specialised agents through Orca. I review outgoing work before it is sent.",
-      "zh-Hant": "我自行部署的個人 Agent。PhoneClip 採集我選擇帶入的素材，Personal Wiki 將素材整理成可查的脈絡，雲端 COO 透過 Orca 協調專責 Agent。對外發送前由我審閱。",
-      "zh-Hans": "我自行部署的个人 Agent。PhoneClip 采集我选择带入的素材，Personal Wiki 将素材整理成可查的上下文，云端 COO 通过 Orca 协调专职 Agent。对外发送前由我审阅。"
+      "en": "A self-hosted personal agent built around four problems I run into in everyday work. OneZion Connect captures context on my phone and Mac, Personal Wiki makes it reusable, a cloud COO delegates work, and device and messaging integrations bring results back to the apps I use.",
+      "zh-Hant": "我自行部署的個人 Agent，圍繞日常工作遇到的四個問題。OneZion Connect 負責手機與 Mac 之間的採集，Personal Wiki 整理可重用的脈絡，雲端 COO 分派工作，裝置和訊息整合則把結果帶回我平時使用的 App。",
+      "zh-Hans": "我自行部署的个人 Agent，围绕日常工作遇到的四个问题。OneZion Connect 负责手机与 Mac 之间的采集，Personal Wiki 整理可复用的上下文，云端 COO 分派工作，设备和消息集成则把结果带回我平时使用的 App。"
     },
     "what": {
-      "en": "onezion Connect follows a three-step workflow: capture with PhoneClip, organise and retrieve with Personal Wiki, then act through a cloud COO and specialised agents. I built the integrations and workflows around Orca and OpenCode. Orca supplies the execution environment and OpenCode runs the coordinator. The cloud COO can keep running when the Mac is asleep. Tasks that need the phone or Mac use those devices when available.",
-      "zh-Hant": "onezion Connect 的工作流程分三步：用 PhoneClip 採集，在 Personal Wiki 整理和查找，再由雲端 COO 與專責 Agent 展開行動。我用 Orca 和 OpenCode 搭建各部分的連接及工作流程。Orca 提供執行環境，OpenCode 運行協調 Agent。Mac 休眠時雲端 COO 仍可運行，需要手機或 Mac 的工作則在裝置可用時執行。",
-      "zh-Hans": "onezion Connect 的工作流程分三步：用 PhoneClip 采集，在 Personal Wiki 整理和查找，再由云端 COO 与专职 Agent 展开行动。我用 Orca 和 OpenCode 搭建各部分的连接和工作流程。Orca 提供执行环境，OpenCode 运行协调 Agent。Mac 休眠时云端 COO 仍可运行，需要手机或 Mac 的工作则在设备可用时执行。"
+      "en": "I built the system around my Android phone, Mac and a cloud server I manage. I use the phone and Mac to collect material, a Wiki to consolidate and retrieve it, and a self-hosted coordinator to delegate work. The system’s scope runs from capturing a source to deciding how to act on it.",
+      "zh-Hant": "我用 Android 手機、Mac 和自行管理的雲端主機搭建這套系統。手機和 Mac 負責採集，Wiki 負責整理和查找，自行部署的協調 Agent 負責派工。整套流程從採集原始資料延伸到決定如何使用它。",
+      "zh-Hans": "我用 Android 手机、Mac 和自行管理的云端主机搭建这套系统。手机和 Mac 负责采集，Wiki 负责整理和查找，自行部署的协调 Agent 负责派工。整套流程从采集原始资料延伸到决定如何使用它。"
     },
     "why": {
-      "en": "I wanted an assistant that could pick up a task with the right context instead of asking me to reconstruct it from photos, notes, and threads. A freelance brief is a good example: find the relevant material, turn it into a proposed scope, and give me a draft I can review.",
-      "zh-Hant": "我希望助理接手工作時已有所需的脈絡，省下每次從照片、筆記和對話重新拼湊資料的時間。例如接到委託時，先找到相關素材，再列出建議的工作範圍，最後交給我一份可審閱的草稿。",
-      "zh-Hans": "我希望助理接手工作时已有所需的上下文，省下每次从照片、笔记和对话重新拼凑资料的时间。例如接到委托时，先找到相关素材，再列出建议的工作范围，最后交给我一份可审阅的草稿。"
+      "en": "My context is already spread across my phone, notes and apps. I wanted to reuse the sensors and compute I carry every day, and give an agent enough relevant context to help without bringing every source into each session.",
+      "zh-Hant": "我的個人脈絡本來就分散在手機、筆記和各個 App。我希望沿用手頭裝置的感應器和運算能力，讓 Agent 每次只帶入足夠完成當前任務的脈絡。",
+      "zh-Hans": "我的个人上下文本来就分散在手机、笔记和各个 App。我希望沿用手头设备的传感器和算力，让 Agent 每次只带入足够完成当前任务的上下文。"
     },
     "challenge": {
-      "en": "The phone and Mac hold source material, while the COO runs in the cloud. A handoff has to give the assigned agent enough context to do the task and preserve a reference to the source. I keep the photo index on the Mac and review outbound replies before sending.",
-      "zh-Hant": "原始素材留在手機和 Mac，COO 則在雲端運行。交接時要帶上足夠的脈絡讓接手的 Agent 完成工作，亦要保留可追查的來源。相簿索引留在 Mac，對外回覆由我審閱後發送。",
-      "zh-Hans": "原始素材留在手机和 Mac，COO 则在云端运行。交接时要带上足够的上下文让接手的 Agent 完成工作，也要保留可追查的来源。相册索引留在 Mac，对外回复由我审阅后发送。"
+      "en": "Regular sources come in through connectors that report partial or failed imports. For material with no consistent format, I teach the agent a skill for handling it. A daily timeline links entries back to their sources, so I can check the evidence behind an observation.",
+      "zh-Hant": "有固定格式的來源經連接器接入。採集不完整或失敗時，連接器會回報。碰到格式不規則的素材，我會教 Agent 一個處理它的技能。每日時間線上的條目連回來源，方便我查核觀察的依據。",
+      "zh-Hans": "有固定格式的来源通过连接器接入。采集不完整或失败时，连接器会报告。碰到格式不规则的素材，我会教 Agent 一个处理它的技能。每日时间线上的条目链接回来源，方便我核查观察的依据。"
     },
     "highlights": [
       {
-        "en": "Capture. PhoneClip links Android and Mac. Photos can appear on the Mac clipboard, shared files can travel between devices, and recordings can contribute transcripts. The searchable photo index lives on the Mac.",
-        "zh-Hant": "採集。PhoneClip 連接 Android 和 Mac。照片可以直接出現在 Mac 剪貼簿，分享的檔案可以在兩端傳輸，錄音則可轉成文字。可搜尋的相簿索引留在 Mac。",
-        "zh-Hans": "采集。PhoneClip 连接 Android 和 Mac。照片可以直接出现在 Mac 剪贴板，分享的文件可以在两端传输，录音则可转成文字。可搜索的相册索引留在 Mac。"
+        "en": "Capture. OneZion Connect uses my existing Android phone as a private sensor. Photos, text and shared files can move between Android and Mac directly. Photo search uses local OCR and scene tags on the Mac, which also brings together context from files, apps and projects. I am testing phone-side multimodal processing and a transcription workflow for recordings and videos.",
+        "zh-Hant": "採集。OneZion Connect 把現有 Android 手機變成私有感應器。照片、文字和分享的檔案在 Android 與 Mac 之間直接雙向傳輸。相簿搜尋用 Mac 本機的 OCR 和場景標籤，Mac 也匯集來自檔案、App 和項目的脈絡。我正在驗證手機端的多模態處理，以及錄音和影片的轉寫流程。",
+        "zh-Hans": "采集。OneZion Connect 把现有 Android 手机变成私有传感器。照片、文字和分享的文件在 Android 与 Mac 之间直接双向传输。相册搜索用 Mac 本地的 OCR 和场景标签，Mac 也汇集来自文件、App 和项目的上下文。我正在验证手机端的多模态处理，以及录音和视频的转写流程。"
       },
       {
-        "en": "Memory. The Personal Wiki brings observations and notes into a searchable collection. It keeps links back to the underlying material so I can check where an observation came from before using it.",
-        "zh-Hant": "記憶。Personal Wiki 將觀察和筆記整理成可搜尋的資料，並保留原始來源的連結，讓我使用某條觀察之前可以追查來處。",
-        "zh-Hans": "记忆。Personal Wiki 将观察和笔记整理成可搜索的资料，并保留原始来源的链接，让我使用某条观察之前可以追查来处。"
+        "en": "Memory. Personal Wiki combines an LLM Wiki with retrieval. I organise it around five layers. Raw Data preserves source material, Observations condense it, Knowledge distils insights, Reflections review the process, and Core holds stable facts. Agents get short previews and can use a read-only MCP interface to look up full entries. A nightly reflection pass checks for contradictions and reviews how much context is added to sessions.",
+        "zh-Hant": "記憶。Personal Wiki 把 LLM Wiki 與檢索結合，我用五層來組織它。Raw Data 保存原始資料，Observations 整理觀察，Knowledge 提煉洞察，Reflections 回顧處理方式，Core 保存長期事實。Agent 先看短預覽，再透過唯讀 MCP 介面查閱全文。每晚的反思會檢查矛盾，亦會檢視每次工作階段帶入多少脈絡。",
+        "zh-Hans": "记忆。Personal Wiki 把 LLM Wiki 与检索结合，我用五层来组织它。Raw Data 保存原始资料，Observations 整理观察，Knowledge 提炼洞察，Reflections 回顾处理方式，Core 保存长期事实。Agent 先看短预览，再通过只读 MCP 接口查阅全文。每晚的反思会检查矛盾，也会检查每次会话带入多少上下文。"
       },
       {
-        "en": "Action. A headless OpenCode process acts as COO on a self-managed cloud host. It triages requests, delegates to agents by role, and brings results back for review. Orca manages the execution environment, worktrees, and sessions across the cloud host and my Mac.",
-        "zh-Hant": "行動。自行管理的雲端主機上，OpenCode 以無介面模式運行並擔任 COO，負責分流請求、按角色派發工作，再交回結果供我審閱。Orca 管理雲端主機及 Mac 上的執行環境、工作樹和工作階段。",
-        "zh-Hans": "行动。自行管理的云端主机上，OpenCode 以无界面模式运行并担任 COO，负责分流请求、按角色派发工作，再交回结果供我审阅。Orca 管理云端主机及 Mac 上的执行环境、工作树和会话。"
+        "en": "Orchestration. A self-hosted cloud COO running on OpenCode delegates across three types of agents. Persistent bots handle recurring responsibilities, project agents keep state over the life of a project, and temporary agents handle one-off tasks. I open and steer my local agent sessions in the Orca desktop app.",
+        "zh-Hant": "編排。雲端 COO 以 OpenCode 運行，負責分派工作。常駐 Bot 處理重複職責，項目 Agent 保留整個項目的狀態，臨時 Agent 處理一次性事項。我在 Orca 桌面 App 開啟和操作本機 Agent 工作階段。",
+        "zh-Hans": "编排。云端 COO 以 OpenCode 运行，负责分派工作。常驻 Bot 处理重复职责，项目 Agent 保留整个项目的状态，临时 Agent 处理一次性事项。我在 Orca 桌面 App 打开和操作本地 Agent 会话。"
       },
       {
-        "en": "A practical workflow. An intake agent can shortlist freelance requests and draft a scope. A reply draft can draw on relevant context and come back for review before anything goes out. The phone connection and cloud coordinator are running, and I am still extending the links from Wiki recall into individual workflows.",
-        "zh-Hant": "實際流程。接案 Agent 可以篩選委託並起草工作範圍。回覆草稿可以引用相關脈絡，交回我審閱後再對外發送。手機連接和雲端協調已在運行，Wiki 回憶仍在逐步接入各項工作流程。",
-        "zh-Hans": "实际流程。接单 Agent 可以筛选委托并起草工作范围。回复草稿可以引用相关上下文，交回我审阅后再对外发送。手机连接和云端协调已在运行，Wiki 召回仍在逐步接入各项工作流程。"
+        "en": "Reach. I am testing a phone integration that lets an agent perform a limited set of actions on a device I own and have opted in. For messaging, I am exploring a browser extension that drafts replies in the pages I already use and fills the compose box after I approve the draft. I decide whether to send. A second design would bring several messaging channels into one interface.",
+        "zh-Hant": "行動。我正在驗證一種手機整合，讓 Agent 只在我自己擁有並啟用功能的裝置上執行有限的操作。訊息方面，我在探索用瀏覽器擴充功能在現有網頁起草回覆，確認草稿後才填入輸入框，再由我決定是否發送。另一個設計是把多個訊息渠道整合到同一介面。",
+        "zh-Hans": "行动。我正在验证一种手机集成，让 Agent 只在我自己拥有并启用功能的设备上执行有限的操作。消息方面，我在探索用浏览器插件在现有网页起草回复，确认草稿后才填入输入框，再由我决定是否发送。另一个设计是把多个消息渠道集成到同一个界面。"
       }
     ],
     "evidence": [
       {
         "text": {
-          "en": "Photo and file transfer between Android and Mac, with a searchable local photo index.",
-          "zh-Hant": "Android 與 Mac 之間可傳輸照片和檔案，並在 Mac 上搜尋相簿索引。",
-          "zh-Hans": "Android 与 Mac 之间可传输照片和文件，并在 Mac 上搜索相册索引。"
+          "en": "Direct Android–Mac transfer and a searchable photo index on the Mac.",
+          "zh-Hant": "Android 與 Mac 可直接傳輸，Mac 可使用本機相簿索引搜尋。",
+          "zh-Hans": "Android 与 Mac 可直接传输，Mac 可使用本地相册索引搜索。"
         },
-        "source": "PhoneClip build and device documentation"
+        "source": "OneZion Connect device and protocol checks"
       },
       {
         "text": {
-          "en": "Cloud COO deployment and its connection to Mac-side Orca verified.",
-          "zh-Hant": "雲端 COO 部署及其與 Mac 端 Orca 的連接已驗證。",
-          "zh-Hans": "云端 COO 部署及其与 Mac 端 Orca 的连接已验证。"
+          "en": "Read-only Wiki search, a daily timeline with source links and a nightly reflection pass.",
+          "zh-Hant": "Wiki 的唯讀搜尋、有來源連結的每日時間線，以及每晚反思檢查。",
+          "zh-Hans": "Wiki 的只读搜索、有来源链接的每日时间线，以及每晚反思检查。"
+        },
+        "source": "Personal Wiki agent access, timeline and reflection documentation"
+      },
+      {
+        "text": {
+          "en": "Cloud COO and Mac-side Orca verified in the same workflow.",
+          "zh-Hant": "雲端 COO 與 Mac 端 Orca 已在同一套流程中驗證。",
+          "zh-Hans": "云端 COO 与 Mac 端 Orca 已在同一套流程中验证。"
         },
         "source": "Deployment verification · December 2026"
       }
     ],
-    "media": {
-      "poster": "/assets/shots/onezion-connect.png",
-      "width": 1400,
-      "height": 788,
-      "alt": {
-        "en": "Architecture illustration showing PhoneClip capture, Personal Wiki recall, and action coordinated by a cloud COO through Orca.",
-        "zh-Hant": "架構示意圖：PhoneClip 採集、Personal Wiki 查找，以及雲端 COO 透過 Orca 協調行動。",
-        "zh-Hans": "架构示意图：PhoneClip 采集、Personal Wiki 查找，以及云端 COO 通过 Orca 协调行动。"
-      }
-    },
     "aliases": [
       "personal-os"
     ]

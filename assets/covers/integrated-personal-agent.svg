@@ -2,7 +2,7 @@
   <rect width="640" height="360" fill="#0b0b0c"/>
   <g><rect x="330" y="147" width="19" height="143" fill="#4a4a4e" opacity="0.8"/><rect x="361.25" y="196" width="19" height="94" fill="#4a4a4e" opacity="0.8"/><rect x="392.5" y="49" width="19" height="241" fill="#4a4a4e" opacity="0.8"/><rect x="423.75" y="98" width="19" height="192" fill="#f2f2f2" opacity="0.95"/><rect x="455" y="153" width="19" height="137" fill="#f2f2f2" opacity="0.95"/><rect x="486.25" y="202" width="19" height="88" fill="#4a4a4e" opacity="0.8"/><rect x="517.5" y="55" width="19" height="235" fill="#4a4a4e" opacity="0.8"/><rect x="548.75" y="104" width="19" height="186" fill="#4a4a4e" opacity="0.8"/></g>
   <rect x="0.5" y="0.5" width="639" height="359" fill="none" stroke="#2c2c2f"/>
-  <text x="40" y="52" fill="#747477" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2">2026 · local</text>
+  <text x="40" y="52" fill="#747477" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2">2026 · private deployment</text>
   <rect x="40" y="86" width="44" height="3" fill="#f2f2f2"/>
 <text x="40" y="156" fill="#f2f2f2" font-family="ui-serif, Iowan Old Style, Palatino, Georgia, serif" font-size="30">Integrated</text>
 <text x="40" y="190" fill="#f2f2f2" font-family="ui-serif, Iowan Old Style, Palatino, Georgia, serif" font-size="30">Personal Agent</text>

@@ -56,14 +56,14 @@
     {
       "date": "2026-12",
       "title": {
-        "en": "onezion Connect",
-        "zh-Hant": "onezion Connect",
-        "zh-Hans": "onezion Connect"
+        "en": "Integrated Personal Agent",
+        "zh-Hant": "整合式個人 Agent",
+        "zh-Hans": "整合式个人 Agent"
       },
       "body": {
-        "en": "My self-hosted personal agent. PhoneClip captures the material I choose to bring in, a Personal Wiki gives it context, and a cloud COO coordinates specialised agents through Orca. I review outgoing work before it is sent.",
-        "zh-Hant": "我自行部署的個人 Agent。PhoneClip 採集我選擇帶入的素材，Personal Wiki 將素材整理成可查的脈絡，雲端 COO 透過 Orca 協調專責 Agent。對外發送前由我審閱。",
-        "zh-Hans": "我自行部署的个人 Agent。PhoneClip 采集我选择带入的素材，Personal Wiki 将素材整理成可查的上下文，云端 COO 通过 Orca 协调专职 Agent。对外发送前由我审阅。"
+        "en": "A self-hosted personal agent built around four problems I run into in everyday work. OneZion Connect captures context on my phone and Mac, Personal Wiki makes it reusable, a cloud COO delegates work, and device and messaging integrations bring results back to the apps I use.",
+        "zh-Hant": "我自行部署的個人 Agent，圍繞日常工作遇到的四個問題。OneZion Connect 負責手機與 Mac 之間的採集，Personal Wiki 整理可重用的脈絡，雲端 COO 分派工作，裝置和訊息整合則把結果帶回我平時使用的 App。",
+        "zh-Hans": "我自行部署的个人 Agent，围绕日常工作遇到的四个问题。OneZion Connect 负责手机与 Mac 之间的采集，Personal Wiki 整理可复用的上下文，云端 COO 分派工作，设备和消息集成则把结果带回我平时使用的 App。"
       }
     },
     {
