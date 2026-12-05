@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 import {
   BASE,
@@ -38,6 +39,35 @@ const featuredProjects = projects.filter((p) => p.group === "flagship").sort(byP
 const experienceUrl = (lang, url) => url.startsWith("/") ? urlFor(lang, url.slice(1)) : url;
 const paragraphs = (list, lang) =>
   list.map((p) => `<p>${esc(loc(p, lang))}</p>`).join("\n        ");
+
+// Sitemap freshness. A shallow CI checkout cannot see a file's last change, so
+// `git log` may only return the branch tip; falling back to the build date is
+// honest (it is when the sitemap was produced), never a hand-written content
+// date.
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const lastmodCache = new Map();
+function lastmodFor(...rels) {
+  for (const rel of rels) {
+    if (lastmodCache.has(rel)) {
+      const cached = lastmodCache.get(rel);
+      if (cached) return cached;
+      continue;
+    }
+    let date = "";
+    try {
+      date = execFileSync("git", ["log", "-1", "--format=%cs", "--", rel], {
+        cwd: ROOT,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+    } catch {
+      date = "";
+    }
+    lastmodCache.set(rel, date);
+    if (date) return date;
+  }
+  return BUILD_DATE;
+}
 
 function metaFor(lang, pathKey, extra = {}) {
   return {
@@ -303,9 +333,13 @@ function renderHome(lang) {
         <div class="work-grid">
         ${featuredProjects.map((p) => featuredCard(p, lang)).join("\n        ")}
         </div>
-        <p class="more"><a class="btn" href="${esc(
-          urlFor(lang, "projects/"),
-        )}">${esc(t(strings, "home.workMore", lang))} →</a></p>
+        <p class="more">
+          <a class="btn" href="${esc(urlFor(lang, "projects/"))}">${esc(
+            t(strings, "home.workMore", lang),
+          )} →</a>
+          <a class="btn" href="/advx-research.html">AdventureX 2026 dossier</a>
+          <a class="btn" href="/projects/coding-vibe/">Coding Vibe</a>
+        </p>
       </div>
     </section>
 
@@ -905,6 +939,7 @@ function write(relPath, contents) {
 function copyLegacy() {
   const legacyFiles = [
     "advx-research.html",
+    "builder-profile.html",
     "casual-research.html",
     "hku-leave-of-absence-max-registration-report.html",
     "moc-pilot-enterprises-piano-cars-report.html",
@@ -925,23 +960,106 @@ function copyLegacy() {
 }
 
 function sitemap() {
-  const urls = [];
+  const generatedLastmod = lastmodFor(
+    "data/i18n.json",
+    "data/projects.json",
+    "data/resume.json",
+    "data/profile.json",
+  );
+  const entries = [];
   for (const lang of LANGS) {
-    urls.push(canonical(lang.code));
-    urls.push(canonical(lang.code, "cv/"));
-    urls.push(canonical(lang.code, "projects/"));
-    urls.push(canonical(lang.code, "hire/"));
-    for (const p of projects) urls.push(canonical(lang.code, `projects/${p.slug}/`));
+    entries.push({ loc: canonical(lang.code), lastmod: generatedLastmod, priority: "1.0" });
+    entries.push({ loc: canonical(lang.code, "cv/"), lastmod: generatedLastmod });
+    entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
+    entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
+    for (const p of projects) {
+      entries.push({ loc: canonical(lang.code, `projects/${p.slug}/`), lastmod: generatedLastmod });
+    }
   }
-  const body = urls
+  // Pages served from sibling repos (project Pages) and legacy research pages
+  // are indexable too; nothing else links them into the sitemap automatically.
+  entries.push(
+    { loc: BASE + "/mac-closed-awake/", lastmod: BUILD_DATE },
+    { loc: BASE + "/ultimate-connect/", lastmod: BUILD_DATE },
+    { loc: BASE + "/ultimate-connect/story.html", lastmod: BUILD_DATE },
+    { loc: BASE + "/advx-research.html", lastmod: lastmodFor("advx-research.html") },
+    {
+      loc: BASE + "/projects/coding-vibe/",
+      lastmod: lastmodFor("projects/coding-vibe/index.html"),
+    },
+  );
+  const body = entries
     .map(
-      (u) =>
-        `  <url>\n    <loc>${u}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${
-          u === BASE + "/" ? "1.0" : "0.7"
-        }</priority>\n  </url>`,
+      (e) =>
+        `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${e.priority ?? "0.7"}</priority>\n  </url>`,
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+function llmsTxt() {
+  const flagship = featuredProjects;
+  const link = (url, title, summary) =>
+    `- [${title.replaceAll("[", "(").replaceAll("]", ")")}](${url}): ${summary}`;
+  const lines = [
+    "# Harry OneZion",
+    "",
+    `> ${loc(profile.tagline, "en")}`,
+    "",
+    `Canonical: ${BASE}/`,
+    "Languages: en, zh-Hant, zh-Hans",
+    `Last updated: ${BUILD_DATE}`,
+    `Contact: ${profile.email}`,
+    "",
+    "## About",
+    link(`${BASE}/`, "Home", "profile, bio and flagship work."),
+    link(`${BASE}/cv/`, "CV", "education, experience and skills."),
+    link(`${BASE}/hire/`, "Freelancing", "fixed-price data and automation work, HK$380–1,800."),
+    "",
+    "## Projects",
+    ...flagship.map((p) =>
+      link(
+        canonical("en", `projects/${p.slug}/`),
+        loc(p.title, "en"),
+        loc(p.summary, "en"),
+      ),
+    ),
+    link(`${BASE}/projects/`, "Project hub", `all ${projects.length} projects.`),
+    "",
+    "## Products",
+    link(
+      `${BASE}/mac-closed-awake/`,
+      "MacClosedAwake",
+      "native macOS menu-bar utility that keeps a Mac awake with the lid closed.",
+    ),
+    link(
+      `${BASE}/ultimate-connect/`,
+      "OneZion Connect demo",
+      "serverless phone–computer bridge over WebRTC.",
+    ),
+    link(
+      `${BASE}/ultimate-connect/story.html`,
+      "OneZion Connect story",
+      "how the bridge pairs two devices with no server.",
+    ),
+    "",
+    "## Research",
+    link(
+      `${BASE}/advx-research.html`,
+      "AdventureX 2026 dossier",
+      "research dossier, 2026-07-19.",
+    ),
+    link(
+      `${BASE}/projects/coding-vibe/`,
+      "Coding Vibe",
+      "always-on multi-agent coding companion.",
+    ),
+    "",
+    "## Notes",
+    "- All pages are static HTML; no JS is required to read the main claims.",
+    "- Freelancing prices are in HKD.",
+  ];
+  return lines.join("\n") + "\n";
 }
 
 // --------------------------------------------------------------------- build
@@ -983,9 +1101,30 @@ for (const langMeta of LANGS) {
 write("404.html", render404());
 generated.push("404.html");
 write("sitemap.xml", sitemap());
+write("llms.txt", llmsTxt());
 write(
   "robots.txt",
-  `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`,
+  `User-agent: *
+Allow: /
+
+# AI crawlers: explicitly allowed for search, citation and training.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: ${BASE}/sitemap.xml
+`,
 );
 write(".nojekyll", "");
 copyLegacy();
@@ -993,6 +1132,7 @@ copyLegacy();
 // ------------------------------------------------------------ link checking
 
 const LEGACY_NOINDEX = [
+  "casual-research.html",
   "hku-leave-of-absence-max-registration-report.html",
   "moc-pilot-enterprises-piano-cars-report.html",
   "商务部试点企业-钢琴-卖车-研究报告.html",
