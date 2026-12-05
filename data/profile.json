@@ -17,7 +17,7 @@
     "en": "Hong Kong",
     "zh-Hant": "香港"
   },
-  "email": "huangyang12344@gmail.com",
+  "email": "onezion12344@gmail.com",
   "photo": "/assets/onezion.png",
   "photoAlt": {
     "en": "Pixel-art illustration of Harry OneZion at a desk, with the caption “one more leap of faith”.",
@@ -141,7 +141,8 @@
         "Agentic workflows",
         "MCP",
         "RAG",
-        "Evaluation"
+        "Evaluation",
+        "Magpie (local fork)"
       ]
     },
     {

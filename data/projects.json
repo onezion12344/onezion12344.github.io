@@ -176,6 +176,22 @@
           }
         },
         {
+          "src": "/assets/shots/onezion-connect-orca-mobile.jpg",
+          "width": 1264,
+          "height": 2780,
+          "gallery": true,
+          "alt": {
+            "en": "Orca’s mobile view showing a cloud COO and eight project bots, with the host name and command path redacted.",
+            "zh-Hant": "Orca 手機檢視顯示雲端 COO 和八個項目 Bot；主機名稱和命令路徑已遮蔽。",
+            "zh-Hans": "Orca 手机视图显示云端 COO 和八个项目 Bot；主机名称和命令路径已遮盖。"
+          },
+          "caption": {
+            "en": "The cloud COO and its project bots in Orca’s mobile view. Host identifiers are redacted.",
+            "zh-Hant": "Orca 手機檢視中的雲端 COO 及項目 Bot。主機識別資料已遮蔽。",
+            "zh-Hans": "Orca 手机视图中的云端 COO 及项目 Bot。主机识别信息已遮盖。"
+          }
+        },
+        {
           "src": "/assets/shots/onezion-connect-android.png",
           "width": 1205,
           "height": 2594,
@@ -1095,13 +1111,13 @@
   {
     "id": "model-gateway",
     "slug": "model-gateway",
-    "group": "flagship",
+    "group": "personal",
     "rank": 4,
     "year": 2026,
-    "featured": true,
-    "status": "local",
+    "featured": false,
+    "status": "archived",
     "visibility": "private-local",
-    "cv": true,
+    "cv": false,
     "title": {
       "en": "Model Gateway",
       "zh-Hant": "模型閘道"
@@ -1117,9 +1133,9 @@
     ],
     "links": [],
     "summary": {
-      "en": "A local switchboard so one coding tool can talk to several AI vendors without being changed. It speaks both the Anthropic and OpenAI formats on the same port, routes by model prefix, and keeps streaming and tool calls working across vendors.",
-      "zh-Hant": "一個本機總機，令同一個工具可以同幾間 AI 廠商講嘢，個工具本身都唔使改。佢喺同一個 port 度同時應付到 Anthropic 同 OpenAI 兩種格式，按模型前綴分流；串流同工具呼叫跨廠商都照通。",
-      "zh-Hans": "一个本机总机，让同一个工具可以和几家 AI 厂商对话，而工具本身不用改。它在同一个端口上同时支持 Anthropic 与 OpenAI 两种格式，按模型前缀分流；流式输出与工具调用跨厂商照样通。"
+      "en": "An earlier local switchboard that let a coding tool talk to several AI vendors without being changed. I now use Magpie for model routing.",
+      "zh-Hant": "早期嘅本機總機，令同一個工具可以同幾間 AI 廠商講嘢，個工具本身都唔使改。我而家用 Magpie 做模型路由。",
+      "zh-Hans": "早期的本机总机，让同一个工具可以和几家 AI 厂商对话，而工具本身不用改。我现在用 Magpie 做模型路由。"
     },
     "what": {
       "en": "A local gateway that accepts requests in either protocol, routes them by model prefix, and keeps streaming and tool calls working across vendors.",

@@ -247,7 +247,7 @@ function renderHome(lang) {
         <div class="hero-top">
           <picture>
             <source srcset="/assets/onezion-avatar.webp" type="image/webp">
-            <img class="avatar" src="/assets/onezion-avatar.png" width="112" height="112" alt="${esc(
+            <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
               loc(profile.photoAlt, lang),
             )}">
           </picture>
@@ -279,6 +279,12 @@ function renderHome(lang) {
             )
             .join("\n          ")}
         </nav>
+        <div class="home-channels">
+          <span class="home-channels-label">${esc(t(strings, "contacts.note", lang))}</span>
+          <ul class="channels" aria-label="${esc(t(strings, "section.contacts", lang))}">
+            ${contacts}
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -303,15 +309,7 @@ function renderHome(lang) {
       </div>
     </section>
 
-    <section class="section" id="contacts">
-      <div class="wrap">
-        ${marker(strings, "section.contacts", lang)}
-        <p class="section-note">${esc(t(strings, "contacts.note", lang))}</p>
-        <ul class="contacts">
-          ${contacts}
-        </ul>
-      </div>
-    </section>`;
+    `;
 
   return page({
     lang,

@@ -784,12 +784,12 @@
       }
     },
     {
-      "slug": "model-gateway",
-      "title": "Model Gateway",
+      "slug": "integrated-personal-agent",
+      "title": "OneZion Connect",
       "note": {
-        "en": "One local endpoint that speaks both the Anthropic and OpenAI protocols.",
-        "zh-Hant": "一個本地端點，同時說 Anthropic 與 OpenAI 兩種協定。",
-        "zh-Hans": "一个本地端点，同时支援 Anthropic 与 OpenAI 两种协议。"
+        "en": "A self-deployed personal agent spanning an Android phone, a Mac and a cloud server.",
+        "zh-Hant": "橫跨 Android 手機、Mac 和雲端主機、由我自己部署的個人 Agent。",
+        "zh-Hans": "横跨 Android 手机、Mac 和云端主机、由我自己部署的个人 Agent。"
       }
     }
   ],
