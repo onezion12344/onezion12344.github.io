@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄羊贴纸 · ONEZION</title>
+<meta name="description" content="黄羊 AI 小随从 24 枚 + 黄羊冥想 16 枚。可导入微信 / WhatsApp，也可打印成实体贴纸。">
+<style>
+:root {
+  --bg:#0d1b2a; --surface:#111d33; --card:#162236; --border:#1e3050;
+  --gold:#d4a843; --coral:#e07a5f; --teal:#3a8a8a; --white:#f0e6d8; --muted:#8a9ab0;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--white);
+  font-family:"Space Grotesk","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+body { background:
+  radial-gradient(900px 500px at 80% -10%, rgba(224,122,95,.16), transparent 60%),
+  radial-gradient(700px 420px at 10% 10%, rgba(58,138,138,.12), transparent 60%),
+  var(--bg); }
+a { color:inherit; }
+.wrap { width:min(1180px, calc(100% - 40px)); margin:0 auto; }
+header.hero { padding:56px 0 30px; }
+.kicker { font-size:12px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; }
+h1 { font-size:clamp(34px,6vw,64px); line-height:1.05; margin:14px 0 12px; letter-spacing:-.03em;
+  background:linear-gradient(135deg,#f0c87a,#e07a5f); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.lede { color:var(--muted); font-size:clamp(15px,2vw,19px); line-height:1.7; max-width:720px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px;
+  border:1px solid rgba(224,122,95,.35); background:rgba(224,122,95,.10); color:var(--white);
+  text-decoration:none; font-size:14px; transition:.2s; }
+.btn:hover { transform:translateY(-2px); border-color:rgba(224,122,95,.7); background:rgba(224,122,95,.18); }
+.btn.gold { border-color:rgba(212,168,67,.45); background:rgba(212,168,67,.10); }
+.btn.gold:hover { background:rgba(212,168,67,.18); }
+.banner { margin:30px 0 10px; border-radius:22px; overflow:hidden; border:1px solid var(--border); }
+.banner img { display:block; width:100%; height:auto; }
+.toolbar { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px);
+  background:rgba(13,27,42,.82); border-bottom:1px solid var(--border); }
+.toolbar .wrap { display:flex; align-items:center; gap:10px; padding:12px 0; overflow:auto; }
+.tab { border:1px solid var(--border); background:transparent; color:var(--muted); padding:8px 14px;
+  border-radius:999px; font-size:13px; cursor:pointer; white-space:nowrap; }
+.tab.active { color:var(--white); border-color:rgba(224,122,95,.55); background:rgba(224,122,95,.12); }
+section { padding:38px 0 8px; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; }
+h2 { font-size:22px; margin:0; letter-spacing:-.01em; }
+h2 span { color:var(--gold); font-size:14px; margin-left:8px; }
+.sec-head p { margin:0; color:var(--muted); font-size:13px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px; }
+.sticker { margin:0; background:linear-gradient(180deg,rgba(22,34,54,.95),rgba(17,29,51,.95));
+  border:1px solid var(--border); border-radius:18px; padding:10px; transition:.22s; }
+.sticker:hover { transform:translateY(-4px); border-color:rgba(224,122,95,.42); box-shadow:0 18px 40px rgba(0,0,0,.28); }
+.sticker img { width:100%; aspect-ratio:1/1; object-fit:contain; display:block; }
+.sticker figcaption { padding:8px 4px 2px; }
+.sticker b { display:block; font-size:14px; line-height:1.25; }
+.sticker span { display:block; font-size:10px; color:var(--muted); margin-top:2px; }
+.how { padding:44px 0 20px; }
+.how-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.step { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 18px 16px; }
+.step b { display:block; color:var(--gold); font-size:13px; letter-spacing:.06em; margin-bottom:8px; }
+.step p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+.dl { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+footer { padding:50px 0 60px; color:var(--muted); font-size:12px; border-top:1px solid var(--border); margin-top:40px; }
+footer a { color:var(--gold); text-decoration:none; }
+.hidden { display:none; }
+@media (max-width:520px) { .grid { grid-template-columns:repeat(3,1fr); gap:8px; } .sticker { padding:6px; border-radius:14px; } .sticker b { font-size:12px; } .sticker span { display:none; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">ONEZION · THE YELLOW SHEEP</div>
+  <h1>黄羊贴纸</h1>
+  <p class="lede">一只黄色的小羊，替你说话。24 个 AI 时代聊天状态，16 个静心状态。全部是动态贴纸，可直接导入微信或 WhatsApp，也可以打印成实体贴纸。</p>
+  <div class="cta">
+    <a class="btn" href="../downloads/yellow-sheep-ai-wechat.zip">下载微信贴纸包 · AI</a>
+    <a class="btn gold" href="../downloads/yellow-sheep-ai.wastickers">下载 WhatsApp · AI</a>
+    <a class="btn" href="../downloads/yellow-sheep-med-wechat.zip">微信 · 冥想</a>
+    <a class="btn gold" href="../downloads/yellow-sheep-med.wastickers">WhatsApp · 冥想</a>
+  </div>
+</div></header>
+
+<div class="wrap banner"><img src="banner.jpg" alt="黄羊贴纸横幅"></div>
+
+<div class="toolbar"><div class="wrap">
+  <button class="tab active" data-filter="all">全部 40</button>
+  <button class="tab" data-filter="ai">AI 小随从 24</button>
+  <button class="tab" data-filter="med">冥想 16</button>
+</div></div>
+
+<main class="wrap">
+<section id="ai">
+  <div class="sec-head"><h2>黄羊 AI 小随从<span>24</span></h2><p>像 Claude / ChatGPT 一样，随时待命，也会崩。</p></div>
+  <div class="grid">
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/01-zaizhe.webp" alt="在呢" loading="lazy">
+  <figcaption><b>在呢</b><span>Here</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/02-shoudao.webp" alt="收到" loading="lazy">
+  <figcaption><b>收到</b><span>Got it</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/03-sikao.webp" alt="思考中" loading="lazy">
+  <figcaption><b>思考中</b><span>Thinking</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/04-shengcheng.webp" alt="生成中" loading="lazy">
+  <figcaption><b>生成中</b><span>Generating</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/05-paidui.webp" alt="排队中" loading="lazy">
+  <figcaption><b>排队中</b><span>In queue</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/06-paotong.webp" alt="跑通了" loading="lazy">
+  <figcaption><b>跑通了</b><span>It works</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/07-bengle.webp" alt="崩了" loading="lazy">
+  <figcaption><b>崩了</b><span>Crashed</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/08-chongshi.webp" alt="重试一下" loading="lazy">
+  <figcaption><b>重试一下</b><span>Retry</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/09-huanjue.webp" alt="幻觉了" loading="lazy">
+  <figcaption><b>幻觉了</b><span>Hallucinating</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/10-yidu.webp" alt="已读乱回" loading="lazy">
+  <figcaption><b>已读乱回</b><span>Nonsense reply</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/11-xiangxiang.webp" alt="让我想想" loading="lazy">
+  <figcaption><b>让我想想</b><span>Let me think</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/12-tiaocan.webp" alt="调参中" loading="lazy">
+  <figcaption><b>调参中</b><span>Tuning</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/13-prompt.webp" alt="Prompt 给我" loading="lazy">
+  <figcaption><b>Prompt 给我</b><span>Give me a prompt</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/14-weishuju.webp" alt="喂点数据" loading="lazy">
+  <figcaption><b>喂点数据</b><span>Feed data</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/15-token.webp" alt="Token 没了" loading="lazy">
+  <figcaption><b>Token 没了</b><span>Out of tokens</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/16-shangxiawen.webp" alt="上下文爆了" loading="lazy">
+  <figcaption><b>上下文爆了</b><span>Context overflow</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/17-shangxian.webp" alt="上线了" loading="lazy">
+  <figcaption><b>上线了</b><span>Launching</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/18-bushu.webp" alt="部署完成" loading="lazy">
+  <figcaption><b>部署完成</b><span>Deployed</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/19-jiaban.webp" alt="加班中" loading="lazy">
+  <figcaption><b>加班中</b><span>Overtime</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/20-moyu.webp" alt="摸鱼中" loading="lazy">
+  <figcaption><b>摸鱼中</b><span>Slacking</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/21-zongjie.webp" alt="我来总结" loading="lazy">
+  <figcaption><b>我来总结</b><span>Summarize</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/22-shuodedui.webp" alt="说得对" loading="lazy">
+  <figcaption><b>说得对</b><span>Agreed</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/23-buliijie.webp" alt="我不理解" loading="lazy">
+  <figcaption><b>我不理解</b><span>Confused</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="ai">
+  <img src="stickers/24-xiaban.webp" alt="下班了" loading="lazy">
+  <figcaption><b>下班了</b><span>Off work</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section id="med">
+  <div class="sec-head"><h2>黄羊冥想<span>16</span></h2><p>呼吸、放下、慢下来。给忙到没有空隙的人。</p></div>
+  <div class="grid">
+<figure class="sticker" data-pack="med">
+  <img src="stickers/01-huxi.webp" alt="呼吸" loading="lazy">
+  <figcaption><b>呼吸</b><span>Breathe</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/02-fangkong.webp" alt="放空" loading="lazy">
+  <figcaption><b>放空</b><span>Spacing out</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/03-dazuo.webp" alt="打坐" loading="lazy">
+  <figcaption><b>打坐</b><span>Sit</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/04-shuxi.webp" alt="数息" loading="lazy">
+  <figcaption><b>数息</b><span>Count breaths</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/05-zhuanzhu.webp" alt="专注" loading="lazy">
+  <figcaption><b>专注</b><span>Focus</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/06-manxialai.webp" alt="慢下来" loading="lazy">
+  <figcaption><b>慢下来</b><span>Slow down</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/07-buzhaoji.webp" alt="不着急" loading="lazy">
+  <figcaption><b>不着急</b><span>No rush</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/08-xinan.webp" alt="心安" loading="lazy">
+  <figcaption><b>心安</b><span>At ease</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/09-cike.webp" alt="此刻" loading="lazy">
+  <figcaption><b>此刻</b><span>This moment</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/10-suixi.webp" alt="随喜" loading="lazy">
+  <figcaption><b>随喜</b><span>Rejoice</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/11-fangxia.webp" alt="放下" loading="lazy">
+  <figcaption><b>放下</b><span>Let go</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/12-xiexie.webp" alt="谢谢自己" loading="lazy">
+  <figcaption><b>谢谢自己</b><span>Thank yourself</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/13-kunle.webp" alt="困了" loading="lazy">
+  <figcaption><b>困了</b><span>Sleepy</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/14-shuiqian.webp" alt="睡前" loading="lazy">
+  <figcaption><b>睡前</b><span>Bedtime</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/15-mingtian.webp" alt="明天再说" loading="lazy">
+  <figcaption><b>明天再说</b><span>Tomorrow</span></figcaption>
+</figure>
+<figure class="sticker" data-pack="med">
+  <img src="stickers/16-wanan.webp" alt="晚安" loading="lazy">
+  <figcaption><b>晚安</b><span>Good night</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="how">
+  <div class="sec-head"><h2>怎么用</h2><p>三分钟装进手机。</p></div>
+  <div class="how-grid">
+    <div class="step"><b>微信</b><p>下载微信贴纸包 zip，解压后按 <code>SUBMIT.md</code> 的步骤在「微信表情开放平台」创建专辑；或把单张 GIF 发到「文件传输助手」，长按添加到表情。</p></div>
+    <div class="step"><b>WhatsApp</b><p>把 <code>.wastickers</code> 文件发到手机，用 Sticker Maker 打开，点「Add to WhatsApp」即可。也可以在 WhatsApp 的贴纸面板里直接导入。</p></div>
+    <div class="step"><b>打印</b><p>用 <code>print/sheet-ai-A4-300dpi.png</code> 或 <code>sheet-med-A4-300dpi.png</code> 发给拼多多商家：50mm 圆角方贴、PVC 防水哑膜、半穿模切。单张透明 PNG 也在 <code>print/individual/</code>。</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  ONEZION · The Yellow Sheep · 角色与贴纸由 AI 辅助生成，人工筛选与排版。 ·
+  <a href="https://onezion.top">onezion.top</a>
+</div></footer>
+
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+  const f=t.dataset.filter;
+  document.querySelectorAll('section#ai, section#med').forEach(s=>{
+    s.classList.toggle('hidden', f!=='all' && s.id!==f);
+  });
+}));
+</script>
+</body></html>
