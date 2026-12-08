@@ -1128,6 +1128,7 @@ Sitemap: ${BASE}/sitemap.xml
 );
 write(".nojekyll", "");
 copyLegacy();
+fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
 
 // ------------------------------------------------------------ link checking
 
