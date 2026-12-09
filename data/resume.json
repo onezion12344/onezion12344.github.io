@@ -72,9 +72,9 @@
         "zh-Hans": "独立开发"
       },
       "title": {
-        "en": "MacClosedAwake — macOS agent control plane",
-        "zh-Hant": "MacClosedAwake — macOS Agent 控制面",
-        "zh-Hans": "MacClosedAwake — macOS Agent 控制面"
+        "en": "Mac Agent Flow — macOS agent control plane",
+        "zh-Hant": "Mac Agent Flow — macOS Agent 控制面",
+        "zh-Hans": "Mac Agent Flow — macOS Agent 控制面"
       },
       "location": {
         "en": "Hong Kong",

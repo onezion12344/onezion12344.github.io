@@ -775,8 +775,8 @@
       }
     },
     {
-      "slug": "mac-closed-awake",
-      "title": "MacClosedAwake",
+      "slug": "mac-agent-flow",
+      "title": "Mac Agent Flow",
       "note": {
         "en": "A macOS menu-bar app. Source on GitHub.",
         "zh-Hant": "macOS 選單列程式，原始碼在 GitHub。",
