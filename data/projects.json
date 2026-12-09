@@ -1713,5 +1713,84 @@
       }
     ],
     "media": null
+  },
+  {
+    "id": "yellow-sheep",
+    "slug": "yellow-sheep",
+    "group": "personal",
+    "year": 2026,
+    "featured": false,
+    "status": "live",
+    "visibility": "public",
+    "cv": false,
+    "title": {
+      "en": "The Yellow Sheep",
+      "zh-Hant": "黃羊"
+    },
+    "role": {
+      "en": "Character, stickers, apparel",
+      "zh-Hant": "角色、貼紙、服裝"
+    },
+    "tags": ["Character design", "Stickers", "Apparel", "AI illustration"],
+    "links": [
+      {
+        "label": { "en": "Product page", "zh-Hant": "產品頁" },
+        "url": "/yellow-sheep/"
+      },
+      {
+        "label": { "en": "Buy the pack", "zh-Hant": "購買貼紙包" },
+        "url": "/yellow-sheep/#buy"
+      }
+    ],
+    "summary": {
+      "en": "A felt-textured sheep turned into 64 animated stickers — AI chat states, meditation, and a sheep-and-cat duo — plus 11 printable apparel pieces. WeChat and WhatsApp packs, A4 print sheets, sold through Stripe.",
+      "zh-Hant": "一隻毛氈質感的黃羊，做成 64 張動態貼紙：AI 聊天狀態、冥想、黃羊與白貓；再加 11 件可印製的服裝。微信與 WhatsApp 雙版本，A4 可直接打印，經 Stripe 售賣。"
+    },
+    "what": {
+      "en": "Three sticker packs (64 animated stickers) and 11 apparel pieces built around one character: a sheep in a felt texture, drawn as a small sidekick rather than a mascot.",
+      "zh-Hant": "圍繞同一個角色的三個貼紙包（64 張動態貼紙）和 11 件服裝：一隻毛氈質感的黃羊，畫成小隨從，而不是吉祥物。"
+    },
+    "why": {
+      "en": "Stickers are the cheapest way to test whether a character reads. If a face still says “I crashed” at 240 px with no caption, the character works; if it needs an explanation, it does not.",
+      "zh-Hant": "貼紙是測試角色能不能讀懂的最便宜方法。如果一張臉在 240 px、沒有文字的情況下還能說出「我崩了」，角色就成立；如果要靠解釋，就不成立。"
+    },
+    "highlights": [
+      {
+        "en": "Every sticker was checked against the platform's hard limits, not eyeballed: 240×240 GIF for WeChat, 512×512 WebP for WhatsApp, all under 500 KB.",
+        "zh-Hant": "每張貼紙都對照平台的硬限制檢查，而不是憑眼睛看：微信 240×240 GIF、WhatsApp 512×512 WebP，全部在 500 KB 以內。"
+      },
+      {
+        "en": "The first AI pack had ambiguous faces; they were redrawn around props and posture so each state reads without the caption.",
+        "zh-Hant": "第一版 AI 貼紙的表情太模糊；改成用道具和姿態承載情緒，每個狀態不看文字也讀得懂。"
+      },
+      {
+        "en": "Apparel files are production-ready: 300 DPI transparent prints, plus embroidery files with the background removed for digitising.",
+        "zh-Hant": "服裝檔案可以直接生產：300 DPI 透明印花，加上去掉背景、可直接打版的刺繡檔案。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "64 animated stickers: WeChat GIF 240×240, WhatsApp WebP 512×512, every file under 500 KB.",
+          "zh-Hant": "64 張動態貼紙：微信 GIF 240×240，WhatsApp WebP 512×512，每個檔案都在 500 KB 以內。"
+        },
+        "source": "scripts/sticker_validate.py"
+      },
+      {
+        "text": {
+          "en": "11 apparel pieces: 7 tees, 3 caps, 1 tote; 300 DPI prints and embroidery files.",
+          "zh-Hant": "11 件服裝：7 件 T 恤、3 頂帽、1 個帆布袋；300 DPI 印花與刺繡檔案。"
+        },
+        "source": "assets/apparel/print-spec.md"
+      },
+      {
+        "text": {
+          "en": "Two WeChat sticker albums submitted to the official platform and waiting on review.",
+          "zh-Hant": "兩個微信表情專輯已提交官方平台，等待審核。"
+        },
+        "source": "sticker.weixin.qq.com, 2026-12-08"
+      }
+    ],
+    "media": { "poster": "/yellow-sheep/stickers/banner.jpg" }
   }
 ]
