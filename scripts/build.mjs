@@ -930,6 +930,39 @@ function render404() {
 
 // ------------------------------------------------------------------- writing
 
+// Old project URLs that must keep resolving after a slug change. These are
+// rendered on every build (never hand-copied into dist/) as canonical
+// redirects: noindex, an instant refresh, and a visible link for browsers that
+// ignore the refresh. The old path stays out of the sitemap.
+const redirects = {
+  "projects/mac-closed-awake/": { to: "projects/mac-agent-flow/", title: "Mac Agent Flow" },
+};
+
+function renderRedirect({ to, title }) {
+  const target = `/${to}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(BASE + target)}">
+<meta http-equiv="refresh" content="0; url=${esc(target)}">
+<link rel="stylesheet" href="/assets/tokens.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: var(--sp-5); background: var(--bg); color: var(--text); font-family: var(--ui); }
+  p { margin: 0; color: var(--muted); }
+  a { color: var(--text); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<p>Moved to <a href="${esc(target)}">${esc(BASE + target)}</a>.</p>
+</body>
+</html>
+`;
+}
+
 function write(relPath, contents) {
   const target = path.join(DIST, relPath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -1029,7 +1062,7 @@ function llmsTxt() {
     "## Products",
     link(
       `${BASE}/mac-closed-awake/`,
-      "MacClosedAwake",
+      "Mac Agent Flow",
       "native macOS menu-bar utility that keeps a Mac awake with the lid closed.",
     ),
     link(
@@ -1100,6 +1133,10 @@ for (const langMeta of LANGS) {
 
 write("404.html", render404());
 generated.push("404.html");
+for (const [from, redirect] of Object.entries(redirects)) {
+  write(`${from}index.html`, renderRedirect(redirect));
+  generated.push(`${from}index.html`);
+}
 write("sitemap.xml", sitemap());
 write("llms.txt", llmsTxt());
 write(
