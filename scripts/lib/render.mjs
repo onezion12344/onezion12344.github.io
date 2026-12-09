@@ -174,6 +174,16 @@ function footer({ strings, lang, profile, reviewed }) {
         `<li><a href="${esc(l.url)}" rel="me noopener">${esc(loc(l.label, lang))}</a></li>`,
     )
     .join("");
+  // The three policy pages sit in the footer of every page: a visitor (and a
+  // payment provider checking a signup) should never have to hunt for them.
+  const legal = ["terms", "privacy", "refund"]
+    .map(
+      (key) =>
+        `<li><a href="${esc(urlFor(lang, `${key}/`))}">${esc(
+          t(strings, `policy.${key}`, lang),
+        )}</a></li>`,
+    )
+    .join("");
   const translationNote =
     lang === "zh-Hans" && reviewed["zh-Hans"] === false
       ? `<p class="footer-note" data-translation-status="unreviewed">${esc(
@@ -183,6 +193,7 @@ function footer({ strings, lang, profile, reviewed }) {
   return `<footer class="site-foot">
   <div class="wrap-wide">
     <ul class="foot-links">${links}</ul>
+    <ul class="foot-legal" aria-label="${esc(t(strings, "policy.legal", lang))}">${legal}</ul>
     <p>${esc(t(strings, "footer.rights", lang, { year }))} · ${esc(
       loc(profile.location, lang),
     )}</p>

@@ -698,8 +698,24 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 
 .foot-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-4); padding: 0; margin: 0 0 var(--sp-4); }
 .foot-links a { border-bottom: 0; font: 12px var(--mono); }
+.foot-legal { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-4); padding: 0; margin: 0 0 var(--sp-4); }
+.foot-legal a { border-bottom: 0; font: 12px var(--mono); }
 .footer-note { color: var(--muted); font: 12px var(--mono); }
 .foot-top { font: 12px var(--mono); }
+
+/* ---------- policies ---------- */
+
+/* The guarantee rows on the hire page end with the same three links that sit
+   in the footer of every page; the policy pages repeat them as "see also". */
+.policy-links { margin: var(--sp-4) 0 0; font: 13px var(--mono); color: var(--muted); }
+.policy-links a { color: var(--muted); text-underline-offset: 3px; }
+.policy-links a:hover { color: var(--text); }
+.policy-links a[aria-current="page"] { color: var(--text); }
+.policy-links .sep { margin: 0 var(--sp-2); color: var(--muted); }
+
+.policy .prose { margin-top: var(--sp-5); }
+.policy .prose ul { margin: 0 0 var(--sp-4); padding-left: 22px; }
+.policy .prose li { margin: 0 0 var(--sp-2); max-width: 66ch; }
 
 /* ---------- hire ---------- */
 

@@ -1,0 +1,571 @@
+{
+  "updated": "2026-12-09",
+  "terms": {
+    "title": {
+      "en": "Terms of Service",
+      "zh-Hant": "服務條款",
+      "zh-Hans": "服务条款"
+    },
+    "description": {
+      "en": "The terms for OneZion Studio's freelance work: fixed scope, escrow or milestone payment, revisions, IP transfer on full payment, liability, and {location} law.",
+      "zh-Hant": "OneZion Studio 自由工作服務的條款：固定範圍、託管或里程碑付款、修改、全款後轉讓知識產權、責任限制，以及香港法律。",
+      "zh-Hans": "OneZion Studio 自由职业服务的条款：固定范围、托管或里程碑付款、修改、全款后转让知识产权、责任限制，以及香港法律。"
+    },
+    "lede": {
+      "en": "These terms cover every job you book with OneZion Studio, whether you found us through a freelance platform or contacted us directly. They are meant to be read once, not decoded. If something is unclear, ask before you pay.",
+      "zh-Hant": "本條款涵蓋你向 OneZion Studio 預訂的每一項工作，無論你是透過自由工作平台找到我們，還是直接聯絡我們。條款寫得簡短，讀一次就明白；如有不清楚的地方，請在付款前先問。",
+      "zh-Hans": "本条款涵盖你向 OneZion Studio 预订的每一项工作，无论你是通过自由职业平台找到我们，还是直接联系我们。条款写得简短，读一次就明白；如有不清楚的地方，请在付款前先问。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Who we are",
+          "zh-Hant": "關於我們",
+          "zh-Hans": "关于我们"
+        },
+        "body": [
+          {
+            "en": "OneZion Studio is the trading name of {name}, an individual working in {location}. You can reach us at {email}. We build small, clearly scoped automation and data tools: spreadsheet and data cleaning, collection from public pages, API and workflow automation, LLM integration, and lightweight full-stack utilities.",
+            "zh-Hant": "OneZion Studio 是 {name} 的營業名稱，{name} 是在{location}工作的個人經營者。你可以電郵 {email} 聯絡我們。我們製作小型、範圍明確的自動化與資料工具：表格及資料清洗、公開網頁資料收集、API 與工作流程自動化、LLM 整合，以及輕量的全端工具。",
+            "zh-Hans": "OneZion Studio 是 {name} 的营业名称，{name} 是在{location}工作的个人经营者。你可以发邮件至 {email} 联系我们。我们制作小型、范围明确的自动化与数据工具：表格及数据清洗、公开网页数据采集、API 与工作流自动化、LLM 集成，以及轻量全栈工具。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Quotes and scope",
+          "zh-Hant": "報價與範圍",
+          "zh-Hans": "报价与范围"
+        },
+        "body": [
+          {
+            "en": "Every quote is valid for 14 days. It covers only the work written in it; anything not listed is out of scope and is quoted separately before it starts. Changes follow the same rule: we write a short change note, agree it, and only then do the extra work. Prices are in HKD unless the quote says otherwise, and are exclusive of any taxes that apply to you.",
+            "zh-Hant": "每份報價有效期為 14 日。報價只涵蓋其中列明的工作；未列明者不在範圍內，會在工作開始前另行報價。變更亦按同一規則處理：我們先寫一份簡短的變更記錄，雙方同意後才開始額外工作。除報價另有說明外，價格以港幣計算，並不包括適用於你的任何稅項。",
+            "zh-Hans": "每份报价有效期为 14 天。报价只涵盖其中写明的工作；未列明的不在范围内，会在工作开始前另行报价。变更也按同一规则处理：我们先写一份简短的变更记录，双方同意后才开始额外工作。除报价另有说明外，价格以港币计算，并不包括适用于你的任何税款。"
+          },
+          {
+            "en": "A job starts when the deposit or escrow is funded and the sample or materials we asked for arrive.",
+            "zh-Hant": "工作會在訂金或託管款項到位、且我們要求的樣本或材料到手後開始。",
+            "zh-Hans": "工作会在订金或托管款项到位、且我们要求的样本或材料到手后开始。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Payment",
+          "zh-Hant": "付款",
+          "zh-Hans": "付款"
+        },
+        "body": [
+          {
+            "en": "On freelance platforms, payment goes through the platform's escrow or milestones, under the platform's own rules. For direct jobs, 50% is due before work starts and the balance when you accept the delivery; invoices are due within 7 days. Overdue amounts carry 1% per month interest, and we may pause work after 14 days' written notice. Withholding tax, VAT or GST is your responsibility; if a deduction is required, the payment is grossed up so we receive the invoiced amount.",
+            "zh-Hant": "在自由工作平台上，款項按平台本身的規則，透過平台的託管或里程碑支付。直接委託方面，開工前支付 50%，餘款於你驗收交付物時支付；發票須於 7 日內付款。逾期款項按每月 1% 計息，我們可在發出 14 日書面通知後暫停工作。預扣稅、增值稅或商品及服務稅由你承擔；如需扣繳，付款須補足，使我們收到發票所列金額。",
+            "zh-Hans": "在自由职业平台上，款项按平台本身的规则，通过平台的托管或里程碑支付。直接委托方面，开工前支付 50%，余款在你验收交付物时支付；发票须在 7 天内付款。逾期款项按每月 1% 计息，我们可在发出 14 天书面通知后暂停工作。预扣税、增值税或商品及服务税由你承担；如需扣缴，付款须补足，使我们收到发票所列金额。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Revisions and acceptance",
+          "zh-Hant": "修改與驗收",
+          "zh-Hans": "修改与验收"
+        },
+        "body": [
+          {
+            "en": "Three revisions inside the agreed scope are included. New requirements, new screens or new data sources are a separate quote.",
+            "zh-Hant": "在約定範圍內包括三次修改。新要求、新介面或新資料來源須另行報價。",
+            "zh-Hans": "在约定范围内包含三次修改。新要求、新界面或新数据来源须另行报价。"
+          },
+          {
+            "en": "You have 14 days after delivery to test the result against the acceptance sentence written in the quote, the “done means this” line. Tell us within that period if it does not meet the sentence: we redo it free, or refund the fee for that job. After 14 days, or once you put the work into production use, the delivery is accepted. This is the same 14-day guarantee shown on our hire page.",
+            "zh-Hant": "交付後你有 14 日，按報價中寫明的驗收句（即「做到這樣才算完成」那句）測試結果。如結果未達該句，請在期內告訴我們：我們會免費重做，或退回該項工作的費用。14 日過後，或你已把工作投入正式使用，交付即視為接受。這與接案頁所示的 14 日保證相同。",
+            "zh-Hans": "交付后你有 14 天，按报价中写明的验收句（即“做到这样才算完成”那句）测试结果。如结果未达到该句，请在期内告诉我们：我们会免费重做，或退回该项工作的费用。14 天过后，或你已将工作投入正式使用，交付即视为接受。这与接单页所示的 14 天保证相同。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Your data and lawful work",
+          "zh-Hant": "你的資料與合法工作",
+          "zh-Hans": "你的数据与合法工作"
+        },
+        "body": [
+          {
+            "en": "We use your files only to do the job, on a copy, and delete the source files 7 days after delivery unless you ask us in writing to keep them longer. We do not pass them to third parties or use them to train models. We do not take account passwords, log into accounts you do not own, or bypass CAPTCHAs, paywalls or access controls. Data collection is limited to public pages, at a reasonable rate, and only where you confirm you have the right to collect and use the data. Personal data is handled under {location}'s Personal Data (Privacy) Ordinance (Cap. 486); our Privacy Policy gives the detail.",
+            "zh-Hant": "我們只在工作副本上使用你的檔案，並於交付後 7 日刪除原始檔案，除非你書面要求保留更久。我們不會把檔案交給第三方，也不會用來訓練模型。我們不收取帳戶密碼，不登入不屬於你的帳戶，不繞過驗證碼、付費牆或存取控制。資料收集只限於公開網頁、以合理頻率進行，且只在你確認有權收集及使用該等資料時才做。個人資料按{location}《個人資料（私隱）條例》（第 486 章）處理；詳情見我們的私隱政策。",
+            "zh-Hans": "我们只在工作副本上使用你的文件，并在交付后 7 天删除原始文件，除非你书面要求保留更久。我们不会把文件交给第三方，也不会用来训练模型。我们不收取账户密码，不登录不属于你的账户，不绕过验证码、付费墙或访问控制。数据采集只限于公开网页、以合理频率进行，且只在你确认有权采集及使用该等数据时才做。个人数据按{location}《个人资料（私隐）条例》（第 486 章）处理；详情见我们的隐私政策。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Intellectual property",
+          "zh-Hant": "知識產權",
+          "zh-Hans": "知识产权"
+        },
+        "body": [
+          {
+            "en": "On full payment you own the deliverables we created specifically for your job. We keep our pre-existing tools, libraries and know-how, and grant you a perpetual, non-exclusive, royalty-free licence to use them as embedded in those deliverables. Third-party and open-source components stay under their own licences; we list the material ones. We keep our moral rights but will not assert them against your normal use. Only the deliverables listed in the quote are transferred, and no rights in future work are.",
+            "zh-Hant": "全款支付後，你擁有我們專為該項工作製作的交付物。我們保留既有的工具、程式庫及專門知識，並授予你永久、非專屬、免版稅的許可，讓你按交付物中的嵌入方式使用。第三方及開源組件依其自身許可證處理；我們會列明重要組件。我們保留精神權利，但不會就你對交付物的正常使用主張該等權利。只有報價所列的交付物會被轉讓，未來作品的權利不會轉讓。",
+            "zh-Hans": "全款支付后，你拥有我们专为该项工作制作的交付物。我们保留既有的工具、程序库及专门知识，并授予你永久、非专属、免版税的许可，让你按交付物中的嵌入方式使用。第三方及开源组件依其自身许可证处理；我们会列明重要组件。我们保留精神权利，但不会就你对交付物的正常使用主张该等权利。只有报价所列的交付物会被转让，未来作品的权利不会转让。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Liability",
+          "zh-Hant": "責任",
+          "zh-Hans": "责任"
+        },
+        "body": [
+          {
+            "en": "Our total liability for any job is capped at the fees you paid for that job. We are not liable for indirect or consequential loss, or for lost profit, revenue, business, opportunity or data. Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud or wilful misconduct, or for anything else {location} law does not allow to be excluded, including your rights under the Control of Exemption Clauses Ordinance (Cap. 71) and the Supply of Services (Implied Terms) Ordinance (Cap. 457).",
+            "zh-Hant": "任何一項工作的責任總額，以你就該項工作實際支付的費用為上限。我們不承擔間接或後果性損失，亦不承擔利潤、收入、業務、機會或資料的損失。本條款不限制因疏忽導致死亡或人身傷害的責任、欺詐或故意不當行為的責任，亦不限制{location}法律不允許排除的任何責任，包括你在《管制免責條款條例》（第 71 章）及《服務提供（隱含條款）條例》（第 457 章）下的權利。",
+            "zh-Hans": "任何一项工作的责任总额，以你就该项工作实际支付的费用为上限。我们不承担间接或后果性损失，也不承担利润、收入、业务、机会或数据的损失。本条款不限制因疏忽导致死亡或人身伤害的责任、欺诈或故意不当行为的责任，也不限制{location}法律不允许排除的任何责任，包括你在《管制免责条款条例》（第 71 章）及《服务提供（隐含条款）条例》（第 457 章）下的权利。"
+          },
+          {
+            "en": "Delivery dates are targets. If we are going to miss one, we tell you early, then extend the timeline or refund the part affected by the delay.",
+            "zh-Hant": "交付日期屬目標日期。如我們預計未能如期，會及早通知你，然後順延時間表或退回受延誤影響部分的費用。",
+            "zh-Hans": "交付日期属目标日期。如我们预计无法如期，会及早通知你，然后顺延时间表或退回受延误影响部分的费用。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Cancellation and refunds",
+          "zh-Hant": "取消與退款",
+          "zh-Hans": "取消与退款"
+        },
+        "body": [
+          {
+            "en": "Either side may cancel a job on 30 days' written notice. Before work starts you get a full refund, less third-party costs already incurred with your approval. Once work has started, you pay for the work done and the deposit is non-refundable, except where we cancel for our own convenience, in which case we refund the unearned part. Platform orders also follow the platform's rules. The Refund Policy sets out the process.",
+            "zh-Hant": "任何一方均可發出 30 日書面通知取消工作。工作開始前取消，你可獲全額退款，但須扣除已獲你書面批准而產生的第三方費用。工作開始後取消，你須支付已完成工作的費用，訂金不退，惟我們為自身便利而取消則除外——屆時我們會退回未賺取的部分。平台訂單亦須遵守平台規則。退款流程詳見退款政策。",
+            "zh-Hans": "任何一方均可发出 30 天书面通知取消工作。工作开始前取消，你可获全额退款，但须扣除已获你书面批准而产生的第三方费用。工作开始后取消，你须支付已完成工作的费用，订金不退，惟我们为自身便利而取消则除外——届时我们会退回未赚取的部分。平台订单也须遵守平台规则。退款流程详见退款政策。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Platform orders",
+          "zh-Hant": "平台訂單",
+          "zh-Hans": "平台订单"
+        },
+        "body": [
+          {
+            "en": "If you order through a freelance platform, the platform's mandatory terms and policies prevail over these terms where they conflict. Payment, escrow, cancellation and disputes run under the platform's rules; these terms fill the gaps.",
+            "zh-Hant": "如你透過自由工作平台下單，平台的強制條款及政策與本條款有衝突時，以平台為準。付款、託管、取消及爭議按平台規則處理；本條款填補其餘空白。",
+            "zh-Hans": "如你通过自由职业平台下单，平台的强制条款及政策与本条款有冲突时，以平台为准。付款、托管、取消及争议按平台规则处理；本条款填补其余空白。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Changes to these terms",
+          "zh-Hant": "本條款的變更",
+          "zh-Hans": "本条款的变更"
+        },
+        "body": [
+          {
+            "en": "We may update these terms. The version in force when you accept a quote applies to that job. The date at the top of this page shows the latest revision.",
+            "zh-Hant": "我們可能更新本條款。你接受報價時生效的版本適用於該項工作。本頁頂部的日期顯示最新修訂。",
+            "zh-Hans": "我们可能更新本条款。你接受报价时生效的版本适用于该项工作。本页顶部的日期显示最新修订。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Contact and governing law",
+          "zh-Hant": "聯絡與管轄法律",
+          "zh-Hans": "联系与管辖法律"
+        },
+        "body": [
+          {
+            "en": "These terms are governed by the laws of the {location} Special Administrative Region. We will try to resolve any dispute by talking first for at least 14 days. Small claims may go to the Small Claims Tribunal; larger claims to the {location} courts. Write to {email}.",
+            "zh-Hant": "本條款受{location}特別行政區法律管轄。我們會先嘗試對話解決任何爭議，為期至少 14 日。小額申索可提交小額錢債審裁處；較大金額的申索提交{location}法院。請電郵 {email}。",
+            "zh-Hans": "本条款受{location}特别行政区法律管辖。我们会先尝试对话解决任何争议，为期至少 14 天。小额申索可提交小额钱债审裁处；较大金额的申索提交{location}法院。请发邮件至 {email}。"
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": {
+      "en": "Privacy Policy",
+      "zh-Hant": "私隱政策",
+      "zh-Hans": "隐私政策"
+    },
+    "description": {
+      "en": "What personal data OneZion Studio collects from enquiries and projects, how it is used, how long it is kept, and your rights under {location}'s Personal Data (Privacy) Ordinance.",
+      "zh-Hant": "OneZion Studio 從查詢及項目中收集哪些個人資料、如何使用、保留多久，以及你在香港《個人資料（私隱）條例》下的權利。",
+      "zh-Hans": "OneZion Studio 从查询及项目中收集哪些个人数据、如何使用、保留多久，以及你在香港《个人资料（私隐）条例》下的权利。"
+    },
+    "lede": {
+      "en": "This policy explains what personal data OneZion Studio collects, why we collect it, how long we keep it, and what you can ask us to do with it. It covers this website, enquiries, and work done for clients.",
+      "zh-Hant": "本政策說明 OneZion Studio 收集哪些個人資料、為何收集、保留多久，以及你可以要求我們如何處理。它涵蓋本網站、查詢，以及為客戶完成的工作。",
+      "zh-Hans": "本政策说明 OneZion Studio 收集哪些个人数据、为何收集、保留多久，以及你可以要求我们如何处理。它涵盖本网站、查询，以及为客户完成的工作。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Who is responsible",
+          "zh-Hant": "誰負責",
+          "zh-Hans": "谁负责"
+        },
+        "body": [
+          {
+            "en": "OneZion Studio is the trading name of {name}, an individual working in {location}. For the personal data described here, OneZion Studio is the data user under {location}'s Personal Data (Privacy) Ordinance (Cap. 486). Contact: {email}.",
+            "zh-Hant": "OneZion Studio 是 {name} 的營業名稱，{name} 是在{location}工作的個人經營者。就本政策所述的個人資料，OneZion Studio 是{location}《個人資料（私隱）條例》（第 486 章）下的資料使用者。聯絡方法：{email}。",
+            "zh-Hans": "OneZion Studio 是 {name} 的营业名称，{name} 是在{location}工作的个人经营者。就本政策所述的个人数据，OneZion Studio 是{location}《个人资料（私隐）条例》（第 486 章）下的资料使用者。联系方式：{email}。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "What we collect",
+          "zh-Hant": "我們收集什麼",
+          "zh-Hans": "我们收集什么"
+        },
+        "items": [
+          {
+            "en": "Contact details you give us: your name, email address, phone number if you share it, and your username on a freelance platform.",
+            "zh-Hant": "你提供的聯絡資料：姓名、電郵地址、你願意提供的電話號碼，以及你在自由工作平台上的用戶名稱。",
+            "zh-Hans": "你提供的联系资料：姓名、电子邮箱地址、你愿意提供的电话号码，以及你在自由职业平台上的用户名。"
+          },
+          {
+            "en": "Project material you send: files, samples, specifications, spreadsheets and datasets, and the correspondence around them.",
+            "zh-Hant": "你送來的項目材料：檔案、樣本、規格、表格及資料集，以及圍繞它們的通訊。",
+            "zh-Hans": "你送来的项目材料：文件、样本、规格、表格及数据集，以及围绕它们的通信。"
+          },
+          {
+            "en": "Payment and billing information: handled by the platform or payment provider. We see transaction and invoice details, never your full card number.",
+            "zh-Hant": "付款及帳單資料：由平台或付款服務商處理。我們看到交易及發票詳情，但不會看到你的完整信用卡號碼。",
+            "zh-Hans": "付款及账单资料：由平台或支付服务商处理。我们看到交易及发票详情，但不会看到你的完整信用卡号码。"
+          },
+          {
+            "en": "Website basics: this site is static and sets no analytics or advertising cookies. Your browser stores only your theme preference (light, dark or system), in local storage on your device. GitHub Pages, which hosts the site, may keep standard server logs under GitHub's own privacy statement.",
+            "zh-Hant": "網站基本資料：本網站是靜態網站，不設分析或廣告 cookie。你的瀏覽器只會在本機儲存你的主題偏好（淺色、深色或跟隨系統）。託管本網站的 GitHub Pages 可能按 GitHub 本身的私隱聲明保留標準伺服器日誌。",
+            "zh-Hans": "网站基本信息：本网站是静态网站，不设分析或广告 cookie。你的浏览器只会在本机存储你的主题偏好（浅色、深色或跟随系统）。托管本网站的 GitHub Pages 可能按 GitHub 本身的隐私声明保留标准服务器日志。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "What we do not collect",
+          "zh-Hant": "我們不收集什麼",
+          "zh-Hans": "我们不收集什么"
+        },
+        "body": [
+          {
+            "en": "We do not ask for or store account passwords. We do not run advertising trackers, sell personal data, or build profiles of individuals. We do not collect special-category data such as health, biometric or financial data, precise location, beliefs, sexual orientation, or data about minors, as part of our services.",
+            "zh-Hant": "我們不會要求或儲存帳戶密碼。我們不設廣告追蹤器、不售賣個人資料，也不為個人建立檔案。我們的服務不收集特別類別的資料，例如健康、生物識別或財務資料、精確位置、信仰、性取向，或關於未成年人的資料。",
+            "zh-Hans": "我们不会要求或存储账户密码。我们不设广告追踪器、不售卖个人数据，也不为个人建立档案。我们的服务不收集特殊类别的数据，例如健康、生物识别或财务数据、精确位置、信仰、性取向，或关于未成年人的数据。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Why we use it",
+          "zh-Hant": "我們為何使用",
+          "zh-Hans": "我们为何使用"
+        },
+        "items": [
+          {
+            "en": "to answer your enquiry and prepare a quote;",
+            "zh-Hant": "回覆你的查詢及準備報價；",
+            "zh-Hans": "回复你的查询及准备报价；"
+          },
+          {
+            "en": "to deliver and support the work you asked for;",
+            "zh-Hant": "交付並支援你要求的工作；",
+            "zh-Hans": "交付并支持你要求的工作；"
+          },
+          {
+            "en": "to keep invoices, receipts and business records;",
+            "zh-Hant": "保存發票、收據及業務記錄；",
+            "zh-Hans": "保存发票、收据及业务记录；"
+          },
+          {
+            "en": "to meet legal obligations and enforce our terms;",
+            "zh-Hant": "履行法律義務及執行我們的條款；",
+            "zh-Hans": "履行法律义务及执行我们的条款；"
+          },
+          {
+            "en": "to tell you about a change to a job you already have with us.",
+            "zh-Hant": "通知你與現有工作有關的變更。",
+            "zh-Hans": "通知你与现有工作有关的变更。"
+          }
+        ],
+        "body": [
+          {
+            "en": "We collect only the data needed for these purposes, use it only for them or a directly related purpose, and keep it no longer than necessary.",
+            "zh-Hant": "我們只收集這些用途所需的資料，只用於這些用途或直接相關的用途，並且不保留超過所需時間。",
+            "zh-Hans": "我们只收集这些用途所需的数据，只用于这些用途或直接相关的用途，并且不保留超过所需时间。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Who we share it with",
+          "zh-Hant": "我們與誰分享",
+          "zh-Hans": "我们与谁分享"
+        },
+        "body": [
+          {
+            "en": "We do not sell personal data. We share it only with: the freelance platform or payment provider that processes your order; service providers that host our site, email or files, under duties of confidentiality; and a regulator, court or professional adviser where the law requires it, or where we need to establish or defend a legal claim.",
+            "zh-Hant": "我們不會售賣個人資料。我們只會與以下各方分享：處理你訂單的自由工作平台或付款服務商；在保密責任下託管我們網站、電郵或檔案的服務商；以及法律要求時、或我們需要確立或抗辯法律申索時的監管機構、法院或專業顧問。",
+            "zh-Hans": "我们不会售卖个人数据。我们只会与以下各方分享：处理你订单的自由职业平台或支付服务商；在保密责任下托管我们网站、邮件或文件的服务商；以及法律要求时、或我们需要确立或抗辩法律申索时的监管机构、法院或专业顾问。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "How long we keep it",
+          "zh-Hant": "我們保留多久",
+          "zh-Hans": "我们保留多久"
+        },
+        "items": [
+          {
+            "en": "Enquiries that do not become a job: up to 24 months, then deleted.",
+            "zh-Hant": "沒有成為工作的查詢：最多 24 個月，之後刪除。",
+            "zh-Hans": "没有成为工作的查询：最多 24 个月，之后删除。"
+          },
+          {
+            "en": "Project files and datasets: deleted 7 days after delivery, unless you ask in writing to keep them longer or the law requires us to keep them.",
+            "zh-Hant": "項目檔案及資料集：交付後 7 日刪除，除非你書面要求保留更久，或法律要求我們保留。",
+            "zh-Hans": "项目文件及数据集：交付后 7 天删除，除非你书面要求保留更久，或法律要求我们保留。"
+          },
+          {
+            "en": "Invoices, receipts and business records: kept as long as {location} tax law requires.",
+            "zh-Hant": "發票、收據及業務記錄：按{location}稅務法律要求的期間保留。",
+            "zh-Hans": "发票、收据及业务记录：按{location}税务法律要求的期间保留。"
+          },
+          {
+            "en": "Correspondence: kept with the project record for the periods above.",
+            "zh-Hant": "通訊：連同項目記錄按上述期間保留。",
+            "zh-Hans": "通信：连同项目记录按上述期间保留。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Security",
+          "zh-Hant": "保安",
+          "zh-Hans": "安全"
+        },
+        "body": [
+          {
+            "en": "We use reasonable security measures. Access is limited to people who need it, files are kept on access-controlled devices and services, and they are deleted when the retention period ends. No system is perfectly secure. If a breach affects your personal data, we will notify you and the Privacy Commissioner as the law requires.",
+            "zh-Hant": "我們採取合理的保安措施。只有需要的人可以接觸資料，檔案存放於有存取控制的裝置及服務，並在保留期結束時刪除。沒有系統絕對安全。如發生影響你個人資料的洩漏，我們會按法律要求通知你及私隱專員。",
+            "zh-Hans": "我们采取合理的安全措施。只有需要的人可以接触数据，文件存放于有访问控制的设备及服务，并在保留期结束时删除。没有系统绝对安全。如发生影响你个人数据的泄露，我们会按法律要求通知你及私隐专员。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Your rights",
+          "zh-Hant": "你的權利",
+          "zh-Hans": "你的权利"
+        },
+        "body": [
+          {
+            "en": "Under the PDPO you may ask to see the personal data we hold about you, ask us to correct it if it is wrong, and ask us to stop using it for direct marketing. Email {email}. We answer access and correction requests within 40 days, and may charge a reasonable fee for copying costs. If you are not satisfied with our answer, you can complain to the Privacy Commissioner for Personal Data in {location}.",
+            "zh-Hant": "根據《個人資料（私隱）條例》，你可以要求查閱我們持有關於你的個人資料、要求改正錯誤之處，以及要求我們停止將資料用於直接促銷。請電郵 {email}。我們會在 40 日內回覆查閱及改正要求，並可就複印費用收取合理費用。如你不滿意我們的回覆，可向{location}個人資料私隱專員公署投訴。",
+            "zh-Hans": "根据《个人资料（私隐）条例》，你可以要求查阅我们持有关于你的个人数据、要求改正错误之处，以及要求我们停止将数据用于直接促销。请发邮件至 {email}。我们会在 40 天内回复查阅及改正要求，并可就复印费用收取合理费用。如你不满意我们的回复，可向{location}个人资料私隐专员公署投诉。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "International transfers",
+          "zh-Hant": "跨境轉移",
+          "zh-Hans": "跨境转移"
+        },
+        "body": [
+          {
+            "en": "Our email and hosting providers may store data outside {location}. Where that happens, we keep the same protections in place and choose providers with appropriate safeguards. The PDPO does not generally prohibit such transfers, and the obligations in this policy continue to apply.",
+            "zh-Hant": "我們的電郵及託管服務商可能在本港以外儲存資料。如有此情況，我們會維持同樣的保護，並選擇具備適當保障的服務商。《個人資料（私隱）條例》一般不禁止此類轉移，本政策的義務繼續適用。",
+            "zh-Hans": "我们的邮件及托管服务商可能在本港以外存储数据。如有此情况，我们会维持同样的保护，并选择具备适当保障的服务商。《个人资料（私隐）条例》一般不禁止此类转移，本政策的义务继续适用。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Children",
+          "zh-Hant": "兒童",
+          "zh-Hans": "儿童"
+        },
+        "body": [
+          {
+            "en": "Our services are for businesses and individuals aged 18 or over. We do not knowingly collect data from children. If you believe a child has sent us personal data, contact us and we will delete it.",
+            "zh-Hant": "我們的服務對象是年滿 18 歲的商業機構及個人。我們不會明知而收集兒童的資料。如你相信有兒童向我們送出個人資料，請聯絡我們，我們會刪除。",
+            "zh-Hans": "我们的服务对象是年满 18 岁的商业机构及个人。我们不会明知而收集儿童的数据。如你相信有儿童向我们送出个人数据，请联系我们，我们会删除。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Changes",
+          "zh-Hant": "變更",
+          "zh-Hans": "变更"
+        },
+        "body": [
+          {
+            "en": "We may update this policy. The date at the top of this page shows the latest version, and material changes will be noted on this page.",
+            "zh-Hant": "我們可能更新本政策。本頁頂部的日期顯示最新版本，重大變更會在本頁註明。",
+            "zh-Hans": "我们可能更新本政策。本页顶部的日期显示最新版本，重大变更会在本页注明。"
+          }
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": {
+      "en": "Refund & Cancellation Policy",
+      "zh-Hant": "退款及取消政策",
+      "zh-Hans": "退款与取消政策"
+    },
+    "description": {
+      "en": "When OneZion Studio refunds a fixed-scope job, how milestone, platform and digital-product orders work, and how to request a refund.",
+      "zh-Hant": "OneZion Studio 何時退還固定範圍工作的費用、里程碑、平台及數碼產品訂單如何處理，以及如何申請退款。",
+      "zh-Hans": "OneZion Studio 何时退还固定范围工作的费用、里程碑、平台及数字产品订单如何处理，以及如何申请退款。"
+    },
+    "lede": {
+      "en": "This policy explains when and how OneZion Studio refunds money. It covers fixed-scope jobs, milestone jobs, platform orders and digital products. It works with our Terms of Service.",
+      "zh-Hant": "本政策說明 OneZion Studio 何時及如何退款。它涵蓋固定範圍工作、里程碑工作、平台訂單及數碼產品，並與我們的服務條款一併適用。",
+      "zh-Hans": "本政策说明 OneZion Studio 何时及如何退款。它涵盖固定范围工作、里程碑工作、平台订单及数字产品，并与我们的服务条款一并适用。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The 14-day guarantee on fixed-scope jobs",
+          "zh-Hant": "固定範圍工作的 14 日保證",
+          "zh-Hans": "固定范围工作的 14 天保证"
+        },
+        "body": [
+          {
+            "en": "Every fixed-scope job starts with one written sentence: what “done” means. You check the delivered work against that sentence. If it does not meet the sentence, tell us within 14 days of delivery and we redo it free. If we cannot make it meet the sentence, we refund the fee you paid for that job. This is the guarantee shown on our hire page, and it is the main refund route for fixed-scope work.",
+            "zh-Hant": "每項固定範圍工作開始前，都會先寫下一句：什麼叫「完成」。你按這句話檢查交付物。如未達到，請在交付後 14 日內告訴我們，我們會免費重做。如我們無法做到，便退回你就該項工作支付的費用。這就是接案頁所示的保證，也是固定範圍工作的主要退款途徑。",
+            "zh-Hans": "每项固定范围工作开始前，都会先写下一句：什么叫“完成”。你按这句话检查交付物。如未达到，请在交付后 14 天内告诉我们，我们会免费重做。如我们无法做到，便退回你就该项工作支付的费用。这就是接单页所示的保证，也是固定范围工作的主要退款途径。"
+          },
+          {
+            "en": "Agreed refunds go back to the original payment method, or through the platform's refund mechanism, within 14 days.",
+            "zh-Hant": "雙方同意的退款，會在 14 日內退回原本的付款方式，或經平台的退款機制處理。",
+            "zh-Hans": "双方同意的退款，会在 14 天内退回原本的付款方式，或经平台的退款机制处理。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Before work starts",
+          "zh-Hant": "工作開始前",
+          "zh-Hans": "工作开始前"
+        },
+        "body": [
+          {
+            "en": "If you cancel before work starts, you get a full refund, less third-party costs already incurred with your written approval (a paid data source or licence, for example). If we cancel before work starts, you get a full refund.",
+            "zh-Hant": "如你在工作開始前取消，可獲全額退款，但須扣除已獲你書面批准而產生的第三方費用（例如已付款的資料來源或授權）。如我們在工作開始前取消，你會獲全額退款。",
+            "zh-Hans": "如你在工作开始前取消，可获全额退款，但须扣除已获你书面批准而产生的第三方费用（例如已付款的数据来源或授权）。如我们在工作开始前取消，你会获全额退款。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "After work starts",
+          "zh-Hant": "工作開始後",
+          "zh-Hans": "工作开始后"
+        },
+        "body": [
+          {
+            "en": "If you cancel after work has started, you pay for the work done up to that point and the deposit is non-refundable, because the reserved time cannot be resold. If we cancel for our own convenience, we refund the unearned part of what you paid. Either side may cancel on 30 days' written notice.",
+            "zh-Hant": "如你在工作開始後取消，你須支付截至當時已完成的工作，訂金不退，因為預留的時間無法轉售。如我們為自身便利而取消，會退回你已付款項中未賺取的部分。任何一方均可發出 30 日書面通知取消。",
+            "zh-Hans": "如你在工作开始后取消，你须支付截至当时已完成的工作，订金不退，因为预留的时间无法转售。如我们为自身便利而取消，会退回你已付款项中未赚取的部分。任何一方均可发出 30 天书面通知取消。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Milestone jobs",
+          "zh-Hant": "里程碑工作",
+          "zh-Hans": "里程碑工作"
+        },
+        "body": [
+          {
+            "en": "Larger jobs are split into milestones. Each milestone is funded before work on it begins; an unpaid milestone means no work on that milestone. A milestone becomes earned when you accept its deliverable, or when 14 days pass without a written rejection. If we cannot bring a milestone up to its acceptance sentence, you get that milestone's fee back under the guarantee above.",
+            "zh-Hant": "較大型的工作會分為里程碑。每個里程碑須在工作開始前注入資金；未付款的里程碑，我們不會動工。當你接受該里程碑的交付物，或 14 日內沒有書面拒絕，該里程碑即視為賺取。如我們無法把某個里程碑做到其驗收句，你會按上述保證取回該里程碑的費用。",
+            "zh-Hans": "较大型的工作会分为里程碑。每个里程碑须在工作开始前注入资金；未付款的里程碑，我们不会动工。当你接受该里程碑的交付物，或 14 天内没有书面拒绝，该里程碑即视为赚取。如我们无法把某个里程碑做到其验收句，你会按上述保证取回该里程碑的费用。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Platform orders",
+          "zh-Hant": "平台訂單",
+          "zh-Hans": "平台订单"
+        },
+        "body": [
+          {
+            "en": "If you bought through a freelance platform (Freelancer.com, Fiverr, Upwork, Guru, PeoplePerHour, Contra or a similar platform), the platform's cancellation and dispute rules apply. Refunds and escrow releases run through the platform. Where the platform's mandatory rules conflict with this policy, the platform's rules prevail, and nothing here reduces a right the platform gives you.",
+            "zh-Hant": "如你透過自由工作平台（Freelancer.com、Fiverr、Upwork、Guru、PeoplePerHour、Contra 或類似平台）購買，平台的取消及爭議規則適用。退款及託管放款經平台處理。平台的強制規則與本政策有衝突時，以平台為準；本政策不減少平台賦予你的任何權利。",
+            "zh-Hans": "如你通过自由职业平台（Freelancer.com、Fiverr、Upwork、Guru、PeoplePerHour、Contra 或类似平台）购买，平台的取消及争议规则适用。退款及托管放款经平台处理。平台的强制规则与本政策有冲突时，以平台为准；本政策不减少平台赋予你的任何权利。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Digital products and licences",
+          "zh-Hant": "數碼產品及授權",
+          "zh-Hans": "数字产品及许可"
+        },
+        "body": [
+          {
+            "en": "Scripts, templates, datasets and other digital products sold through a platform or a payment provider (for example Paddle) are refunded under that platform's terms and the product's licence. If a digital product does not work as described, tell us within 14 days of purchase and we will fix it or refund it. A refunded licence ends, and downloaded files must then be deleted.",
+            "zh-Hant": "經平台或付款服務商（例如 Paddle）售出的腳本、範本、資料集及其他數碼產品，按該平台的條款及產品授權退款。如數碼產品未如描述般運作，請在購買後 14 日內告訴我們，我們會修正或退款。授權一經退款即告結束，已下載的檔案必須刪除。",
+            "zh-Hans": "经平台或支付服务商（例如 Paddle）售出的脚本、模板、数据集及其他数字产品，按该平台的条款及产品许可退款。如数字产品未如描述般运作，请在购买后 14 天内告诉我们，我们会修正或退款。许可一经退款即告结束，已下载的文件必须删除。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Late delivery",
+          "zh-Hant": "延遲交付",
+          "zh-Hans": "延迟交付"
+        },
+        "body": [
+          {
+            "en": "If we miss an agreed delivery date, we tell you as early as we can, then extend the date or refund the part of the fee affected by the delay. If the delay is caused by missing materials or answers from you, the date moves with it.",
+            "zh-Hant": "如我們錯過約定的交付日期，會盡早通知你，然後順延日期或退回受延誤影響部分的費用。如延誤是由你缺少材料或回覆所致，日期會相應順延。",
+            "zh-Hans": "如我们错过约定的交付日期，会尽早通知你，然后顺延日期或退回受延误影响部分的费用。如延误是由你缺少材料或回复所致，日期会相应顺延。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Statutory rights",
+          "zh-Hant": "法定權利",
+          "zh-Hans": "法定权利"
+        },
+        "body": [
+          {
+            "en": "Nothing in this policy affects rights you have under {location} law that cannot be excluded, including the Control of Exemption Clauses Ordinance (Cap. 71), the Supply of Services (Implied Terms) Ordinance (Cap. 457) and, for consumers, the Unconscionable Contracts Ordinance (Cap. 458) and the Trade Descriptions Ordinance (Cap. 362).",
+            "zh-Hant": "本政策不影響你在{location}法律下不可排除的權利，包括《管制免責條款條例》（第 71 章）、《服務提供（隱含條款）條例》（第 457 章），以及消費者適用的《不合理合約條例》（第 458 章）及《商品說明條例》（第 362 章）。",
+            "zh-Hans": "本政策不影响你在{location}法律下不可排除的权利，包括《管制免责条款条例》（第 71 章）、《服务提供（隐含条款）条例》（第 457 章），以及消费者适用的《不合理合约条例》（第 458 章）及《商品说明条例》（第 362 章）。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "How to request a refund",
+          "zh-Hant": "如何申請退款",
+          "zh-Hans": "如何申请退款"
+        },
+        "body": [
+          {
+            "en": "Email {email} with the quote or order reference, what you paid, and what did not meet the acceptance sentence. We reply within 5 business days and process an agreed refund within 14 days. If we disagree, we explain why in writing and point to the relevant clause; you keep every right to escalate on the platform or to the Small Claims Tribunal.",
+            "zh-Hant": "請電郵 {email}，附上報價或訂單編號、你支付的金額，以及哪些地方未達驗收句。我們會在 5 個營業日內回覆，並在 14 日內處理已同意的退款。如我們不同意，會書面說明理由並指出相關條款；你仍可循平台或小額錢債審裁處提出。",
+            "zh-Hans": "请发邮件至 {email}，附上报价或订单编号、你支付的金额，以及哪些地方未达到验收句。我们会在 5 个工作日内回复，并在 14 天内处理已同意的退款。如我们不同意，会书面说明理由并指出相关条款；你仍可循平台或小额钱债审裁处提出。"
+          }
+        ]
+      }
+    ]
+  }
+}
