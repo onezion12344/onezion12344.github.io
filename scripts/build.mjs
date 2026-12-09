@@ -29,7 +29,7 @@ import {
 import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
 import { checkLinks, checkNoindex } from "./lib/verify.mjs";
 
-const { profile, resume, projects, hire, strings, reviewed, todos } = loadData();
+const { profile, resume, projects, hire, samples, strings, reviewed, todos } = loadData();
 
 // -------------------------------------------------------------- small helpers
 
@@ -539,6 +539,20 @@ function renderProjectIndex(lang) {
           t(strings, "projects.countLabel", lang, { n: projects.length }),
         )} · ${esc(t(strings, "projects.privateNote", lang))}</p>
         <p class="section-note">${esc(t(strings, "projects.hubNote", lang))}</p>
+        <div class="samples-teaser">
+          <a class="card samples-teaser-card" href="${esc(urlFor(lang, "samples/"))}">
+            <span class="samples-teaser-body">
+              <span class="eyebrow">${esc(t(strings, "projects.samplesKicker", lang))}</span>
+              <span class="samples-teaser-title">${esc(
+                t(strings, "projects.samplesTitle", lang),
+              )}</span>
+              <span class="samples-teaser-note">${esc(
+                t(strings, "projects.samplesNote", lang),
+              )}</span>
+            </span>
+            <span class="btn">${esc(t(strings, "projects.samplesCta", lang))} →</span>
+          </a>
+        </div>
         ${projectIndexGroups(lang)}
       </div>
     </section>`;
@@ -766,11 +780,33 @@ function renderHire(lang) {
     .map((p) => `<li>${esc(loc(p, lang))}</li>`)
     .join("");
 
+  // Three or four samples sit inline in Proof: one sentence and a jump into
+  // the collection, not a second gallery on this page.
+  const sampleIndex = [...samples.demos, ...samples.work];
+  const hireSamples = samples.hire
+    .map((slug) => sampleIndex.find((s) => s.slug === slug))
+    .filter(Boolean)
+    .map(
+      (s) => `<li><a class="card sample-mini" href="${esc(
+        urlFor(lang, "samples/"),
+      )}#${esc(s.slug)}">
+            <span class="sample-mini-status">${esc(
+              loc(samples.labels[s.status ?? "live"], lang),
+            )}</span>
+            <span class="sample-mini-title">${esc(loc(s.title, lang))}</span>
+            <span class="sample-mini-line">${esc(loc(s.summary, lang))}</span>
+          </a></li>`,
+    )
+    .join("\n          ");
+
   const body = `<section class="section hire-hero">
       <div class="wrap">
         <p class="eyebrow">${esc(loc(hire.eyebrow, lang))}</p>
         <h1>${esc(loc(hire.heading, lang))}</h1>
         <p class="lede">${esc(loc(hire.lede, lang))}</p>
+        <p class="hero-samples"><a class="btn" href="${esc(
+          urlFor(lang, "samples/"),
+        )}">${esc(loc(hire.samplesLink, lang))} →</a></p>
         <dl class="hire-stats">
           ${stats}
         </dl>
@@ -822,6 +858,13 @@ function renderHire(lang) {
         <p class="section-note">${esc(loc(hire.proofNote, lang))}</p>
         <div class="proof-grid">
         ${proof}
+        </div>
+        <div class="hire-samples">
+          <h3 class="hire-samples-title">${esc(loc(hire.samplesHeading, lang))}</h3>
+          <p class="section-note">${esc(loc(hire.samplesNote, lang))}</p>
+          <ul class="sample-mini-grid">
+          ${hireSamples}
+          </ul>
         </div>
         <p class="more"><a class="btn" href="${esc(
           urlFor(lang, "projects/"),
@@ -893,6 +936,101 @@ function renderHire(lang) {
     profile,
     reviewed,
     extraScript: HIRE_SCRIPT,
+  });
+}
+
+function sampleCard(item, lang) {
+  const status = item.status ?? "live";
+  const href = item.href ?? (item.project ? urlFor(lang, `projects/${item.project}/`) : "");
+  const action = href
+    ? `<a class="btn" href="${esc(href)}">${esc(
+        loc(status === "demo" ? samples.labels.openDemo : samples.labels.viewProject, lang),
+      )} →</a>`
+    : `<span class="sample-coming">${esc(loc(samples.labels.comingNote, lang))}</span>`;
+  return `<li class="card sample-card" id="${esc(item.slug)}">
+          <div class="sample-top">
+            <h3>${esc(loc(item.title, lang))}</h3>
+            <span class="sample-status is-${esc(status)}">${esc(
+              loc(samples.labels[status], lang),
+            )}</span>
+          </div>
+          <p class="sample-summary">${esc(loc(item.summary, lang))}</p>
+          <p class="sample-gets"><span class="sample-label">${esc(
+            loc(samples.labels.clientGets, lang),
+          )}</span> ${esc(loc(item.gets, lang))}</p>
+          <p class="sample-service"><span class="sample-label">${esc(
+            loc(samples.labels.serviceLine, lang),
+          )}</span> ${esc(loc(item.service, lang))}</p>
+          <p class="chips sample-tags">${tagChips(item.tags)}</p>
+          <p class="sample-action">${action}</p>
+        </li>`;
+}
+
+function renderSamples(lang) {
+  const meta = metaFor(lang, "samples");
+  const demoCards = samples.demos.map((item) => sampleCard(item, lang)).join("\n        ");
+  const workCards = samples.work.map((item) => sampleCard(item, lang)).join("\n        ");
+  const hireHref = esc(urlFor(lang, "hire/"));
+  const body = `<section class="section samples-hero">
+      <div class="wrap">
+        <p class="eyebrow">${esc(loc(samples.eyebrow, lang))}</p>
+        <h1>${esc(loc(samples.heading, lang))}</h1>
+        <p class="lede">${esc(loc(samples.lede, lang))}</p>
+        <p class="section-note">${esc(loc(samples.note, lang))}</p>
+        <p class="samples-actions">
+          <a class="btn btn-solid" href="${hireHref}">${esc(
+            t(strings, "samples.hireLink", lang),
+          )} →</a>
+          <a class="btn" href="${esc(urlFor(lang, "projects/"))}">${esc(
+            t(strings, "samples.moreLink", lang),
+          )} →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="wrap-wide">
+        ${sectionHeading(loc(samples.demosHeading, lang))}
+        <p class="section-note">${esc(loc(samples.demosNote, lang))}</p>
+        <ul class="samples-grid">
+        ${demoCards}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap-wide">
+        ${sectionHeading(loc(samples.workHeading, lang))}
+        <p class="section-note">${esc(loc(samples.workNote, lang))}</p>
+        <ul class="samples-grid">
+        ${workCards}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section samples-contact">
+      <div class="wrap">
+        ${sectionHeading(loc(samples.hireCta, lang))}
+        <p class="formats">
+          <a class="btn btn-solid" href="${hireHref}">${esc(
+            t(strings, "samples.hireLink", lang),
+          )} →</a>
+          <a class="btn" href="${esc(urlFor(lang, "projects/"))}">${esc(
+            t(strings, "samples.moreLink", lang),
+          )} →</a>
+        </p>
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    path: "samples/",
+    title: meta.title,
+    description: meta.description,
+    body,
+    strings,
+    profile,
+    reviewed,
   });
 }
 
@@ -972,9 +1110,14 @@ function sitemap() {
     entries.push({ loc: canonical(lang.code, "cv/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
+    entries.push({ loc: canonical(lang.code, "samples/"), lastmod: generatedLastmod });
     for (const p of projects) {
       entries.push({ loc: canonical(lang.code, `projects/${p.slug}/`), lastmod: generatedLastmod });
     }
+  }
+  // Demo pages are English-only static files, so they are listed once.
+  for (const demo of samples.demos) {
+    entries.push({ loc: BASE + demo.href, lastmod: BUILD_DATE });
   }
   // Pages served from sibling repos (project Pages) and legacy research pages
   // are indexable too; nothing else links them into the sitemap automatically.
@@ -1015,6 +1158,11 @@ function llmsTxt() {
     link(`${BASE}/`, "Home", "profile, bio and flagship work."),
     link(`${BASE}/cv/`, "CV", "education, experience and skills."),
     link(`${BASE}/hire/`, "Freelancing", "fixed-price data and automation work, HK$380–1,800."),
+    link(
+      `${BASE}/samples/`,
+      "Collection of Samples",
+      "three runnable browser demos: CSV cleanup, page-to-table extraction, and API-to-sheet mapping.",
+    ),
     "",
     "## Projects",
     ...flagship.map((p) =>
@@ -1075,6 +1223,7 @@ for (const langMeta of LANGS) {
     ["cv/", renderCv(lang)],
     ["projects/", renderProjectIndex(lang)],
     ["hire/", renderHire(lang)],
+    ["samples/", renderSamples(lang)],
     ...projects.map((p) => [`projects/${p.slug}/`, renderProject(p, lang)]),
   ];
   for (const [p, html] of pages) {
@@ -1129,6 +1278,9 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
+// Demo pages are hand-written and static. The collection's index.html is
+// generated above; this only adds the three demo folders beside it.
+fs.cpSync(path.join(ROOT, "samples"), path.join(DIST, "samples"), { recursive: true });
 
 // ------------------------------------------------------------ link checking
 

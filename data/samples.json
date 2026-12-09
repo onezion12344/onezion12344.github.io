@@ -1,0 +1,263 @@
+{
+  "eyebrow": {
+    "en": "Samples · run them in the browser",
+    "zh-Hant": "樣本 · 直接在瀏覽器裏試"
+  },
+  "heading": {
+    "en": "Collection of Samples",
+    "zh-Hant": "樣本集"
+  },
+  "lede": {
+    "en": "Three small tools below run entirely in your browser. They cover the jobs small clients ask for most: cleaning a spreadsheet, pulling data off a page, and moving API data into a sheet. Each one is a demo, not client work, and each is built the same way as the paid jobs on the hire page.",
+    "zh-Hant": "下面三個小工具都直接在你的瀏覽器裏跑，對應小客戶最常問的三類工作：整理表格、從網頁取資料、把 API 資料放進表格。每個都是示範，不是客戶工作；做法與接案頁上的付費工作一樣。"
+  },
+  "note": {
+    "en": "Demos, not client work. No client data is used, and the demos never send your files anywhere.",
+    "zh-Hant": "這些是示範，不是客戶工作。沒有用到任何客戶資料；示範不會把你的檔案傳到任何地方。"
+  },
+  "demosHeading": {
+    "en": "Try the demos",
+    "zh-Hant": "可以即場試的示範"
+  },
+  "demosNote": {
+    "en": "Static pages, no backend. Your file stays in this browser tab.",
+    "zh-Hant": "每一頁都是靜態、獨立的，不會上傳任何東西，全部在你的瀏覽器裏跑。"
+  },
+  "workHeading": {
+    "en": "From real projects",
+    "zh-Hant": "其他真實項目"
+  },
+  "workNote": {
+    "en": "Real projects from the same person. The MG harness repo is still private, so its card says coming.",
+    "zh-Hant": "同一個人做的真實項目。MG harness 的倉庫仍未公開，卡片標明未公開。"
+  },
+  "labels": {
+    "demo": {
+      "en": "Demo",
+      "zh-Hant": "示範"
+    },
+    "live": {
+      "en": "Live",
+      "zh-Hant": "已上線"
+    },
+    "coming": {
+      "en": "Coming",
+      "zh-Hant": "未公開"
+    },
+    "clientGets": {
+      "en": "What you get",
+      "zh-Hant": "你會得到"
+    },
+    "serviceLine": {
+      "en": "Service line",
+      "zh-Hant": "服務類別"
+    },
+    "openDemo": {
+      "en": "Open demo",
+      "zh-Hant": "打開示範"
+    },
+    "viewProject": {
+      "en": "View project",
+      "zh-Hant": "看項目"
+    },
+    "comingNote": {
+      "en": "Private repo for now",
+      "zh-Hant": "倉庫暫時私人"
+    }
+  },
+  "hire": [
+    "clean-my-sheet",
+    "api-to-sheet",
+    "public-page-scraper",
+    "yellow-sheep"
+  ],
+  "demos": [
+    {
+      "slug": "clean-my-sheet",
+      "title": {
+        "en": "Clean My Sheet",
+        "zh-Hant": "Clean My Sheet"
+      },
+      "summary": {
+        "en": "Paste a messy CSV: duplicates go, dates and currency are normalised, and every empty cell is counted.",
+        "zh-Hant": "把你手上的一份 CSV 放進來：自動去重、統一日期與貨幣格式，並數出每個空格。"
+      },
+      "gets": {
+        "en": "A cleaned CSV, a null report per column, and a count of what was removed. The paid version adds one chart and a README.",
+        "zh-Hant": "整理好的 CSV、每一欄的空值報告，以及移除了幾行的記錄。付費版會加一張圖表與說明。"
+      },
+      "service": {
+        "en": "Excel & CSV cleanup",
+        "zh-Hant": "Excel 與 CSV 整理"
+      },
+      "tags": [
+        "Excel",
+        "CSV",
+        "Data entry"
+      ],
+      "href": "/samples/clean-my-sheet/",
+      "status": "demo"
+    },
+    {
+      "slug": "api-to-sheet",
+      "title": {
+        "en": "API → Sheet",
+        "zh-Hant": "API → 表格"
+      },
+      "summary": {
+        "en": "Fetch from a public mock API, map its fields to columns, and save the result as CSV.",
+        "zh-Hant": "從公開的測試 API 取資料，把欄位對到表格欄，再存成 CSV。"
+      },
+      "gets": {
+        "en": "A mapped table and a CSV file. The real service connects your own API, keeps the credentials safe, and schedules the export.",
+        "zh-Hant": "對好欄位的表格，加上一個 CSV 檔。真實服務會接你自己的 API，收好憑證，並定時匯出。"
+      },
+      "service": {
+        "en": "API integration",
+        "zh-Hant": "API 整合"
+      },
+      "tags": [
+        "API",
+        "CSV",
+        "Automation"
+      ],
+      "href": "/samples/api-to-sheet/",
+      "status": "demo"
+    },
+    {
+      "slug": "public-page-scraper",
+      "title": {
+        "en": "Page → Table",
+        "zh-Hant": "網頁 → 表格"
+      },
+      "summary": {
+        "en": "Run an extractor over a saved product page and pull out the title, price and table rows.",
+        "zh-Hant": "在一個存下來的商品頁上取出標題、價格與表格資料。"
+      },
+      "gets": {
+        "en": "Rows in a table and JSON you can copy. The real service reads public pages with permission, logs every skipped page, and outputs CSV or JSON.",
+        "zh-Hant": "表格與可複製的 JSON。真實服務會在有授權的前提下讀公開頁面，記下每個跳過的頁，輸出 CSV 或 JSON。"
+      },
+      "service": {
+        "en": "Web scraping & data entry",
+        "zh-Hant": "網頁抓取與資料輸入"
+      },
+      "tags": [
+        "Scraping",
+        "Data entry",
+        "JSON"
+      ],
+      "href": "/samples/public-page-scraper/",
+      "status": "demo"
+    }
+  ],
+  "work": [
+    {
+      "slug": "yellow-sheep",
+      "title": {
+        "en": "Yellow Sheep",
+        "zh-Hant": "Yellow Sheep"
+      },
+      "summary": {
+        "en": "A mascot and merchandise capsule: 40 animated chat stickers in two packs, and an 11-piece apparel line whose print and embroidery files can go straight to a factory.",
+        "zh-Hant": "圍繞同一個角色的吉祥物與周邊系列：兩套共 40 枚動態聊天貼紙，加一條 11 件的服裝線，印花與刺繡檔案可以直接交給工廠。"
+      },
+      "gets": {
+        "en": "Sticker packs, apparel prints and embroidery files a factory can use.",
+        "zh-Hant": "貼紙包、服裝印花與刺繡檔案，可直接送廠。"
+      },
+      "service": {
+        "en": "Graphic design & merchandise",
+        "zh-Hant": "平面設計與周邊"
+      },
+      "tags": [
+        "Illustration",
+        "Stickers",
+        "Merch"
+      ],
+      "status": "live",
+      "href": "/yellow-sheep/"
+    },
+    {
+      "slug": "mac-closed-awake",
+      "title": {
+        "en": "MacClosedAwake",
+        "zh-Hant": "MacClosedAwake"
+      },
+      "summary": {
+        "en": "A native macOS menu-bar app that keeps the Mac awake with the lid closed, plus a small focus control room.",
+        "zh-Hant": "一個原生 macOS 選單列工具：合上蓋之後 Mac 仍然保持清醒，另有一個專注控制台。"
+      },
+      "gets": {
+        "en": "A working app, a product page, and the source on GitHub.",
+        "zh-Hant": "一個可以用的小工具、產品頁，原始碼在 GitHub。"
+      },
+      "service": {
+        "en": "macOS app",
+        "zh-Hant": "macOS 程式"
+      },
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "macOS"
+      ],
+      "project": "mac-closed-awake",
+      "status": "live"
+    },
+    {
+      "slug": "comp2119-lectures",
+      "title": {
+        "en": "COMP2119 Lectures",
+        "zh-Hant": "COMP2119 講課"
+      },
+      "summary": {
+        "en": "An algorithms course animated so the slide never gets ahead of the voice, with diagrams you can step through.",
+        "zh-Hant": "一個看得明白的演算法課程：畫面不會快過聲音，每個元素都在旁白講到那一刻才出現。"
+      },
+      "gets": {
+        "en": "Lecture pages with step-through diagrams and audio.",
+        "zh-Hant": "講課影片頁，可逐步看圖解，附語音。"
+      },
+      "service": {
+        "en": "Video & animation",
+        "zh-Hant": "影片與動畫"
+      },
+      "tags": [
+        "Video",
+        "Animation",
+        "Teaching"
+      ],
+      "project": "comp2119-lectures",
+      "status": "live"
+    },
+    {
+      "slug": "mg-harness",
+      "title": {
+        "en": "MG harness",
+        "zh-Hant": "MG harness"
+      },
+      "summary": {
+        "en": "A script-to-video motion-graphics harness: a scene table compiles to a rendered MP4 with captions and a mixed audio bed.",
+        "zh-Hant": "把文字稿變成影片的工具：場景表編譯成 MP4，加上配音。"
+      },
+      "gets": {
+        "en": "A repeatable video pipeline that renders in CI, not on your laptop.",
+        "zh-Hant": "可重複使用的影片流程，在 CI 上產生影片，不用你的電腦。"
+      },
+      "service": {
+        "en": "Video automation",
+        "zh-Hant": "影片自動化"
+      },
+      "tags": [
+        "Remotion",
+        "CI",
+        "Video"
+      ],
+      "status": "coming"
+    }
+  ],
+  "hireCta": {
+    "en": "Need one of these built for your own data?",
+    "zh-Hant": "想為你的資料做一個？"
+  }
+}

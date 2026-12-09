@@ -422,6 +422,46 @@
       "en": "business",
       "zh-Hant": "業務",
       "zh-Hans": "业务"
+    },
+    "meta.title.samples": {
+      "en": "Samples — Harry OneZion",
+      "zh-Hant": "樣本 — Harry OneZion",
+      "zh-Hans": "样本 — Harry OneZion"
+    },
+    "meta.desc.samples": {
+      "en": "Three working demos you can run in the browser: clean a messy CSV, turn a page into a table, and map API data into a sheet. Labelled demos, not client work.",
+      "zh-Hant": "三個可以直接在瀏覽器裏跑的示範：整理 CSV、把網頁變成表格、把 API 資料放進表格。標明是示範，不是客戶工作。",
+      "zh-Hans": "三个可以直接在浏览器里运行的示范：整理 CSV、把网页变成表格、把 API 数据放进表格。标明是示范，不是客户工作。"
+    },
+    "projects.samplesKicker": {
+      "en": "Collection of Samples",
+      "zh-Hant": "樣本集",
+      "zh-Hans": "样本集"
+    },
+    "projects.samplesTitle": {
+      "en": "Three working demos you can run in the browser",
+      "zh-Hant": "三個可以直接在瀏覽器裏跑的示範",
+      "zh-Hans": "三个可以直接在浏览器里运行的示范"
+    },
+    "projects.samplesNote": {
+      "en": "Spreadsheet cleanup, a page-to-table extractor and an API-to-sheet mapper. Each one is labelled a demo.",
+      "zh-Hant": "表格整理、網頁轉表格、API 轉表格：三個都標明是示範。",
+      "zh-Hans": "表格整理、网页转表格、API 转表格：三个都标明是示范。"
+    },
+    "projects.samplesCta": {
+      "en": "Open the collection",
+      "zh-Hant": "打開樣本集",
+      "zh-Hans": "打开样本集"
+    },
+    "samples.hireLink": {
+      "en": "See the hire page",
+      "zh-Hant": "看接案頁",
+      "zh-Hans": "看接案页"
+    },
+    "samples.moreLink": {
+      "en": "All projects",
+      "zh-Hant": "所有項目",
+      "zh-Hans": "所有项目"
     }
   }
 }

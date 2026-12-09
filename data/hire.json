@@ -920,5 +920,20 @@
     "en": "Small job",
     "zh-Hant": "一個小工作",
     "zh-Hans": "一个小需求"
+  },
+  "samplesLink": {
+    "en": "See samples",
+    "zh-Hant": "看樣本",
+    "zh-Hans": "看样本"
+  },
+  "samplesHeading": {
+    "en": "Try a sample first",
+    "zh-Hant": "先試一個樣本",
+    "zh-Hans": "先试一个样本"
+  },
+  "samplesNote": {
+    "en": "three demos that run in your browser; the collection has the rest",
+    "zh-Hant": "三個示範可直接在瀏覽器裏跑；完整樣本集有更多",
+    "zh-Hans": "三个示范可直接在浏览器里运行；完整样本集有更多"
   }
 }

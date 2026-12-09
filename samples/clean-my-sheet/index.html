@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean My Sheet — Collection of Samples</title>
+<meta name="description" content="A browser demo: paste a messy CSV and get a cleaned CSV with duplicates removed, dates and currency normalised, and a null report per column.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<style>
+:root{
+  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
+  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
+.skip:focus{left:var(--sp-4);z-index:10}
+.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+main{padding:var(--sp-6) 0 var(--sp-6)}
+.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
+.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
+.note{font:12px/1.6 var(--mono);color:var(--muted);max-width:74ch;margin:0 0 var(--sp-5)}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.panel-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:7px 11px;font:12px var(--mono);letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid:hover{background:none;color:var(--text)}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.field-label{display:block;font:12px var(--mono);color:var(--muted);margin:0 0 var(--sp-1)}
+textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:var(--sp-2);font:13px/1.55 var(--mono)}
+textarea#output{min-height:200px}
+.options{border:1px solid var(--line);border-radius:var(--radius);margin:var(--sp-3) 0 0;padding:var(--sp-2) var(--sp-3);display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4)}
+.options legend{font:12px var(--mono);color:var(--muted);padding:0 var(--sp-1)}
+.options label{display:flex;align-items:center;gap:6px;font-size:.9375rem;color:var(--muted)}
+.options input{accent-color:var(--text)}
+.run-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-3) 0 0}
+.hint{font:12px var(--mono);color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0 0 var(--sp-4);padding:0;border-top:1px solid var(--line)}
+.stats>div{padding-top:var(--sp-2)}
+.stats dt{font:12px var(--mono);color:var(--muted)}
+.stats dd{margin:0;font:400 1.5rem/1.2 var(--serif)}
+h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.report-wrap{overflow-x:auto}
+.issues{margin:0;padding-left:18px;color:var(--muted);font-size:.9375rem}
+.issues li{margin:2px 0}
+.actions{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0 0}
+.error{border:1px solid var(--line-strong);background:var(--surface-2);padding:var(--sp-2);font-size:.9375rem;margin:var(--sp-3) 0 0}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
+.demo-foot a{color:var(--text)}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 var(--sp-4)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+<header class="demo-head">
+  <div class="wrap head-row">
+    <a class="back" href="/samples/">← Collection of Samples</a>
+    <span class="badge">Demo</span>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Sample · Excel &amp; CSV cleanup</p>
+  <h1>Clean My Sheet</h1>
+  <p class="lede">Paste a messy CSV. The page removes duplicate rows, normalises dates and currency, and writes down every empty cell. It is a demo: no client data is used, and nothing is uploaded.</p>
+  <p class="note">Everything runs in this tab. The file you pick is read locally with the browser File API and never leaves your machine.</p>
+
+  <section class="panel" id="tool" aria-labelledby="input-head">
+    <div class="panel-head">
+      <h2 id="input-head">1 · Input</h2>
+      <div class="panel-actions">
+        <button class="btn" id="load-sample" type="button">Load a messy sample</button>
+        <label class="btn file-btn">Choose CSV<input type="file" id="file" accept=".csv,text/csv,text/plain"></label>
+        <button class="btn" id="clear" type="button">Clear</button>
+      </div>
+    </div>
+    <label class="field-label" for="input">Paste the CSV (first row is the header)</label>
+    <textarea id="input" spellcheck="false" placeholder="Name,Signup Date,Plan,Amount&#10;Alice Chan,2024/3/5,Pro,&quot;HK$1,280.00&quot;"></textarea>
+    <fieldset class="options">
+      <legend>Clean-up rules</legend>
+      <label><input type="checkbox" id="opt-dedupe" checked> Remove duplicate rows</label>
+      <label><input type="checkbox" id="opt-dates" checked> Dates → YYYY-MM-DD</label>
+      <label><input type="checkbox" id="opt-money" checked> Currency → plain numbers</label>
+      <label><input type="checkbox" id="opt-trim" checked> Trim whitespace</label>
+    </fieldset>
+    <p class="run-row">
+      <button class="btn btn-solid" id="run" type="button">Clean it</button>
+      <span class="hint">Nothing is sent anywhere.</span>
+    </p>
+    <p class="error" id="error" hidden></p>
+  </section>
+
+  <section class="panel" id="result" hidden aria-labelledby="result-head">
+    <div class="panel-head">
+      <h2 id="result-head">2 · Result</h2>
+      <div class="panel-actions">
+        <button class="btn" id="copy" type="button">Copy CSV</button>
+        <button class="btn btn-solid" id="download" type="button">Download CSV</button>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+    <h3>Null report</h3>
+    <p class="note" style="margin-bottom:8px">Counted after cleaning. A row can be valid and still have an empty cell; the paid job writes down every one.</p>
+    <div class="report-wrap">
+      <table>
+        <thead><tr><th scope="col">Column</th><th scope="col">Empty cells</th><th scope="col">Empty %</th></tr></thead>
+        <tbody id="null-body"></tbody>
+      </table>
+    </div>
+    <ul class="issues" id="issues"></ul>
+    <h3>Cleaned CSV</h3>
+    <label class="field-label" for="output">This is the file the download button gives you</label>
+    <textarea id="output" readonly spellcheck="false"></textarea>
+  </section>
+</main>
+<footer class="demo-foot">
+  <div class="wrap">
+    Demo only — not client work. Built by OneZion Studio. <a href="/hire/">Need this run on your own file?</a> · <a href="/samples/">All samples</a>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var SAMPLE = [
+    'Name,Signup Date,Plan,Amount,Notes',
+    ' Alice Chan ,2024/3/5,Pro,"HK$1,280.00",Renewal',
+    'Bob Lee,05/03/2024,Basic,$480,',
+    'alice chan,2024-03-05,Pro,"1,280",Renewal',
+    'Cathy Wong,"March 7, 2024",Team,"US$2,400.50","Paid (annual)"',
+    ',2024/13/40,Basic,480,missing name and bad date',
+    'David Ng,7 Mar 2024,Basic,HK$480.00,',
+    'Bob Lee,05/03/2024,Basic,$480,',
+    'Eve Tsang,2024/3/8,Pro,"HK$1,280.00","Comma, inside quotes"'
+  ].join('\n');
+
+  var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+
+  function parseCsv(text){
+    text = String(text).replace(/^﻿/, '');
+    var rows = [], row = [], field = '', inQuotes = false, i, c;
+    for (i = 0; i < text.length; i++){
+      c = text[i];
+      if (inQuotes){
+        if (c === '"'){
+          if (text[i+1] === '"'){ field += '"'; i++; }
+          else inQuotes = false;
+        } else field += c;
+        continue;
+      }
+      if (c === '"'){ inQuotes = true; continue; }
+      if (c === ','){ row.push(field); field = ''; continue; }
+      if (c === '\r' || c === '\n'){
+        if (c === '\r' && text[i+1] === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = '';
+        continue;
+      }
+      field += c;
+    }
+    if (field.length || row.length){ row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function isoDate(y, m, d){
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  }
+
+  function parseDate(raw){
+    var s = raw.trim(), m;
+    if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))){
+      var iso = isoDate(+m[1], +m[2], +m[3]);
+      return iso ? { iso: iso, ambiguous: false } : null;
+    }
+    if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))){
+      var a = +m[1], b = +m[2], y = +m[3], day, month, ambiguous = false;
+      if (a > 12 && b <= 12){ day = a; month = b; }
+      else if (b > 12 && a <= 12){ day = b; month = a; }
+      else { day = a; month = b; ambiguous = true; }
+      var out = isoDate(y, month, day);
+      return out ? { iso: out, ambiguous: ambiguous } : null;
+    }
+    if ((m = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/))){
+      var mo = MONTHS[m[1].slice(0,3).toLowerCase()];
+      var o1 = mo ? isoDate(+m[3], mo, +m[2]) : null;
+      return o1 ? { iso: o1, ambiguous: false } : null;
+    }
+    if ((m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/))){
+      var mo2 = MONTHS[m[2].slice(0,3).toLowerCase()];
+      var o2 = mo2 ? isoDate(+m[3], mo2, +m[1]) : null;
+      return o2 ? { iso: o2, ambiguous: false } : null;
+    }
+    return null;
+  }
+
+  function looksLikeDate(s){
+    return /\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4}/.test(s) ||
+      /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}/i.test(s);
+  }
+
+  function parseMoney(raw){
+    var s = raw.trim();
+    if (!s) return null;
+    var paren = /^\(.*\)$/.test(s);
+    var hasSymbol = /^(?:HK\$|US\$|S\$|A\$|C\$|[$€£¥]|HKD\b|USD\b|EUR\b|GBP\b|CNY\b|RMB\b)/i.test(s) ||
+      /\b(?:HKD|USD|EUR|GBP|CNY|RMB)$/i.test(s);
+    if (!paren && !hasSymbol && s.indexOf(',') === -1) return null;
+    if (paren) s = s.slice(1, -1).trim();
+    s = s.replace(/^(?:HK\$|US\$|S\$|A\$|C\$|[$€£¥])\s*/i, '').replace(/\s*(?:HKD|USD|EUR|GBP|CNY|RMB)$/i, '');
+    s = s.replace(/,/g, '');
+    if (!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    if (!isFinite(n)) return null;
+    if (paren) n = -Math.abs(n);
+    var out = Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+    return { value: out, wasNegativeParentheses: paren };
+  }
+
+  function csvEscape(v){
+    v = String(v);
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+
+  function toCsv(header, rows){
+    return [header].concat(rows).map(function(r){
+      return r.map(csvEscape).join(',');
+    }).join('\r\n');
+  }
+
+  function run(){
+    var err = $('error');
+    err.hidden = true;
+    var raw = $('input').value;
+    if (!raw.trim()){
+      err.textContent = 'Paste a CSV first, or press “Load a messy sample”.';
+      err.hidden = false;
+      return;
+    }
+    var all = parseCsv(raw);
+    var blankRows = 0;
+    all = all.filter(function(r){
+      if (r.every(function(c){ return String(c).trim() === ''; })){ blankRows++; return false; }
+      return true;
+    });
+    if (all.length < 2){
+      err.textContent = 'Need a header row and at least one data row.';
+      err.hidden = false;
+      return;
+    }
+    var header = all[0].map(function(h, i){
+      var t = String(h).replace(/\s+/g, ' ').trim();
+      return t || ('Column ' + (i + 1));
+    });
+    var rows = all.slice(1).map(function(r){
+      return header.map(function(_, i){ return r[i] === undefined ? '' : String(r[i]); });
+    });
+
+    var optTrim = $('opt-trim').checked;
+    var optDates = $('opt-dates').checked;
+    var optMoney = $('opt-money').checked;
+    var optDedupe = $('opt-dedupe').checked;
+
+    var dates = 0, ambiguous = 0, badDates = 0;
+    var money = 0;
+    var cleaned = rows.map(function(r){
+      return r.map(function(cell){
+        var c = cell;
+        if (optTrim) c = c.replace(/\s+/g, ' ').trim();
+        if (optDates){
+          var d = parseDate(c);
+          if (d){
+            dates++;
+            if (d.ambiguous) ambiguous++;
+            return d.iso;
+          }
+          if (looksLikeDate(c)) badDates++;
+        }
+        if (optMoney){
+          var m = parseMoney(c);
+          if (m){ money++; return m.value; }
+        }
+        return c;
+      });
+    });
+
+    var duplicates = 0;
+    if (optDedupe){
+      var seen = Object.create(null);
+      cleaned = cleaned.filter(function(r){
+        var key = r.map(function(c){ return c.toLowerCase(); }).join('\u0001');
+        if (seen[key]){ duplicates++; return false; }
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    var nulls = header.map(function(_, i){
+      return cleaned.filter(function(r){ return r[i] === ''; }).length;
+    });
+    var emptyCells = nulls.reduce(function(a, b){ return a + b; }, 0);
+    var rowsWithEmpty = cleaned.filter(function(r){
+      return r.some(function(c){ return c === ''; });
+    }).length;
+
+    var stats = [
+      ['Rows in', String(rows.length + blankRows)],
+      ['Rows out', String(cleaned.length)],
+      ['Duplicates removed', String(duplicates)],
+      ['Empty cells', String(emptyCells)]
+    ];
+    $('stats').innerHTML = stats.map(function(s){
+      return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>';
+    }).join('');
+
+    $('null-body').innerHTML = header.map(function(h, i){
+      var pct = cleaned.length ? ((nulls[i] / cleaned.length) * 100).toFixed(1) + '%' : '—';
+      return '<tr><td>' + h.replace(/[<>&]/g, function(ch){ return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&amp;'; }) +
+        '</td><td class="num">' + nulls[i] + '</td><td class="num">' + pct + '</td></tr>';
+    }).join('');
+
+    var issues = [];
+    issues.push('Blank rows dropped before cleaning: ' + blankRows + '.');
+    issues.push('Rows with at least one empty cell: ' + rowsWithEmpty + ' of ' + cleaned.length + '.');
+    if (optDates){
+      issues.push('Dates normalised: ' + dates + '.');
+      if (ambiguous) issues.push('Ambiguous dates read as DD/MM/YYYY (both numbers ≤ 12): ' + ambiguous + '.');
+      if (badDates) issues.push('Date-like values left unchanged because they are not valid dates: ' + badDates + '.');
+    }
+    if (optMoney) issues.push('Currency values normalised: ' + money + ' (symbols and thousands separators removed).');
+    if (!optDedupe) issues.push('Duplicate removal was off.');
+    $('issues').innerHTML = issues.map(function(t){ return '<li>' + t.replace(/[<>&]/g, '') + '</li>'; }).join('');
+
+    var csv = toCsv(header, cleaned);
+    $('output').value = csv;
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('load-sample').addEventListener('click', function(){
+    $('input').value = SAMPLE;
+    $('input').focus();
+  });
+  $('clear').addEventListener('click', function(){
+    $('input').value = '';
+    $('result').hidden = true;
+    $('input').focus();
+  });
+  $('file').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      $('input').value = String(reader.result);
+      $('error').hidden = true;
+    };
+    reader.onerror = function(){
+      $('error').textContent = 'Could not read that file. Try pasting the text instead.';
+      $('error').hidden = false;
+    };
+    reader.readAsText(f);
+  });
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', function(){
+    var text = $('output').value;
+    if (!text) return;
+    var btn = this, label = btn.textContent;
+    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ selectOutput(); done(); });
+    } else { selectOutput(); done(); }
+  });
+  $('download').addEventListener('click', function(){
+    var text = $('output').value;
+    if (!text) return;
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'cleaned.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  function selectOutput(){
+    var out = $('output');
+    out.focus();
+    out.select();
+  }
+})();
+</script>
+</body>
+</html>
