@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page → Table — Collection of Samples</title>
+<meta name="description" content="A browser demo: run an extractor over saved HTML and pull out the page title, price and table rows as a table and JSON.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<style>
+:root{
+  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
+  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
+.skip:focus{left:var(--sp-4);z-index:10}
+.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+main{padding:var(--sp-6) 0 var(--sp-6)}
+.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
+.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
+.note{font:12px/1.6 var(--mono);color:var(--muted);max-width:74ch;margin:0 0 var(--sp-5)}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.panel-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:7px 11px;font:12px var(--mono);letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid:hover{background:none;color:var(--text)}
+.field-label{display:block;font:12px var(--mono);color:var(--muted);margin:0 0 var(--sp-1)}
+textarea{width:100%;min-height:360px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:var(--sp-2);font:12.5px/1.55 var(--mono)}
+pre{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:var(--sp-2);font:12.5px/1.55 var(--mono);overflow:auto;max-height:320px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}
+.fields{list-style:none;margin:0 0 var(--sp-3);padding:0}
+.fields li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:6px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.fields .k{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.fields .v{text-align:right;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.table-scroll{overflow-x:auto}
+h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
+.muted{color:var(--muted);font-size:.9375rem}
+.status{font:12px var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
+.error{border:1px solid var(--line-strong);background:var(--surface-2);padding:var(--sp-2);font-size:.9375rem;margin:var(--sp-3) 0 0}
+.real{border-top:1px solid var(--line);margin-top:var(--sp-6);padding-top:var(--sp-4)}
+.real ul{margin:0 0 var(--sp-3);padding-left:18px;color:var(--muted);font-size:.9375rem}
+.real li{margin:3px 0}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
+.demo-foot a{color:var(--text)}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.wrap{padding:0 var(--sp-4)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+<header class="demo-head">
+  <div class="wrap head-row">
+    <a class="back" href="/samples/">← Collection of Samples</a>
+    <span class="badge">Demo</span>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Sample · web scraping &amp; data entry</p>
+  <h1>Page → Table</h1>
+  <p class="lede">Run an extractor over a saved product page and pull out the title, price and table rows. It is a demo: the page is a fixture saved here, and nothing is fetched from another website.</p>
+  <p class="note">The real service reads public pages with permission — up to 1,000 pages, CSV or JSON out, and a reason written down for every page it skips.</p>
+
+  <section class="panel" id="tool" aria-labelledby="source-head">
+    <div class="panel-head">
+      <h2 id="source-head">1 · Saved page</h2>
+      <div class="panel-actions">
+        <button class="btn" id="reset" type="button">Reset fixture</button>
+        <button class="btn btn-solid" id="run" type="button">Run extraction</button>
+      </div>
+    </div>
+    <label class="field-label" for="source">HTML of the saved page — a fictional product listing, not a real client or shop</label>
+    <textarea id="source" spellcheck="false"></textarea>
+    <p class="status" id="status">Ready. This demo only parses the HTML above.</p>
+    <p class="error" id="error" hidden></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="out-head">
+      <div class="panel-head"><h2 id="out-head">2 · Extracted fields</h2></div>
+      <ul class="fields" id="fields">
+        <li><span class="k">title</span><span class="v">—</span></li>
+        <li><span class="k">price</span><span class="v">—</span></li>
+        <li><span class="k">description</span><span class="v">—</span></li>
+        <li><span class="k">table rows</span><span class="v">—</span></li>
+      </ul>
+      <h3>Table</h3>
+      <div class="table-scroll"><table id="table"><tbody><tr><td class="muted">Run the extraction to see rows here.</td></tr></tbody></table></div>
+      <h3>JSON</h3>
+      <pre id="json">{}</pre>
+    </section>
+
+    <section class="panel real" aria-labelledby="real-head" style="margin-top:0;border-top:0;padding-top:var(--sp-4)">
+      <div class="panel-head"><h2 id="real-head">What the paid job does</h2></div>
+      <ul>
+        <li>Reads public pages with the site owner's permission, respecting robots.txt and the terms of use.</li>
+        <li>Up to 1,000 pages per job, with the field map agreed before work starts.</li>
+        <li>Every skipped page gets a reason; the second run produces the same output.</li>
+        <li>CSV or JSON, plus a short validation report on what mapped and what did not.</li>
+      </ul>
+      <p class="muted">A browser cannot fetch most third-party pages safely, so this demo never tries. It shows the extraction step that the server-side job runs.</p>
+      <p><a class="btn" href="/hire/#offers">Website scraper on the hire page →</a></p>
+    </section>
+  </div>
+</main>
+<footer class="demo-foot">
+  <div class="wrap">
+    Demo only — not client work. Built by OneZion Studio. <a href="/hire/">Need this run on your own pages?</a> · <a href="/samples/">All samples</a>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var FIXTURE = [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '  <title>Voyager Tee — demo listing</title>',
+    '  <meta name="description" content="A fictional product page used only for this demo.">',
+    '</head>',
+    '<body>',
+    '  <main>',
+    '    <h1 class="product-title">Voyager Tee</h1>',
+    '    <p class="price" data-price="188.00">HK$188.00</p>',
+    '    <table id="stock">',
+    '      <thead>',
+    '        <tr><th>Size</th><th>Colour</th><th>Stock</th><th>Price</th></tr>',
+    '      </thead>',
+    '      <tbody>',
+    '        <tr><td>S</td><td>Black</td><td>12</td><td>HK$188.00</td></tr>',
+    '        <tr><td>M</td><td>Black</td><td>7</td><td>HK$188.00</td></tr>',
+    '        <tr><td>L</td><td>Sand</td><td>0</td><td>HK$188.00</td></tr>',
+    '        <tr><td>XL</td><td>Sand</td><td>3</td><td>HK$188.00</td></tr>',
+    '      </tbody>',
+    '    </table>',
+    '    <footer><p>Prices in HKD. Demo content.</p></footer>',
+    '  </main>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  function text(el){
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function esc(v){
+    return String(v).replace(/[&<>"]/g, function(ch){
+      return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&quot;';
+    });
+  }
+
+  function extract(html){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var heading = doc.querySelector('h1');
+    var title = text(heading) || text(doc.querySelector('title'));
+    var priceEl = doc.querySelector('[data-price]');
+    var price = priceEl ? text(priceEl) : '';
+    if (!price){
+      var m = text(doc.body).match(/(?:HK\$|US\$|[$€£¥])\s?[\d,]+(?:\.\d+)?/);
+      price = m ? m[0] : '';
+    }
+    var descEl = doc.querySelector('meta[name="description"]');
+    var description = descEl ? (descEl.getAttribute('content') || '').trim() : '';
+
+    var table = doc.querySelector('table');
+    var headers = [], rows = [];
+    if (table){
+      headers = [].map.call(table.querySelectorAll('thead th'), function(th){ return text(th); });
+      var bodyRows = [].slice.call(table.querySelectorAll('tbody tr'));
+      if (!bodyRows.length) bodyRows = [].slice.call(table.querySelectorAll('tr')).slice(1);
+      rows = bodyRows.map(function(tr){
+        return [].map.call(tr.querySelectorAll('td'), function(td){ return text(td); });
+      });
+      if (!headers.length && bodyRows.length){
+        headers = [].map.call(bodyRows[0].querySelectorAll('td'), function(td, i){ return 'Column ' + (i + 1); });
+      }
+    }
+    return { title: title, price: price, description: description, headers: headers, rows: rows };
+  }
+
+  function render(data){
+    var fields = [
+      ['title', data.title || '—'],
+      ['price', data.price || '—'],
+      ['description', data.description || '—'],
+      ['table rows', String(data.rows.length)]
+    ];
+    $('fields').innerHTML = fields.map(function(f){
+      return '<li><span class="k">' + esc(f[0]) + '</span><span class="v">' + esc(f[1]) + '</span></li>';
+    }).join('');
+
+    var table = $('table');
+    if (!data.rows.length){
+      table.innerHTML = '<tbody><tr><td class="muted">No table found in this HTML.</td></tr></tbody>';
+    } else {
+      var head = data.headers.length
+        ? '<thead><tr>' + data.headers.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>'
+        : '';
+      var body = '<tbody>' + data.rows.map(function(r){
+        return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+      table.innerHTML = head + body;
+    }
+
+    var payload = {
+      source: 'saved fixture (not a live page)',
+      title: data.title,
+      price: data.price,
+      description: data.description,
+      columns: data.headers,
+      rows: data.rows
+    };
+    $('json').textContent = JSON.stringify(payload, null, 2);
+  }
+
+  function run(){
+    var err = $('error');
+    err.hidden = true;
+    var html = $('source').value;
+    if (!html.trim()){
+      err.textContent = 'The saved page is empty. Press “Reset fixture” to load the demo page.';
+      err.hidden = false;
+      return;
+    }
+    try {
+      var data = extract(html);
+      render(data);
+      $('status').textContent = 'Parsed ' + html.length.toLocaleString() + ' characters · ' +
+        (data.title ? 'title found' : 'no title') + ' · ' +
+        (data.price ? 'price found' : 'no price') + ' · ' +
+        data.rows.length + ' table rows.';
+    } catch (e){
+      err.textContent = 'That HTML could not be parsed: ' + e.message;
+      err.hidden = false;
+    }
+  }
+
+  $('source').value = FIXTURE;
+  $('run').addEventListener('click', run);
+  $('reset').addEventListener('click', function(){
+    $('source').value = FIXTURE;
+    $('status').textContent = 'Fixture restored. Press “Run extraction”.';
+    $('error').hidden = true;
+  });
+  run();
+})();
+</script>
+</body>
+</html>

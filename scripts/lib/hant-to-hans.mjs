@@ -82,6 +82,7 @@ const PAIRS = [
   "幣币", "們们", "議议", "嗎吗", "許许", "識识", "蟲虫", "檢检",
   "鍵键", "欄栏", "複复", "適适", "憑凭", "別别", "夠够", "製制", "虛虚", "評评", "義义",
   "擔担", "屆届", "驅驱", "儀仪", "禮礼", "舉举", "綫线",
+  "專专", "場场", "貼贴", "腦脑", "紙纸", "繡绣",
 ];
 
 // Han characters whose Traditional and Simplified forms are identical. This is a
@@ -97,9 +98,18 @@ const IDENTICAL_HIRE = "表除果些半思想假抄七今拿身如覆律省爬�
 // standard written Chinese. Same form in both scripts; reviewed one by one.
 const IDENTICAL_WRITTEN = "和照遵副草享健守所稿康效司杭典州摘翡翠";
 
+// Added 2026-12-09 for the samples collection copy. Same form in both scripts;
+// reviewed one by one.
+const IDENTICAL_SAMPLES = "直周快枚注花刺";
+
 const PUNCT_MAP = new Map(PUNCT);
 const CHAR_MAP = new Map(PAIRS.map((p) => [p[0], p[1]]));
-const IDENTICAL_SET = new Set([...IDENTICAL, ...IDENTICAL_HIRE, ...IDENTICAL_WRITTEN]);
+const IDENTICAL_SET = new Set([
+  ...IDENTICAL,
+  ...IDENTICAL_HIRE,
+  ...IDENTICAL_WRITTEN,
+  ...IDENTICAL_SAMPLES,
+]);
 
 // Every Traditional form the tables know. An authored zh-Hans that contains one
 // of these has kept Traditional characters — the commonest way hand-written
