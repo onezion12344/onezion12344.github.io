@@ -28,8 +28,9 @@
     "zh-Hant": "其他真實項目"
   },
   "workNote": {
-    "en": "Real projects from the same person. The MG harness repo is still private, so its card says coming.",
-    "zh-Hant": "同一個人做的真實項目。MG harness 的倉庫仍未公開，卡片標明未公開。"
+    "en": "Real projects from the same person, with a link wherever the work is public.",
+    "zh-Hant": "同一個人做的真實項目，公開的都附上連結。",
+    "zh-Hans": "同一个人做的真实项目，公开的都会附上链接。"
   },
   "labels": {
     "demo": {
@@ -237,8 +238,9 @@
         "zh-Hant": "MG harness"
       },
       "summary": {
-        "en": "A script-to-video motion-graphics harness: a scene table compiles to a rendered MP4 with captions and a mixed audio bed.",
-        "zh-Hant": "把文字稿變成影片的工具：場景表編譯成 MP4，加上配音。"
+        "en": "An open-source Remotion video harness: scene templates, a script table that compiles to props, and rendering in GitHub Actions.",
+        "zh-Hant": "開源的 Remotion 影片 harness：場景模板、文字稿編譯成 props，並在 GitHub Actions 上產生影片。",
+        "zh-Hans": "开源的 Remotion 视频 harness：场景模板、把文字稿编译成 props，并在 GitHub Actions 上渲染视频。"
       },
       "gets": {
         "en": "A repeatable video pipeline that renders in CI, not on your laptop.",
@@ -251,9 +253,11 @@
       "tags": [
         "Remotion",
         "CI",
-        "Video"
+        "Video",
+        "Open source"
       ],
-      "status": "coming"
+      "status": "live",
+      "href": "https://github.com/onezion12344/mg-harness"
     }
   ],
   "hireCta": {
