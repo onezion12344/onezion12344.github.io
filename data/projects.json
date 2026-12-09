@@ -1713,5 +1713,115 @@
       }
     ],
     "media": null
+  },
+  {
+    "id": "yellow-sheep",
+    "slug": "yellow-sheep",
+    "group": "personal",
+    "rank": 6,
+    "year": 2026,
+    "featured": false,
+    "status": "live",
+    "visibility": "public",
+    "cv": false,
+    "title": {
+      "en": "Yellow Sheep — mascot & merchandise design",
+      "zh-Hant": "黃羊——吉祥物與周邊設計",
+      "zh-Hans": "黄羊——吉祥物与周边设计"
+    },
+    "role": {
+      "en": "Design, illustration",
+      "zh-Hant": "設計、插畫",
+      "zh-Hans": "设计、插画"
+    },
+    "tags": [
+      "Mascot",
+      "Illustration",
+      "Merchandise",
+      "Brand"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Yellow Sheep site",
+          "zh-Hant": "黃羊網站",
+          "zh-Hans": "黄羊网站"
+        },
+        "url": "https://onezion12344.github.io/yellow-sheep/"
+      }
+    ],
+    "summary": {
+      "en": "A mascot and merchandise capsule around one character: 40 animated chat stickers in two packs, and an 11-piece apparel line whose print and embroidery files can go straight to a factory. The artwork is AI-assisted and curated by hand.",
+      "zh-Hant": "圍繞同一個角色的吉祥物與周邊系列：兩套共 40 枚動態聊天貼紙，加一條 11 件的服裝線，印花與刺繡檔案可以直接交給工廠。圖像由 AI 輔助生成，再經人手篩選與排版。",
+      "zh-Hans": "围绕同一个角色的吉祥物与周边系列：两套共 40 枚动态聊天贴纸，加一条 11 件的服装线，印花与刺绣文件可以直接交给工厂。图像由 AI 辅助生成，再经人工筛选与排版。"
+    },
+    "what": {
+      "en": "The Yellow Sheep is a sticker and apparel project built on one character. The AI-companion pack has 24 stickers for chat states such as 'Thinking' and 'Context overflow'; the meditation pack has 16. Both ship as WeChat sticker packs and WhatsApp .wastickers files, with 300 DPI A4 print sheets. The apparel capsule has seven tees, three caps and a tote, plus a print and embroidery pack that writes down size, DPI and thread colours for the factory.",
+      "zh-Hant": "黃羊是一個圍繞同一個角色的貼紙與服裝項目。AI 小隨從一套 24 枚，畫聊天狀態，例如「思考中」和「上下文爆了」；冥想一套 16 枚。兩套都提供微信貼紙包與 WhatsApp .wastickers 檔案，另附 300 DPI 的 A4 印刷版。服裝系列有七件 T 恤、三頂帽和一個帆布袋，印花與刺繡包把尺寸、DPI、線色寫清楚，可以直接交給工廠。",
+      "zh-Hans": "黄羊是一个围绕同一个角色的贴纸与服装项目。AI 小随从一套 24 枚，画聊天状态，例如“思考中”和“上下文爆了”；冥想一套 16 枚。两套都提供微信贴纸包与 WhatsApp .wastickers 文件，另附 300 DPI 的 A4 印刷版。服装系列有七件 T 恤、三顶帽和一个帆布袋，印花与刺绣包把尺寸、DPI、线色写清楚，可以直接交给工厂。"
+    },
+    "why": {
+      "en": "A mascot is the smallest piece of brand that people actually use. Stickers travel inside chats, and the apparel turns the same character into something you can wear; the project is both a product and a portfolio piece for mascot and merchandise work.",
+      "zh-Hant": "吉祥物是最細、但真正有人使用的一塊品牌。貼紙在聊天裡流動，服裝把同一個角色變成可以穿在身上的東西；這個項目既是產品，也是吉祥物與周邊設計的作品樣本。",
+      "zh-Hans": "吉祥物是最小、但真正有人使用的一块品牌。贴纸在聊天里流动，服装把同一个角色变成可以穿在身上的东西；这个项目既是产品，也是吉祥物与周边设计的作品样本。"
+    },
+    "challenge": {
+      "en": "Keeping one character recognisable across 40 stickers and 11 products without repeating one pose, and writing specifications a print shop can act on instead of an illustration that only looks right on a screen.",
+      "zh-Hant": "在同一個角色上畫出 40 枚貼紙和 11 件產品，不能重複同一個姿勢，又要寫出印刷廠看得懂的規格，而不是一張只在螢幕上看起來對的圖。",
+      "zh-Hans": "在同一个角色上画出 40 枚贴纸和 11 件产品，不能重复同一个姿势，又要写出印刷厂看得懂的规格，而不是一张只在屏幕上看起来对的图。"
+    },
+    "highlights": [
+      {
+        "en": "Two sticker packs — 24 AI-companion states and 16 meditation states — delivered as WeChat packs and WhatsApp sticker files, with A4 print sheets at 300 DPI.",
+        "zh-Hant": "兩套貼紙——24 枚 AI 小隨從狀態、16 枚冥想狀態——以微信貼紙包與 WhatsApp 貼紙檔交付，另附 300 DPI 的 A4 印刷版。",
+        "zh-Hans": "两套贴纸——24 枚 AI 小随从状态、16 枚冥想状态——以微信贴纸包与 WhatsApp 贴纸文件交付，另附 300 DPI 的 A4 印刷版。"
+      },
+      {
+        "en": "Eleven apparel items — seven tees, three caps and a tote — with a print and embroidery pack written for the factory.",
+        "zh-Hant": "十一件服裝——七件 T 恤、三頂帽、一個帆布袋——附一份寫給工廠看的印花與刺繡包。",
+        "zh-Hans": "十一件服装——七件 T 恤、三顶帽、一个帆布袋——附一份写给工厂看的印花与刺绣包。"
+      },
+      {
+        "en": "The sticker page filters between the two packs in place, with no page reload.",
+        "zh-Hant": "貼紙頁可以在兩套之間即時篩選，不用重新載入。",
+        "zh-Hans": "贴纸页可以在两套之间即时筛选，不用重新加载。"
+      }
+    ],
+    "evidence": [
+      {
+        "text": {
+          "en": "40 stickers in two packs (24 + 16), in WeChat and WhatsApp formats",
+          "zh-Hant": "兩套共 40 枚貼紙（24 + 16），提供微信與 WhatsApp 格式",
+          "zh-Hans": "两套共 40 枚贴纸（24 + 16），提供微信与 WhatsApp 格式"
+        },
+        "source": "Yellow Sheep site, 2026-12-09"
+      },
+      {
+        "text": {
+          "en": "11 apparel items: 7 tees, 3 caps, 1 tote; print and embroidery files included",
+          "zh-Hant": "11 件服裝：7 件 T 恤、3 頂帽、1 個帆布袋；附印花與刺繡檔案",
+          "zh-Hans": "11 件服装：7 件 T 恤、3 顶帽、1 个帆布袋；附印花与刺绣文件"
+        },
+        "source": "Yellow Sheep site, 2026-12-09"
+      },
+      {
+        "text": {
+          "en": "A4 print sheets at 300 DPI",
+          "zh-Hant": "300 DPI 的 A4 印刷版",
+          "zh-Hans": "300 DPI 的 A4 印刷版"
+        },
+        "source": "Yellow Sheep site, 2026-12-09"
+      }
+    ],
+    "media": {
+      "poster": "/yellow-sheep/stickers/banner.jpg",
+      "width": 1500,
+      "height": 800,
+      "alt": {
+        "en": "Yellow Sheep sticker banner",
+        "zh-Hant": "黃羊貼紙橫幅",
+        "zh-Hans": "黄羊贴纸横幅"
+      }
+    }
   }
 ]
