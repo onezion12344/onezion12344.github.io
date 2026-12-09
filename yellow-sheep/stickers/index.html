@@ -1,94 +1,101 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄羊贴纸 · ONEZION</title>
 <meta name="description" content="黄羊 AI 小随从 24 枚 + 黄羊冥想 16 枚。可导入微信 / WhatsApp，也可打印成实体贴纸。">
+<link rel="canonical" href="https://onezion12344.github.io/yellow-sheep/stickers/">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <style>
-:root {
-  --bg:#0d1b2a; --surface:#111d33; --card:#162236; --border:#1e3050;
-  --gold:#d4a843; --coral:#e07a5f; --teal:#3a8a8a; --white:#f0e6d8; --muted:#8a9ab0;
+/* Page layout only: colours, type, radius and spacing come from tokens.css. */
+.hero { padding: 56px 0 32px; }
+.banner { margin: 0 0 var(--sp-5); }
+.toolbar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+.toolbar .wrap-wide { display: flex; align-items: center; gap: var(--sp-2); padding-top: var(--sp-3); padding-bottom: var(--sp-3); overflow: auto; }
+.tab { border: 1px solid var(--line-strong); border-radius: var(--radius); background: none; color: var(--text); padding: 6px 12px; font: 12px var(--mono); letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+.tab:hover { background: var(--surface-2); }
+.tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin: 0 0 var(--sp-4); }
+.sec-head .marker { margin: 0; }
+.sec-head .section-note { margin: 0; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-3); margin: 0; }
+.sticker { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--sp-2); transition: border-color .2s ease; }
+.sticker:hover { border-color: var(--line-strong); }
+.sticker img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: var(--surface-2); }
+.sticker figcaption { padding: var(--sp-2) 2px 0; }
+.sticker b { display: block; font: 400 1.0625rem/1.3 var(--serif); }
+.sticker span { display: block; font: 11px var(--mono); color: var(--muted); margin-top: 2px; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); }
+.how-grid .card p { margin: 0; }
+.how-grid .card p + p { margin-top: var(--sp-2); }
+code { font: 12px var(--mono); background: var(--surface-2); padding: 0 4px; border-radius: var(--radius); }
+.hidden { display: none; }
+@media (max-width: 520px) {
+  .sgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1); }
+  .sticker { padding: var(--sp-1); }
+  .sticker b { font-size: .9rem; }
+  .sticker span { display: none; }
 }
-* { box-sizing:border-box; }
-html,body { margin:0; background:var(--bg); color:var(--white);
-  font-family:"Space Grotesk","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-body { background:
-  radial-gradient(900px 500px at 80% -10%, rgba(224,122,95,.16), transparent 60%),
-  radial-gradient(700px 420px at 10% 10%, rgba(58,138,138,.12), transparent 60%),
-  var(--bg); }
-a { color:inherit; }
-.wrap { width:min(1180px, calc(100% - 40px)); margin:0 auto; }
-header.hero { padding:56px 0 30px; }
-.kicker { font-size:12px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; }
-h1 { font-size:clamp(34px,6vw,64px); line-height:1.05; margin:14px 0 12px; letter-spacing:-.03em;
-  background:linear-gradient(135deg,#f0c87a,#e07a5f); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-.lede { color:var(--muted); font-size:clamp(15px,2vw,19px); line-height:1.7; max-width:720px; }
-.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
-.btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px;
-  border:1px solid rgba(224,122,95,.35); background:rgba(224,122,95,.10); color:var(--white);
-  text-decoration:none; font-size:14px; transition:.2s; }
-.btn:hover { transform:translateY(-2px); border-color:rgba(224,122,95,.7); background:rgba(224,122,95,.18); }
-.btn.gold { border-color:rgba(212,168,67,.45); background:rgba(212,168,67,.10); }
-.btn.gold:hover { background:rgba(212,168,67,.18); }
-.banner { margin:30px 0 10px; border-radius:22px; overflow:hidden; border:1px solid var(--border); }
-.banner img { display:block; width:100%; height:auto; }
-.toolbar { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px);
-  background:rgba(13,27,42,.82); border-bottom:1px solid var(--border); }
-.toolbar .wrap { display:flex; align-items:center; gap:10px; padding:12px 0; overflow:auto; }
-.tab { border:1px solid var(--border); background:transparent; color:var(--muted); padding:8px 14px;
-  border-radius:999px; font-size:13px; cursor:pointer; white-space:nowrap; }
-.tab.active { color:var(--white); border-color:rgba(224,122,95,.55); background:rgba(224,122,95,.12); }
-section { padding:38px 0 8px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; }
-h2 { font-size:22px; margin:0; letter-spacing:-.01em; }
-h2 span { color:var(--gold); font-size:14px; margin-left:8px; }
-.sec-head p { margin:0; color:var(--muted); font-size:13px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px; }
-.sticker { margin:0; background:linear-gradient(180deg,rgba(22,34,54,.95),rgba(17,29,51,.95));
-  border:1px solid var(--border); border-radius:18px; padding:10px; transition:.22s; }
-.sticker:hover { transform:translateY(-4px); border-color:rgba(224,122,95,.42); box-shadow:0 18px 40px rgba(0,0,0,.28); }
-.sticker img { width:100%; aspect-ratio:1/1; object-fit:contain; display:block; }
-.sticker figcaption { padding:8px 4px 2px; }
-.sticker b { display:block; font-size:14px; line-height:1.25; }
-.sticker span { display:block; font-size:10px; color:var(--muted); margin-top:2px; }
-.how { padding:44px 0 20px; }
-.how-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.step { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 18px 16px; }
-.step b { display:block; color:var(--gold); font-size:13px; letter-spacing:.06em; margin-bottom:8px; }
-.step p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
-.dl { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-footer { padding:50px 0 60px; color:var(--muted); font-size:12px; border-top:1px solid var(--border); margin-top:40px; }
-footer a { color:var(--gold); text-decoration:none; }
-.hidden { display:none; }
-@media (max-width:520px) { .grid { grid-template-columns:repeat(3,1fr); gap:8px; } .sticker { padding:6px; border-radius:14px; } .sticker b { font-size:12px; } .sticker span { display:none; } }
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="kicker">ONEZION · THE YELLOW SHEEP</div>
-  <h1>黄羊贴纸</h1>
-  <p class="lede">一只黄色的小羊，替你说话。24 个 AI 时代聊天状态，16 个静心状态。全部是动态贴纸，可直接导入微信或 WhatsApp，也可以打印成实体贴纸。</p>
-  <div class="cta">
-    <a class="btn" href="../downloads/yellow-sheep-ai-wechat.zip">下载微信贴纸包 · AI</a>
-    <a class="btn gold" href="../downloads/yellow-sheep-ai.wastickers">下载 WhatsApp · AI</a>
-    <a class="btn" href="../downloads/yellow-sheep-med-wechat.zip">微信 · 冥想</a>
-    <a class="btn gold" href="../downloads/yellow-sheep-med.wastickers">WhatsApp · 冥想</a>
+<a class="skip" href="#main">跳至内容</a>
+<header class="site-head">
+  <div class="wrap-wide head-row">
+    <a class="brand" href="/zh-hans/">Harry OneZion</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/zh-hans/">首页</a>
+      <a href="/zh-hans/cv/">履历</a>
+      <a href="/zh-hans/projects/">项目</a>
+      <a href="/zh-hans/#business">业务</a>
+    </nav>
+    <div class="head-tools">
+      <div class="theme-switch" role="group" aria-label="主题">
+        <button type="button" class="theme-opt" data-theme-set="system" title="跟随系统" aria-label="跟随系统" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="9" rx="1"/><path d="M5.5 14h5"/></svg></button>
+        <button type="button" class="theme-opt" data-theme-set="light" title="浅色" aria-label="浅色" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.1 3.1l1.3 1.3M11.6 11.6l1.3 1.3M12.9 3.1l-1.3 1.3M4.4 11.6l-1.3 1.3"/></svg></button>
+        <button type="button" class="theme-opt" data-theme-set="dark" title="深色" aria-label="深色" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.9 5.9 0 1 0 7.7 7.7z"/></svg></button>
+      </div>
+    </div>
   </div>
-</div></header>
+</header>
+<main id="main">
+<section class="section hero">
+  <div class="wrap-wide">
+    <p class="eyebrow">ONEZION · THE YELLOW SHEEP</p>
+    <h1>黄羊贴纸</h1>
+    <p class="lede">一只黄色的小羊，替你说话。24 个 AI 时代聊天状态，16 个静心状态。全部是动态贴纸，可直接导入微信或 WhatsApp，也可以打印成实体贴纸。</p>
+    <p class="proj-links">
+      <a class="btn" href="../downloads/yellow-sheep-ai-wechat.zip">下载微信贴纸包 · AI</a>
+      <a class="btn" href="../downloads/yellow-sheep-ai.wastickers">下载 WhatsApp · AI</a>
+      <a class="btn" href="../downloads/yellow-sheep-med-wechat.zip">微信 · 冥想</a>
+      <a class="btn" href="../downloads/yellow-sheep-med.wastickers">WhatsApp · 冥想</a>
+    </p>
+  </div>
+</section>
 
-<div class="wrap banner"><img src="banner.jpg" alt="黄羊贴纸横幅"></div>
+<div class="wrap-wide">
+  <figure class="still banner"><img src="banner.jpg" alt="黄羊贴纸横幅" width="1500" height="800"></figure>
+</div>
 
-<div class="toolbar"><div class="wrap">
+<div class="toolbar"><div class="wrap-wide">
   <button class="tab active" data-filter="all">全部 40</button>
   <button class="tab" data-filter="ai">AI 小随从 24</button>
   <button class="tab" data-filter="med">冥想 16</button>
 </div></div>
 
-<main class="wrap">
-<section id="ai">
-  <div class="sec-head"><h2>黄羊 AI 小随从<span>24</span></h2><p>像 Claude / ChatGPT 一样，随时待命，也会崩。</p></div>
-  <div class="grid">
+<section class="section" id="ai">
+  <div class="wrap-wide">
+    <div class="sec-head">
+      <h2 class="marker"><span class="hash" aria-hidden="true">#</span>黄羊 AI 小随从<span class="group-count">24</span></h2>
+      <p class="section-note">像 Claude / ChatGPT 一样，随时待命，也会崩。</p>
+    </div>
+    <div class="sgrid">
 <figure class="sticker" data-pack="ai">
   <img src="stickers/01-zaizhe.webp" alt="在呢" loading="lazy">
   <figcaption><b>在呢</b><span>Here</span></figcaption>
@@ -185,12 +192,17 @@ footer a { color:var(--gold); text-decoration:none; }
   <img src="stickers/24-xiaban.webp" alt="下班了" loading="lazy">
   <figcaption><b>下班了</b><span>Off work</span></figcaption>
 </figure>
+    </div>
   </div>
 </section>
 
-<section id="med">
-  <div class="sec-head"><h2>黄羊冥想<span>16</span></h2><p>呼吸、放下、慢下来。给忙到没有空隙的人。</p></div>
-  <div class="grid">
+<section class="section" id="med">
+  <div class="wrap-wide">
+    <div class="sec-head">
+      <h2 class="marker"><span class="hash" aria-hidden="true">#</span>黄羊冥想<span class="group-count">16</span></h2>
+      <p class="section-note">呼吸、放下、慢下来。给忙到没有空隙的人。</p>
+    </div>
+    <div class="sgrid">
 <figure class="sticker" data-pack="med">
   <img src="stickers/01-huxi.webp" alt="呼吸" loading="lazy">
   <figcaption><b>呼吸</b><span>Breathe</span></figcaption>
@@ -255,24 +267,37 @@ footer a { color:var(--gold); text-decoration:none; }
   <img src="stickers/16-wanan.webp" alt="晚安" loading="lazy">
   <figcaption><b>晚安</b><span>Good night</span></figcaption>
 </figure>
+    </div>
   </div>
 </section>
 
-<section class="how">
-  <div class="sec-head"><h2>怎么用</h2><p>三分钟装进手机。</p></div>
-  <div class="how-grid">
-    <div class="step"><b>微信</b><p>下载微信贴纸包 zip，解压后按 <code>SUBMIT.md</code> 的步骤在「微信表情开放平台」创建专辑；或把单张 GIF 发到「文件传输助手」，长按添加到表情。</p></div>
-    <div class="step"><b>WhatsApp</b><p>把 <code>.wastickers</code> 文件发到手机，用 Sticker Maker 打开，点「Add to WhatsApp」即可。也可以在 WhatsApp 的贴纸面板里直接导入。</p></div>
-    <div class="step"><b>打印</b><p>用 <code>print/sheet-ai-A4-300dpi.png</code> 或 <code>sheet-med-A4-300dpi.png</code> 发给拼多多商家：50mm 圆角方贴、PVC 防水哑膜、半穿模切。单张透明 PNG 也在 <code>print/individual/</code>。</p></div>
+<section class="section how">
+  <div class="wrap-wide">
+    <div class="sec-head">
+      <h2 class="marker"><span class="hash" aria-hidden="true">#</span>怎么用</h2>
+      <p class="section-note">三分钟装进手机。</p>
+    </div>
+    <div class="how-grid">
+      <div class="card"><p class="eyebrow">微信</p><p>下载微信贴纸包 zip，解压后按 <code>SUBMIT.md</code> 的步骤在「微信表情开放平台」创建专辑；或把单张 GIF 发到「文件传输助手」，长按添加到表情。</p></div>
+      <div class="card"><p class="eyebrow">WhatsApp</p><p>把 <code>.wastickers</code> 文件发到手机，用 Sticker Maker 打开，点「Add to WhatsApp」即可。也可以在 WhatsApp 的贴纸面板里直接导入。</p></div>
+      <div class="card"><p class="eyebrow">打印</p><p>用 <code>print/sheet-ai-A4-300dpi.png</code> 或 <code>sheet-med-A4-300dpi.png</code> 发给拼多多商家：50mm 圆角方贴、PVC 防水哑膜、半穿模切。单张透明 PNG 也在 <code>print/individual/</code>。</p></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer><div class="wrap">
-  ONEZION · The Yellow Sheep · 角色与贴纸由 AI 辅助生成，人工筛选与排版。 ·
-  <a href="https://onezion.top">onezion.top</a>
-</div></footer>
-
+<footer class="site-foot">
+  <div class="wrap-wide">
+    <ul class="foot-links">
+      <li><a href="https://github.com/onezion12344" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/harry-onezion" rel="me noopener">LinkedIn</a></li>
+      <li><a href="https://x.com/onezion12344" rel="me noopener">X</a></li>
+      <li><a href="https://onezion.top" rel="noopener">onezion.top</a></li>
+    </ul>
+    <p>© 2026 Harry OneZion · 香港</p>
+    <p class="footer-note">ONEZION · The Yellow Sheep · 角色与贴纸由 AI 辅助生成，人工筛选与排版。</p>
+    <p><a class="foot-top" href="#top">回到顶部</a></p>
+  </div>
+</footer>
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
 tabs.forEach(t=>t.addEventListener('click',()=>{
@@ -283,4 +308,28 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   });
 }));
 </script>
-</body></html>
+<script>(function(){
+var r=document.documentElement;
+var btns=[].slice.call(document.querySelectorAll("[data-theme-set]"));
+if(!btns.length)return;
+var mq=matchMedia("(prefers-color-scheme: light)");
+function mode(){var t=r.dataset.theme;return t==="light"||t==="dark"?t:"system";}
+function paint(){
+  var cur=mode();
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-theme-set")===cur;
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+    btns[i].classList.toggle("on",on);
+  }
+}
+for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+  var v=this.getAttribute("data-theme-set");
+  if(v==="system"){delete r.dataset.theme}else{r.dataset.theme=v}
+  try{localStorage.setItem("theme",v)}catch(e){}
+  paint();
+});}
+if(mq.addEventListener){mq.addEventListener("change",paint)}
+paint();
+})();</script>
+</body>
+</html>
