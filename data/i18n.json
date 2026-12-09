@@ -276,6 +276,11 @@
       "en": "live",
       "zh-Hant": "已上線"
     },
+    "status.beta": {
+      "en": "beta",
+      "zh-Hant": "測試版",
+      "zh-Hans": "测试版"
+    },
     "status.local": {
       "en": "local",
       "zh-Hant": "本地"
