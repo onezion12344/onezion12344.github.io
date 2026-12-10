@@ -330,6 +330,16 @@
       "en": "Built from data/ — no framework, no analytics, no cookies.",
       "zh-Hant": "由 data/ 生成——沒有框架、沒有分析、沒有 cookie。"
     },
+    "footer.aiAssistant": {
+      "en": "Messages may be answered by OneZion's AI assistant, an automated AI system, not a person. The studio owner reads every message and can take over.",
+      "zh-Hant": "訊息可能由 OneZion 的 AI 助理（人工智能系統，不是真人）回覆。工作室主人會閱讀每條訊息，並可以接手。",
+      "zh-Hans": "消息可能由 OneZion 的 AI 助理（人工智能系统，不是真人）回复。工作室主人会阅读每条消息，并可以接手。"
+    },
+    "footer.aiPrivacy": {
+      "en": "Privacy policy",
+      "zh-Hant": "私隱政策",
+      "zh-Hans": "隐私政策"
+    },
     "footer.translation": {
       "en": "The two Chinese versions are written separately: Traditional for Hong Kong, Simplified in Mandarin. They differ in wording, not only in characters.",
       "zh-Hant": "兩個中文版本分開寫：繁體給香港，簡體用普通話。不同的不只是字形，措辭也不同。",

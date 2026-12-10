@@ -180,6 +180,11 @@ function footer({ strings, lang, profile, reviewed }) {
           t(strings, "footer.translation", lang),
         )}</p>`
       : "";
+  const aiDisclosure = `<p class="footer-note footer-ai">${esc(
+    t(strings, "footer.aiAssistant", lang),
+  )} <a href="${esc(urlFor(lang, "privacy/"))}">${esc(
+    t(strings, "footer.aiPrivacy", lang),
+  )}</a></p>`;
   return `<footer class="site-foot">
   <div class="wrap-wide">
     <ul class="foot-links">${links}</ul>
@@ -188,6 +193,7 @@ function footer({ strings, lang, profile, reviewed }) {
     )}</p>
     <p class="footer-note">${esc(t(strings, "footer.built", lang))}</p>
     ${translationNote}
+    ${aiDisclosure}
     <p><a class="foot-top" href="#top">${esc(t(strings, "footer.top", lang))}</a></p>
   </div>
 </footer>`;
