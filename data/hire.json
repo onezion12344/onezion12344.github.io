@@ -164,6 +164,15 @@
   },
   "order": [
     {
+      "name": "Fiverr",
+      "what": {
+        "en": "fixed-price packages (Basic / Standard / Premium)",
+        "zh-Hant": "定價套餐（Basic / Standard / Premium）",
+        "zh-Hans": "定价套餐（Basic / Standard / Premium）"
+      },
+      "url": "https://www.fiverr.com/onezion/automate-excel-google-sheets-web-scraping-and-data-cleaning"
+    },
+    {
       "name": "Contra",
       "what": {
         "en": "AI & automation service",
@@ -676,9 +685,9 @@
         "zh-Hans": "付款"
       },
       "value": {
-        "en": "Platform orders (Contra, Guru, PeoplePerHour) run through the platform's own payment and escrow. Direct jobs run on milestones: 50% to start, 50% on acceptance.",
-        "zh-Hant": "平台落單（Contra、Guru、PeoplePerHour）用平台自己嘅付款同託管。直接接嘅工作按里程碑：開工一半，驗收一半。",
-        "zh-Hans": "平台下单（Contra、Guru、PeoplePerHour）走平台自己的付款与托管。直接接的工作按里程碑：开工一半，验收一半。"
+        "en": "Platform orders (Fiverr, Contra, Guru, PeoplePerHour) run through the platform's own payment and escrow. Direct jobs run on milestones: 50% to start, 50% on acceptance.",
+        "zh-Hant": "平台落單（Fiverr、Contra、Guru、PeoplePerHour）用平台自己嘅付款同託管。直接接嘅工作按里程碑：開工一半，驗收一半。",
+        "zh-Hans": "平台下单（Fiverr、Contra、Guru、PeoplePerHour）走平台自己的付款与托管。直接接的工作按里程碑：开工一半，验收一半。"
       }
     },
     {
