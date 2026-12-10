@@ -191,6 +191,11 @@
       "url": "https://pph.me/harry-onezion-ai-automation-developer-zvaxvqav"
     }
   ],
+  "orderService": {
+    "en": "Questions before you order? Our customer service replies first — anything technical is confirmed with the engineer before we commit to it.",
+    "zh-Hant": "下單前有問題？先問我們的客服——技術細節會由工程師確認後再向你承諾。",
+    "zh-Hans": "下单前有问题？先问我们的客服——技术细节会由工程师确认后再向你承诺。"
+  },
   "orderFooter": {
     "en": "Not on a platform, or not sure which job fits? Send one sample instead — the contact section is just below.",
     "zh-Hant": "唔喺平台，或者唔肯定揀邊個？直接送一個樣本——聯絡方法就喺下面。",

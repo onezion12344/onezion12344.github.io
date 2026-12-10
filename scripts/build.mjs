@@ -882,6 +882,7 @@ function renderHire(lang) {
         <ul class="channels" aria-label="${esc(loc(hire.orderHeading, lang))}">
           ${order}
         </ul>
+        <p class="section-note order-service">${esc(loc(hire.orderService, lang))}</p>
         <p class="section-note order-footer">${esc(loc(hire.orderFooter, lang))}</p>
       </div>
     </section>
