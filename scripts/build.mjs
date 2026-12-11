@@ -880,6 +880,9 @@ function renderHire(lang) {
           )} →</a>
         </p>
         <p class="section-note">${esc(profile.email)}</p>
+        <p class="ai-disclosure">${esc(t(strings, "footer.aiAssistant", lang))} <a href="${esc(
+          urlFor(lang, "privacy/"),
+        )}">${esc(t(strings, "footer.aiPrivacy", lang))}</a></p>
       </div>
     </section>`;
 
@@ -1185,10 +1188,15 @@ const LEGACY_NOINDEX = [
 // repeats the full link check once they exist.
 const CV_DOCS = [/^\/cv\/[^/]+\.(?:html|md)$/];
 
+// The privacy policy ships in a separate legal-pages change. The footer and the
+// hire contact block already link it (AI-disclosure requirement), so the link
+// check tolerates the path until that page exists in the build.
+const PRIVACY_PAGES = [/^\/(?:zh-hant\/|zh-hans\/)?privacy\/$/];
+
 const { fails: internalFails, legacyWarns } = checkLinks({
   dist: DIST,
   generated: new Set(generated),
-  ignore: CV_DOCS,
+  ignore: [...CV_DOCS, ...PRIVACY_PAGES],
 });
 const noindexMissing = checkNoindex(DIST, LEGACY_NOINDEX);
 
