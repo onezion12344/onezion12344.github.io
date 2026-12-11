@@ -945,6 +945,7 @@ const PRODUCT_URL = "https://onezion12344.github.io/mac-agent-flow-landing/";
 const redirects = {
   "mac-closed-awake/": { to: PRODUCT_URL, title: "Mac Agent Flow" },
   "projects/mac-closed-awake/": { to: PRODUCT_URL, title: "Mac Agent Flow" },
+  "projects/mac-agent-flow/": { to: PRODUCT_URL, title: "Mac Agent Flow" },
 };
 
 function renderRedirect({ to, title }) {
@@ -1018,6 +1019,7 @@ function sitemap() {
     entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
     for (const p of projects) {
+      if (p.slug === "mac-agent-flow") continue;
       entries.push({ loc: canonical(lang.code, `projects/${p.slug}/`), lastmod: generatedLastmod });
     }
   }
@@ -1063,7 +1065,7 @@ function llmsTxt() {
     "## Projects",
     ...flagship.map((p) =>
       link(
-        canonical("en", `projects/${p.slug}/`),
+        p.slug === "mac-agent-flow" ? PRODUCT_URL : canonical("en", `projects/${p.slug}/`),
         loc(p.title, "en"),
         loc(p.summary, "en"),
       ),
