@@ -1,0 +1,234 @@
+{
+  "page": {
+    "title": {
+      "en": "Demos — Harry OneZion",
+      "zh-Hant": "示範 — Harry OneZion"
+    },
+    "description": {
+      "en": "Working samples you can open: spreadsheet cleanup, data extraction, dashboards, AI agent systems and interactive lectures.",
+      "zh-Hant": "可以直接打開的示範：表格整理、網頁轉表格、儀表板、AI Agent 系統和互動講課。"
+    },
+    "eyebrow": {
+      "en": "Demos",
+      "zh-Hant": "示範"
+    },
+    "heading": {
+      "en": "Demo collection",
+      "zh-Hant": "示範集"
+    },
+    "lede": {
+      "en": "Working samples you can open — each shows a piece of what we build.",
+      "zh-Hant": "可以直接打開的示範，每一個展示我們做的一部分工作。"
+    },
+    "note": {
+      "en": "Pages marked “Sample data” run on generated or saved fixture data, not client data.",
+      "zh-Hant": "標有「示範資料」的頁面使用生成或預先保存的資料，不是客戶資料。"
+    },
+    "hireLink": {
+      "en": "Fixed-price jobs",
+      "zh-Hant": "定價工作"
+    }
+  },
+  "tags": {
+    "data": {
+      "en": "Spreadsheet / Data",
+      "zh-Hant": "表格 / 資料"
+    },
+    "web": {
+      "en": "Web",
+      "zh-Hant": "網頁"
+    },
+    "agent": {
+      "en": "AI agent",
+      "zh-Hant": "AI Agent"
+    },
+    "learning": {
+      "en": "Video / Learning",
+      "zh-Hant": "影片 / 學習"
+    }
+  },
+  "badges": {
+    "sample": {
+      "en": "Sample data",
+      "zh-Hant": "示範資料"
+    },
+    "demo": {
+      "en": "Demo",
+      "zh-Hant": "示範"
+    },
+    "live": {
+      "en": "In use",
+      "zh-Hant": "使用中"
+    }
+  },
+  "items": [
+    {
+      "id": "sales-dashboard",
+      "hire": true,
+      "title": {
+        "en": "Sales & Revenue Dashboard",
+        "zh-Hant": "營收儀表板"
+      },
+      "note": {
+        "en": "Interactive views by product, customer and region, with daily, weekly and monthly trends. All figures are generated.",
+        "zh-Hant": "按產品、客戶、地點切換的互動圖表，可看每日到每月的變化。所有數字都是生成的。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the dashboard",
+          "zh-Hant": "打開儀表板"
+        },
+        "url": "https://onezion12344.github.io/demo/sales-dashboard/"
+      }
+    },
+    {
+      "id": "clean-my-sheet",
+      "hire": true,
+      "title": {
+        "en": "Clean My Sheet",
+        "zh-Hant": "Clean My Sheet 表格整理"
+      },
+      "note": {
+        "en": "Paste a messy CSV: duplicates removed, dates and currency normalised, every empty cell counted. Runs in your browser.",
+        "zh-Hant": "貼上一份未整理的 CSV：去重、統一日期與貨幣格式、數出每一個空格。全部在瀏覽器內運行。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try it",
+          "zh-Hant": "試用"
+        },
+        "url": "/demos/clean-my-sheet/"
+      }
+    },
+    {
+      "id": "page-to-table",
+      "hire": true,
+      "title": {
+        "en": "Page → Table",
+        "zh-Hant": "網頁 → 表格"
+      },
+      "note": {
+        "en": "An extractor pulls the title, price and table rows out of a saved product page into a table and JSON.",
+        "zh-Hant": "從一個已保存的產品頁讀出標題、價錢和表格行，輸出成表格和 JSON。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try it",
+          "zh-Hant": "試用"
+        },
+        "url": "/demos/page-to-table/"
+      }
+    },
+    {
+      "id": "we-writes",
+      "hire": true,
+      "title": {
+        "en": "WeWrites — paper generation and marking",
+        "zh-Hant": "WeWrites：出卷與批改"
+      },
+      "note": {
+        "en": "A production system for DSE English Paper 3: question book, marking scheme and listening audio, then automatic marking.",
+        "zh-Hant": "DSE 英文 Paper 3 的出卷生產線：試卷、評分參考、聆聽錄音，之後自動批改。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "live",
+      "primary": {
+        "label": {
+          "en": "Project page",
+          "zh-Hant": "項目頁"
+        },
+        "url": "/projects/we-writes/"
+      },
+      "secondary": {
+        "label": {
+          "en": "Product tour",
+          "zh-Hant": "產品導覽"
+        },
+        "url": "https://dse.onezion.top/tour"
+      }
+    },
+    {
+      "id": "comp2119-lectures",
+      "hire": true,
+      "title": {
+        "en": "COMP2119 Lectures",
+        "zh-Hant": "COMP2119 講課"
+      },
+      "note": {
+        "en": "Narrated algorithm lectures where each slide element appears as it is explained, with steppable recursion, sorting and graphs.",
+        "zh-Hant": "有旁白的演算法講課，每個元素在講到時才出現；遞迴、排序和圖都可以一步步看。"
+      },
+      "tags": [
+        "learning",
+        "web"
+      ],
+      "primary": {
+        "label": {
+          "en": "Open the lectures",
+          "zh-Hant": "打開講課"
+        },
+        "url": "https://onezion12344.github.io/comp2119-lectures/"
+      }
+    },
+    {
+      "id": "integrated-personal-agent",
+      "hire": true,
+      "title": {
+        "en": "OneZion Connect — personal agent",
+        "zh-Hant": "OneZion Connect：個人 Agent"
+      },
+      "note": {
+        "en": "A self-hosted agent: phone and computer context feeds a personal wiki, and a coordinator bot plans and delegates the work.",
+        "zh-Hant": "自己部署的 Agent：手機和桌面的資訊進入個人 wiki，由一個 COO Bot 規劃工作並交給其他 Bot 去做。"
+      },
+      "tags": [
+        "agent"
+      ],
+      "primary": {
+        "label": {
+          "en": "Project page",
+          "zh-Hant": "項目頁"
+        },
+        "url": "/projects/integrated-personal-agent/"
+      }
+    },
+    {
+      "id": "yellow-sheep",
+      "hire": false,
+      "title": {
+        "en": "Yellow Sheep microsite",
+        "zh-Hant": "黃羊小網站"
+      },
+      "note": {
+        "en": "A small product site for an animated sticker set and apparel capsule, with downloads and checkout.",
+        "zh-Hant": "一套動態貼紙與服裝系列的產品小網站，附下載與付款。"
+      },
+      "tags": [
+        "web"
+      ],
+      "primary": {
+        "label": {
+          "en": "Open the site",
+          "zh-Hant": "打開網站"
+        },
+        "url": "/yellow-sheep/"
+      }
+    }
+  ]
+}
