@@ -143,8 +143,15 @@ function posterFor(project) {
   return `/${rel}`;
 }
 
+function projectLink(project, lang) {
+  // The product site is the canonical destination for Mac Agent Flow; the
+  // portfolio page remains as a case study for direct links.
+  if (project.slug === "mac-agent-flow") return PRODUCT_URL;
+  return urlFor(lang, `projects/${project.slug}/`);
+}
+
 function featuredCard(project, lang) {
-  const href = urlFor(lang, `projects/${project.slug}/`);
+  const href = projectLink(project, lang);
   const poster = `<img src="${esc(posterFor(project))}" width="640" height="360" loading="lazy" alt="">`;
   return `<a class="card work-card" href="${esc(href)}">
           ${poster}
@@ -158,7 +165,7 @@ function featuredCard(project, lang) {
 function projectRow(project, lang) {
   const thumb = `<span class="row-thumb"><img src="${esc(posterFor(project))}" width="256" height="144" loading="lazy" decoding="async" alt=""></span>`;
   return `<li class="row">
-          <a class="row-link" href="${esc(urlFor(lang, `projects/${project.slug}/`))}">
+          <a class="row-link" href="${esc(projectLink(project, lang))}">
             ${thumb}
             <span class="row-body">
               <span class="row-head">
@@ -934,12 +941,16 @@ function render404() {
 // rendered on every build (never hand-copied into dist/) as canonical
 // redirects: noindex, an instant refresh, and a visible link for browsers that
 // ignore the refresh. The old path stays out of the sitemap.
+const PRODUCT_URL = "https://onezion12344.github.io/mac-agent-flow-landing/";
 const redirects = {
-  "projects/mac-closed-awake/": { to: "projects/mac-agent-flow/", title: "Mac Agent Flow" },
+  "mac-closed-awake/": { to: PRODUCT_URL, title: "Mac Agent Flow" },
+  "projects/mac-closed-awake/": { to: PRODUCT_URL, title: "Mac Agent Flow" },
 };
 
 function renderRedirect({ to, title }) {
-  const target = `/${to}`;
+  const external = /^https?:\/\//.test(to);
+  const target = external ? to : `/${to}`;
+  const canonicalUrl = external ? to : BASE + target;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -947,7 +958,7 @@ function renderRedirect({ to, title }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${esc(BASE + target)}">
+<link rel="canonical" href="${esc(canonicalUrl)}">
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <link rel="stylesheet" href="/assets/tokens.css">
 <style>
@@ -957,7 +968,7 @@ function renderRedirect({ to, title }) {
 </style>
 </head>
 <body>
-<p>Moved to <a href="${esc(target)}">${esc(BASE + target)}</a>.</p>
+<p>Moved to <a href="${esc(target)}">${esc(canonicalUrl)}</a>.</p>
 </body>
 </html>
 `;
@@ -1013,7 +1024,6 @@ function sitemap() {
   // Pages served from sibling repos (project Pages) and legacy research pages
   // are indexable too; nothing else links them into the sitemap automatically.
   entries.push(
-    { loc: BASE + "/mac-closed-awake/", lastmod: BUILD_DATE },
     { loc: BASE + "/ultimate-connect/", lastmod: BUILD_DATE },
     { loc: BASE + "/ultimate-connect/story.html", lastmod: BUILD_DATE },
     { loc: BASE + "/advx-research.html", lastmod: lastmodFor("advx-research.html") },
@@ -1062,7 +1072,7 @@ function llmsTxt() {
     "",
     "## Products",
     link(
-      `${BASE}/mac-closed-awake/`,
+      PRODUCT_URL,
       "Mac Agent Flow",
       "native macOS menu-bar utility that keeps a Mac awake with the lid closed.",
     ),
