@@ -150,10 +150,10 @@
       "badge": "live",
       "primary": {
         "label": {
-          "en": "Project page",
-          "zh-Hant": "項目頁"
+          "en": "Live site",
+          "zh-Hant": "線上網站"
         },
-        "url": "/projects/we-writes/"
+        "url": "https://www.wewrites.ai/"
       },
       "secondary": {
         "label": {
