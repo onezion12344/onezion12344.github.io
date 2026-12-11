@@ -983,6 +983,7 @@ function copyLegacy() {
     "projects/casual-research/attraction-and-conflict.html",
     "projects/casual-research/conflict-styles.html",
     "projects/casual-research/self-love-vs-approval.html",
+    "talks/hku-talent-2026/index.html",
   ];
   for (const rel of legacyFiles) {
     const src = path.join(ROOT, rel);
