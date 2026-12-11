@@ -427,6 +427,31 @@
       "en": "business",
       "zh-Hant": "業務",
       "zh-Hans": "业务"
+    },
+    "policy.terms": {
+      "en": "Terms of Service",
+      "zh-Hant": "服務條款",
+      "zh-Hans": "服务条款"
+    },
+    "policy.privacy": {
+      "en": "Privacy Policy",
+      "zh-Hant": "私隱政策",
+      "zh-Hans": "隐私政策"
+    },
+    "policy.refund": {
+      "en": "Refund Policy",
+      "zh-Hant": "退款政策",
+      "zh-Hans": "退款政策"
+    },
+    "policy.legal": {
+      "en": "Legal",
+      "zh-Hant": "法律條款",
+      "zh-Hans": "法律条款"
+    },
+    "policy.updated": {
+      "en": "Last updated {date}",
+      "zh-Hant": "最後更新：{date}",
+      "zh-Hans": "最后更新：{date}"
     }
   }
 }

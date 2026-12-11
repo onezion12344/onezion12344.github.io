@@ -29,7 +29,7 @@ import {
 import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
 import { checkLinks, checkNoindex } from "./lib/verify.mjs";
 
-const { profile, resume, projects, hire, strings, reviewed, todos } = loadData();
+const { profile, resume, projects, hire, policies, strings, reviewed, todos } = loadData();
 
 // -------------------------------------------------------------- small helpers
 
@@ -672,6 +672,76 @@ function sectionHeading(label) {
   return `<h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(label)}</h2>`;
 }
 
+// ------------------------------------------------------------- policies
+
+const POLICY_PAGES = ["terms", "privacy", "refund"];
+
+// One inline row of the three policies, used on the hire page and at the foot
+// of each policy page. `current` marks the page being read.
+function policyLinks(lang, current = "") {
+  return POLICY_PAGES.map((key) => {
+    const attrs = key === current ? ' aria-current="page"' : "";
+    return `<a href="${esc(urlFor(lang, `${key}/`))}"${attrs}>${esc(
+      t(strings, `policy.${key}`, lang),
+    )}</a>`;
+  }).join('<span class="sep" aria-hidden="true">·</span>');
+}
+
+// Policy copy lives in data/policies.json. Three tokens are filled from
+// profile.json so the legal text can never drift from the contact details
+// shown elsewhere on the site.
+function policyText(value, lang) {
+  return loc(value, lang)
+    .split("{name}").join(loc(profile.name, lang))
+    .split("{email}").join(profile.email)
+    .split("{location}").join(loc(profile.location, lang));
+}
+
+function renderPolicy(key, lang) {
+  const doc = policies[key];
+  const title = loc(doc.title, lang);
+  const sections = doc.sections
+    .map((section) => {
+      const items = section.items?.length
+        ? `<ul>
+          ${section.items.map((i) => `<li>${esc(policyText(i, lang))}</li>`).join("\n          ")}
+        </ul>`
+        : "";
+      const body = (section.body ?? [])
+        .map((p) => `<p>${esc(policyText(p, lang))}</p>`)
+        .join("\n        ");
+      return `        ${sectionHeading(policyText(section.heading, lang))}
+        ${items}${items && body ? "\n        " : ""}${body}`;
+    })
+    .join("\n");
+
+  const body = `<section class="section policy">
+      <div class="wrap">
+        <p class="eyebrow">OneZion Studio</p>
+        <h1>${esc(title)}</h1>
+        <p class="section-note">${esc(
+          t(strings, "policy.updated", lang, { date: policies.updated }),
+        )}</p>
+        <p class="lede">${esc(policyText(doc.lede, lang))}</p>
+        <div class="prose">
+${sections}
+        </div>
+        <p class="policy-links">${policyLinks(lang, key)}</p>
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    path: `${key}/`,
+    title: `${title} — OneZion Studio`,
+    description: policyText(doc.description, lang),
+    body,
+    strings,
+    profile,
+    reviewed,
+  });
+}
+
 function offerCard(o, lang) {
   return `<li class="offer card">
           <div class="offer-head">
@@ -836,6 +906,7 @@ function renderHire(lang) {
         <dl class="terms">
           ${terms}
         </dl>
+        <p class="policy-links">${policyLinks(lang)}</p>
       </div>
     </section>
 
@@ -999,6 +1070,7 @@ function sitemap() {
     "data/projects.json",
     "data/resume.json",
     "data/profile.json",
+    "data/policies.json",
   );
   const entries = [];
   for (const lang of LANGS) {
@@ -1006,6 +1078,9 @@ function sitemap() {
     entries.push({ loc: canonical(lang.code, "cv/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
+    for (const key of POLICY_PAGES) {
+      entries.push({ loc: canonical(lang.code, `${key}/`), lastmod: generatedLastmod });
+    }
     for (const p of projects) {
       entries.push({ loc: canonical(lang.code, `projects/${p.slug}/`), lastmod: generatedLastmod });
     }
@@ -1049,6 +1124,11 @@ function llmsTxt() {
     link(`${BASE}/`, "Home", "profile, bio and flagship work."),
     link(`${BASE}/cv/`, "CV", "education, experience and skills."),
     link(`${BASE}/hire/`, "Freelancing", "fixed-price data and automation work, HK$380–1,800."),
+    "",
+    "## Policies",
+    link(`${BASE}/terms/`, "Terms of Service", "scope, payment, IP and liability for freelance work."),
+    link(`${BASE}/privacy/`, "Privacy Policy", "personal data, retention and your rights under the PDPO."),
+    link(`${BASE}/refund/`, "Refund & Cancellation Policy", "refunds, cancellation, milestones and platform orders."),
     "",
     "## Projects",
     ...flagship.map((p) =>
@@ -1109,6 +1189,7 @@ for (const langMeta of LANGS) {
     ["cv/", renderCv(lang)],
     ["projects/", renderProjectIndex(lang)],
     ["hire/", renderHire(lang)],
+    ...POLICY_PAGES.map((key) => [`${key}/`, renderPolicy(key, lang)]),
     ...projects.map((p) => [`projects/${p.slug}/`, renderProject(p, lang)]),
   ];
   for (const [p, html] of pages) {
