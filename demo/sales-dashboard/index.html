@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales &amp; Revenue Dashboard — sample</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#2563eb; --accent-soft:#eff6ff; --good:#059669; --bad:#dc2626;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:12.5px}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid #dbeafe;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;margin-left:6px;vertical-align:2px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:14px}
+  .filters label{font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+  select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 9px;font:inherit;min-width:130px;color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+  .kpi .lab{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .kpi .val{font-size:24px;font-weight:650;letter-spacing:-.02em;margin:2px 0}
+  .delta{font-size:12px;font-weight:600}
+  .delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:820px){.grid,.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .card h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  svg{display:block;width:100%;height:auto}
+  .axis{stroke:#e5e7eb;stroke-width:1}
+  .axis-text{fill:#9ca3af;font-size:10.5px}
+  .line{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+  .area{fill:url(#g);opacity:.9}
+  .bar{fill:var(--accent);rx:4}
+  .bar.alt{fill:#93c5fd}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .foot{color:var(--muted);font-size:11.5px;margin-top:14px}
+  .tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:11.5px;padding:5px 8px;border-radius:6px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:10}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sales &amp; Revenue Dashboard <span class="badge">Demo · synthetic data</span></h1>
+      <div class="sub">Built as a sample for your Excel dashboard project — interactive views by product, customer and region, with daily / weekly / monthly trends.</div>
+    </div>
+  </header>
+
+  <div class="filters">
+    <label>Region
+      <select id="region"><option value="all">All regions</option><option>APAC</option><option>EMEA</option><option>AMER</option></select>
+    </label>
+    <label>Product
+      <select id="product"><option value="all">All products</option></select>
+    </label>
+    <label>Trend
+      <select id="gran"><option value="day">Daily</option><option value="week" selected>Weekly</option><option value="month">Monthly</option></select>
+    </label>
+    <label>Period
+      <select id="window"><option value="90">Last 90 days</option><option value="60">Last 60 days</option><option value="30" selected>Last 30 days</option></select>
+    </label>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Revenue trend</h2>
+      <svg id="trend" viewBox="0 0 640 240" role="img" aria-label="Revenue trend"></svg>
+    </div>
+    <div class="card">
+      <h2>Revenue by region</h2>
+      <svg id="regions" viewBox="0 0 300 240" role="img" aria-label="Revenue by region"></svg>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="card">
+      <h2>Top products</h2>
+      <svg id="products" viewBox="0 0 560 220" role="img" aria-label="Revenue by product"></svg>
+    </div>
+    <div class="card">
+      <h2>Top customers</h2>
+      <table id="customers"><thead><tr><th>Customer</th><th>Region</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="foot">Sample only. All figures here are generated; in the real build this page (or an Excel workbook) is wired to your own data with the KPIs and layout you confirm.</div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+  const PRODUCTS = [
+    {id:"p1", name:"Starter Kit"},
+    {id:"p2", name:"Pro Pack"},
+    {id:"p3", name:"Refill Pack"},
+    {id:"p4", name:"Gift Set"},
+    {id:"p5", name:"Accessory"},
+    {id:"p6", name:"Seasonal"}
+  ];
+  const REGIONS = ["APAC","EMEA","AMER"];
+  const CUSTOMERS = [
+    {n:"Northwind Retail", r:"APAC"},
+    {n:"Blue Harbor Co.", r:"EMEA"},
+    {n:"Cedar & Pine", r:"AMER"},
+    {n:"Lighthouse Stores", r:"EMEA"},
+    {n:"Maple Street Market", r:"AMER"},
+    {n:"Kowloon Supply", r:"APAC"},
+    {n:"Atlas Trading", r:"EMEA"},
+    {n:"Sunrise Depot", r:"APAC"}
+  ];
+  let seed = 20261211;
+  function rnd(){ seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; }
+  const DAY = 86400000;
+  const today = new Date("2026-12-11T00:00:00Z");
+  const orders = [];
+  for(let d=180; d>=0; d--){
+    const date = new Date(today - d*DAY);
+    const dow = date.getUTCDay();
+    const weekly = (dow===0||dow===6) ? 0.72 : 1;
+    const trend = 1 + (180-d)*0.0018;
+    const n = Math.round((3 + rnd()*5) * weekly);
+    for(let i=0;i<n;i++){
+      const p = PRODUCTS[Math.floor(rnd()*PRODUCTS.length)];
+      const r = REGIONS[Math.floor(rnd()*REGIONS.length)];
+      const cust = CUSTOMERS.filter(c=>c.r===r)[Math.floor(rnd()*CUSTOMERS.filter(c=>c.r===r).length)];
+      const base = {p1:28,p2:64,p3:18,p4:46,p5:22,p6:38}[p.id];
+      const qty = 1 + Math.floor(rnd()*4);
+      const price = base * (0.9 + rnd()*0.25) * trend;
+      orders.push({date, p, r, cust:cust.n, qty, revenue: qty*price});
+    }
+  }
+
+  const $ = s=>document.querySelector(s);
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+  const pct = n => (n>=0?"+":"") + n.toFixed(1) + "%";
+  const sel = {region:$("#region"), product:$("#product"), gran:$("#gran"), window:$("#window")};
+  PRODUCTS.forEach(p=>{ const o=document.createElement("option"); o.value=p.id; o.textContent=p.name; sel.product.appendChild(o); });
+
+  function windowDays(){ return Number(sel.window.value); }
+  function filtered(){
+    const r = sel.region.value, p = sel.product.value;
+    const end = today.getTime();
+    const start = end - windowDays()*DAY;
+    return orders.filter(o=>o.date.getTime()>=start && o.date.getTime()<end
+      && (r==="all"||o.r===r) && (p==="all"||o.p.id===p));
+  }
+  function prevFiltered(){
+    const r = sel.region.value, p = sel.product.value;
+    const end = today.getTime() - windowDays()*DAY;
+    const start = end - windowDays()*DAY;
+    return orders.filter(o=>o.date.getTime()>=start && o.date.getTime()<end
+      && (r==="all"||o.r===r) && (p==="all"||o.p.id===p));
+  }
+  const sum = a => a.reduce((s,o)=>s+o.revenue,0);
+  const count = a => a.reduce((s,o)=>s+1,0);
+
+  function kpiDelta(cur, prev){
+    if(!prev) return {txt:"—", cls:"flat"};
+    const d = (cur-prev)/prev*100;
+    return {txt:pct(d), cls: d>0.5?"up": d<-0.5?"down":"flat"};
+  }
+
+  function renderKPIs(){
+    const cur = filtered(), prev = prevFiltered();
+    const rev = sum(cur), revP = sum(prev);
+    const n = count(cur), nP = count(prev);
+    const aov = n? rev/n : 0, aovP = nP? revP/nP : 0;
+    const custSet = new Set(cur.map(o=>o.cust)).size;
+    const custSetP = new Set(prev.map(o=>o.cust)).size;
+    const items = [
+      ["Revenue", fmt(rev), kpiDelta(rev,revP)],
+      ["Orders", n.toLocaleString("en-US"), kpiDelta(n,nP)],
+      ["Average order value", fmt(aov), kpiDelta(aov,aovP)],
+      ["Active customers", String(custSet), kpiDelta(custSet,custSetP)]
+    ];
+    $("#kpis").innerHTML = items.map(([lab,val,d])=>
+      `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div>
+       <div class="delta ${d.cls}">${d.txt} vs previous period</div></div>`).join("");
+  }
+
+  function bucketKey(d){
+    const g = sel.gran.value;
+    if(g==="day") return d.toISOString().slice(0,10);
+    if(g==="month") return d.toISOString().slice(0,7);
+    const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    const dow = (t.getUTCDay()+6)%7;
+    t.setUTCDate(t.getUTCDate()-dow);
+    return "W"+t.toISOString().slice(0,10);
+  }
+  function series(){
+    const cur = filtered();
+    const map = new Map();
+    cur.forEach(o=>{ const k=bucketKey(o.date); map.set(k,(map.get(k)||0)+o.revenue); });
+    return [...map.entries()].sort((a,b)=>a[0]<b[0]?-1:1);
+  }
+
+  function drawTrend(){
+    const data = series();
+    const svg = $("#trend"); const W=640,H=240,padL=46,padR=12,padT=16,padB=28;
+    if(!data.length){ svg.innerHTML=""; return; }
+    const max = Math.max(...data.map(d=>d[1]));
+    const min = 0;
+    const x = i => padL + i*(W-padL-padR)/Math.max(1,data.length-1);
+    const y = v => padT + (H-padT-padB)*(1-(v-min)/(max-min||1));
+    let path="", area="";
+    data.forEach((d,i)=>{ const px=x(i), py=y(d[1]); path += (i?"L":"M")+px.toFixed(1)+" "+py.toFixed(1)+" "; });
+    area = path + `L ${x(data.length-1).toFixed(1)} ${H-padB} L ${padL} ${H-padB} Z`;
+    const ticks = 4;
+    let grid="";
+    for(let i=0;i<=ticks;i++){
+      const v = max*i/ticks, gy = y(v);
+      grid += `<line class="axis" x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}"/>
+               <text class="axis-text" x="${padL-6}" y="${gy+3}" text-anchor="end">${fmt(v)}</text>`;
+    }
+    const labelEvery = Math.ceil(data.length/6);
+    let labels="";
+    data.forEach((d,i)=>{ if(i%labelEvery===0 || i===data.length-1){
+      labels += `<text class="axis-text" x="${x(i)}" y="${H-8}" text-anchor="middle">${d[0].replace(/^W/,"")}</text>`;
+    }});
+    const dots = data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[1])}" r="9" fill="transparent" data-t="${d[0]} · ${fmt(d[1])}" class="hit"></circle>`).join("");
+    svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2563eb" stop-opacity=".22"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+      ${grid}<path class="area" d="${area}"/><path class="line" d="${path}"/>${dots}${labels}`;
+    svg.querySelectorAll(".hit").forEach(el=>{
+      el.addEventListener("mousemove", e=>{ const tip=$("#tip"); tip.textContent=el.dataset.t; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY-8)+"px"; tip.style.opacity=1; });
+      el.addEventListener("mouseleave", ()=>{ $("#tip").style.opacity=0; });
+    });
+  }
+
+  function drawRegions(){
+    const cur = filtered();
+    const totals = REGIONS.map(r=>({r, v: cur.filter(o=>o.r===r).reduce((s,o)=>s+o.revenue,0)}));
+    const max = Math.max(1,...totals.map(t=>t.v));
+    const svg = $("#regions"); const W=300,H=240,padT=16,rowH=52;
+    svg.innerHTML = totals.map((t,i)=>{
+      const y = padT + i*rowH;
+      const w = (t.v/max)*(W-96);
+      return `<text class="axis-text" x="0" y="${y+4}">${t.r}</text>
+        <rect class="bar" x="0" y="${y+12}" width="${Math.max(2,w)}" height="18" rx="5"/>
+        <text x="${Math.max(w,2)+8}" y="${y+25}" font-size="11.5" fill="#6b7280">${fmt(t.v)}</text>`;
+    }).join("");
+  }
+
+  function drawProducts(){
+    const cur = filtered();
+    const totals = PRODUCTS.map(p=>({p, v: cur.filter(o=>o.p.id===p.id).reduce((s,o)=>s+o.revenue,0)}))
+      .sort((a,b)=>b.v-a.v).slice(0,6);
+    const max = Math.max(1,...totals.map(t=>t.v));
+    const svg = $("#products"); const W=560,H=220,padL=110,padT=10,rowH=32;
+    svg.innerHTML = totals.map((t,i)=>{
+      const y = padT + i*rowH;
+      const w = (t.v/max)*(W-padL-70);
+      return `<text class="axis-text" x="0" y="${y+15}">${t.p.name}</text>
+        <rect class="bar ${i%2?"alt":""}" x="${padL}" y="${y+4}" width="${Math.max(2,w)}" height="16" rx="4"/>
+        <text x="${padL+Math.max(w,2)+8}" y="${y+16}" font-size="11.5" fill="#6b7280">${fmt(t.v)}</text>`;
+    }).join("");
+  }
+
+  function drawCustomers(){
+    const cur = filtered();
+    const map = new Map();
+    cur.forEach(o=>{ const k=o.cust; const e=map.get(k)||{n:k,r:o.r,orders:0,rev:0}; e.orders++; e.rev+=o.revenue; map.set(k,e); });
+    const rows = [...map.values()].sort((a,b)=>b.rev-a.rev).slice(0,6);
+    $("#customers tbody").innerHTML = rows.map(x=>
+      `<tr><td>${x.n}</td><td>${x.r}</td><td class="num">${x.orders}</td><td class="num">${fmt(x.rev)}</td></tr>`).join("");
+  }
+
+  function render(){
+    renderKPIs(); drawTrend(); drawRegions(); drawProducts(); drawCustomers();
+  }
+  Object.values(sel).forEach(s=>s.addEventListener("change", render));
+  render();
+})();
+</script>
+</body>
+</html>
