@@ -766,6 +766,14 @@ function renderHire(lang) {
     .map((p) => `<li>${esc(loc(p, lang))}</li>`)
     .join("");
 
+  const order = hire.order
+    .map(
+      (o) => `<li><a href="${esc(o.url)}" target="_blank" rel="noopener"><span class="contact-name">${esc(
+        o.name,
+      )}</span><span class="contact-handle">${esc(loc(o.what, lang))}</span></a></li>`,
+    )
+    .join("\n          ");
+
   const body = `<section class="section hire-hero">
       <div class="wrap">
         <p class="eyebrow">${esc(loc(hire.eyebrow, lang))}</p>
@@ -864,6 +872,18 @@ function renderHire(lang) {
         <div class="faq">
         ${faq}
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="wrap">
+        ${sectionHeading(loc(hire.orderHeading, lang))}
+        <p class="section-note">${esc(loc(hire.orderNote, lang))}</p>
+        <ul class="channels" aria-label="${esc(loc(hire.orderHeading, lang))}">
+          ${order}
+        </ul>
+        <p class="section-note order-service">${esc(loc(hire.orderService, lang))}</p>
+        <p class="section-note order-footer">${esc(loc(hire.orderFooter, lang))}</p>
       </div>
     </section>
 

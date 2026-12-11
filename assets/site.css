@@ -503,6 +503,10 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 
 .channels a:hover .contact-name { text-decoration: underline; text-underline-offset: 3px; }
 
+/* The order notes sit tight under the platform links. */
+.order-service,
+.order-footer { margin: var(--sp-3) 0 0; }
+
 .btn {
   display: inline-block;
   border: 1px solid var(--line-strong);

@@ -1,8 +1,8 @@
 {
   "eyebrow": {
-    "en": "Hong Kong, GMT+8",
-    "zh-Hant": "香港 · GMT+8",
-    "zh-Hans": "香港 · GMT+8"
+    "en": "OneZion Studio · Hong Kong, GMT+8",
+    "zh-Hant": "OneZion Studio · 香港 · GMT+8",
+    "zh-Hans": "OneZion Studio · 香港 · GMT+8"
   },
   "heading": {
     "en": "Freelance automation and data work",
@@ -10,9 +10,9 @@
     "zh-Hans": "自动化与数据处理接单"
   },
   "lede": {
-    "en": "I’m starting a freelance practice for small, clearly scoped jobs. I can reconcile spreadsheets, extract data from PDFs or build a repeatable automation. We agree on the price, deliverable and acceptance criteria before I start.",
-    "zh-Hant": "我剛開始獨立承接規模較小、範圍明確的委託。我可以整理和對帳表格、從 PDF 擷取資料，或建立可重複執行的自動化流程。開工前會先談好價格、交付內容和驗收標準。",
-    "zh-Hans": "我刚开始独立承接规模较小、范围明确的委托。我可以整理和核对表格、从 PDF 提取数据，或搭建可重复运行的自动化流程。开工前会先谈好价格、交付内容和验收标准。"
+    "en": "A one-person studio for AI and automation work: data cleaning, scraping of public pages, LLM integration, and small automation or MCP builds. I’ve spent about two years building AI orchestration and automation for my own projects; this is a new freelance practice, so the record is the work below, not a client list. Every job is small and clearly scoped — price, deliverable and acceptance criteria agreed in writing before I start.",
+    "zh-Hant": "一人工作室，做 AI 同自動化：資料整理、公開頁面抓取、LLM 整合，同小型自動化或 MCP 開發。AI 編排同自動化嘅系統，我自己做咗大約兩年；自由接案係新開始，所以睇得到嘅係下面嘅作品，唔係客戶名單。每單都細、範圍清楚——開工前先書面講好價錢、交付內容同驗收標準。",
+    "zh-Hans": "一人工作室，做 AI 与自动化：数据整理、公开页面抓取、LLM 集成，以及小型自动化或 MCP 开发。AI 编排与自动化的系统，我自己做了大约两年；自由接单是新的开始，所以能看到的是下面的作品，不是客户名单。每件工作都小、范围清楚——开工前先书面讲好价钱、交付内容与验收标准。"
   },
   "stats": [
     {
@@ -136,6 +136,14 @@
       }
     },
     {
+      "id": "order",
+      "label": {
+        "en": "Order",
+        "zh-Hant": "下單",
+        "zh-Hans": "下单"
+      }
+    },
+    {
       "id": "contact",
       "label": {
         "en": "Contact",
@@ -144,6 +152,64 @@
       }
     }
   ],
+  "orderHeading": {
+    "en": "Where to order",
+    "zh-Hant": "下單渠道",
+    "zh-Hans": "下单渠道"
+  },
+  "orderNote": {
+    "en": "The same jobs, on the platforms I work through. Payment and escrow stay on the platform — pick whichever you already use.",
+    "zh-Hant": "同樣嘅工作，放喺我用嘅平台。付款同託管由平台處理——用你本身開咗嘅嗰個就得。",
+    "zh-Hans": "同样的工作，放在我使用的平台。付款和托管由平台处理——用你已经在用的那个就行。"
+  },
+  "order": [
+    {
+      "name": "Fiverr",
+      "what": {
+        "en": "fixed-price packages (Basic / Standard / Premium)",
+        "zh-Hant": "定價套餐（Basic / Standard / Premium）",
+        "zh-Hans": "定价套餐（Basic / Standard / Premium）"
+      },
+      "url": "https://www.fiverr.com/onezion/automate-excel-google-sheets-web-scraping-and-data-cleaning"
+    },
+    {
+      "name": "Contra",
+      "what": {
+        "en": "AI & automation service",
+        "zh-Hant": "AI 與自動化服務",
+        "zh-Hans": "AI 与自动化服务"
+      },
+      "url": "https://contra.com/s/mNc73rBm-ai-and-automation-development"
+    },
+    {
+      "name": "Guru",
+      "what": {
+        "en": "freelancer profile",
+        "zh-Hant": "自由工作者檔案",
+        "zh-Hans": "自由职业者档案"
+      },
+      "url": "https://www.guru.com/freelancers/harry-onezion"
+    },
+    {
+      "name": "PeoplePerHour",
+      "what": {
+        "en": "freelancer profile",
+        "zh-Hant": "自由工作者檔案",
+        "zh-Hans": "自由职业者档案"
+      },
+      "url": "https://pph.me/harry-onezion-ai-automation-developer-zvaxvqav"
+    }
+  ],
+  "orderService": {
+    "en": "Questions before you order? Our customer service replies first — anything technical is confirmed with the engineer before we commit to it.",
+    "zh-Hant": "下單前有問題？先問我們的客服——技術細節會由工程師確認後再向你承諾。",
+    "zh-Hans": "下单前有问题？先问我们的客服——技术细节会由工程师确认后再向你承诺。"
+  },
+  "orderFooter": {
+    "en": "Not on a platform, or not sure which job fits? Send one sample instead — the contact section is just below.",
+    "zh-Hant": "唔喺平台，或者唔肯定揀邊個？直接送一個樣本——聯絡方法就喺下面。",
+    "zh-Hans": "不在平台，或者不确定选哪个？直接送一个样本——联系方式就在下面。"
+  },
   "offersHeading": {
     "en": "Fixed-price jobs",
     "zh-Hant": "定價工作",
@@ -524,9 +590,9 @@
         "zh-Hans": "先收一半，再开工"
       },
       "body": {
-        "en": "50% up front, the other 50% on acceptance. I work on a copy of your data and send a dry run before the final files.",
-        "zh-Hant": "先付一半，驗收後付另一半。我在你資料的另一份上工作，最後交付前先送一次試跑。",
-        "zh-Hans": "先付一半，验收后付另一半。我用你数据的另一份副本工作，交付前先送一次试运行。"
+        "en": "Direct jobs: 50% up front, the other 50% on acceptance; platform orders follow the platform's escrow. I work on a copy of your data and send a dry run before the final files.",
+        "zh-Hant": "直接接嘅工作：先付一半，驗收後付另一半；平台落單就跟平台嘅託管。我在你資料的另一份上工作，最後交付前先送一次試跑。",
+        "zh-Hans": "直接接的工作：先付一半，验收后付另一半；平台下单则跟随平台的托管。我用你数据的另一份副本工作，交付前先送一次试运行。"
       }
     },
     {
@@ -619,9 +685,9 @@
         "zh-Hans": "付款"
       },
       "value": {
-        "en": "Through the platform we met on. 50% deposit, 50% on acceptance.",
-        "zh-Hant": "經我們相識的平台。先付一半，驗收後付另一半。",
-        "zh-Hans": "经由我们相识的平台。先付一半，验收后付另一半。"
+        "en": "Platform orders (Fiverr, Contra, Guru, PeoplePerHour) run through the platform's own payment and escrow. Direct jobs run on milestones: 50% to start, 50% on acceptance.",
+        "zh-Hant": "平台落單（Fiverr、Contra、Guru、PeoplePerHour）用平台自己嘅付款同託管。直接接嘅工作按里程碑：開工一半，驗收一半。",
+        "zh-Hans": "平台下单（Fiverr、Contra、Guru、PeoplePerHour）走平台自己的付款与托管。直接接的工作按里程碑：开工一半，验收一半。"
       }
     },
     {

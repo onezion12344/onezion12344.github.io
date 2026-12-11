@@ -126,6 +126,15 @@
       },
       "handle": "@onezion12344",
       "url": "https://x.com/onezion12344"
+    },
+    {
+      "id": "fiverr",
+      "label": {
+        "en": "Fiverr",
+        "zh-Hant": "Fiverr"
+      },
+      "handle": "onezion",
+      "url": "https://www.fiverr.com/onezion/automate-excel-google-sheets-web-scraping-and-data-cleaning"
     }
   ],
   "stack": [
