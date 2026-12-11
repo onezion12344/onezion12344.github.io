@@ -29,7 +29,7 @@ import {
 import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
 import { checkLinks, checkNoindex } from "./lib/verify.mjs";
 
-const { profile, resume, projects, hire, strings, reviewed, todos } = loadData();
+const { profile, resume, projects, hire, demos, strings, reviewed, todos } = loadData();
 
 // -------------------------------------------------------------- small helpers
 
@@ -688,6 +688,59 @@ function offerCard(o, lang) {
         </li>`;
 }
 
+// Site-relative demo links ("/x/") follow the page language; absolute URLs pass through.
+const demoUrl = (lang, url) => (url.startsWith("/") && !url.startsWith("/demos/") && !url.startsWith("/yellow-sheep/") ? urlFor(lang, url.slice(1)) : url);
+
+function demoCard(d, lang, { compact = false } = {}) {
+  const tags = d.tags
+    .map((k) => `<span class="chip">${esc(loc(demos.tags[k], lang))}</span>`)
+    .join("");
+  const badge = d.badge ? `<span class="badge">${esc(loc(demos.badges[d.badge], lang))}</span>` : "";
+  const second = d.secondary
+    ? `<a href="${esc(demoUrl(lang, d.secondary.url))}">${esc(loc(d.secondary.label, lang))} →</a>`
+    : "";
+  return `<li class="card demo-card${compact ? " demo-card-compact" : ""}">
+          <div class="demo-head">
+            <h3><a href="${esc(demoUrl(lang, d.primary.url))}">${esc(loc(d.title, lang))}</a></h3>
+            ${badge}
+          </div>
+          <p>${esc(loc(d.note, lang))}</p>
+          <p class="demo-tags">${tags}</p>
+          <p class="demo-links"><a href="${esc(demoUrl(lang, d.primary.url))}">${esc(
+            loc(d.primary.label, lang),
+          )} →</a>${second}</p>
+        </li>`;
+}
+
+function renderDemos(lang) {
+  const P = demos.page;
+  const cards = demos.items.map((d) => demoCard(d, lang)).join("\n        ");
+  const body = `<section class="section">
+      <div class="wrap-wide">
+        <p class="eyebrow">${esc(loc(P.eyebrow, lang))}</p>
+        <h1>${esc(loc(P.heading, lang))}</h1>
+        <p class="lede">${esc(loc(P.lede, lang))}</p>
+        <p class="section-note">${esc(loc(P.note, lang))}</p>
+        <ul class="demo-grid">
+        ${cards}
+        </ul>
+        <p class="more"><a class="btn" href="${esc(urlFor(lang, "hire/"))}#offers">${esc(
+          loc(P.hireLink, lang),
+        )} →</a></p>
+      </div>
+    </section>`;
+  return page({
+    lang,
+    path: "demos/",
+    title: loc(P.title, lang),
+    description: loc(P.description, lang),
+    body,
+    strings,
+    profile,
+    reviewed,
+  });
+}
+
 function renderHire(lang) {
   const meta = metaFor(lang, "hire");
   if (!profile.email) {
@@ -751,6 +804,11 @@ function renderHire(lang) {
           <p>${esc(loc(p.note, lang))}</p>
         </a>`,
     )
+    .join("\n        ");
+
+  const demoCards = demos.items
+    .filter((d) => d.hire)
+    .map((d) => demoCard(d, lang, { compact: true }))
     .join("\n        ");
 
   const faq = hire.faq
@@ -826,6 +884,19 @@ function renderHire(lang) {
         <p class="more"><a class="btn" href="${esc(
           urlFor(lang, "projects/"),
         )}">${esc(loc(hire.projectsMore, lang))} →</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="wrap-wide">
+        ${sectionHeading(loc(hire.demosHeading, lang))}
+        <p class="section-note">${esc(loc(hire.demosNote, lang))}</p>
+        <ul class="demo-grid">
+        ${demoCards}
+        </ul>
+        <p class="more"><a class="btn" href="${esc(urlFor(lang, "demos/"))}">${esc(
+          loc(hire.demosMore, lang),
+        )} →</a></p>
       </div>
     </section>
 
@@ -1006,6 +1077,7 @@ function sitemap() {
     entries.push({ loc: canonical(lang.code, "cv/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
+    entries.push({ loc: canonical(lang.code, "demos/"), lastmod: generatedLastmod });
     for (const p of projects) {
       entries.push({ loc: canonical(lang.code, `projects/${p.slug}/`), lastmod: generatedLastmod });
     }
@@ -1049,6 +1121,7 @@ function llmsTxt() {
     link(`${BASE}/`, "Home", "profile, bio and flagship work."),
     link(`${BASE}/cv/`, "CV", "education, experience and skills."),
     link(`${BASE}/hire/`, "Freelancing", "fixed-price data and automation work, HK$380–1,800."),
+    link(`${BASE}/demos/`, "Demos", "working samples: spreadsheet cleanup, extraction, dashboards, agents, lectures."),
     "",
     "## Projects",
     ...flagship.map((p) =>
@@ -1109,6 +1182,7 @@ for (const langMeta of LANGS) {
     ["cv/", renderCv(lang)],
     ["projects/", renderProjectIndex(lang)],
     ["hire/", renderHire(lang)],
+    ["demos/", renderDemos(lang)],
     ...projects.map((p) => [`projects/${p.slug}/`, renderProject(p, lang)]),
   ];
   for (const [p, html] of pages) {
@@ -1167,6 +1241,12 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
+// Self-contained demo pages (English only) sit next to the generated /demos/ index.
+fs.cpSync(path.join(ROOT, "demos"), path.join(DIST, "demos"), { recursive: true });
+// Static sample pages under demo/ (e.g. demo/sales-dashboard/, PR #21) ship as-is once present.
+if (fs.existsSync(path.join(ROOT, "demo"))) {
+  fs.cpSync(path.join(ROOT, "demo"), path.join(DIST, "demo"), { recursive: true });
+}
 
 // ------------------------------------------------------------ link checking
 

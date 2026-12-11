@@ -1016,3 +1016,33 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 
 .chip { padding: 2px 7px; }
 .badge { padding: 1px 6px; }
+
+/* ---------- demos ---------- */
+
+.demo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--sp-4);
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  min-width: 0;
+}
+
+.demo-card:hover { border-color: var(--line-strong); }
+.demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
+.demo-head h3 { font: 400 1.25rem/1.2 var(--serif); margin: 0; }
+.demo-head h3 a { color: inherit; text-decoration: none; }
+.demo-head .badge { flex: none; margin-top: 3px; }
+.demo-card p { margin: 0; }
+.demo-card > p:nth-of-type(1) { color: var(--muted); font-size: .9375rem; }
+.demo-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.demo-links { margin-top: auto; padding-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: .9375rem; }
+.demo-card-compact .demo-tags { display: none; }
