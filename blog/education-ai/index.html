@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么我要做教育 AI — Harry OneZion</title>
+  <meta name="description" content="一次不存在的访谈：整理自 2026 年 12 月 12 日深夜的朋友圈评论，关于考试的公平与可解释性、考试产业链，以及在考试框架内做教育 AI。">
+  <link rel="canonical" href="https://onezion12344.github.io/blog/education-ai/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harry OneZion">
+  <meta property="og:title" content="为什么我要做教育 AI">
+  <meta property="og:description" content="一次不存在的访谈：整理自 2026 年 12 月 12 日深夜的朋友圈评论。">
+  <meta property="og:url" content="https://onezion12344.github.io/blog/education-ai/">
+  <meta property="og:image" content="https://onezion12344.github.io/assets/onezion.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+  <style>
+    .piece { padding: 56px 0 8px; }
+    .piece-head { margin-bottom: var(--sp-6); }
+    .piece-head h1 { max-width: none; }
+    .piece-lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 36em;
+      margin: 0 0 var(--sp-4);
+    }
+    .piece-meta {
+      font: 12px/1.7 var(--mono);
+      color: var(--dim);
+      max-width: 46em;
+      margin: 0;
+    }
+    .context {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: var(--sp-4) 0;
+      margin: 0 0 56px;
+    }
+    .context-label {
+      font: 11px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 var(--sp-2);
+    }
+    .context blockquote {
+      margin: 0;
+      padding-left: var(--sp-4);
+      border-left: 2px solid var(--line-strong);
+    }
+    .context blockquote p {
+      margin: 0;
+      font: 400 1.125rem/1.75 var(--serif);
+    }
+    .qa { margin: 0 0 48px; }
+    .qa:last-of-type { margin-bottom: 32px; }
+    .q-n {
+      display: block;
+      font: 11px var(--mono);
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin: 0 0 var(--sp-1);
+    }
+    .qa h2 {
+      font: 400 clamp(1.35rem, 3vw, 1.6rem)/1.4 var(--serif);
+      margin: 0 0 var(--sp-3);
+      max-width: 34ch;
+    }
+    .qa .a p {
+      margin: 0 0 var(--sp-4);
+      font-size: 1.0625rem;
+      line-height: 1.85;
+    }
+    .qa .a p:last-child { margin-bottom: 0; }
+    .interview-fig {
+      max-width: 300px;
+      margin: 0 auto 48px;
+    }
+    .interview-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .piece-foot {
+      border-top: 1px solid var(--line);
+      margin-top: var(--sp-6);
+      padding-top: var(--sp-4);
+      color: var(--muted);
+      font-size: .9375rem;
+      line-height: 1.7;
+    }
+    .piece-foot p { margin: 0 0 var(--sp-3); max-width: 62ch; }
+    .piece-foot a { color: var(--text); text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .piece { padding-top: var(--sp-5); }
+      .qa h2 { max-width: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至内容</a>
+  <header class="site-head">
+    <div class="wrap-wide head-row">
+      <a class="brand" href="/">Harry OneZion</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">首页</a>
+        <a href="/projects/">项目</a>
+      </nav>
+      <div class="head-tools">
+        <div class="theme-switch" role="group" aria-label="主题">
+          <button type="button" class="theme-opt" data-theme-set="system" title="跟随系统" aria-label="跟随系统" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="9" rx="1"/><path d="M5.5 14h5"/></svg></button>
+          <button type="button" class="theme-opt" data-theme-set="light" title="浅色" aria-label="浅色" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.1 3.1l1.3 1.3M11.6 11.6l1.3 1.3M12.9 3.1l-1.3 1.3M4.4 11.6l-1.3 1.3"/></svg></button>
+          <button type="button" class="theme-opt" data-theme-set="dark" title="深色" aria-label="深色" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.9 5.9 0 1 0 7.7 7.7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section piece">
+      <div class="wrap">
+        <header class="piece-head">
+          <p class="eyebrow">访谈录 · 教育 AI</p>
+          <h1>为什么我要做教育 AI</h1>
+          <p class="piece-lede">半夜正在策划产品，看到这个朋友圈，突然想起来为什么我要做教育 AI。</p>
+          <p class="piece-meta">一次不存在的访谈。问题按内容重建，回答整理自 2026 年 12 月 12 日深夜的朋友圈评论——原评论是语音转的，没有打磨。</p>
+        </header>
+
+        <section class="context" aria-labelledby="context-label">
+          <p class="context-label" id="context-label">朋友的原帖 · 节选</p>
+          <blockquote>
+            <p>考试的形式本来就不适合用来评估，所以绝大部分考试都出得太难且无用，而且这不是局部最优的问题。</p>
+          </blockquote>
+        </section>
+
+        <figure class="interview-fig">
+          <img src="/assets/blog/education-ai/01-thinking.webp" width="512" height="512" loading="lazy" decoding="async" alt="黄羊托着下巴思考，头顶浮着一个空白的想法气泡。">
+        </figure>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">01</span>
+          <h2>考试确实不适合评估。那替代方案怎么保证公平、可解释？</h2>
+          <div class="a">
+            <p>我也这样想过。但如何确保公平性？如何确保可解释性？</p>
+            <p>现在的考试也不是绝对公平：不同人的家庭经济情况、与生俱来的智商、擅长点都不一样，却让所有人面对同一场考试。但它至少是相对公平的，因为大家都可以理解为什么这么打分，大家至少以为自己知道往哪个方向努力。</p>
+          </div>
+        </section>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">02</span>
+          <h2>那围绕考试长出来的庞大产业链呢？还有老师的工作？</h2>
+          <div class="a">
+            <p>其次是，现在围绕考试形成的庞大产业链该怎么办？</p>
+            <p>我做学生的时候，也很想用 AI 去推墙。这些形式凭什么要我来遵守？它效率低得要死。但我自己上岸之后，看问题会更全局一点，因为置身事外了。很多学生的习惯不是一天两天能改变的。还有这些产业的组织形式，包括那些老师的工作——他们没了工作之后该怎么办？</p>
+          </div>
+        </section>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">03</span>
+          <h2>你自己愿意生活在这套体系里吗？</h2>
+          <div class="a">
+            <p>我自己绝对不想生活在这套体系里。我也已经在思考，如何让我的孩子不需要适应这套体系。</p>
+          </div>
+        </section>
+
+        <figure class="interview-fig">
+          <img src="/assets/blog/education-ai/02-exam-paper.webp" width="512" height="512" loading="lazy" decoding="async" alt="黄羊一手拿铅笔，一手拿着一张空白的纸。">
+        </figure>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">04</span>
+          <h2>你不想生活在这套体系里，却又说能理解它。这两件事怎么并存？</h2>
+          <div class="a">
+            <p>我觉得一个比较恰当的类比是：我自己用自由主义的方式生活、对待身边的人，但我可以理解为什么有些社会用威权主义治理会更高效。</p>
+          </div>
+        </section>
+
+        <figure class="interview-fig">
+          <img src="/assets/blog/education-ai/03-building.webp" width="512" height="512" loading="lazy" decoding="async" alt="黄羊把发光的蓝色方块倒进一台小服务器。">
+        </figure>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">05</span>
+          <h2>所以你现在在做什么？</h2>
+          <div class="a">
+            <p>我现在也在考试的框架内开发一些 AI 产品，帮助那些学生通过传统的考试。还是希望尽可能让这个过程有一些批判性思维，让他们理解学习的本质，理解这些考试原本的用意何在。这些也是我做学生时问出的问题，但那些老师基本上不会回答我。</p>
+            <p>同时也让这个过程更高效一点、更快乐一点，用对的学习方法，找到适合自己的道路。</p>
+          </div>
+        </section>
+
+        <section class="qa">
+          <span class="q-n" aria-hidden="true">06</span>
+          <h2>一个 AI 产品，能改变这套生态吗？</h2>
+          <div class="a">
+            <p>当然，这个能不能仅仅靠一个 AI 产品去改变，是存疑的。但可能生态也就是这样一点一点被改变的。</p>
+          </div>
+        </section>
+
+        <figure class="interview-fig">
+          <img src="/assets/blog/education-ai/04-slow-change.webp" width="512" height="512" loading="lazy" decoding="async" alt="黄羊在草地上往前走，旁边跟着一只蜗牛。">
+        </figure>
+
+        <footer class="piece-foot">
+          <p>问题为整理时按内容补写；回答保留原话的顺序与说法，只删了重复、语气词，改了明显的错别字。原评论是语音录的，本来就没有打磨。</p>
+          <p><a href="/">← 回到首页</a></p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap-wide">
+      <ul class="foot-links">
+        <li><a href="https://github.com/onezion12344" rel="me noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/harry-onezion" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/onezion12344" rel="me noopener">X</a></li>
+      </ul>
+      <p>© 2026 Harry OneZion · 香港</p>
+      <p class="footer-note">静态页面，没有框架、没有分析、没有 cookie。</p>
+      <p><a class="foot-top" href="#top">回到顶部</a></p>
+    </div>
+  </footer>
+
+  <script>(function(){
+var r=document.documentElement;
+var btns=[].slice.call(document.querySelectorAll("[data-theme-set]"));
+if(!btns.length)return;
+var mq=matchMedia("(prefers-color-scheme: light)");
+function mode(){var t=r.dataset.theme;return t==="light"||t==="dark"?t:"system";}
+function paint(){
+  var cur=mode();
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-theme-set")===cur;
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+    btns[i].classList.toggle("on",on);
+  }
+}
+for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+  var v=this.getAttribute("data-theme-set");
+  if(v==="system"){delete r.dataset.theme}else{r.dataset.theme=v}
+  try{localStorage.setItem("theme",v)}catch(e){}
+  paint();
+});}
+if(mq.addEventListener){mq.addEventListener("change",paint)}
+paint();
+})();</script>
+</body>
+</html>
