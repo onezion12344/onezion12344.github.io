@@ -322,6 +322,30 @@
       "en": "Email",
       "zh-Hant": "電郵"
     },
+    "wecom.label": {
+      "en": "WeCom",
+      "zh-Hant": "企業微信"
+    },
+    "wecom.handle": {
+      "en": "scan to add",
+      "zh-Hant": "掃碼添加"
+    },
+    "wecom.hint": {
+      "en": "Scan the QR code with WeChat to add me.",
+      "zh-Hant": "用微信掃一掃添加。"
+    },
+    "wecom.open": {
+      "en": "Open in WeChat",
+      "zh-Hant": "在微信中打開"
+    },
+    "wecom.close": {
+      "en": "Close",
+      "zh-Hant": "關閉"
+    },
+    "wecom.alt": {
+      "en": "WeCom QR code",
+      "zh-Hant": "企業微信二維碼"
+    },
     "footer.rights": {
       "en": "© {year} Harry OneZion",
       "zh-Hant": "© {year} Harry OneZion"
