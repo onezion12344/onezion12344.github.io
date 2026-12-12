@@ -460,6 +460,82 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
 .contacts a:hover { background: var(--surface); }
 .contact-handle { font: 12px var(--mono); color: var(--muted); }
 
+/* ---------- WeCom QR ---------- */
+
+/* The home contact block's WeCom entry: a button, styled like the links
+ * beside it in the same list. */
+.channel-wecom {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: .9375rem;
+  text-align: left;
+}
+
+.channel-wecom:hover { border-color: transparent; }
+.channel-wecom:hover .contact-name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Native <dialog>: top layer, ESC and focus handling come from the browser.
+ * Width is capped at 92vw so a 375px phone never scrolls sideways. */
+.wecom-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 380px);
+  height: fit-content;
+  max-height: min(92vh, 640px);
+  padding: var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  overflow: auto;
+}
+
+.wecom-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+
+.wecom-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+}
+
+.wecom-close {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: var(--sp-1) var(--sp-2);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.wecom-close:hover { color: var(--text); border-color: transparent; }
+
+.wecom-title { margin: 0; font: 400 1.25rem/1.2 var(--serif); }
+
+.wecom-qr {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.wecom-hint { margin: 0; color: var(--muted); font-size: .9375rem; }
+
+.wecom-link { color: var(--text); font: 12px var(--mono); text-underline-offset: 3px; }
+
 /* ---------- buttons ---------- */
 
 /* The landing page's only job past the intro: three ways out. */

@@ -313,6 +313,7 @@ function renderHome(lang) {
           <span class="home-channels-label">${esc(t(strings, "contacts.note", lang))}</span>
           <ul class="channels" aria-label="${esc(t(strings, "section.contacts", lang))}">
             ${contacts}
+            ${wecomChannelItem(lang)}
           </ul>
         </div>
       </div>
@@ -343,6 +344,7 @@ function renderHome(lang) {
       </div>
     </section>
 
+    ${wecomModal(lang)}
     `;
 
   return page({
@@ -355,6 +357,7 @@ function renderHome(lang) {
     profile,
     reviewed,
     jsonLd: [personJsonLd(lang)],
+    extraScript: WECOM_SCRIPT,
   });
 }
 
@@ -672,6 +675,56 @@ function sectionHeading(label) {
   return `<h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(label)}</h2>`;
 }
 
+// ----------------------------------------------------------------- WeCom QR
+
+// The QR image is a placeholder until the owner supplies the real one:
+// assets/wecom-qr.png is the only file to swap, and the "Open in WeChat" link
+// stays href="#" until he has the link. Delete this block's TODOs with it.
+function wecomChannelItem(lang) {
+  return `<li><button class="channel-wecom" type="button" data-wecom-open><span class="contact-name">${esc(
+    t(strings, "wecom.label", lang),
+  )}</span><span class="contact-handle">${esc(
+    t(strings, "wecom.handle", lang),
+  )}</span></button></li>`;
+}
+
+function wecomButton(lang) {
+  return `<button class="btn" type="button" data-wecom-open>${esc(
+    t(strings, "wecom.label", lang),
+  )}</button>`;
+}
+
+function wecomModal(lang) {
+  return `<dialog class="wecom-dialog" id="wecom-dialog" aria-labelledby="wecom-title">
+      <div class="wecom-panel">
+        <button class="wecom-close" type="button" data-wecom-close aria-label="${esc(
+          t(strings, "wecom.close", lang),
+        )}">×</button>
+        <h2 class="wecom-title" id="wecom-title">${esc(t(strings, "wecom.label", lang))}</h2>
+        <!-- TODO(owner): 替换为真实二维码 —— replace assets/wecom-qr.png with the real WeCom QR code. -->
+        <img class="wecom-qr" src="/assets/wecom-qr.png" width="512" height="512" alt="${esc(
+          t(strings, "wecom.alt", lang),
+        )}">
+        <p class="wecom-hint">${esc(t(strings, "wecom.hint", lang))}</p>
+        <!-- TODO(owner): 拿到企业微信链接后填这里 —— set href to the WeCom contact link when it exists. -->
+        <a class="wecom-link" href="#">${esc(t(strings, "wecom.open", lang))}</a>
+      </div>
+    </dialog>`;
+}
+
+// Native <dialog> gives ESC and the top layer; this adds the open/close
+// handlers and closes on a click outside the panel (the dialog itself).
+const WECOM_SCRIPT = `<script>(function(){
+var d=document.getElementById("wecom-dialog");
+if(!d)return;
+function close(){if(d.open){if(typeof d.close==="function"){d.close()}else{d.removeAttribute("open")}}}
+var opens=document.querySelectorAll("[data-wecom-open]");
+for(var i=0;i<opens.length;i++){opens[i].addEventListener("click",function(e){e.preventDefault();if(typeof d.showModal==="function"){if(!d.open){d.showModal()}}else{d.setAttribute("open","")}})}
+var closes=d.querySelectorAll("[data-wecom-close]");
+for(var j=0;j<closes.length;j++){closes[j].addEventListener("click",close)}
+d.addEventListener("click",function(e){if(e.target===d)close()});
+})();</script>`;
+
 function offerCard(o, lang) {
   return `<li class="offer card">
           <div class="offer-head">
@@ -878,10 +931,13 @@ function renderHire(lang) {
           <a class="btn" href="${esc(urlFor(lang, "projects/"))}">${esc(
             t(strings, "projects.heading", lang),
           )} →</a>
+          ${wecomButton(lang)}
         </p>
         <p class="section-note">${esc(profile.email)}</p>
       </div>
-    </section>`;
+    </section>
+
+    ${wecomModal(lang)}`;
 
   return page({
     lang,
@@ -892,7 +948,7 @@ function renderHire(lang) {
     strings,
     profile,
     reviewed,
-    extraScript: HIRE_SCRIPT,
+    extraScript: HIRE_SCRIPT + WECOM_SCRIPT,
   });
 }
 

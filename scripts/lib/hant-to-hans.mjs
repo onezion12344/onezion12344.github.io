@@ -73,7 +73,7 @@ const PAIRS = [
   "負负", "貨货", "責责", "費费", "資资", "質质", "躍跃", "輪轮", "輯辑", "輸输",
   "轉转", "辦办", "迴回", "這这", "連连", "進进", "遊游", "運运", "過过", "遞递",
   "選选", "還还", "邊边", "邏逻", "郵邮", "釋释", "錄录", "錯错", "鎖锁", "鐘钟",
-  "長长", "門门", "開开", "間间", "閘闸", "閱阅", "關关", "隊队", "階阶", "隱隐",
+  "長长", "門门", "開开", "間间", "閘闸", "閉闭", "閱阅", "關关", "隊队", "階阶", "隱隐",
   "雙双", "離离", "難难", "雲云", "電电", "靜静", "頁页", "頂顶", "項项", "順顺",
   "須须", "預预", "領领", "頭头", "頻频", "題题", "額额", "類类", "顯显", "風风",
   "驗验", "體体", "麼么", "點点", "齊齐", "著着", "沒没",
@@ -102,6 +102,10 @@ const IDENTICAL_WRITTEN = "和照遵副草享健守所稿康效司杭典州摘�
 // scripts; reviewed one by one.
 const IDENTICAL_SHEEP = "直情恤花帽毛懂眼太掉帆睛糊刺袋感崩姿戴枕耳稍羊冥售";
 
+// Added 2026-12-12 for the WeCom QR entry on the home and hire contact blocks.
+// 企 and 添 are written the same way in Traditional and Simplified.
+const IDENTICAL_WECOM = "企添";
+
 const PUNCT_MAP = new Map(PUNCT);
 const CHAR_MAP = new Map(PAIRS.map((p) => [p[0], p[1]]));
 const IDENTICAL_SET = new Set([
@@ -109,6 +113,7 @@ const IDENTICAL_SET = new Set([
   ...IDENTICAL_HIRE,
   ...IDENTICAL_WRITTEN,
   ...IDENTICAL_SHEEP,
+  ...IDENTICAL_WECOM,
 ]);
 
 // Every Traditional form the tables know. An authored zh-Hans that contains one
