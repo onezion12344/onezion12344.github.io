@@ -677,9 +677,8 @@ function sectionHeading(label) {
 
 // ----------------------------------------------------------------- WeCom QR
 
-// The QR image is a placeholder until the owner supplies the real one:
-// assets/wecom-qr.png is the only file to swap, and the "Open in WeChat" link
-// stays href="#" until he has the link. Delete this block's TODOs with it.
+// assets/wecom-qr.png is the owner's personal WeCom QR code. The
+// "Open in WeChat" link stays href="#" until he copies the link from WeChat.
 function wecomChannelItem(lang) {
   return `<li><button class="channel-wecom" type="button" data-wecom-open><span class="contact-name">${esc(
     t(strings, "wecom.label", lang),
@@ -701,7 +700,6 @@ function wecomModal(lang) {
           t(strings, "wecom.close", lang),
         )}">×</button>
         <h2 class="wecom-title" id="wecom-title">${esc(t(strings, "wecom.label", lang))}</h2>
-        <!-- TODO(owner): 替换为真实二维码 —— replace assets/wecom-qr.png with the real WeCom QR code. -->
         <img class="wecom-qr" src="/assets/wecom-qr.png" width="512" height="512" alt="${esc(
           t(strings, "wecom.alt", lang),
         )}">
