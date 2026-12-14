@@ -75,6 +75,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .variant-text{white-space:pre-line;font-size:.9375rem;line-height:1.6;margin:0 0 var(--sp-3)}
 .variant-actions{margin-top:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .variants-status{margin:0 0 var(--sp-2)}
+.variant .queue-status{margin:var(--sp-2) 0 0}
 .btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -109,7 +110,8 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 @media (max-width:720px){
   .variant-head{order:0}
   .variant-actions{order:1;margin-top:0;margin-bottom:var(--sp-2)}
-  .variant-text{order:2}
+  .variant .queue-status{order:2;margin:0 0 var(--sp-2)}
+  .variant-text{order:3}
 }
 @media (max-width:620px){
   .week{grid-template-columns:1fr}
@@ -489,10 +491,27 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     }
   }
 
-  function setQueueStatus(text){
+  function setQueueStatus(text, variantId){
     $('queue-status').textContent = text;
     var vs = $('variants-status');
-    if (vs){ vs.textContent = text; vs.hidden = false; }
+    if (!vs) return;
+    vs.textContent = text;
+    vs.hidden = false;
+    var list = document.querySelector('.variants');
+    if (variantId){
+      var card = document.querySelector('.variant[data-variant="' + variantId + '"]');
+      var actions = card && card.querySelector('.variant-actions');
+      if (actions && vs.previousElementSibling !== actions) actions.insertAdjacentElement('afterend', vs);
+    } else if (list && vs.nextElementSibling !== list) {
+      list.parentNode.insertBefore(vs, list);
+    }
+    var rect = vs.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight || rect.top < 0){
+      vs.scrollIntoView({
+        block: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
   }
   function queueVariant(id){
     var v = VARIANTS[id];
@@ -503,7 +522,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
       if (slots[i].getAttribute('data-status') === 'open'){ target = slots[i]; break; }
     }
     if (!target){
-      setQueueStatus('No open slots left this week. Press “Reset queue” to try again.');
+      setQueueStatus('No open slots left this week. Press “Reset queue” to try again.', id);
       return;
     }
     var time = target.getAttribute('data-time');
@@ -512,7 +531,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     target.innerHTML = '<span class="status status-queued">Queued</span>' +
       '<p class="slot-title">' + esc(v.title) + '</p>' +
       '<p class="slot-meta">' + esc(time) + ' · ' + esc(v.name) + '</p>';
-    setQueueStatus(v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.');
+    setQueueStatus(v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.', id);
     updateQueueHint();
   }
 

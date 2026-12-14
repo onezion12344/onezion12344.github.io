@@ -499,7 +499,7 @@ tbody tr:last-child td{border-bottom:0}
     var p = PAGES.filter(function(x){ return x.id === selected; })[0];
     if (!p) return;
     var html = '<div class="change-head">' +
-      '<div><h2 id="change-head">' + esc(p.name) + ' · last result</h2>' +
+      '<div><h2 id="change-head" tabindex="-1">' + esc(p.name) + ' · last result</h2>' +
       '<span class="page-url">' + esc(p.url) + '</span></div>' +
       '<span class="status status-' + p.status + '">' + esc(p.statusText) + '</span>' +
       '</div>' +
@@ -545,13 +545,13 @@ tbody tr:last-child td{border-bottom:0}
       else rows[i].classList.remove('is-selected');
     }
     renderDetail();
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.matchMedia('(max-width: 760px)').matches){
       var change = document.getElementById('change');
-      if (change) change.scrollIntoView({
-        block: 'start',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-      });
+      if (change) change.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     }
+    var heading = document.getElementById('change-head');
+    if (heading) heading.focus({ preventScroll: true });
   }
 
   $('pages-body').addEventListener('click', function(e){
