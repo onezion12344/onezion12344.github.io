@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Ops — operations, written down (demo)</title>
+<meta name="description" content="A sample one-page landing site for a fictional B2B operations studio. Sticky anchors, an interactive before/after board, and a contact form with real client-side validation. Nothing is sent to a server.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  [hidden] { display: none !important; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- demo strip ---------- */
+  .demo-strip {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .demo-strip .wrap-wide {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3);
+    padding-top: var(--sp-2); padding-bottom: var(--sp-2);
+  }
+  .demo-strip p {
+    margin: 0; font: 12px/1.5 var(--mono); color: var(--muted); max-width: 90ch;
+  }
+  .demo-strip strong { color: var(--text); font-weight: 400; }
+
+  /* ---------- header ---------- */
+  .lp-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .lp-mark {
+    width: 24px; height: 24px; border: 1px solid var(--line-strong);
+    display: grid; place-items: center; font: 11px var(--mono); color: var(--muted);
+  }
+  .lp-nav { display: flex; gap: var(--sp-4); margin-left: auto; }
+  .lp-nav a {
+    font: 13px var(--mono); letter-spacing: .03em; color: var(--muted);
+    text-decoration: none; padding: 4px 0;
+  }
+  .lp-nav a:hover,
+  .lp-nav a[aria-current="true"] { color: var(--text); }
+  .lp-nav-cta { margin-left: var(--sp-4); flex: none; }
+
+  /* ---------- hero ---------- */
+  .lp-hero { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+  .lp-hero .wrap-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(310px, .85fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+  .lp-eyebrow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2);
+    margin: 0 0 var(--sp-4); font: 12px var(--mono); letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .lp-hero h1 {
+    font-size: clamp(2.65rem, 6.1vw, 4.7rem);
+    line-height: 1.01; letter-spacing: -.03em; margin: 0 0 var(--sp-4);
+    max-width: 15ch;
+  }
+  .lp-hero .lede {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.55; max-width: 48ch; margin-bottom: var(--sp-5);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+  .hero-fine { font: 12px/1.6 var(--mono); color: var(--dim); margin: var(--sp-4) 0 0; max-width: 52ch; }
+
+  /* ---------- illustrative board ---------- */
+  .board {
+    border: 1px solid var(--line); background: var(--surface);
+    padding: var(--sp-3); min-width: 0;
+  }
+  .board-head {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+    padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line);
+  }
+  .board-title { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .board-switch { display: inline-flex; border: 1px solid var(--line); }
+  .board-switch button {
+    border: 0; border-radius: 0; background: none; color: var(--muted);
+    padding: 4px 9px; font: 11px var(--mono); letter-spacing: .04em;
+  }
+  .board-switch button + button { border-left: 1px solid var(--line); }
+  .board-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .board-list { list-style: none; margin: 0; padding: 0; }
+  .board-list li {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: var(--sp-2); align-items: center;
+    padding: 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .board-list li:last-child { border-bottom: 0; }
+  .board-n { font: 11px var(--mono); color: var(--dim); }
+  .board-step { min-width: 0; }
+  .board-step strong { display: block; font: 400 14px/1.3 var(--ui); }
+  .board-step small { display: block; color: var(--muted); font: 12px/1.4 var(--mono); }
+  .board-tag {
+    font: 10px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); padding: 1px 5px; white-space: nowrap;
+  }
+  .board-foot {
+    margin: var(--sp-2) 0 0; padding-top: var(--sp-2); border-top: 1px solid var(--line);
+    font: 11px/1.5 var(--mono); color: var(--muted);
+  }
+
+  /* ---------- sections ---------- */
+  .lp-section { padding-top: clamp(48px, 7vw, 72px); padding-bottom: clamp(48px, 7vw, 72px); }
+  .section-head { max-width: 62ch; margin-bottom: var(--sp-6); }
+  .section-label {
+    display: block; margin: 0 0 var(--sp-2);
+    font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+  }
+  .section-head h2 {
+    font: 400 clamp(1.8rem, 3.6vw, 2.7rem)/1.12 var(--serif);
+    letter-spacing: -.015em; margin: 0 0 var(--sp-3);
+  }
+  .section-head p { color: var(--muted); margin: 0; max-width: 58ch; }
+
+  .problem-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4);
+  }
+  .problem-grid .card { padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); }
+  .problem-grid h3 { font: 400 1.2rem/1.3 var(--serif); margin: 0; }
+  .problem-grid p { margin: 0; color: var(--muted); font-size: .9375rem; }
+  .problem-grid .signal {
+    margin: 0; padding-top: var(--sp-2); border-top: 1px solid var(--line);
+    font: 11px/1.5 var(--mono); color: var(--dim);
+  }
+
+  .service-list { list-style: none; margin: 0; padding: 0; }
+  .service {
+    display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(180px, auto);
+    gap: var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--line);
+  }
+  .service:first-child { border-top: 0; padding-top: 0; }
+  .service:last-child { padding-bottom: 0; }
+  .service-n { font: 12px var(--mono); color: var(--dim); padding-top: 4px; }
+  .service h3 { font: 400 1.45rem/1.2 var(--serif); margin: 0 0 var(--sp-2); }
+  .service p { margin: 0; color: var(--muted); max-width: 58ch; }
+  .service-out { align-self: start; }
+  .service-out .chips { margin-top: var(--sp-1); }
+
+  .stat-grid {
+    list-style: none; margin: 0 0 var(--sp-3); padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4);
+  }
+  .stat { border: 1px solid var(--line); background: var(--surface); padding: var(--sp-4); }
+  .stat-num {
+    display: block; font: 400 clamp(2.4rem, 5vw, 3.4rem)/1 var(--serif);
+    letter-spacing: -.03em; margin-bottom: var(--sp-2);
+  }
+  .stat-label { display: block; font: 13px/1.4 var(--ui); margin-bottom: var(--sp-1); }
+  .stat-note { display: block; color: var(--muted); font: 12px/1.5 var(--mono); }
+  .synthetic-note {
+    margin: 0; font: 12px/1.6 var(--mono); color: var(--muted);
+    border-left: 1px solid var(--line-strong); padding-left: var(--sp-3); max-width: 70ch;
+  }
+
+  .process { list-style: none; margin: 0; padding: 0 0 0 var(--sp-4); border-left: 1px solid var(--line); }
+  .process li { position: relative; padding: 0 0 var(--sp-6) var(--sp-4); }
+  .process li:last-child { padding-bottom: 0; }
+  .process li::before {
+    content: ""; position: absolute; left: calc(var(--sp-4) * -1 - 3.5px); top: 7px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--text);
+  }
+  .process-n { display: block; font: 11px var(--mono); letter-spacing: .08em; color: var(--dim); margin-bottom: 2px; }
+  .process h3 { font: 400 1.15rem/1.3 var(--serif); margin: 0 0 var(--sp-1); }
+  .process p { margin: 0; color: var(--muted); max-width: 58ch; }
+  .process .out { display: block; margin-top: var(--sp-1); font: 11px/1.5 var(--mono); color: var(--dim); }
+
+  /* ---------- contact ---------- */
+  .contact-grid {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 72px); align-items: start;
+  }
+  .contact-aside h2 {
+    font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.12 var(--serif);
+    letter-spacing: -.015em; margin: var(--sp-2) 0 var(--sp-3);
+  }
+  .contact-aside p { color: var(--muted); margin: 0 0 var(--sp-3); max-width: 40ch; }
+  .contact-meta { margin: var(--sp-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+  .contact-meta li { font: 12px/1.6 var(--mono); color: var(--muted); }
+  .contact-meta strong { color: var(--text); font-weight: 400; }
+
+  .brief-form { border: 1px solid var(--line); background: var(--surface); padding: var(--sp-4); }
+  .form-status {
+    margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--line-strong); background: var(--bg);
+    font: 13px/1.5 var(--ui);
+  }
+  .field { margin: 0 0 var(--sp-3); }
+  .field label { display: block; font: 12px var(--mono); color: var(--muted); margin-bottom: 5px; }
+  .field .optional { color: var(--dim); }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%; padding: 9px 10px; background: var(--bg); color: var(--text);
+    border: 1px solid var(--line); border-radius: var(--radius); font-size: .9375rem;
+  }
+  .field textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
+  .field input[aria-invalid="true"],
+  .field select[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] { border-color: var(--line-strong); }
+  .field-error {
+    margin: 5px 0 0; padding-left: 8px; border-left: 2px solid var(--text);
+    font: 12px/1.5 var(--mono); color: var(--text);
+  }
+  .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .form-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-4); }
+  .form-fine { margin: var(--sp-3) 0 0; font: 11px/1.5 var(--mono); color: var(--dim); }
+
+  .success {
+    border: 1px solid var(--line-strong); background: var(--surface); padding: var(--sp-4);
+  }
+  .success:focus { outline: 1px solid var(--text); outline-offset: 3px; }
+  .success h3 {
+    font: 400 1.45rem/1.2 var(--serif); margin: 0 0 var(--sp-2);
+    display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  }
+  .success p { margin: 0 0 var(--sp-3); color: var(--muted); max-width: 52ch; }
+  .success dl {
+    margin: 0 0 var(--sp-4); padding: var(--sp-3) 0 0;
+    border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 118px minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-3); font-size: .9375rem;
+  }
+  .success dt { font: 11px var(--mono); color: var(--dim); padding-top: 3px; }
+  .success dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .success-note {
+    margin: var(--sp-3) 0 0; font: 11px/1.6 var(--mono); color: var(--dim);
+    border-top: 1px solid var(--line); padding-top: var(--sp-2);
+  }
+
+  /* ---------- how it works ---------- */
+  .lp-how { background: var(--surface); }
+  .how-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .how-item { padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .how-item h3 { font: 400 1rem/1.3 var(--ui); margin: 0 0 var(--sp-1); }
+  .how-item p { margin: 0; color: var(--muted); font-size: .9375rem; }
+  .how-run {
+    margin: var(--sp-5) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line);
+    font: 12px/1.6 var(--mono); color: var(--muted); overflow-wrap: anywhere;
+  }
+  .how-run code { color: var(--text); }
+
+  /* ---------- reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease, transform 420ms ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  @media (max-width: 900px) {
+    .lp-hero .wrap-wide { grid-template-columns: minmax(0, 1fr); }
+    .lp-hero h1 { max-width: 18ch; }
+    .problem-grid { grid-template-columns: minmax(0, 1fr); }
+    .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .lp-head .head-row { flex-wrap: wrap; row-gap: var(--sp-2); }
+    .lp-nav {
+      order: 3; width: 100%; margin-left: 0; gap: var(--sp-3);
+      overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+    }
+    .lp-nav a { white-space: nowrap; }
+    .lp-nav-cta { margin-left: auto; }
+    .lp-hero { padding-top: var(--sp-6); }
+    .service { grid-template-columns: 32px minmax(0, 1fr); }
+    .service-out { grid-column: 2; }
+    .stat-grid { grid-template-columns: minmax(0, 1fr); }
+    .how-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-row { grid-template-columns: minmax(0, 1fr); }
+    .success dl { grid-template-columns: minmax(0, 1fr); }
+    .success dt { padding-top: var(--sp-2); }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head lp-head">
+  <div class="wrap-wide head-row">
+    <a class="lp-brand" href="#top" aria-label="Kestrel Ops, back to top">
+      <span class="lp-mark" aria-hidden="true">K</span>
+      <span class="brand">Kestrel Ops</span>
+    </a>
+    <nav class="lp-nav" aria-label="Sections">
+      <a href="#problem" data-nav="problem">Problem</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#proof" data-nav="proof">Proof</a>
+      <a href="#process" data-nav="process">Process</a>
+    </nav>
+    <a class="btn btn-solid lp-nav-cta" href="#contact">Book a call</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="demo-strip">
+    <div class="wrap-wide">
+      <span class="badge">Demo</span>
+      <p><strong>What this demonstrates:</strong> a finished B2B landing page — sticky anchors, an interactive before/after board, and a contact form that validates and reports honestly. Kestrel Ops is fictional; nothing is sent to a server.</p>
+    </div>
+  </div>
+
+  <section class="lp-hero" aria-labelledby="hero-title">
+    <div class="wrap-wide">
+      <div>
+        <p class="lp-eyebrow"><span>Operations studio</span><span aria-hidden="true">·</span><span>Sample demo</span></p>
+        <h1 id="hero-title">Your operations shouldn’t live in one person’s head.</h1>
+        <p class="lede">Kestrel Ops maps how work actually moves through your company, removes the handoffs that keep breaking, and leaves your team with a system it can run without us.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#contact">Book a 20-minute call →</a>
+          <a class="btn" href="#process">See the method</a>
+        </div>
+        <p class="hero-fine">For teams of 20–200. Two-week diagnostic, fixed scope, written handover.</p>
+      </div>
+
+      <div class="board" aria-labelledby="board-title">
+        <div class="board-head">
+          <span class="board-title" id="board-title">Operations board</span>
+          <div class="board-switch" role="group" aria-label="Show the before or after state">
+            <button type="button" data-board="before" aria-pressed="true">Before</button>
+            <button type="button" data-board="after" aria-pressed="false">After</button>
+          </div>
+        </div>
+        <ul class="board-list" id="board-list"></ul>
+        <p class="board-foot" id="board-foot">Illustrative workflow. Sample data.</p>
+        <p class="sr-only" aria-live="polite" id="board-status">Showing the before state.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lp-section reveal" id="problem" aria-labelledby="problem-title">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="section-label">01 · The problem</span>
+        <h2 id="problem-title">The work is fine. The system isn’t.</h2>
+        <p>Most growing teams do not have a motivation problem. They have three small structural problems that compound every week.</p>
+      </div>
+      <ul class="problem-grid">
+        <li class="card">
+          <h3>The knowledge is in one person’s head.</h3>
+          <p>When the one person who knows how invoices actually work is on leave, the work stops. We write it down, then make the system hold it.</p>
+          <p class="signal">Signal: “Ask Priya” is the process.</p>
+        </li>
+        <li class="card">
+          <h3>Every handoff re-keys the same data.</h3>
+          <p>Order spreadsheet → job sheet → invoice. Three copies, three chances to be wrong, and nobody owns the gap between them.</p>
+          <p class="signal">Signal: the same customer exists in four places.</p>
+        </li>
+        <li class="card">
+          <h3>The bottleneck only shows up at month-end.</h3>
+          <p>By the time the backlog is visible, the week is gone. We put a simple board in front of the work so it is visible on Tuesday, not the 30th.</p>
+          <p class="signal">Signal: a recurring “catch-up weekend”.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section lp-section reveal" id="services" aria-labelledby="services-title">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="section-label">02 · What we do</span>
+        <h2 id="services-title">Three changes, not a transformation programme.</h2>
+        <p>We work inside the tools you already pay for. The output is a written system your team can operate, not a slide deck.</p>
+      </div>
+      <ol class="service-list">
+        <li class="service">
+          <span class="service-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Operations audit</h3>
+            <p>We shadow the work, interview the people who do it, and map every handoff. Then we pick the three changes that remove the most friction for the least disruption.</p>
+          </div>
+          <div class="service-out">
+            <span class="section-label">You get</span>
+            <p class="chips"><span class="chip">Current-state map</span><span class="chip">Priority list</span><span class="chip">Effort estimate</span></p>
+          </div>
+        </li>
+        <li class="service">
+          <span class="service-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Systems design</h3>
+            <p>We choose the smallest tool that fits, write the rules down, and define what “done” means for each recurring task. No new platform unless it earns its place.</p>
+          </div>
+          <div class="service-out">
+            <span class="section-label">You get</span>
+            <p class="chips"><span class="chip">One-page plan</span><span class="chip">Owners &amp; rules</span><span class="chip">Measures</span></p>
+          </div>
+        </li>
+        <li class="service">
+          <span class="service-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Build and hand over</h3>
+            <p>We implement the changes with your team, test them against real work, and document the result. The last week is training, not another build.</p>
+          </div>
+          <div class="service-out">
+            <span class="section-label">You get</span>
+            <p class="chips"><span class="chip">Runbook</span><span class="chip">Team training</span><span class="chip">30-day support</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section lp-section reveal" id="proof" aria-labelledby="proof-title">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="section-label">03 · Proof</span>
+        <h2 id="proof-title">What “fixed” looked like.</h2>
+        <p>A composite of the kind of engagement we run. The figures are illustrative, not a client result, and the company is fictional.</p>
+      </div>
+      <ul class="stat-grid">
+        <li class="stat">
+          <span class="stat-num">38%</span>
+          <span class="stat-label">less admin time per week</span>
+          <span class="stat-note">Across six rebuilt workflows; measured before and after.</span>
+        </li>
+        <li class="stat">
+          <span class="stat-num">6.5 days</span>
+          <span class="stat-label">faster month-end close</span>
+          <span class="stat-note">From first invoice chased to final reconciliation.</span>
+        </li>
+        <li class="stat">
+          <span class="stat-num">3×</span>
+          <span class="stat-label">more processes documented</span>
+          <span class="stat-note">Every recurring task has an owner and a written step.</span>
+        </li>
+      </ul>
+      <p class="synthetic-note"><span class="badge">Sample data</span> Illustrative figures from a composite fictional engagement. They are not client results and should not be read as a forecast.</p>
+    </div>
+  </section>
+
+  <section class="section lp-section reveal" id="process" aria-labelledby="process-title">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="section-label">04 · Process</span>
+        <h2 id="process-title">Six weeks, then it is yours.</h2>
+        <p>Each stage ends with something written down. If the engagement stops early, you keep the work.</p>
+      </div>
+      <ol class="process">
+        <li>
+          <span class="process-n">Week 1</span>
+          <h3>Diagnose</h3>
+          <p>Shadow the work, interview the team, pull the real numbers. We look for handoffs, duplicate data and work that only one person can do.</p>
+          <span class="out">Output: current-state map and a short list of what is actually broken.</span>
+        </li>
+        <li>
+          <span class="process-n">Weeks 2–3</span>
+          <h3>Design</h3>
+          <p>Agree the three changes worth making first. For each one: the rule, the owner, the measure, and what we will deliberately leave alone.</p>
+          <span class="out">Output: one-page plan, signed off before any build starts.</span>
+        </li>
+        <li>
+          <span class="process-n">Weeks 3–5</span>
+          <h3>Build</h3>
+          <p>Implement inside your existing tools. Test with the people who do the work, not only with management. Fix what the test exposes.</p>
+          <span class="out">Output: a working system and a list of changes made.</span>
+        </li>
+        <li>
+          <span class="process-n">Week 6+</span>
+          <h3>Hand over</h3>
+          <p>Write the runbook, train the team, and stay reachable for 30 days. The goal is that our departure changes nothing.</p>
+          <span class="out">Output: runbook, training session, and a named owner for every step.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section lp-section reveal" id="contact" aria-labelledby="contact-title">
+    <div class="wrap-wide contact-grid">
+      <div class="contact-aside">
+        <span class="section-label">05 · Start</span>
+        <h2 id="contact-title">Tell us what keeps breaking.</h2>
+        <p>A short note is enough. We will reply with two or three questions and an honest view of whether this is a six-week job or a one-hour fix.</p>
+        <ul class="contact-meta">
+          <li><strong>Email</strong><br>hello@kestrel-ops.example</li>
+          <li><strong>Based in</strong><br>Hong Kong · working across time zones</li>
+          <li><strong>Typical engagement</strong><br>HK$48,000–96,000 · fixed scope</li>
+        </ul>
+      </div>
+
+      <form class="brief-form" id="brief-form" novalidate>
+        <p class="form-status" id="form-status" role="alert" hidden></p>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="company">Company <span class="optional">(optional)</span></label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="topic">What is slowing you down?</label>
+          <select id="topic" name="topic" required aria-describedby="topic-error">
+            <option value="">Choose one</option>
+            <option value="handoffs">Admin and handoffs</option>
+            <option value="month-end">Month-end close</option>
+            <option value="tooling">Tooling and reporting</option>
+            <option value="other">Something else</option>
+          </select>
+          <p class="field-error" id="topic-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="message">What happens today?</label>
+          <textarea id="message" name="message" required aria-describedby="message-error" placeholder="One or two sentences is enough. For example: invoices are rebuilt by hand every Friday and nobody trusts the total."></textarea>
+          <p class="field-error" id="message-error" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-solid" type="submit">Request a call →</button>
+          <button class="btn" type="reset">Clear</button>
+        </div>
+        <p class="form-fine">Demo form. It validates in your browser and stops there — nothing is sent, stored or emailed.</p>
+      </form>
+
+      <div class="success" id="success" role="status" tabindex="-1" hidden>
+        <h3>Validated. <span class="badge">Demo only</span></h3>
+        <p id="success-lead">Thanks — your brief passed validation. This is where a real request would go to Kestrel Ops.</p>
+        <dl>
+          <dt>Name</dt><dd id="success-name"></dd>
+          <dt>Email</dt><dd id="success-email"></dd>
+          <dt>Company</dt><dd id="success-company"></dd>
+          <dt>Topic</dt><dd id="success-topic"></dd>
+          <dt>Brief</dt><dd id="success-message"></dd>
+        </dl>
+        <button class="btn" type="button" id="edit-brief">Edit my answers</button>
+        <p class="success-note">No network request was made. In production this form would post to a CRM or send an email; this demo deliberately does neither.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lp-section lp-how" id="how" aria-labelledby="how-title">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="section-label">How it works</span>
+        <h2 id="how-title">Built as one static page.</h2>
+        <p>No framework and no backend. The behaviour below is the whole demo.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-item">
+          <h3>Layout and type</h3>
+          <p>One HTML file using the site’s shared tokens and stylesheet. Serif headlines, mono labels, one-pixel rules; no images and no web fonts.</p>
+        </div>
+        <div class="how-item">
+          <h3>Navigation</h3>
+          <p>The header is sticky. Anchor links scroll to each section, and an IntersectionObserver marks the section you are reading.</p>
+        </div>
+        <div class="how-item">
+          <h3>The board</h3>
+          <p>Two small arrays in JavaScript render the before and after rows. Switching states replaces the list and its summary — the numbers are not hard-coded in the HTML.</p>
+        </div>
+        <div class="how-item">
+          <h3>The form</h3>
+          <p>Five fields, client-side rules, inline errors, a focusable summary and a success panel. Submit is intercepted; no request leaves the page.</p>
+        </div>
+        <div class="how-item">
+          <h3>Data honesty</h3>
+          <p>Kestrel Ops, its people and its figures are fictional. The proof cards carry a visible sample-data label, and the form says plainly that it does not send.</p>
+        </div>
+        <div class="how-item">
+          <h3>Known limits</h3>
+          <p>There is no backend, no persistence and no email delivery. Reloading clears the form. The board is illustrative, not connected to any system.</p>
+        </div>
+      </div>
+      <p class="how-run">Run it: <code>node scripts/build.mjs</code>, serve <code>dist/</code>, then open <code>/demos/landing-page/</code>. Try the form empty, with a bad email, and with a valid brief.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap-wide">
+    <p>Kestrel Ops is a fictional company built as a sample demo. No real service is offered.</p>
+    <p><a href="/demos/">← Demo collection</a> · <a href="/demos/copy-generator/">Copy generator</a> · <a href="/">onezion12344.github.io</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- illustrative board ---------- */
+  var states = {
+    before: {
+      status: "Showing the before state.",
+      foot: "Before · 6 handoffs · 3 tools · 0 named owners. Illustrative workflow, sample data.",
+      rows: [
+        { n: "01", title: "Order arrives", note: "Email + spreadsheet", tag: "unowned" },
+        { n: "02", title: "Re-keyed by ops", note: "Three copies of the same data", tag: "manual" },
+        { n: "03", title: "Chased at month-end", note: "The backlog appears late", tag: "late" },
+        { n: "04", title: "Reported from memory", note: "No single number", tag: "fragile" }
+      ]
+    },
+    after: {
+      status: "Showing the after state.",
+      foot: "After · 2 handoffs · 1 board · every step owned. Illustrative workflow, sample data.",
+      rows: [
+        { n: "01", title: "Order arrives", note: "One intake form", tag: "captured" },
+        { n: "02", title: "Checked once", note: "Rules and a named owner", tag: "clear" },
+        { n: "03", title: "Invoiced on time", note: "Same data, no re-keying", tag: "on time" },
+        { n: "04", title: "Reported from the board", note: "One number everyone sees", tag: "visible" }
+      ]
+    }
+  };
+
+  var boardList = document.getElementById("board-list");
+  var boardFoot = document.getElementById("board-foot");
+  var boardStatus = document.getElementById("board-status");
+  var boardButtons = Array.prototype.slice.call(document.querySelectorAll("[data-board]"));
+
+  function renderBoard(key) {
+    var state = states[key];
+    if (!state || !boardList) return;
+    boardList.textContent = "";
+    state.rows.forEach(function (row) {
+      var li = document.createElement("li");
+      var n = document.createElement("span");
+      n.className = "board-n";
+      n.textContent = row.n;
+      var step = document.createElement("span");
+      step.className = "board-step";
+      var strong = document.createElement("strong");
+      strong.textContent = row.title;
+      var small = document.createElement("small");
+      small.textContent = row.note;
+      step.appendChild(strong);
+      step.appendChild(small);
+      var tag = document.createElement("span");
+      tag.className = "board-tag";
+      tag.textContent = row.tag;
+      li.appendChild(n);
+      li.appendChild(step);
+      li.appendChild(tag);
+      boardList.appendChild(li);
+    });
+    if (boardFoot) boardFoot.textContent = state.foot;
+    if (boardStatus) boardStatus.textContent = state.status;
+    boardButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-board") === key ? "true" : "false");
+    });
+  }
+
+  boardButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      renderBoard(button.getAttribute("data-board"));
+    });
+  });
+  renderBoard("before");
+
+  /* ---------- active section ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
+  var sections = navLinks.map(function (link) {
+    return document.getElementById(link.getAttribute("data-nav"));
+  });
+
+  if ("IntersectionObserver" in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("data-nav") === entry.target.id) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    sections.forEach(function (section) {
+      if (section) navObserver.observe(section);
+    });
+
+    /* ---------- reveal ---------- */
+    var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) {
+      el.classList.add("in");
+    });
+  }
+
+  /* ---------- form ---------- */
+  var form = document.getElementById("brief-form");
+  var success = document.getElementById("success");
+  var formStatus = document.getElementById("form-status");
+  var editButton = document.getElementById("edit-brief");
+  var fields = ["name", "email", "topic", "message"];
+  var labels = {
+    name: "Name",
+    email: "Work email",
+    topic: "What is slowing you down",
+    message: "What happens today"
+  };
+
+  function fieldEl(id) { return document.getElementById(id); }
+  function errorEl(id) { return document.getElementById(id + "-error"); }
+
+  function setError(id, message) {
+    var input = fieldEl(id);
+    var error = errorEl(id);
+    if (!input || !error) return;
+    if (message) {
+      input.setAttribute("aria-invalid", "true");
+      error.textContent = message;
+      error.hidden = false;
+    } else {
+      input.removeAttribute("aria-invalid");
+      error.textContent = "";
+      error.hidden = true;
+    }
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function validate() {
+    var errors = [];
+    var values = {
+      name: (fieldEl("name").value || "").trim(),
+      email: (fieldEl("email").value || "").trim(),
+      company: (fieldEl("company").value || "").trim(),
+      topic: fieldEl("topic").value,
+      message: (fieldEl("message").value || "").trim()
+    };
+
+    if (!values.name) {
+      setError("name", "Please enter your name.");
+      errors.push("name");
+    } else {
+      setError("name", "");
+    }
+
+    if (!values.email) {
+      setError("email", "Please enter a work email.");
+      errors.push("email");
+    } else if (!validEmail(values.email)) {
+      setError("email", "That email address does not look right.");
+      errors.push("email");
+    } else {
+      setError("email", "");
+    }
+
+    if (!values.topic) {
+      setError("topic", "Please choose what is slowing you down.");
+      errors.push("topic");
+    } else {
+      setError("topic", "");
+    }
+
+    if (!values.message) {
+      setError("message", "Please describe what happens today.");
+      errors.push("message");
+    } else if (values.message.length < 10) {
+      setError("message", "A little more detail, please — at least 10 characters.");
+      errors.push("message");
+    } else {
+      setError("message", "");
+    }
+
+    return { errors: errors, values: values };
+  }
+
+  fields.forEach(function (id) {
+    var input = fieldEl(id);
+    if (!input) return;
+    var clear = function () { setError(id, ""); };
+    input.addEventListener("input", clear);
+    input.addEventListener("change", clear);
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var result = validate();
+
+    if (result.errors.length) {
+      var names = result.errors.map(function (id) { return labels[id]; });
+      formStatus.textContent = "Please fix " + result.errors.length + " field" +
+        (result.errors.length === 1 ? "" : "s") + ": " + names.join(", ") + ".";
+      formStatus.hidden = false;
+      var first = fieldEl(result.errors[0]);
+      if (first) first.focus();
+      return;
+    }
+
+    formStatus.hidden = true;
+    document.getElementById("success-name").textContent = result.values.name;
+    document.getElementById("success-email").textContent = result.values.email;
+    document.getElementById("success-company").textContent = result.values.company || "—";
+    var topicSelect = fieldEl("topic");
+    document.getElementById("success-topic").textContent =
+      topicSelect.options[topicSelect.selectedIndex].textContent;
+    document.getElementById("success-message").textContent = result.values.message;
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  });
+
+  form.addEventListener("reset", function () {
+    formStatus.hidden = true;
+    formStatus.textContent = "";
+    fields.forEach(function (id) { setError(id, ""); });
+  });
+
+  editButton.addEventListener("click", function () {
+    success.hidden = true;
+    form.hidden = false;
+    fieldEl("name").focus();
+  });
+})();
+</script>
+</body>
+</html>
