@@ -133,6 +133,84 @@
       }
     },
     {
+      "id": "website-monitoring",
+      "hire": true,
+      "title": {
+        "en": "Website Monitoring Scraper",
+        "zh-Hant": "網站監控爬蟲"
+      },
+      "note": {
+        "en": "A monitoring dashboard: scheduled checks, an old-vs-new diff for a detected change, and an alert log. Every page and check here is synthetic.",
+        "zh-Hant": "監控儀表板：定時檢查、偵測到變化時的新舊對照，以及通知記錄。頁面和檢查都是示範資料。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the monitor",
+          "zh-Hant": "打開監控台"
+        },
+        "url": "/demos/website-monitoring/"
+      }
+    },
+    {
+      "id": "linkedin-automation",
+      "hire": true,
+      "title": {
+        "en": "Blog → LinkedIn Automation",
+        "zh-Hant": "博客 → LinkedIn 自動化"
+      },
+      "note": {
+        "en": "One sample article becomes three post variants for LinkedIn, with a small queue that tracks draft, queued and posted. All content is synthetic.",
+        "zh-Hant": "示範內容生成三個 LinkedIn 貼文版本，附一個小型排程隊列，顯示草稿、排隊和已發佈的狀態。所有內容都是示範資料。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the automation",
+          "zh-Hant": "打開自動化"
+        },
+        "url": "/demos/linkedin-automation/"
+      }
+    },
+    {
+      "id": "finance-mis",
+      "hire": true,
+      "title": {
+        "en": "Finance MIS Dashboard",
+        "zh-Hant": "Finance MIS 儀表板"
+      },
+      "note": {
+        "en": "Revenue against budget, gross margin, cash and cost centres for one month, with two charts and a cost-centre table. Figures are generated sample data.",
+        "zh-Hant": "一個月的收入對預算、毛利率、現金和成本中心，附兩個圖表和一個成本中心表。數字都是生成的示範資料。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the dashboard",
+          "zh-Hant": "打開儀表板"
+        },
+        "url": "/demos/finance-mis/"
+      }
+    },
+    {
       "id": "we-writes",
       "hire": true,
       "title": {
