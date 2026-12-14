@@ -93,7 +93,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 1px solid var(--text);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -152,7 +152,7 @@ th {
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--dim);
+  color: var(--muted);
   padding: 0;
   font: inherit;
 }

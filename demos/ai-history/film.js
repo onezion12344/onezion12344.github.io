@@ -56,7 +56,7 @@
     play.classList.toggle('playing', playing);
     label(play, playing ? 'Pause' : 'Play');
     if (playing && !cover.hidden) {
-      if (document.activeElement === cover) play.focus({preventScroll: true});
+      if (document.activeElement === cover) video.focus({preventScroll: true});
       cover.hidden = true;
     }
   }
@@ -128,6 +128,12 @@
   video.addEventListener('pause', () => {
     status.textContent = '';
     showPlaying(false);
+  });
+  video.addEventListener('keydown', event => {
+    if (event.code === 'Space' || event.key === 'Enter') {
+      event.preventDefault();
+      toggle();
+    }
   });
   play.addEventListener('click', toggle);
   cover.addEventListener('click', () => start());
@@ -206,5 +212,7 @@
   video.controls = false;
   player.querySelector('.controls').hidden = false;
   cover.hidden = !error.hidden;
-  if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fail();
+  // Only a real error is a failure. With preload=none the network state can be
+  // IDLE before Play and is not evidence that the sources are unusable.
+  if (video.error) fail();
 })();

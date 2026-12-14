@@ -6,6 +6,8 @@
 <title>Blog → LinkedIn Automation — Demo collection</title>
 <meta name="description" content="A content automation demo: one sample article, three generated LinkedIn post variants, and a small scheduling queue with draft, queued and posted statuses. All content is synthetic.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -25,41 +27,39 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+.eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
-.what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
 .flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
 .flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
 .flow-figure .flow-wide{max-width:780px}
 .flow-figure .flow-narrow{display:none;max-width:340px}
-.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font: 12px/1.6 var(--mono);color:var(--muted)}
 .flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
 .flow-figure .box-focus{stroke:var(--text)}
 .flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
 .flow-figure .arrow{fill:var(--line-strong)}
-.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
-.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
-.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
-.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
+.flow-figure .t{fill:var(--text);font:600 13px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:12.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:12.5px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:12.5px var(--mono)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
 .panel-actions{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.hint{font:12px var(--mono);color:var(--muted)}
+.hint{font:12.5px var(--mono);color:var(--muted)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-5) 0 var(--sp-3)}
 .section-head h2{font:400 1.5rem/1.2 var(--serif);margin:0}
-.article-meta{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-2)}
+.article-meta{font: 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-2)}
 .article-title{font:400 clamp(1.5rem,3vw,2rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 var(--sp-2)}
 .article-dek{color:var(--muted);font-size:1.0625rem;margin:0 0 var(--sp-3);max-width:64ch}
 .article-body{max-width:70ch;border-top:1px solid var(--line);padding-top:var(--sp-3)}
@@ -70,33 +70,35 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .variants{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .variant{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4)}
 .variant-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin:0 0 var(--sp-2)}
-.tone{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
-.chars{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.tone{font: 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.chars{font: 12px var(--mono);color:var(--muted);white-space:nowrap}
 .variant-text{white-space:pre-line;font-size:.9375rem;line-height:1.6;margin:0 0 var(--sp-3)}
 .variant-actions{margin-top:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12px var(--mono);letter-spacing:.03em;cursor:pointer}
+.variants-status{margin:0 0 var(--sp-2)}
+.variant .queue-status{margin:var(--sp-2) 0 0}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid:hover{background:none;color:var(--text)}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
 .day{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);min-width:0}
-.day h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line)}
+.day h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line)}
 .day h3 span{color:var(--muted)}
 .slot{padding:var(--sp-2);min-height:96px}
 .slot-title{font-size:.9375rem;line-height:1.4;margin:var(--sp-2) 0 2px}
-.slot-meta{font:11px/1.5 var(--mono);color:var(--muted);margin:0}
-.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.slot-meta{font: 12px/1.5 var(--mono);color:var(--muted);margin:0}
+.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .status-posted{background:var(--text);color:var(--bg);border-color:var(--text)}
 .status-queued{border-color:var(--line-strong);color:var(--text)}
 .status-draft{color:var(--muted)}
 .status-open{border-style:dashed;color:var(--muted)}
-.queue-status{font:12px var(--mono);color:var(--muted);min-height:1.7em;margin:var(--sp-2) 0 0}
+.queue-status{font:12.5px var(--mono);color:var(--muted);min-height:1.7em;margin:var(--sp-2) 0 0}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
-.how-grid h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.how-grid h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
 .how-grid ul,.how-grid ol{padding-left:18px}
 .how-grid li{margin:0 0 4px}
-.how-grid code{font:12px var(--mono);color:var(--text)}
+.how-grid code{font:12.5px var(--mono);color:var(--text)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
 .demo-foot a{color:var(--text)}
@@ -104,6 +106,12 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   .variants{grid-template-columns:1fr}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
   .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .variant-head{order:0}
+  .variant-actions{order:1;margin-top:0;margin-bottom:var(--sp-2)}
+  .variant .queue-status{order:2;margin:0 0 var(--sp-2)}
+  .variant-text{order:3}
 }
 @media (max-width:620px){
   .week{grid-template-columns:1fr}
@@ -118,12 +126,14 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#source">Skip to the demo</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Sample data</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">
@@ -131,6 +141,152 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   <h1>Blog → LinkedIn Automation</h1>
   <p class="what"><b>What this demonstrates</b>One article becomes three post variants for different angles, then moves through a small queue with draft, queued and posted states.</p>
   <p class="note">The article, the post text and every date below are synthetic sample content. The real build reads the client’s own articles and posts to their own LinkedIn page.</p>
+
+
+  <section class="panel" id="source" aria-labelledby="source-head">
+    <div class="panel-head">
+      <h2 id="source-head">Source article</h2>
+      <span class="hint" id="word-count">Sample article</span>
+    </div>
+    <details class="article-details" open>
+      <summary>Read the sample article</summary>
+    <p class="article-meta">Sample · finance operations</p>
+    <h3 class="article-title">Why monthly reporting still takes a week</h3>
+    <p class="article-dek">The report is not the bottleneck. Collecting the numbers is.</p>
+    <div class="article-body" id="article-body">
+      <p>Most finance teams do not have a reporting problem. They have a collecting problem.</p>
+      <p>The report is due on the fifth working day. By then, someone has spent a week copying figures out of three systems, checking them against two spreadsheets, and asking four people to confirm numbers they do not own. None of that is analysis. It is translation.</p>
+      <h3>Where the week goes</h3>
+      <ol>
+        <li><strong>Chasing files.</strong> One team exports a CSV, another sends a screenshot, and a third replies with a number typed into the email body.</li>
+        <li><strong>Fixing formats.</strong> Dates arrive in three formats, costs in two currencies, and one column has a stray space that breaks every lookup.</li>
+        <li><strong>Reconciling definitions.</strong> “Revenue” means booked in one sheet and collected in another. The meeting starts with a definition, not a decision.</li>
+      </ol>
+      <p>The worst part is that the work is invisible. It does not appear in the report, so nobody budgets for it. It just quietly takes five days from the person who should be explaining the numbers.</p>
+      <h3>A smaller fix than a new dashboard</h3>
+      <p>Before buying another BI tool, make one number traceable end to end. Name its owner. Write down where it comes from and when it was last refreshed. Then remove one handoff: the export that is downloaded and re-uploaded, the spreadsheet that exists only to reformat another spreadsheet.</p>
+      <p>Teams that do this usually find the report gets faster before the dashboard gets better. The dashboard was never the slow part.</p>
+    </div>
+    </details>
+  </section>
+
+  <div class="section-head">
+    <h2 id="variants-head">3 generated variants</h2>
+    <span class="hint">Same article, three angles. Copy one or put it in the queue.</span>
+  </div>
+  <p class="queue-status variants-status" id="variants-status" role="status" hidden></p>
+  <ul class="variants" aria-labelledby="variants-head">
+    <li class="variant" data-variant="v1">
+      <div class="variant-head"><span class="tone">Insight first</span><span class="chars" data-chars></span></div>
+      <p class="variant-text">Most finance teams don’t have a reporting problem. They have a collecting problem.
+
+The report is due on day five. By then, someone has spent a week copying figures out of three systems, checking them against two spreadsheets, and asking four people to confirm numbers they don’t own.
+
+None of that is analysis. It is translation.
+
+Before buying another dashboard, make one number traceable end to end:
+→ Name its owner
+→ Write down its source
+→ Remove one handoff
+
+The report gets faster before the dashboard gets better.
+
+Full article in the comments.
+#Reporting #DataOps #Finance</p>
+      <div class="variant-actions">
+        <button type="button" class="btn" data-copy="v1">Copy text</button>
+        <button type="button" class="btn btn-solid" data-queue="v1">Queue this variant</button>
+      </div>
+    </li>
+    <li class="variant" data-variant="v2">
+      <div class="variant-head"><span class="tone">Short story</span><span class="chars" data-chars></span></div>
+      <p class="variant-text">A finance lead once showed me the monthly pack. Twelve pages, four tabs, three systems.
+
+Her team started collecting on day one and finished on day five. The analysis took an afternoon.
+
+The other four and a half days? Chasing files, fixing formats, and agreeing on what “revenue” meant.
+
+The fix wasn’t a new BI tool. It was deleting one re-upload and naming one owner.
+
+Small plumbing. Big week back.
+#FinanceTeams #DataOps</p>
+      <div class="variant-actions">
+        <button type="button" class="btn" data-copy="v2">Copy text</button>
+        <button type="button" class="btn btn-solid" data-queue="v2">Queue this variant</button>
+      </div>
+    </li>
+    <li class="variant" data-variant="v3">
+      <div class="variant-head"><span class="tone">Checklist</span><span class="chars" data-chars></span></div>
+      <p class="variant-text">Five questions before you buy another BI tool:
+
+1. Can you name the owner of every number on the report?
+2. Can you trace the revenue line back to its source system?
+3. How many spreadsheets exist only to reformat other spreadsheets?
+4. Who chases the files, and how long does it take?
+5. What would you do with the week you got back?
+
+If 2–4 are hard to answer, the dashboard is not the bottleneck.
+#Reporting #DataOps #Finance</p>
+      <div class="variant-actions">
+        <button type="button" class="btn" data-copy="v3">Copy text</button>
+        <button type="button" class="btn btn-solid" data-queue="v3">Queue this variant</button>
+      </div>
+    </li>
+  </ul>
+
+  <section class="panel" id="queue" aria-labelledby="queue-head" style="margin-top:var(--sp-5)">
+    <div class="panel-head">
+      <h2 id="queue-head">Queue · week of 14 Dec 2026</h2>
+      <div class="panel-actions">
+        <span class="hint">3 posts · 2 open slots</span>
+        <button type="button" class="btn" id="reset">Reset queue</button>
+      </div>
+    </div>
+    <p class="queue-status reset-status" id="reset-status" role="status" hidden></p>
+    <div class="week" id="week">
+      <article class="day">
+        <h3>Mon <span>14 Dec</span></h3>
+        <div class="slot" data-slot="mon" data-status="posted" data-time="09:00">
+          <span class="status status-posted">Posted</span>
+          <p class="slot-title">The report isn’t the problem</p>
+          <p class="slot-meta">09:00 · Variant A</p>
+        </div>
+      </article>
+      <article class="day">
+        <h3>Tue <span>15 Dec</span></h3>
+        <div class="slot" data-slot="tue" data-status="queued" data-time="09:00">
+          <span class="status status-queued">Queued</span>
+          <p class="slot-title">Three places the week goes</p>
+          <p class="slot-meta">09:00 · Variant C</p>
+        </div>
+      </article>
+      <article class="day">
+        <h3>Wed <span>16 Dec</span></h3>
+        <div class="slot" data-slot="wed" data-status="draft" data-time="12:30">
+          <span class="status status-draft">Draft</span>
+          <p class="slot-title">A week of translation</p>
+          <p class="slot-meta">12:30 · Variant B</p>
+        </div>
+      </article>
+      <article class="day">
+        <h3>Thu <span>17 Dec</span></h3>
+        <div class="slot" data-slot="thu" data-status="open" data-time="09:00">
+          <span class="status status-open">Open</span>
+          <p class="slot-title">No post yet</p>
+          <p class="slot-meta">09:00 · free slot</p>
+        </div>
+      </article>
+      <article class="day">
+        <h3>Fri <span>18 Dec</span></h3>
+        <div class="slot" data-slot="fri" data-status="open" data-time="12:30">
+          <span class="status status-open">Open</span>
+          <p class="slot-title">No post yet</p>
+          <p class="slot-meta">12:30 · free slot</p>
+        </div>
+      </article>
+    </div>
+    <p class="queue-status" id="queue-status" role="status">Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.</p>
+  </section>
 
   <figure class="flow-figure">
     <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
@@ -225,147 +381,6 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
     </svg>
     <figcaption>Flow · one article is read once, rewritten into three angle-and-tone variants, then moved through the scheduling queue.</figcaption>
   </figure>
-
-  <section class="panel" id="source" aria-labelledby="source-head">
-    <div class="panel-head">
-      <h2 id="source-head">Source article</h2>
-      <span class="hint" id="word-count">Sample article</span>
-    </div>
-    <p class="article-meta">Sample · finance operations</p>
-    <h3 class="article-title">Why monthly reporting still takes a week</h3>
-    <p class="article-dek">The report is not the bottleneck. Collecting the numbers is.</p>
-    <div class="article-body" id="article-body">
-      <p>Most finance teams do not have a reporting problem. They have a collecting problem.</p>
-      <p>The report is due on the fifth working day. By then, someone has spent a week copying figures out of three systems, checking them against two spreadsheets, and asking four people to confirm numbers they do not own. None of that is analysis. It is translation.</p>
-      <h3>Where the week goes</h3>
-      <ol>
-        <li><strong>Chasing files.</strong> One team exports a CSV, another sends a screenshot, and a third replies with a number typed into the email body.</li>
-        <li><strong>Fixing formats.</strong> Dates arrive in three formats, costs in two currencies, and one column has a stray space that breaks every lookup.</li>
-        <li><strong>Reconciling definitions.</strong> “Revenue” means booked in one sheet and collected in another. The meeting starts with a definition, not a decision.</li>
-      </ol>
-      <p>The worst part is that the work is invisible. It does not appear in the report, so nobody budgets for it. It just quietly takes five days from the person who should be explaining the numbers.</p>
-      <h3>A smaller fix than a new dashboard</h3>
-      <p>Before buying another BI tool, make one number traceable end to end. Name its owner. Write down where it comes from and when it was last refreshed. Then remove one handoff: the export that is downloaded and re-uploaded, the spreadsheet that exists only to reformat another spreadsheet.</p>
-      <p>Teams that do this usually find the report gets faster before the dashboard gets better. The dashboard was never the slow part.</p>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <h2 id="variants-head">3 generated variants</h2>
-    <span class="hint">Same article, three angles. Copy one or put it in the queue.</span>
-  </div>
-  <ul class="variants" aria-labelledby="variants-head">
-    <li class="variant" data-variant="v1">
-      <div class="variant-head"><span class="tone">Insight first</span><span class="chars" data-chars></span></div>
-      <p class="variant-text">Most finance teams don’t have a reporting problem. They have a collecting problem.
-
-The report is due on day five. By then, someone has spent a week copying figures out of three systems, checking them against two spreadsheets, and asking four people to confirm numbers they don’t own.
-
-None of that is analysis. It is translation.
-
-Before buying another dashboard, make one number traceable end to end:
-→ Name its owner
-→ Write down its source
-→ Remove one handoff
-
-The report gets faster before the dashboard gets better.
-
-Full article in the comments.
-#Reporting #DataOps #Finance</p>
-      <div class="variant-actions">
-        <button type="button" class="btn" data-copy="v1">Copy text</button>
-        <button type="button" class="btn btn-solid" data-queue="v1">Queue this variant</button>
-      </div>
-    </li>
-    <li class="variant" data-variant="v2">
-      <div class="variant-head"><span class="tone">Short story</span><span class="chars" data-chars></span></div>
-      <p class="variant-text">A finance lead once showed me the monthly pack. Twelve pages, four tabs, three systems.
-
-Her team started collecting on day one and finished on day five. The analysis took an afternoon.
-
-The other four and a half days? Chasing files, fixing formats, and agreeing on what “revenue” meant.
-
-The fix wasn’t a new BI tool. It was deleting one re-upload and naming one owner.
-
-Small plumbing. Big week back.
-#FinanceTeams #DataOps</p>
-      <div class="variant-actions">
-        <button type="button" class="btn" data-copy="v2">Copy text</button>
-        <button type="button" class="btn btn-solid" data-queue="v2">Queue this variant</button>
-      </div>
-    </li>
-    <li class="variant" data-variant="v3">
-      <div class="variant-head"><span class="tone">Checklist</span><span class="chars" data-chars></span></div>
-      <p class="variant-text">Five questions before you buy another BI tool:
-
-1. Can you name the owner of every number on the report?
-2. Can you trace the revenue line back to its source system?
-3. How many spreadsheets exist only to reformat other spreadsheets?
-4. Who chases the files, and how long does it take?
-5. What would you do with the week you got back?
-
-If 2–4 are hard to answer, the dashboard is not the bottleneck.
-#Reporting #DataOps #Finance</p>
-      <div class="variant-actions">
-        <button type="button" class="btn" data-copy="v3">Copy text</button>
-        <button type="button" class="btn btn-solid" data-queue="v3">Queue this variant</button>
-      </div>
-    </li>
-  </ul>
-
-  <section class="panel" id="queue" aria-labelledby="queue-head" style="margin-top:var(--sp-5)">
-    <div class="panel-head">
-      <h2 id="queue-head">Queue · week of 14 Dec 2026</h2>
-      <div class="panel-actions">
-        <span class="hint">3 posts · 2 open slots</span>
-        <button type="button" class="btn" id="reset">Reset queue</button>
-      </div>
-    </div>
-    <div class="week" id="week">
-      <article class="day">
-        <h3>Mon <span>14 Dec</span></h3>
-        <div class="slot" data-slot="mon" data-status="posted" data-time="09:00">
-          <span class="status status-posted">Posted</span>
-          <p class="slot-title">The report isn’t the problem</p>
-          <p class="slot-meta">09:00 · Variant A</p>
-        </div>
-      </article>
-      <article class="day">
-        <h3>Tue <span>15 Dec</span></h3>
-        <div class="slot" data-slot="tue" data-status="queued" data-time="09:00">
-          <span class="status status-queued">Queued</span>
-          <p class="slot-title">Three places the week goes</p>
-          <p class="slot-meta">09:00 · Variant C</p>
-        </div>
-      </article>
-      <article class="day">
-        <h3>Wed <span>16 Dec</span></h3>
-        <div class="slot" data-slot="wed" data-status="draft" data-time="12:30">
-          <span class="status status-draft">Draft</span>
-          <p class="slot-title">A week of translation</p>
-          <p class="slot-meta">12:30 · Variant B</p>
-        </div>
-      </article>
-      <article class="day">
-        <h3>Thu <span>17 Dec</span></h3>
-        <div class="slot" data-slot="thu" data-status="open" data-time="09:00">
-          <span class="status status-open">Open</span>
-          <p class="slot-title">No post yet</p>
-          <p class="slot-meta">09:00 · free slot</p>
-        </div>
-      </article>
-      <article class="day">
-        <h3>Fri <span>18 Dec</span></h3>
-        <div class="slot" data-slot="fri" data-status="open" data-time="12:30">
-          <span class="status status-open">Open</span>
-          <p class="slot-title">No post yet</p>
-          <p class="slot-meta">12:30 · free slot</p>
-        </div>
-      </article>
-    </div>
-    <p class="queue-status" id="queue-status" role="status">Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.</p>
-  </section>
-
   <section class="panel" aria-labelledby="how-head" style="margin-top:var(--sp-5)">
     <div class="panel-head">
       <h2 id="how-head">How it works</h2>
@@ -477,6 +492,30 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     }
   }
 
+  function setQueueStatus(text, variantId){
+    $('queue-status').textContent = text;
+    var vs = $('variants-status');
+    if (!vs) return;
+    var rs = $('reset-status');
+    if (rs && variantId) rs.hidden = true;
+    vs.textContent = text;
+    vs.hidden = false;
+    var list = document.querySelector('.variants');
+    if (variantId){
+      var card = document.querySelector('.variant[data-variant="' + variantId + '"]');
+      var actions = card && card.querySelector('.variant-actions');
+      if (actions && vs.previousElementSibling !== actions) actions.insertAdjacentElement('afterend', vs);
+    } else if (list && vs.nextElementSibling !== list) {
+      list.parentNode.insertBefore(vs, list);
+    }
+    var rect = vs.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight || rect.top < 0){
+      vs.scrollIntoView({
+        block: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+  }
   function queueVariant(id){
     var v = VARIANTS[id];
     if (!v) return;
@@ -486,7 +525,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
       if (slots[i].getAttribute('data-status') === 'open'){ target = slots[i]; break; }
     }
     if (!target){
-      $('queue-status').textContent = 'No open slots left this week. Press “Reset queue” to try again.';
+      setQueueStatus('No open slots left this week. Press “Reset queue” to try again.', id);
       return;
     }
     var time = target.getAttribute('data-time');
@@ -495,7 +534,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     target.innerHTML = '<span class="status status-queued">Queued</span>' +
       '<p class="slot-title">' + esc(v.title) + '</p>' +
       '<p class="slot-meta">' + esc(time) + ' · ' + esc(v.name) + '</p>';
-    $('queue-status').textContent = v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.';
+    setQueueStatus(v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.', id);
     updateQueueHint();
   }
 
@@ -529,9 +568,15 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
 
   $('reset').addEventListener('click', function(){
     $('week').innerHTML = initialWeek;
+    var vs = $('variants-status');
+    if (vs){ vs.hidden = true; vs.textContent = ''; }
+    var rs = $('reset-status');
+    if (rs){ rs.textContent = 'Queue reset. Nothing was sent to LinkedIn.'; rs.hidden = false; }
     $('queue-status').textContent = 'Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.';
     updateQueueHint();
   });
+  var article = document.querySelector(".article-details");
+  if (article && window.matchMedia("(max-width: 720px)").matches) article.open = false;
 })();
 </script>
 </body>

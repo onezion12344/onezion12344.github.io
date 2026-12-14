@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <title>Video Course — working demo</title>
 <meta name="description" content="A course landing page with an interactive lesson timeline, simulated playback over real step data, completion tracking and saved notes.">
 <meta name="robots" content="noindex">
@@ -20,7 +21,7 @@
   .course-cta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-4) 0 var(--sp-5); }
   .course-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-5); }
   .stat { border-top: 1px solid var(--line); padding-top: var(--sp-2); }
-  .stat dt { font: 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .stat dt { font: 12px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
   .stat dd { margin: 2px 0 0; font: 400 1.25rem/1.2 var(--serif); }
   .outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-5); }
   .outcome { border: 1px solid var(--line); background: var(--surface); padding: var(--sp-3); }
@@ -36,16 +37,16 @@
   .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--sp-4); }
   .panel h2, .panel h3 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-2); }
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
-  .panel-head p { margin: 0; font: 11px var(--mono); color: var(--muted); }
+  .panel-head p { margin: 0; font: 12px var(--mono); color: var(--muted); }
   .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .timeline li { border-bottom: 1px solid var(--line); }
   .lesson-btn { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-2); width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: var(--sp-2) 4px; cursor: pointer; align-items: start; }
   .lesson-btn:hover { background: var(--surface-2); }
   .lesson-btn:focus-visible { outline: 1px solid var(--text); outline-offset: -2px; }
-  .lesson-num { font: 11px var(--mono); color: var(--muted); padding-top: 2px; }
+  .lesson-num { font: 12px var(--mono); color: var(--muted); padding-top: 2px; }
   .lesson-title { display: block; font-size: .875rem; line-height: 1.4; }
-  .lesson-time { display: block; font: 10px var(--mono); color: var(--muted); margin-top: 2px; }
-  .lesson-state { font: 10px var(--mono); color: var(--muted); padding-top: 2px; white-space: nowrap; }
+  .lesson-time { display: block; font: 12px var(--mono); color: var(--muted); margin-top: 2px; }
+  .lesson-state { font: 12px var(--mono); color: var(--muted); padding-top: 2px; white-space: nowrap; }
   .timeline li.is-active .lesson-btn { background: var(--surface-2); }
   .timeline li.is-active .lesson-num,
   .timeline li.is-active .lesson-title { color: var(--text); }
@@ -55,8 +56,8 @@
   .screen { border: 1px solid var(--line); background: var(--bg); padding: var(--sp-5); min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-4); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; background-position: center; overflow: hidden; }
   .screen-top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
   .screen-top .chip { background: var(--bg); }
-  .screen-state { font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 2px 6px; border: 1px solid var(--line); }
-  .screen-lesson { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--sp-1); }
+  .screen-state { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 2px 6px; border: 1px solid var(--line); }
+  .screen-lesson { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--sp-1); }
   .screen h3 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.15 var(--serif); margin: 0 0 var(--sp-2); }
   .screen p { margin: 0; max-width: 46ch; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
   .screen-num { font: 400 3.5rem/1 var(--serif); color: var(--line-strong); position: absolute; right: var(--sp-4); top: var(--sp-4); opacity: .7; }
@@ -66,23 +67,23 @@
   .controls .btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
   .seek-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; margin-top: var(--sp-3); }
   .seek { width: 100%; accent-color: var(--text); margin: 0; }
-  .time { font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+  .time { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
   .progress-wrap { margin-top: var(--sp-2); }
-  .progress-label { display: flex; justify-content: space-between; gap: var(--sp-2); font: 10px var(--mono); color: var(--muted); margin-bottom: 4px; }
+  .progress-label { display: flex; justify-content: space-between; gap: var(--sp-2); font: 12px var(--mono); color: var(--muted); margin-bottom: 4px; }
   .progress { height: 5px; background: var(--surface-2); border: 1px solid var(--line); }
   .progress span { display: block; height: 100%; background: var(--text); width: 0; }
-  .lesson-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-2); font: 11px var(--mono); color: var(--muted); }
+  .lesson-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-2); font: 12px var(--mono); color: var(--muted); }
   .lesson-points { margin: var(--sp-2) 0 0; padding-left: 18px; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
   .lesson-points li { margin-bottom: 2px; }
   .transcript { margin: var(--sp-3) 0 0; padding: var(--sp-3); border-left: 2px solid var(--line-strong); background: var(--surface-2); color: var(--muted); font-size: .875rem; line-height: 1.6; }
   .notes { margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
-  .notes label { display: block; font: 11px var(--mono); color: var(--muted); margin-bottom: var(--sp-2); }
+  .notes label { display: block; font: 12px var(--mono); color: var(--muted); margin-bottom: var(--sp-2); }
   .note-input { width: 100%; min-height: 74px; resize: vertical; font-size: .875rem; }
   .note-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-2); }
   .note-actions .btn { padding: 6px 10px; }
-  .note-status { margin: 0; font: 10px var(--mono); color: var(--muted); min-height: 1.4em; }
+  .note-status { margin: 0; font: 12px var(--mono); color: var(--muted); min-height: 1.4em; }
   .note-status[data-tone="warn"] { color: var(--text); }
-  .foot-note { margin: var(--sp-5) 0 0; font: 11px/1.6 var(--mono); color: var(--muted); }
+  .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
   @media (max-width: 560px) {
     .screen { padding: var(--sp-4); min-height: 230px; }
     .screen-num { font-size: 2.5rem; top: var(--sp-2); right: var(--sp-3); opacity: .4; }
@@ -90,22 +91,20 @@
   }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#demo">Skip to demo</a>
-<header class="site-head">
-  <div class="wrap-wide head-row">
-    <a class="brand" href="/">Harry OneZion</a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="/demos/" aria-current="page">All demos</a>
-      <a href="/">Home</a>
-    </nav>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 
 <main id="demo">
   <section class="section demo-hero">
     <div class="wrap-wide">
-      <p class="back"><a href="/demos/">← All demos</a></p>
       <div class="demo-meta">
         <span class="badge">Demo B3</span>
         <span class="chip">Course landing</span>
@@ -127,17 +126,6 @@
         <div class="stat"><dt>Data</dt><dd>Synthetic</dd></div>
       </dl>
 
-      <details class="how card" open>
-        <summary>How it works</summary>
-        <ol class="how-list">
-          <li>Architecture: one static HTML file. Lesson data ships in the page; completion and notes use this origin's <code>localStorage</code>. No backend or external service.</li>
-          <li>Lesson titles, durations, summaries, key points and transcripts live in one JS data array. The hero stats, timeline and player are rendered from it; nothing is hardcoded into the markup.</li>
-          <li>The player is a simulated transport over the real step durations: play/pause, scrub, previous/next lesson and speed all change a single elapsed-time state. There is no video file and no network stream.</li>
-          <li>Clicking a timeline step seeks to its start. “Mark lesson complete” toggles that step; completion and per-lesson notes are stored in this browser and restored on reload.</li>
-          <li>Try it: start the course at 60× speed, scrub to lesson 4, save a note, mark two lessons complete, then reload — progress and notes come back.</li>
-          <li>Limits: no accounts, no server, no real video or captions. If browser storage is unavailable, notes still work for this visit and the status says so. Run locally by serving the repo root and opening <code>/demos/youtube-course/</code>; no environment variables.</li>
-        </ol>
-      </details>
 
       <div class="outcomes">
         <article class="outcome">
@@ -241,6 +229,17 @@
         </div>
       </div>
 
+      <details class="how card" open>
+        <summary>How it works</summary>
+        <ol class="how-list">
+          <li>Architecture: one static HTML file. Lesson data ships in the page; completion and notes use this origin's <code>localStorage</code>. No backend or external service.</li>
+          <li>Lesson titles, durations, summaries, key points and transcripts live in one JS data array. The hero stats, timeline and player are rendered from it; nothing is hardcoded into the markup.</li>
+          <li>The player is a simulated transport over the real step durations: play/pause, scrub, previous/next lesson and speed all change a single elapsed-time state. There is no video file and no network stream.</li>
+          <li>Clicking a timeline step seeks to its start. “Mark lesson complete” toggles that step; completion and per-lesson notes are stored in this browser and restored on reload.</li>
+          <li>Try it: start the course at 60× speed, scrub to lesson 4, save a note, mark two lessons complete, then reload — progress and notes come back.</li>
+          <li>Limits: no accounts, no server, no real video or captions. If browser storage is unavailable, notes still work for this visit and the status says so. Run locally by serving the repo root and opening <code>/demos/youtube-course/</code>; no environment variables.</li>
+        </ol>
+      </details>
       <p class="foot-note">Synthetic course only. The course, lesson titles, transcripts and instructor are fictional, created for this demo. Completion and notes are stored under this page's origin in your browser; clearing site data removes them.</p>
     </div>
   </section>

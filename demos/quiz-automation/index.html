@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <title>Quiz Automation — working demo</title>
 <meta name="description" content="A working quiz generator and auto-marker: extract questions and the answer key from bundled text, then score each answer.">
 <meta name="robots" content="noindex">
@@ -22,66 +23,66 @@
   .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--sp-4); }
   .panel h2 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-1); }
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
-  .panel-head p { margin: 0; font: 11px var(--mono); color: var(--muted); }
+  .panel-head p { margin: 0; font: 12px var(--mono); color: var(--muted); }
   .source { width: 100%; min-height: 27rem; resize: vertical; font: 12px/1.55 var(--mono); white-space: pre; overflow: auto; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
   .actions .btn { padding: 7px 11px; }
-  .status { margin: var(--sp-3) 0 0; font: 11px var(--mono); color: var(--muted); min-height: 1.5em; }
+  .status { margin: var(--sp-3) 0 0; font: 12px var(--mono); color: var(--muted); min-height: 1.5em; }
   .status[data-tone="warn"] { color: var(--text); }
   .key-table { width: 100%; font-size: 12px; margin-top: var(--sp-2); }
   .key-table th { padding: var(--sp-2) 4px; }
   .key-table td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: top; }
-  .key-table td:first-child { font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
-  .key-table .type { font: 10px var(--mono); color: var(--muted); white-space: nowrap; }
+  .key-table td:first-child { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  .key-table .type { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
   details.key { margin-top: var(--sp-4); border-top: 1px solid var(--line); padding-top: var(--sp-3); }
-  details.key summary { cursor: pointer; font: 11px var(--mono); letter-spacing: .04em; color: var(--muted); }
+  details.key summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .04em; color: var(--muted); }
   details.key summary:hover { color: var(--text); }
   .quiz-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
-  .quiz-top p { margin: 0; font: 11px var(--mono); color: var(--muted); }
+  .quiz-top p { margin: 0; font: 12px var(--mono); color: var(--muted); }
   .score-card { border: 1px solid var(--line-strong); background: var(--surface-2); padding: var(--sp-3); margin: 0 0 var(--sp-4); }
   .score-card[hidden] { display: none; }
   .score-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); }
   .score-line strong { font: 400 1.75rem/1 var(--serif); }
-  .score-line span { font: 11px var(--mono); color: var(--muted); }
-  .score-break { margin: var(--sp-2) 0 0; font: 11px/1.6 var(--mono); color: var(--muted); }
+  .score-line span { font: 12px var(--mono); color: var(--muted); }
+  .score-break { margin: var(--sp-2) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
   .q { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3); margin: 0 0 var(--sp-3); background: var(--bg); }
-  .q legend { padding: 0 5px; font: 10px var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+  .q legend { padding: 0 5px; font: 12px var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
   .q-prompt { margin: 0 0 var(--sp-2); font-size: .9375rem; line-height: 1.5; }
   .opts { display: grid; gap: var(--sp-1); }
-  .opt { display: flex; align-items: flex-start; gap: var(--sp-2); border: 1px solid var(--line); padding: 6px 8px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
+  .opt { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border: 1px solid var(--line); padding: 8px 10px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
   .opt:hover { border-color: var(--line-strong); }
   .opt:has(input:checked) { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .opt:has(input:focus-visible) { outline: 1px solid var(--text); outline-offset: 2px; }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .opt input:focus-visible { outline: none; }
   .opt input { margin-top: 2px; accent-color: var(--text); flex: none; }
-  .opt-letter { font: 11px var(--mono); flex: none; padding-top: 1px; }
+  .opt-letter { font: 12px var(--mono); flex: none; }
   .short-answer { width: 100%; margin-top: var(--sp-2); }
-  .q-feedback { margin: var(--sp-2) 0 0; font: 11px/1.5 var(--mono); color: var(--muted); display: none; }
+  .q-feedback { margin: var(--sp-2) 0 0; font: 12px/1.5 var(--mono); color: var(--muted); display: none; }
   .q.is-graded .q-feedback { display: block; }
   .q-feedback strong { color: var(--text); font-weight: 400; }
-  .q-score { display: inline-block; border: 1px solid var(--line); padding: 0 5px; font: 10px var(--mono); margin-right: var(--sp-2); }
+  .q-score { display: inline-block; border: 1px solid var(--line); padding: 0 5px; font: 12px var(--mono); margin-right: var(--sp-2); }
   .q.is-graded .q-score.full { background: var(--text); color: var(--bg); border-color: var(--text); }
   .q.is-graded .q-score.zero { border-style: dashed; }
   .quiz-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); }
+  .quiz-actions-top { margin: 0 0 var(--sp-3); }
   .empty { border: 1px dashed var(--line-strong); padding: var(--sp-4); color: var(--muted); font-size: .9375rem; }
-  .foot-note { margin: var(--sp-5) 0 0; font: 11px/1.6 var(--mono); color: var(--muted); }
+  .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#demo">Skip to demo</a>
-<header class="site-head">
-  <div class="wrap-wide head-row">
-    <a class="brand" href="/">Harry OneZion</a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="/demos/" aria-current="page">All demos</a>
-      <a href="/">Home</a>
-    </nav>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 
 <main id="demo">
   <section class="section demo-hero">
     <div class="wrap-wide">
-      <p class="back"><a href="/demos/">← All demos</a></p>
       <div class="demo-meta">
         <span class="badge">Demo B2</span>
         <span class="chip">Runs in the browser</span>
@@ -91,17 +92,6 @@
       <h1>Generate a quiz, then mark it for real</h1>
       <p class="lede">The generator parses the bundled lesson text into questions, options and an answer key. The quiz below is built from that extraction; marking scores every question and accepts a one-letter typo on short answers at half credit.</p>
 
-      <details class="how card" open>
-        <summary>How it works</summary>
-        <ol class="how-list">
-          <li>Architecture: one static HTML file. Extraction and marking run in the browser — no backend, database or external service, and no model call.</li>
-          <li>The bundled synthetic lesson contains numbered questions (<code>Q1.</code>), options (<code>A)</code>…<code>D)</code>) and an <code>Answer:</code> line. Nothing is hand-authored into the quiz markup.</li>
-          <li>Generation splits the text into question blocks, classifies each as multiple-choice or short-answer, and parses the answer key. Alternative short answers are separated by <code>|</code>.</li>
-          <li>Marking compares each response with the key: multiple-choice is exact; short answers are normalised (case, punctuation, spacing) and accepted at half credit when one edit away from an accepted answer.</li>
-          <li>Try it: mark without answering to see the empty-answer state, answer correctly and incorrectly, then edit the source (for example remove a question) and regenerate. The quiz rebuilds from the text. Reloading clears the attempt.</li>
-          <li>Run locally: serve the repo root (for example <code>python3 -m http.server</code>) and open <code>/demos/quiz-automation/</code>. No environment variables.</li>
-        </ol>
-      </details>
 
       <div class="demo-grid">
         <section class="panel" aria-labelledby="source-title">
@@ -109,14 +99,16 @@
             <h2 id="source-title">Lesson + answer key</h2>
             <p id="source-meta">bundled sample</p>
           </div>
-          <label class="section-note" for="source">Editable source text</label>
-          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
-          <p class="section-note" id="source-help">Change the text, then generate. Generation replaces the quiz and clears the current attempt.</p>
           <div class="actions">
             <button class="btn" type="button" id="generate">Generate quiz</button>
             <button class="btn" type="button" id="load-sample">Load sample</button>
           </div>
           <p class="status" id="gen-status" role="status" aria-live="polite"></p>
+          <details class="raw-source" open>
+            <summary>Lesson text and answer key</summary>
+          <label class="section-note" for="source">Editable source text</label>
+          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
+          <p class="section-note" id="source-help">Change the text, then generate. Generation replaces the quiz and clears the current attempt.</p>
 
           <details class="key" id="key-details">
             <summary id="key-summary">Answer key</summary>
@@ -124,6 +116,7 @@
               <thead><tr><th>Q</th><th>Type</th><th>Accepted answer</th></tr></thead>
               <tbody id="key-rows"></tbody>
             </table>
+          </details>
           </details>
         </section>
 
@@ -140,6 +133,9 @@
             <p class="score-break" id="score-break"></p>
           </div>
           <form id="quiz-form" novalidate>
+            <div class="quiz-actions quiz-actions-top">
+              <button class="btn" type="submit">Mark answers</button>
+            </div>
             <div id="quiz-body"></div>
             <div class="quiz-actions">
               <button class="btn" type="submit" id="mark">Mark answers</button>
@@ -150,6 +146,17 @@
         </section>
       </div>
 
+      <details class="how card" open>
+        <summary>How it works</summary>
+        <ol class="how-list">
+          <li>Architecture: one static HTML file. Extraction and marking run in the browser — no backend, database or external service, and no model call.</li>
+          <li>The bundled synthetic lesson contains numbered questions (<code>Q1.</code>), options (<code>A)</code>…<code>D)</code>) and an <code>Answer:</code> line. Nothing is hand-authored into the quiz markup.</li>
+          <li>Generation splits the text into question blocks, classifies each as multiple-choice or short-answer, and parses the answer key. Alternative short answers are separated by <code>|</code>.</li>
+          <li>Marking compares each response with the key: multiple-choice is exact; short answers are normalised (case, punctuation, spacing) and accepted at half credit when one edit away from an accepted answer.</li>
+          <li>Try it: mark without answering to see the empty-answer state, answer correctly and incorrectly, then edit the source (for example remove a question) and regenerate. The quiz rebuilds from the text. Reloading clears the attempt.</li>
+          <li>Run locally: serve the repo root (for example <code>python3 -m http.server</code>) and open <code>/demos/quiz-automation/</code>. No environment variables.</li>
+        </ol>
+      </details>
       <p class="foot-note">Synthetic sample only. The water-cycle text and its questions were written for this demo; no third-party question bank is used. Source-format guide: <code>Q1.</code> starts a question, <code>A)</code> starts an option, <code>Answer:</code> sets the key; short answers use <code>|</code> between accepted forms.</p>
     </div>
   </section>
@@ -515,6 +522,8 @@
   });
 
   document.getElementById("reset-attempt").addEventListener("click", resetAttempt);
+  var raw = document.querySelector(".raw-source");
+  if (raw && window.matchMedia("(max-width: 720px)").matches) raw.open = false;
 })();
 </script>
 </body>

@@ -6,6 +6,8 @@
 <title>Website Monitoring Scraper — Demo collection</title>
 <meta name="description" content="A monitoring dashboard demo: scheduled checks on selected pages, an old-vs-new diff for a detected change, and an alert log. All pages and checks are synthetic.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -25,69 +27,68 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+.eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
-.what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
 .flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
 .flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
 .flow-figure .flow-wide{max-width:780px}
 .flow-figure .flow-narrow{display:none;max-width:340px}
-.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font: 12px/1.6 var(--mono);color:var(--muted)}
 .flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
 .flow-figure .box-focus{stroke:var(--text)}
 .flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
 .flow-figure .arrow{fill:var(--line-strong)}
-.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
-.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
-.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
-.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
+.flow-figure .t{fill:var(--text);font:600 13px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:12.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:12.5px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:12.5px var(--mono)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-top:1px solid var(--line);margin:0 0 var(--sp-5);padding:var(--sp-3) 0 0}
 .kpis>div{min-width:0}
-.kpis dt{font:12px var(--mono);color:var(--muted)}
+.kpis dt{font:12.5px var(--mono);color:var(--muted)}
 .kpis dd{margin:2px 0 0;font:400 1.6rem/1.2 var(--serif)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
 .panel h3{font:400 1.125rem/1.3 var(--serif);margin:0}
-.hint{font:12px var(--mono);color:var(--muted)}
+.hint{font:12.5px var(--mono);color:var(--muted)}
 .table-scroll{overflow-x:auto}
+#change{scroll-margin-top:76px}
 .pages-table{min-width:560px}
 .log{min-width:560px}
 table{width:100%;border-collapse:collapse;font-size:.9375rem}
 th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
-th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 .pages-table tbody tr{cursor:pointer}
 .pages-table tbody tr:hover td{background:var(--surface-2)}
 .pages-table tbody tr.is-selected td{background:var(--surface-2)}
 .pages-table tbody tr.is-selected td:first-child{box-shadow:inset 2px 0 0 var(--text)}
 .page-btn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
-.page-url{display:block;font:11px var(--mono);color:var(--muted);margin-top:2px;word-break:break-all}
+.page-url{display:block;font: 12px var(--mono);color:var(--muted);margin-top:2px;word-break:break-all}
 .num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
-.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 6px;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 6px;font: 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .status-changed,.status-new{border-color:var(--line-strong);color:var(--text)}
 .status-error{border-style:dashed;border-color:var(--line-strong);color:var(--text)}
 .status-ok{color:var(--muted)}
 .change-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .change-head h2{margin:0 0 2px}
 .change-head .page-url{margin:0}
-.change-meta{font:12px var(--mono);color:var(--muted);margin:var(--sp-2) 0}
+.change-meta{font:12.5px var(--mono);color:var(--muted);margin:var(--sp-2) 0}
 .rule{font:12px/1.6 var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
 .diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
 .diff-single{grid-template-columns:minmax(0,1fr)}
 .diff-col{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}
-.diff-col h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.diff-col h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line);background:var(--surface-2)}
 .diff ol{list-style:none;margin:0;padding:var(--sp-2) 0;font:12.5px/1.7 var(--mono);overflow-x:auto}
 .diff li{display:flex;gap:var(--sp-2);padding:0 var(--sp-2);white-space:pre}
 .diff .ln{color:var(--muted);flex:none;width:2ch;text-align:right}
@@ -98,7 +99,7 @@ tbody tr:last-child td{border-bottom:0}
 .callout{border:1px dashed var(--line-strong);background:var(--surface-2);padding:var(--sp-3);font-size:.9375rem;margin:var(--sp-3) 0 0}
 .callout p{margin:0}
 .log-filters{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:5px 10px;font:12px var(--mono);letter-spacing:.03em;cursor:pointer}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:5px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .filter-btn[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .log .result{color:var(--muted)}
@@ -106,11 +107,11 @@ tbody tr:last-child td{border-bottom:0}
 .log td:first-child{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 .log .empty{color:var(--muted)}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
-.how-grid h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.how-grid h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
 .how-grid ul,.how-grid ol{padding-left:18px}
 .how-grid li{margin:0 0 4px}
-.how-grid code{font:12px var(--mono);color:var(--text)}
+.how-grid code{font:12.5px var(--mono);color:var(--text)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
 .demo-foot a{color:var(--text)}
@@ -131,14 +132,31 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:620px){
   .how-grid{grid-template-columns:1fr}
 }
+@media (max-width:760px){
+  /* Read-only tables become one labelled card per row; sideways scrolling
+     hides the status column that the table exists to show. */
+  .table-scroll{overflow:visible}
+  .pages-table,.log{min-width:0}
+  .pages-table,.log,.pages-table tbody,.log tbody,.pages-table tr,.log tr{display:block}
+  .pages-table thead,.log thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pages-table tr,.log tr{border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
+  .pages-table tr:last-child,.log tr:last-child{border-bottom:0}
+  .pages-table td,.log td{display:block;border:0;padding:2px 6px;white-space:normal}
+  .pages-table td::before,.log td::before{display:block;content:attr(data-label);font:12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .log td:first-child{white-space:normal}
+  .log .empty::before{content:none}
+  .diff ol{font-size:12px}
+}
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#dashboard">Skip to the dashboard</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Sample data</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap" id="dashboard">
@@ -146,6 +164,54 @@ tbody tr:last-child td{border-bottom:0}
   <h1>Website Monitoring Scraper</h1>
   <p class="what"><b>What this demonstrates</b>Scheduled checks on selected pages, a readable old-vs-new diff when something changes, and alerts that fire only on the rules you set.</p>
   <p class="note">Every page, timestamp and alert below is synthetic fixture data. This demo does not fetch a real website, and no client data is used.</p>
+
+
+  <dl class="kpis" id="kpis">
+    <div><dt>Pages monitored</dt><dd>5</dd></div>
+    <div><dt>Checks in the last 24h</dt><dd>362</dd></div>
+    <div><dt>Changes detected</dt><dd>2</dd></div>
+    <div><dt>Failed checks</dt><dd>1</dd></div>
+  </dl>
+
+  <section class="panel" aria-labelledby="pages-head">
+    <div class="panel-head">
+      <h2 id="pages-head">Monitored pages</h2>
+      <span class="hint">Select a page to see its last result</span>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Monitored pages table">
+      <table class="pages-table">
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">Schedule</th><th scope="col">Last check</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody id="pages-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="change" aria-labelledby="change-head">
+    <div id="change-detail"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="log-head">
+    <div class="panel-head">
+      <h2 id="log-head">Alert log</h2>
+      <div class="log-filters" role="group" aria-label="Filter alert log">
+        <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="btn filter-btn" data-filter="change" aria-pressed="false">Changes</button>
+        <button type="button" class="btn filter-btn" data-filter="error" aria-pressed="false">Errors</button>
+      </div>
+    </div>
+    <p class="hint" id="log-count" style="margin:0 0 8px" role="status">7 checks shown</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Alert log table">
+      <table class="log">
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Page</th><th scope="col">Check</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <noscript><p class="hint" style="margin:8px 0 0">The alert log needs JavaScript in this demo.</p></noscript>
+  </section>
 
   <figure class="flow-figure">
     <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
@@ -242,54 +308,6 @@ tbody tr:last-child td{border-bottom:0}
     </svg>
     <figcaption>Pipeline · pages are fetched on a schedule, diffed against the last stored snapshot, and only a rule match reaches the alert log.</figcaption>
   </figure>
-
-  <dl class="kpis" id="kpis">
-    <div><dt>Pages monitored</dt><dd>5</dd></div>
-    <div><dt>Checks in the last 24h</dt><dd>362</dd></div>
-    <div><dt>Changes detected</dt><dd>2</dd></div>
-    <div><dt>Failed checks</dt><dd>1</dd></div>
-  </dl>
-
-  <section class="panel" aria-labelledby="pages-head">
-    <div class="panel-head">
-      <h2 id="pages-head">Monitored pages</h2>
-      <span class="hint">Select a page to see its last result</span>
-    </div>
-    <div class="table-scroll">
-      <table class="pages-table">
-        <thead>
-          <tr><th scope="col">Page</th><th scope="col">Schedule</th><th scope="col">Last check</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody id="pages-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="panel" id="change" aria-labelledby="change-head">
-    <div id="change-detail"></div>
-  </section>
-
-  <section class="panel" aria-labelledby="log-head">
-    <div class="panel-head">
-      <h2 id="log-head">Alert log</h2>
-      <div class="log-filters" role="group" aria-label="Filter alert log">
-        <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="btn filter-btn" data-filter="change" aria-pressed="false">Changes</button>
-        <button type="button" class="btn filter-btn" data-filter="error" aria-pressed="false">Errors</button>
-      </div>
-    </div>
-    <p class="hint" id="log-count" style="margin:0 0 8px" role="status">7 checks shown</p>
-    <div class="table-scroll">
-      <table class="log">
-        <thead>
-          <tr><th scope="col">Time</th><th scope="col">Page</th><th scope="col">Check</th><th scope="col">Result</th></tr>
-        </thead>
-        <tbody id="log-body"></tbody>
-      </table>
-    </div>
-    <noscript><p class="hint" style="margin:8px 0 0">The alert log needs JavaScript in this demo.</p></noscript>
-  </section>
-
   <section class="panel" aria-labelledby="how-head">
     <div class="panel-head">
       <h2 id="how-head">How it works</h2>
@@ -481,7 +499,7 @@ tbody tr:last-child td{border-bottom:0}
     var p = PAGES.filter(function(x){ return x.id === selected; })[0];
     if (!p) return;
     var html = '<div class="change-head">' +
-      '<div><h2 id="change-head">' + esc(p.name) + ' · last result</h2>' +
+      '<div><h2 id="change-head" tabindex="-1">' + esc(p.name) + ' · last result</h2>' +
       '<span class="page-url">' + esc(p.url) + '</span></div>' +
       '<span class="status status-' + p.status + '">' + esc(p.statusText) + '</span>' +
       '</div>' +
@@ -508,11 +526,11 @@ tbody tr:last-child td{border-bottom:0}
   function renderPages(){
     $('pages-body').innerHTML = PAGES.map(function(p){
       return '<tr data-select="' + p.id + '"' + (p.id === selected ? ' class="is-selected"' : '') + '>' +
-        '<td><button type="button" class="page-btn">' + esc(p.name) + '</button>' +
+        '<td data-label="Page"><button type="button" class="page-btn">' + esc(p.name) + '</button>' +
         '<span class="page-url">' + esc(p.url.replace(/^https?:\/\//, '')) + '</span></td>' +
-        '<td>' + esc(p.schedule) + '</td>' +
-        '<td class="num">' + esc(p.last) + '</td>' +
-        '<td><span class="status status-' + p.status + '">' + esc(p.statusText) + '</span></td>' +
+        '<td data-label="Schedule">' + esc(p.schedule) + '</td>' +
+        '<td data-label="Last check" class="num">' + esc(p.last) + '</td>' +
+        '<td data-label="Status"><span class="status status-' + p.status + '">' + esc(p.statusText) + '</span></td>' +
         '</tr>';
     }).join('');
   }
@@ -527,6 +545,13 @@ tbody tr:last-child td{border-bottom:0}
       else rows[i].classList.remove('is-selected');
     }
     renderDetail();
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.matchMedia('(max-width: 760px)').matches){
+      var change = document.getElementById('change');
+      if (change) change.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    }
+    var heading = document.getElementById('change-head');
+    if (heading) heading.focus({ preventScroll: true });
   }
 
   $('pages-body').addEventListener('click', function(e){
@@ -538,8 +563,8 @@ tbody tr:last-child td{border-bottom:0}
     var rows = LOG.filter(function(r){ return filter === 'all' || r.kind === filter; });
     $('log-body').innerHTML = rows.length
       ? rows.map(function(r){
-          return '<tr data-kind="' + r.kind + '"><td>' + esc(r.time) + '</td><td>' + esc(r.page) + '</td>' +
-            '<td>' + esc(r.check) + '</td><td class="result' + (r.alert ? ' alert' : '') + '">' + esc(r.result) + '</td></tr>';
+          return '<tr data-kind="' + r.kind + '"><td data-label="Time">' + esc(r.time) + '</td><td data-label="Page">' + esc(r.page) + '</td>' +
+            '<td data-label="Check">' + esc(r.check) + '</td><td data-label="Result" class="result' + (r.alert ? ' alert' : '') + '">' + esc(r.result) + '</td></tr>';
         }).join('')
       : '<tr><td colspan="4" class="empty">No checks match this filter.</td></tr>';
     $('log-count').textContent = rows.length + (rows.length === 1 ? ' check shown' : ' checks shown');

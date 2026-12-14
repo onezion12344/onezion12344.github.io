@@ -6,6 +6,8 @@
 <title>Page → Table — Demo collection</title>
 <meta name="description" content="A browser demo: run an extractor over saved HTML and pull out the page title, price and table rows as a table and JSON.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -25,13 +27,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
@@ -55,7 +55,7 @@ pre{margin:0;border:1px solid var(--line);border-radius:var(--radius);background
 .fields .v{text-align:right;word-break:break-word}
 table{width:100%;border-collapse:collapse;font-size:.9375rem}
 th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
-th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .table-scroll{overflow-x:auto}
 h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
 .muted{color:var(--muted);font-size:.9375rem}
@@ -70,12 +70,14 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
 @media (max-width:720px){.wrap{padding:0 var(--sp-4)}}
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#tool">Skip to the tool</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Demo</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">
@@ -108,9 +110,9 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
         <li><span class="k">table rows</span><span class="v">—</span></li>
       </ul>
       <h3>Table</h3>
-      <div class="table-scroll"><table id="table"><tbody><tr><td class="muted">Run the extraction to see rows here.</td></tr></tbody></table></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Extracted table"><table id="table"><tbody><tr><td class="muted">Run the extraction to see rows here.</td></tr></tbody></table></div>
       <h3>JSON</h3>
-      <pre id="json">{}</pre>
+      <pre id="json" tabindex="0" aria-label="Extracted JSON">{}</pre>
     </section>
 
     <section class="panel real" aria-labelledby="real-head" style="margin-top:0;border-top:0;padding-top:var(--sp-4)">
@@ -125,6 +127,17 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
       <p><a class="btn" href="/hire/#offers">Website scraper on the hire page →</a></p>
     </section>
   </div>
+
+  <section class="dz-how" aria-labelledby="how-head">
+    <h2 id="how-head">How it works</h2>
+    <p>The extractor runs once over the saved HTML above, in the browser, and writes the same result to both the table and the JSON.</p>
+    <ul>
+      <li><strong>Parse:</strong> the HTML is read with the browser's own <code>DOMParser</code>. Parsing is tolerant: incomplete markup is recovered where the browser can, so a partial title or table may come back; the visible error is for empty input or a parser exception.</li>
+      <li><strong>Fields:</strong> the title comes from the page's <code>h1</code> (falling back to <code>title</code>), the price from the <code>data-price</code> element, the description from the meta description, and rows from the first table's header and body cells.</li>
+      <li><strong>Output:</strong> the table and the JSON are rendered from one in-memory result, so a reviewer can check one against the other.</li>
+      <li><strong>Limits:</strong> this demo reads the fixture in the box and never fetches a live URL — a browser cannot fetch most third-party pages safely. It demonstrates only the extraction step; the separate production scraper service is not run from this page.</li>
+    </ul>
+  </section>
 </main>
 <footer class="demo-foot">
   <div class="wrap">

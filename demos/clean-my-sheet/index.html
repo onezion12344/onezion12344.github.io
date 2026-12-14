@@ -6,6 +6,8 @@
 <title>Clean My Sheet — Demo collection</title>
 <meta name="description" content="A browser demo: paste a messy CSV and get a cleaned CSV with duplicates removed, dates and currency normalised, and a null report per column.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -25,13 +27,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
@@ -55,7 +55,7 @@ textarea#output{min-height:200px}
 .options label{display:flex;align-items:center;gap:6px;font-size:.9375rem;color:var(--muted)}
 .options input{accent-color:var(--text)}
 .run-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-3) 0 0}
-.hint{font:12px var(--mono);color:var(--dim)}
+.hint{font:12px var(--mono);color: var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0 0 var(--sp-4);padding:0;border-top:1px solid var(--line)}
 .stats>div{padding-top:var(--sp-2)}
 .stats dt{font:12px var(--mono);color:var(--muted)}
@@ -63,7 +63,7 @@ textarea#output{min-height:200px}
 h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
 table{width:100%;border-collapse:collapse;font-size:.9375rem}
 th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
-th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 .report-wrap{overflow-x:auto}
 .issues{margin:0;padding-left:18px;color:var(--muted);font-size:.9375rem}
@@ -75,12 +75,14 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 var(--sp-4)}}
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#tool">Skip to the tool</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Demo</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">
@@ -125,7 +127,7 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     <dl class="stats" id="stats"></dl>
     <h3>Null report</h3>
     <p class="note" style="margin-bottom:8px">Counted after cleaning. A row can be valid and still have an empty cell; the paid job writes down every one.</p>
-    <div class="report-wrap">
+    <div class="report-wrap" tabindex="0" role="region" aria-label="Null report table">
       <table>
         <thead><tr><th scope="col">Column</th><th scope="col">Empty cells</th><th scope="col">Empty %</th></tr></thead>
         <tbody id="null-body"></tbody>
@@ -135,6 +137,17 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     <h3>Cleaned CSV</h3>
     <label class="field-label" for="output">This is the file the download button gives you</label>
     <textarea id="output" readonly spellcheck="false"></textarea>
+  </section>
+
+  <section class="dz-how" aria-labelledby="how-head">
+    <h2 id="how-head">How it works</h2>
+    <p>Everything below runs in this tab. The text or file you provide is parsed, cleaned and reported by the page's own JavaScript; nothing is uploaded.</p>
+    <ul>
+      <li><strong>Parse:</strong> a small CSV parser keeps quoted fields with commas or line breaks together, so cleaning never splits a value it should keep whole.</li>
+      <li><strong>Rules:</strong> duplicate rows are compared whole; dates in ISO, slash and month-name forms become <code>YYYY-MM-DD</code>; currency symbols and thousands separators are removed; whitespace is trimmed when that rule is on. A value that cannot be read is left empty and listed, not guessed.</li>
+      <li><strong>Report:</strong> the null report counts empty cells per column after cleaning, and the cleaned CSV is built from the same rows as the counts, so the file and the report cannot disagree.</li>
+      <li><strong>Limits:</strong> a browser tab has a memory ceiling, so very large files belong in the production job. No network request is made at any point.</li>
+    </ul>
   </section>
 </main>
 <footer class="demo-foot">

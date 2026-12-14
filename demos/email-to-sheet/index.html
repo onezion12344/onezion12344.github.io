@@ -6,6 +6,8 @@
 <title>Email → Sheet — Demo collection</title>
 <meta name="description" content="A working browser demo: seven synthetic emails are parsed into an editable table with sender, subject, date, amount, reference and category, then exported as CSV.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -25,13 +27,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
 main{padding:var(--sp-6) 0 var(--sp-6)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
@@ -46,11 +46,11 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid:hover{background:none;color:var(--text)}
-.panel-meta{font:11px var(--mono);color:var(--muted)}
-.hint{font:11px/1.6 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0;max-width:74ch}
+.panel-meta{font: 12px var(--mono);color:var(--muted)}
+.hint{font: 12px/1.6 var(--mono);color: var(--muted);margin:var(--sp-2) 0 0;max-width:74ch}
 .mail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin:0}
 .mail{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:var(--sp-3);min-width:0}
-.mail-tag{margin:0 0 var(--sp-2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mail-tag{margin:0 0 var(--sp-2);font: 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color: var(--muted)}
 .mail-raw{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--mono);color:var(--muted)}
 .status{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 var(--sp-3)}
 .status:empty{display:none}
@@ -59,7 +59,7 @@ table{width:100%;min-width:57rem;border-collapse:collapse;table-layout:fixed;fon
 th,td{text-align:left;vertical-align:top;padding:4px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
 th:last-child,td:last-child{border-right:0}
 tbody tr:last-child td{border-bottom:0}
-th{font:10px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;background:var(--surface);position:relative}
+th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;background:var(--surface);position:relative}
 td{background:transparent}
 .c-sender{width:9.75rem}
 .c-subject{width:9.75rem}
@@ -71,28 +71,28 @@ td{background:transparent}
 .c-act{width:2.25rem}
 .cell-edit{padding:7px 6px;font:13px/1.45 var(--ui);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;height:2.2em}
 .cell-edit:hover{background:var(--surface)}
-.cell-edit:focus{outline:1px solid var(--text);outline-offset:-1px;background:var(--surface)}
+.cell-edit:focus{outline:2px solid var(--text);outline-offset:-2px;background:var(--surface)}
 .cell-edit.is-empty{background:var(--surface-2)}
 .cell-select{display:block;width:100%;min-width:0;border:1px solid transparent;border-radius:1px;background:transparent;color:var(--text);padding:6px 4px;font:12px/1.45 var(--mono)}
 .cell-select:hover{border-color:var(--line)}
 .cell-select:focus{border-color:var(--line-strong);background:var(--surface)}
-td.notes{font:11px/1.5 var(--mono);color:var(--muted);padding:8px 6px}
+td.notes{font: 12px/1.5 var(--mono);color:var(--muted);padding:8px 6px}
 .warn-list{margin:0;padding-left:14px}
 .warn-list li{margin:1px 0}
 td.del-cell{text-align:center;padding:6px 4px}
 .del{border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--muted);width:28px;height:28px;padding:0;font:15px/1 var(--mono);cursor:pointer}
 .del:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .empty-row td{color:var(--muted);font:12px var(--mono);padding:var(--sp-4);text-align:center;border-right:0}
-.legend{font:11px/1.6 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0;max-width:74ch}
+.legend{font: 12px/1.6 var(--mono);color: var(--muted);margin:var(--sp-2) 0 0;max-width:74ch}
 .how{border-top:1px solid var(--line);margin-top:var(--sp-6);padding-top:var(--sp-4)}
 .how h2{font:400 1.5rem/1.2 var(--serif);margin:0 0 var(--sp-2)}
 .how p{color:var(--muted);font-size:.9375rem;max-width:74ch;margin:0 0 var(--sp-3)}
 .how ul{margin:0 0 var(--sp-3);padding-left:18px;color:var(--muted);font-size:.9375rem;max-width:74ch}
 .how li{margin:4px 0}
 .how code{font:12px var(--mono);color:var(--text)}
-.how h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
+.how h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
 .flow{display:flex;flex-wrap:wrap;gap:var(--sp-1);list-style:none;padding:0;margin:0}
-.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font:11px var(--mono);color:var(--muted)}
+.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font: 12px var(--mono);color:var(--muted)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot a{color:var(--text)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -105,15 +105,34 @@ td.del-cell{text-align:center;padding:6px 4px}
   .panel-actions{width:100%}
   .panel-actions .btn{flex:1;justify-content:center}
   .mail{padding:var(--sp-2)}
+  /* One email per card: a 57rem table cannot be read on a phone, and sideways
+     scrolling hides the amount and the notes that make the row worth checking. */
+  .table-scroll{overflow:visible}
+  table{display:block;min-width:0;table-layout:auto}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  tbody,tr{display:block}
+  tr{border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
+  tbody tr:last-child{border-bottom:0}
+  td{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:var(--sp-2);border:0;border-right:0;padding:3px 6px;min-height:32px}
+  td::before{content:attr(data-label);font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+  td.del-cell{grid-template-columns:6.5rem minmax(0,1fr);justify-items:start}
+  td.del-cell::before{content:"Remove"}
+  .empty-row td{display:block;text-align:left}
+  .empty-row td::before{content:none}
+  td.cell-edit.is-empty::after{content:"missing — tap to fill";grid-column:2;font:12px var(--ui);color:var(--muted)}
+  td.cell-edit{min-height:44px}
+  .notes{grid-template-columns:6.5rem minmax(0,1fr)}
 }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#inbox-head">Skip to the demo</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Synthetic inbox</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">
@@ -122,16 +141,7 @@ td.del-cell{text-align:center;padding:6px 4px}
   <p class="lede">Seven synthetic emails, parsed in your browser into an editable table: sender, subject, date, amount, reference and a category guess. Correct any cell, delete a row, then download the result as CSV.</p>
   <p class="note"><strong>What this demonstrates:</strong> regex and rule-based extraction from raw email text, with fields that cannot be read left empty and flagged instead of guessed. The inbox is invented for this page — synthetic data, not client mail.</p>
 
-  <section class="panel" aria-labelledby="inbox-head" id="inbox">
-    <div class="panel-head">
-      <h2 id="inbox-head">1 · Synthetic inbox</h2>
-      <span class="panel-meta" id="mail-count">7 emails</span>
-    </div>
-    <div class="mail-grid" id="mail-list"></div>
-    <noscript><p class="note">This demo needs JavaScript to parse the emails.</p></noscript>
-  </section>
-
-  <section class="panel" aria-labelledby="table-head">
+    <section class="panel" aria-labelledby="table-head">
     <div class="panel-head">
       <h2 id="table-head">2 · Editable table</h2>
       <div class="panel-actions">
@@ -140,7 +150,7 @@ td.del-cell{text-align:center;padding:6px 4px}
       </div>
     </div>
     <p class="status" id="status" role="status" aria-live="polite"></p>
-    <div class="table-scroll" id="table-scroll" tabindex="0" role="region" aria-label="Extracted email table; scrolls sideways on narrow screens" aria-describedby="table-hint">
+    <div class="table-scroll" id="table-scroll" tabindex="0" role="region" aria-label="Extracted email table" aria-describedby="table-hint">
       <table id="table">
         <caption class="sr-only">One row per synthetic email. Every parsed cell is an editable field; Notes lists fields the parser left empty.</caption>
         <colgroup>
@@ -168,9 +178,18 @@ td.del-cell{text-align:center;padding:6px 4px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="hint" id="table-hint">The table scrolls sideways on narrow screens. Every cell except Notes is editable; edits and deletions go into the CSV exactly as shown.</p>
+    <p class="hint" id="table-hint">Every cell except Notes is editable; edits and deletions go into the CSV exactly as shown. On a narrow screen each row becomes a labelled card.</p>
     <p class="legend">Notes lists what the parser could not fill; those cells stay empty and shaded. Nothing is invented to complete a row.</p>
   </section>
+
+<details class="panel inbox-details" id="inbox" open>
+    <summary class="inbox-summary">
+      <h2 id="inbox-head">Synthetic inbox</h2>
+      <span class="panel-meta" id="mail-count">7 emails</span>
+    </summary>
+    <div class="mail-grid" id="mail-list"></div>
+    <noscript><p class="note">This demo needs JavaScript to parse the emails.</p></noscript>
+  </details>
 
   <section class="how" aria-labelledby="how-head">
     <h2 id="how-head">How it works</h2>
@@ -185,12 +204,12 @@ td.del-cell{text-align:center;padding:6px 4px}
     </ul>
     <h3>Try this order</h3>
     <ol class="flow">
-      <li>Read an email in the inbox</li>
-      <li>Press Extract rows</li>
+      <li>Press Extract rows — the table fills</li>
       <li>Edit an amount or category</li>
       <li>Delete a row</li>
       <li>Download the CSV</li>
       <li>Check the Notes column on the quote and meeting emails</li>
+      <li>Open the collapsed inbox below to read the source</li>
     </ol>
     <h3>Known limits</h3>
     <ul>
@@ -547,6 +566,7 @@ td.del-cell{text-align:center;padding:6px 4px}
     td.contentEditable = "true";
     td.spellcheck = false;
     td.setAttribute("aria-label", label + ", row " + (index + 1));
+    td.dataset.label = label;
     td.textContent = row[key];
     if (!row[key]) {
       td.classList.add("is-empty");
@@ -612,6 +632,7 @@ td.del-cell{text-align:center;padding:6px 4px}
       tr.appendChild(refTd);
 
       var catTd = el("td");
+      catTd.dataset.label = "Category";
       var select = el("select", "cell-select");
       select.setAttribute("aria-label", "Category, row " + (index + 1));
       var options = CATEGORIES.slice();
@@ -631,6 +652,7 @@ td.del-cell{text-align:center;padding:6px 4px}
       tr.appendChild(catTd);
 
       var notesTd = el("td", "notes");
+      notesTd.dataset.label = "Notes";
       if (row.warnings.length) {
         var list = el("ul", "warn-list");
         row.warnings.forEach(function(warning){
@@ -703,6 +725,8 @@ td.del-cell{text-align:center;padding:6px 4px}
   extractBtn.addEventListener("click", extract);
   csvBtn.addEventListener("click", downloadCsv);
 
+  var inboxPanel = document.getElementById("inbox");
+  if (inboxPanel && window.matchMedia("(max-width: 720px)").matches) inboxPanel.open = false;
   renderInbox();
   extract();
 
