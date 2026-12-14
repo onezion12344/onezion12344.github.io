@@ -38,6 +38,20 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
 .what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
+.flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
+.flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
+.flow-figure .flow-wide{max-width:780px}
+.flow-figure .flow-narrow{display:none;max-width:340px}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
+.flow-figure .box-focus{stroke:var(--text)}
+.flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
+.flow-figure .arrow{fill:var(--line-strong)}
+.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-top:1px solid var(--line);margin:0 0 var(--sp-5);padding:var(--sp-3) 0 0}
 .kpis>div{min-width:0}
 .kpis dt{font:12px var(--mono);color:var(--muted)}
@@ -108,6 +122,12 @@ tbody tr:last-child td{border-bottom:0}
   .diff{grid-template-columns:1fr}
   .wrap{padding:0 var(--sp-4)}
 }
+@media (max-width:640px){
+  .flow-figure{padding:var(--sp-3)}
+  .flow-figure .flow-wide{display:none}
+  .flow-figure .flow-narrow{display:block}
+  .flow-figure figcaption{margin-top:var(--sp-2)}
+}
 @media (max-width:620px){
   .how-grid{grid-template-columns:1fr}
 }
@@ -126,6 +146,102 @@ tbody tr:last-child td{border-bottom:0}
   <h1>Website Monitoring Scraper</h1>
   <p class="what"><b>What this demonstrates</b>Scheduled checks on selected pages, a readable old-vs-new diff when something changes, and alerts that fire only on the rules you set.</p>
   <p class="note">Every page, timestamp and alert below is synthetic fixture data. This demo does not fetch a real website, and no client data is used.</p>
+
+  <figure class="flow-figure">
+    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(14 25)">
+        <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
+        <path d="M1.5 8.5h21"/>
+        <path d="M4.5 6h.01M7 6h.01"/>
+        <path d="M5 12h9M5 15.5h12"/>
+      </g>
+      <text class="t" x="54" y="31">Source pages</text>
+      <text class="s" x="54" y="47">5 URLs · schedule</text>
+      <text class="n" x="187" y="21" text-anchor="end">01</text>
+
+      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(253 25)">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m15.2 15.2 5.3 5.3"/>
+        <path d="M7.5 9h6M7.5 12h4"/>
+      </g>
+      <text class="t" x="293" y="31">Change detection</text>
+      <text class="s" x="293" y="47">snapshot diff</text>
+      <text class="n" x="426" y="21" text-anchor="end">02</text>
+
+      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(492 25)">
+        <path d="M18 16.5H6l1.6-2.3V10a4.4 4.4 0 0 1 8.8 0v4.2Z"/>
+        <path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0"/>
+        <path d="M12 3.5v1.4"/>
+      </g>
+      <text class="t" x="532" y="31">Alert log</text>
+      <text class="s" x="532" y="47">email + webhook</text>
+      <text class="n" x="665" y="21" text-anchor="end">03</text>
+
+      <text class="d" x="3" y="82">Fetch on schedule,</text>
+      <text class="d" x="3" y="93.5">store the HTML</text>
+      <text class="d" x="242" y="82">Diff against the</text>
+      <text class="d" x="242" y="93.5">previous snapshot</text>
+      <text class="d" x="481" y="82">Alert only when</text>
+      <text class="d" x="481" y="93.5">a page rule matches</text>
+    </svg>
+    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 19)">
+        <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
+        <path d="M1.5 8.5h21"/>
+        <path d="M4.5 6h.01M7 6h.01"/>
+        <path d="M5 12h9M5 15.5h12"/>
+      </g>
+      <text class="t" x="56" y="27">Source pages</text>
+      <text class="s" x="56" y="42">5 URLs · schedule</text>
+      <text class="d" x="56" y="58">Fetch on schedule, store HTML</text>
+      <text class="n" x="306" y="16" text-anchor="end">01</text>
+
+      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 122)">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m15.2 15.2 5.3 5.3"/>
+        <path d="M7.5 9h6M7.5 12h4"/>
+      </g>
+      <text class="t" x="56" y="130">Change detection</text>
+      <text class="s" x="56" y="145">snapshot diff</text>
+      <text class="d" x="56" y="161">Diff against the last snapshot</text>
+      <text class="n" x="306" y="119" text-anchor="end">02</text>
+
+      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 225)">
+        <path d="M18 16.5H6l1.6-2.3V10a4.4 4.4 0 0 1 8.8 0v4.2Z"/>
+        <path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0"/>
+        <path d="M12 3.5v1.4"/>
+      </g>
+      <text class="t" x="56" y="233">Alert log</text>
+      <text class="s" x="56" y="248">email + webhook</text>
+      <text class="d" x="56" y="264">Alert only when a rule matches</text>
+      <text class="n" x="306" y="207" text-anchor="end">03</text>
+    </svg>
+    <figcaption>Pipeline · pages are fetched on a schedule, diffed against the last stored snapshot, and only a rule match reaches the alert log.</figcaption>
+  </figure>
 
   <dl class="kpis" id="kpis">
     <div><dt>Pages monitored</dt><dd>5</dd></div>

@@ -102,6 +102,10 @@ const IDENTICAL_WRITTEN = "和照遵副草享健守所稿康效司杭典州摘�
 // scripts; reviewed one by one.
 const IDENTICAL_SHEEP = "直情恤花帽毛懂眼太掉帆睛糊刺袋感崩姿戴枕耳稍羊冥售";
 
+// Added 2026-12-14 for the ai-history demo entry. Same form in both scripts;
+// reviewed one by one.
+const IDENTICAL_AI_HISTORY = "史渲染嵌幕";
+
 const PUNCT_MAP = new Map(PUNCT);
 const CHAR_MAP = new Map(PAIRS.map((p) => [p[0], p[1]]));
 const IDENTICAL_SET = new Set([
@@ -109,6 +113,7 @@ const IDENTICAL_SET = new Set([
   ...IDENTICAL_HIRE,
   ...IDENTICAL_WRITTEN,
   ...IDENTICAL_SHEEP,
+  ...IDENTICAL_AI_HISTORY,
 ]);
 
 // Every Traditional form the tables know. An authored zh-Hans that contains one

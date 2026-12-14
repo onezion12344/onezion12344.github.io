@@ -280,6 +280,31 @@
       }
     },
     {
+      "id": "ai-history",
+      "hire": true,
+      "title": {
+        "en": "The History of AI — 44-second explainer",
+        "zh-Hant": "AI 歷史：44 秒動畫解說"
+      },
+      "note": {
+        "en": "A 44-second motion-graphics explainer on the history of AI, produced by a script → visuals → TTS → render pipeline. The 720p preview is embedded with captions.",
+        "zh-Hant": "44 秒的 AI 歷史動態圖像解說，由腳本 → 視覺 → 語音合成 → 渲染的流程製作。頁內嵌入 720p 預覽與字幕。"
+      },
+      "tags": [
+        "learning"
+      ],
+      "badge": "demo",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Watch the film",
+          "zh-Hant": "觀看影片"
+        },
+        "url": "/demos/ai-history/"
+      }
+    },
+    {
       "id": "pdf-chatbot",
       "hire": true,
       "title": {

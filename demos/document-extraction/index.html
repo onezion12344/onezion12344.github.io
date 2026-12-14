@@ -111,6 +111,98 @@
         </ol>
       </details>
 
+      <figure class="flow-figure">
+        <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrow" d="M0 0 8 4 0 8Z"/>
+            </marker>
+          </defs>
+          <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+          <g class="icon" transform="translate(14 25)">
+            <rect x="1.5" y="4.5" width="21" height="15" rx="1.5"/>
+            <path d="m2.5 6 9.5 7.5L21.5 6"/>
+          </g>
+          <text class="t" x="54" y="31">Document / email</text>
+          <text class="s" x="54" y="47">bundled sample</text>
+          <text class="n" x="187" y="21" text-anchor="end">01</text>
+
+          <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+          <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+          <g class="icon" transform="translate(253 25)">
+            <rect x="2.5" y="3" width="12" height="18" rx="1.5"/>
+            <path d="M5.5 7h6M5.5 10.5h6M5.5 14h4"/>
+            <path d="M20.5 7v10M18 7h2.5M18 17h2.5"/>
+          </g>
+          <text class="t" x="293" y="31">Field extraction</text>
+          <text class="s" x="293" y="47">rules + confidence</text>
+          <text class="n" x="426" y="21" text-anchor="end">02</text>
+
+          <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+          <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+          <g class="icon" transform="translate(492 25)">
+            <rect x="1.5" y="4" width="13" height="16" rx="1.5"/>
+            <path d="M1.5 9h13M1.5 14h13M6.5 4v16"/>
+            <path d="M17.5 12h4M19.5 9.5 22 12l-2.5 2.5"/>
+          </g>
+          <text class="t" x="532" y="31">Sheet / export</text>
+          <text class="s" x="532" y="47">JSON or CSV</text>
+          <text class="n" x="665" y="21" text-anchor="end">03</text>
+
+          <text class="d" x="3" y="82">Read the text, then</text>
+          <text class="d" x="3" y="93.5">anchor each field</text>
+          <text class="d" x="242" y="82">Rules + layout</text>
+          <text class="d" x="242" y="93.5">heuristics, then scored</text>
+          <text class="d" x="481" y="82">Edit, reconcile,</text>
+          <text class="d" x="481" y="93.5">export JSON or CSV</text>
+        </svg>
+        <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrow" d="M0 0 8 4 0 8Z"/>
+            </marker>
+          </defs>
+          <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+          <g class="icon" transform="translate(16 19)">
+            <rect x="1.5" y="4.5" width="21" height="15" rx="1.5"/>
+            <path d="m2.5 6 9.5 7.5L21.5 6"/>
+          </g>
+          <text class="t" x="56" y="27">Document / email</text>
+          <text class="s" x="56" y="42">bundled sample</text>
+          <text class="d" x="56" y="58">Anchor fields with rules + layout</text>
+          <text class="n" x="306" y="16" text-anchor="end">01</text>
+
+          <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+
+          <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+          <g class="icon" transform="translate(16 122)">
+            <rect x="2.5" y="3" width="12" height="18" rx="1.5"/>
+            <path d="M5.5 7h6M5.5 10.5h6M5.5 14h4"/>
+            <path d="M20.5 7v10M18 7h2.5M18 17h2.5"/>
+          </g>
+          <text class="t" x="56" y="130">Field extraction</text>
+          <text class="s" x="56" y="145">rules + confidence</text>
+          <text class="d" x="56" y="161">Score each field’s confidence</text>
+          <text class="n" x="306" y="119" text-anchor="end">02</text>
+
+          <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+
+          <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+          <g class="icon" transform="translate(16 225)">
+            <rect x="1.5" y="4" width="13" height="16" rx="1.5"/>
+            <path d="M1.5 9h13M1.5 14h13M6.5 4v16"/>
+            <path d="M17.5 12h4M19.5 9.5 22 12l-2.5 2.5"/>
+          </g>
+          <text class="t" x="56" y="233">Sheet / export</text>
+          <text class="s" x="56" y="248">JSON or CSV</text>
+          <text class="d" x="56" y="264">Edit, reconcile, export JSON</text>
+          <text class="n" x="306" y="207" text-anchor="end">03</text>
+        </svg>
+        <figcaption>Flow · the source text is read, fields are anchored by rules and layout heuristics, then scored, reconciled and exported.</figcaption>
+      </figure>
+
       <div class="demo-grid">
         <section class="panel" aria-labelledby="source-title">
           <div class="panel-head">

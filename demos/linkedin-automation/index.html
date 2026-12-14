@@ -38,6 +38,20 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
 .what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
+.flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
+.flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
+.flow-figure .flow-wide{max-width:780px}
+.flow-figure .flow-narrow{display:none;max-width:340px}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
+.flow-figure .box-focus{stroke:var(--text)}
+.flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
+.flow-figure .arrow{fill:var(--line-strong)}
+.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
@@ -96,6 +110,12 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   .how-grid{grid-template-columns:1fr}
   .wrap{padding:0 var(--sp-4)}
 }
+@media (max-width:640px){
+  .flow-figure{padding:var(--sp-3)}
+  .flow-figure .flow-wide{display:none}
+  .flow-figure .flow-narrow{display:block}
+  .flow-figure figcaption{margin-top:var(--sp-2)}
+}
 </style>
 </head>
 <body>
@@ -111,6 +131,100 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   <h1>Blog → LinkedIn Automation</h1>
   <p class="what"><b>What this demonstrates</b>One article becomes three post variants for different angles, then moves through a small queue with draft, queued and posted states.</p>
   <p class="note">The article, the post text and every date below are synthetic sample content. The real build reads the client’s own articles and posts to their own LinkedIn page.</p>
+
+  <figure class="flow-figure">
+    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(14 25)">
+        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
+        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
+      </g>
+      <text class="t" x="54" y="31">Article</text>
+      <text class="s" x="54" y="47">one source</text>
+      <text class="n" x="187" y="21" text-anchor="end">01</text>
+
+      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(253 25)">
+        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
+        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
+        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
+        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
+      </g>
+      <text class="t" x="293" y="31">3 post variants</text>
+      <text class="s" x="293" y="47">angle + tone</text>
+      <text class="n" x="426" y="21" text-anchor="end">02</text>
+
+      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(492 25)">
+        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
+        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
+        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
+      </g>
+      <text class="t" x="532" y="31">Queue / calendar</text>
+      <text class="s" x="532" y="47">draft → posted</text>
+      <text class="n" x="665" y="21" text-anchor="end">03</text>
+
+      <text class="d" x="3" y="82">Read one article</text>
+      <text class="d" x="3" y="93.5">and its outline</text>
+      <text class="d" x="242" y="82">Rewrite for three</text>
+      <text class="d" x="242" y="93.5">angles and tones</text>
+      <text class="d" x="481" y="82">Draft → queued →</text>
+      <text class="d" x="481" y="93.5">posted on schedule</text>
+    </svg>
+    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 19)">
+        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
+        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
+      </g>
+      <text class="t" x="56" y="27">Article</text>
+      <text class="s" x="56" y="42">one source</text>
+      <text class="d" x="56" y="58">Read one article and outline</text>
+      <text class="n" x="306" y="16" text-anchor="end">01</text>
+
+      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 122)">
+        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
+        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
+        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
+        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
+      </g>
+      <text class="t" x="56" y="130">3 post variants</text>
+      <text class="s" x="56" y="145">angle + tone</text>
+      <text class="d" x="56" y="161">Rewrite for three angles</text>
+      <text class="n" x="306" y="119" text-anchor="end">02</text>
+
+      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 225)">
+        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
+        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
+        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
+      </g>
+      <text class="t" x="56" y="233">Queue / calendar</text>
+      <text class="s" x="56" y="248">draft → posted</text>
+      <text class="d" x="56" y="264">Draft → queued → posted</text>
+      <text class="n" x="306" y="207" text-anchor="end">03</text>
+    </svg>
+    <figcaption>Flow · one article is read once, rewritten into three angle-and-tone variants, then moved through the scheduling queue.</figcaption>
+  </figure>
 
   <section class="panel" id="source" aria-labelledby="source-head">
     <div class="panel-head">
