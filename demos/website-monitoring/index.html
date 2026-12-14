@@ -3,586 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Monitoring Scraper — Demo collection</title>
-<meta name="description" content="A monitoring dashboard demo: scheduled checks on selected pages, an old-vs-new diff for a detected change, and an alert log. All pages and checks are synthetic.">
+<title>Website monitoring simulator · Harry OneZion</title>
+<meta name="description" content="Compare five local sample pages, inspect before and after text and filter simulated results. No live monitoring, automated schedule or external alerts.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{
-  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
-  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
-  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){
-  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
-.wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
-.back:hover{color:var(--text)}
-.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
-main{padding:var(--sp-6) 0 var(--sp-6)}
+.wrap{max-width:var(--wide)}
+main.wrap{padding-block:var(--sp-5)}
 .eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
-h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
-.what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
-.what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
-.flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
-.flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
-.flow-figure .flow-wide{max-width:780px}
-.flow-figure .flow-narrow{display:none;max-width:340px}
-.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font: 12px/1.6 var(--mono);color:var(--muted)}
-.flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
-.flow-figure .box-focus{stroke:var(--text)}
-.flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
-.flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
-.flow-figure .arrow{fill:var(--line-strong)}
-.flow-figure .t{fill:var(--text);font:600 13px var(--mono)}
-.flow-figure .s{fill:var(--muted);font:12.5px var(--mono)}
-.flow-figure .n{fill:var(--muted);font:12.5px var(--mono);letter-spacing:.08em}
-.flow-figure .d{fill:var(--muted);font:12.5px var(--mono)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-top:1px solid var(--line);margin:0 0 var(--sp-5);padding:var(--sp-3) 0 0}
-.kpis>div{min-width:0}
-.kpis dt{font:12.5px var(--mono);color:var(--muted)}
-.kpis dd{margin:2px 0 0;font:400 1.6rem/1.2 var(--serif)}
+.lede{margin-bottom:var(--sp-3)}
+.note,.hint{font:.875rem/1.5 var(--mono);color:var(--muted);margin:0}
+.note{margin-bottom:var(--sp-4)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
-.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
-.panel h3{font:400 1.125rem/1.3 var(--serif);margin:0}
-.hint{font:12.5px var(--mono);color:var(--muted)}
-.table-scroll{overflow-x:auto}
-#change{scroll-margin-top:76px}
-.pages-table{min-width:560px}
-.log{min-width:560px}
-table{width:100%;border-collapse:collapse;font-size:.9375rem}
-th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
-th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
-.pages-table tbody tr{cursor:pointer}
-.pages-table tbody tr:hover td{background:var(--surface-2)}
-.pages-table tbody tr.is-selected td{background:var(--surface-2)}
-.pages-table tbody tr.is-selected td:first-child{box-shadow:inset 2px 0 0 var(--text)}
-.page-btn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
-.page-url{display:block;font: 12px var(--mono);color:var(--muted);margin-top:2px;word-break:break-all}
-.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
-.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 6px;font: 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.status-changed,.status-new{border-color:var(--line-strong);color:var(--text)}
-.status-error{border-style:dashed;border-color:var(--line-strong);color:var(--text)}
-.status-ok{color:var(--muted)}
-.change-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
-.change-head h2{margin:0 0 2px}
-.change-head .page-url{margin:0}
-.change-meta{font:12.5px var(--mono);color:var(--muted);margin:var(--sp-2) 0}
-.rule{font:12px/1.6 var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
+.panel-head,.actions,.log-filters{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.panel-head{justify-content:space-between;margin:0 0 var(--sp-3)}
+.panel h2{font:400 1.375rem/1.2 var(--serif);margin:0}
+button,summary{min-width:44px;min-height:44px;max-width:100%}
+.btn,.page-btn{cursor:pointer;background:none;color:var(--text);font:13px/1.4 var(--mono);padding:8px 12px;border:1px solid var(--muted);border-radius:var(--radius)}
+button:hover{box-shadow:inset 0 0 0 1px var(--text)}
+.btn-solid,[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn[aria-pressed="false"]:hover,.page-btn[aria-pressed="false"]:hover{background:var(--surface-2);color:var(--text)}
+.btn:disabled{border-style:dashed;color:var(--muted);cursor:not-allowed;background:none;box-shadow:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);border-block:1px solid var(--line);margin:var(--sp-4) 0;padding:var(--sp-3) 0}
+.kpis dt{font:.875rem/1.4 var(--mono);color:var(--muted)}
+.kpis dd{margin:2px 0 0;font:400 1.8rem/1.15 var(--serif)}
+#state{margin:var(--sp-3) 0 0;font-size:.9375rem}
+#pages-body{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.page-btn{flex:1 1 auto;text-align:left}
+.page-btn span{display:block;font:.875rem/1.5 var(--ui);color:var(--muted)}
+.page-btn[aria-pressed="true"] span{color:inherit}
+#change-detail{border-top:1px solid var(--line);margin-top:var(--sp-4);padding-top:var(--sp-3)}
+#change-detail h3{font:400 1.25rem/1.3 var(--serif);margin:0 0 var(--sp-1)}
 .diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
-.diff-single{grid-template-columns:minmax(0,1fr)}
-.diff-col{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}
-.diff-col h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line);background:var(--surface-2)}
-.diff ol{list-style:none;margin:0;padding:var(--sp-2) 0;font:12.5px/1.7 var(--mono);overflow-x:auto}
-.diff li{display:flex;gap:var(--sp-2);padding:0 var(--sp-2);white-space:pre}
-.diff .ln{color:var(--muted);flex:none;width:2ch;text-align:right}
-.diff .sign{flex:none;width:1ch;color:var(--muted)}
-.diff .line-text{min-width:0}
-.diff li.mark{background:var(--surface-2);box-shadow:inset 2px 0 0 var(--text)}
-.diff li.mark .sign{color:var(--text)}
-.callout{border:1px dashed var(--line-strong);background:var(--surface-2);padding:var(--sp-3);font-size:.9375rem;margin:var(--sp-3) 0 0}
-.callout p{margin:0}
-.log-filters{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:5px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
-.btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
-.filter-btn[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.log .result{color:var(--muted)}
-.log .result.alert{color:var(--text)}
-.log td:first-child{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
-.log .empty{color:var(--muted)}
-.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
-.how-grid h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
-.how-grid ul,.how-grid ol{padding-left:18px}
-.how-grid li{margin:0 0 4px}
-.how-grid code{font:12.5px var(--mono);color:var(--text)}
-.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
-.demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
-.demo-foot a{color:var(--text)}
-@media (max-width:900px){
-  .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:760px){
+.diff-col{border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.diff-col h4{font:.875rem/1.5 var(--mono);color:var(--muted);margin:0;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.diff ol{list-style:none;margin:0;padding:var(--sp-2) 0;font:.875rem/1.7 var(--mono)}
+.diff li{display:flex;gap:var(--sp-2);padding:2px 10px}
+.diff .sign{flex:none;width:1ch}
+.diff li.mark{background:var(--surface-2);box-shadow:inset 2px 0 0 var(--text);font-weight:600}
+.diff-col p{margin:var(--sp-3)}
+#log-body{list-style:none;margin:var(--sp-2) 0 0;padding:0}
+#log-body li{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+pre{font:.875rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--bg);padding:var(--sp-3)}
+#log-body details{margin-bottom:var(--sp-1)}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:.875rem/1.6 var(--mono)}
+.demo-foot a{color:var(--text);margin-right:var(--sp-3)}
+@media(max-width:760px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .diff{grid-template-columns:1fr}
-  .wrap{padding:0 var(--sp-4)}
+  .diff{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding-inline:16px}
+  .panel{padding:var(--sp-3)}
+  .btn,.page-btn{padding-inline:9px}
+  .page-btn{flex:1 1 42%}
 }
-@media (max-width:640px){
-  .flow-figure{padding:var(--sp-3)}
-  .flow-figure .flow-wide{display:none}
-  .flow-figure .flow-narrow{display:block}
-  .flow-figure figcaption{margin-top:var(--sp-2)}
+
+.flow-figure { margin-top: var(--sp-4); }
+.flow-figure figcaption { font-size: .875rem; }
+.flow-figure .wire, .flow-figure .box { stroke: var(--muted); }
+.flow-figure .box-focus { stroke: var(--text); }
+.flow-figure .arrow { fill: var(--muted); }
+@media (max-width: 740px) {
+  .flow-figure .flow-wide { display: none; }
+  .flow-figure .flow-narrow { display: block; }
 }
-@media (max-width:620px){
-  .how-grid{grid-template-columns:1fr}
+@media (max-width: 365px) {
+  .flow-figure { padding-inline: 4px; }
+  .flow-figure .flow-narrow text { font-size: 14px; }
 }
-@media (max-width:760px){
-  /* Read-only tables become one labelled card per row; sideways scrolling
-     hides the status column that the table exists to show. */
-  .table-scroll{overflow:visible}
-  .pages-table,.log{min-width:0}
-  .pages-table,.log,.pages-table tbody,.log tbody,.pages-table tr,.log tr{display:block}
-  .pages-table thead,.log thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .pages-table tr,.log tr{border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
-  .pages-table tr:last-child,.log tr:last-child{border-bottom:0}
-  .pages-table td,.log td{display:block;border:0;padding:2px 6px;white-space:normal}
-  .pages-table td::before,.log td::before{display:block;content:attr(data-label);font:12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-  .log td:first-child{white-space:normal}
-  .log .empty::before{content:none}
-  .diff ol{font-size:12px}
+
+.dz-page .page-btn { flex-direction: column; align-items: flex-start; justify-content: center; }
+#change-head:focus { outline: 2px solid var(--text); outline-offset: 2px; }
+#log-body summary { line-height: 1.5; }
+#log-body pre { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  #log-body summary { padding-inline: 4px; }
 }
+/* Keep focused controls clear of the sticky studio bar. */
+html { scroll-padding-top: 80px; }
+.dz-brand, .skip, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.dz-crumb { color: var(--muted); }
+.dz-bar-inner { gap: 4px 8px; }
+main { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .wrap, .wrap-wide { padding-inline: 16px; }
+  .dz-page .btn { padding-inline: 9px; }
+}
+@media (max-width: 380px) {
+  html { scroll-padding-top: 108px; }
+  .dz-crumb { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body class="dz-page dz-tool">
-<a class="skip" href="#dashboard">Skip to the dashboard</a>
+<a class="skip" href="#run-demo">Skip to simulator</a>
 <header class="dz-bar">
   <div class="dz-bar-inner">
     <a class="dz-brand" href="/">Harry OneZion</a>
     <span class="dz-crumb" aria-hidden="true">/</span>
     <a class="dz-back" href="/demos/">All demos</a>
-    <span class="dz-badge">Sample data</span>
+    <span class="dz-badge">Simulation</span>
   </div>
 </header>
 <main class="wrap" id="dashboard">
-  <p class="eyebrow">Sample · website monitoring</p>
-  <h1>Website Monitoring Scraper</h1>
-  <p class="what"><b>What this demonstrates</b>Scheduled checks on selected pages, a readable old-vs-new diff when something changes, and alerts that fire only on the rules you set.</p>
-  <p class="note">Every page, timestamp and alert below is synthetic fixture data. This demo does not fetch a real website, and no client data is used.</p>
-
-
-  <dl class="kpis" id="kpis">
-    <div><dt>Pages monitored</dt><dd>5</dd></div>
-    <div><dt>Checks in the last 24h</dt><dd>362</dd></div>
-    <div><dt>Changes detected</dt><dd>2</dd></div>
-    <div><dt>Failed checks</dt><dd>1</dd></div>
+  <p class="eyebrow">Local samples · No live sites</p>
+  <h1>Website monitoring simulator</h1>
+  <p class="lede">Compare five fictional pages. See which lines changed, which stayed the same and what happens when a sample fails.</p>
+  <p class="note">This runs on bundled text only. No live checks, background schedule, emails or webhooks. All times are simulated.</p>
+  <noscript>Enable JavaScript to compare these local samples.</noscript>
+  <div class="actions">
+    <button class="btn btn-solid" type="button" id="run-demo">Compare all samples</button>
+    <button class="btn" type="button" id="reset" disabled>Reset</button>
+    <a href="#log" class="btn">View log</a>
+  </div>
+  <p id="state" role="status">Each run compares the samples with their last successful snapshots. Run twice to see why the same edit only counts once.</p>
+  <dl class="kpis" id="kpis" aria-label="All comparisons in this session">
+    <div><dt>Total checks</dt><dd id="total">0</dd></div>
+    <div><dt>Changes</dt><dd id="changed">0</dd></div>
+    <div><dt>Unchanged</dt><dd id="unchanged">0</dd></div>
+    <div><dt>Errors</dt><dd id="failed">0</dd></div>
   </dl>
 
   <section class="panel" aria-labelledby="pages-head">
     <div class="panel-head">
-      <h2 id="pages-head">Monitored pages</h2>
-      <span class="hint">Select a page to see its last result</span>
+      <h2 id="pages-head">Sample snapshots</h2>
+      <span class="hint">Choose a page to inspect</span>
     </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Monitored pages table">
-      <table class="pages-table">
-        <thead>
-          <tr><th scope="col">Page</th><th scope="col">Schedule</th><th scope="col">Last check</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody id="pages-body"></tbody>
-      </table>
-    </div>
+    <div id="pages-body" role="group" aria-label="Select a sample page"></div>
+    <section id="change" aria-labelledby="change-head">
+      <div id="change-detail" aria-live="polite"></div>
+    </section>
   </section>
 
-  <section class="panel" id="change" aria-labelledby="change-head">
-    <div id="change-detail"></div>
-  </section>
-
-  <section class="panel" aria-labelledby="log-head">
+  <section class="panel" id="log" tabindex="-1" aria-labelledby="log-head">
     <div class="panel-head">
-      <h2 id="log-head">Alert log</h2>
-      <div class="log-filters" role="group" aria-label="Filter alert log">
+      <h2 id="log-head">Comparison log</h2>
+      <div class="log-filters" role="group" aria-label="Filter comparisons">
         <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="btn filter-btn" data-filter="change" aria-pressed="false">Changes</button>
         <button type="button" class="btn filter-btn" data-filter="error" aria-pressed="false">Errors</button>
       </div>
     </div>
-    <p class="hint" id="log-count" style="margin:0 0 8px" role="status">7 checks shown</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Alert log table">
-      <table class="log">
-        <thead>
-          <tr><th scope="col">Time</th><th scope="col">Page</th><th scope="col">Check</th><th scope="col">Result</th></tr>
-        </thead>
-        <tbody id="log-body"></tbody>
-      </table>
-    </div>
-    <noscript><p class="hint" style="margin:8px 0 0">The alert log needs JavaScript in this demo.</p></noscript>
+    <p id="log-count" class="hint" role="status"></p>
+    <ol id="log-body"></ol>
+    <p class="hint">Open a row for the raw record. Each run advances the simulated clock one minute. Reset or reload to clear this tab’s history.</p>
   </section>
 
-  <figure class="flow-figure">
-    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
-      <defs>
-        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path class="arrow" d="M0 0 8 4 0 8Z"/>
-        </marker>
-      </defs>
-      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(14 25)">
-        <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
-        <path d="M1.5 8.5h21"/>
-        <path d="M4.5 6h.01M7 6h.01"/>
-        <path d="M5 12h9M5 15.5h12"/>
-      </g>
-      <text class="t" x="54" y="31">Source pages</text>
-      <text class="s" x="54" y="47">5 URLs · schedule</text>
-      <text class="n" x="187" y="21" text-anchor="end">01</text>
+  <section class="dz-how" aria-labelledby="how-head">
+    <h2 id="how-head">How it works</h2>
+    <p>Each run compares five built-in samples to the last successful text for each page. The pricing and changelog examples change on the first run. The status example always returns a simulated error.</p>
+    <p>Run it again to see the edits become the new baseline. Filtering the log doesn’t change the totals above. No remote page is fetched or monitored.</p>
+    <figure class="flow-figure">
+      <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="arrow" d="M0 0 8 4 0 8Z"/>
+          </marker>
+        </defs>
+        <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+        <g class="icon" transform="translate(14 25)">
+          <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
+          <path d="M1.5 8.5h21"/>
+          <path d="M4.5 6h.01M7 6h.01"/>
+          <path d="M5 12h9M5 15.5h12"/>
+        </g>
+        <text class="t" x="54" y="31">Local samples</text>
+        <text class="s" x="54" y="47">5 text fixtures</text>
+        <text class="n" x="187" y="21" text-anchor="end">01</text>
 
-      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+        <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
 
-      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(253 25)">
-        <circle cx="10.5" cy="10.5" r="6.5"/>
-        <path d="m15.2 15.2 5.3 5.3"/>
-        <path d="M7.5 9h6M7.5 12h4"/>
-      </g>
-      <text class="t" x="293" y="31">Change detection</text>
-      <text class="s" x="293" y="47">snapshot diff</text>
-      <text class="n" x="426" y="21" text-anchor="end">02</text>
+        <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+        <g class="icon" transform="translate(253 25)">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.2 15.2 5.3 5.3"/>
+          <path d="M7.5 9h6M7.5 12h4"/>
+        </g>
+        <text class="t" x="293" y="31">Compare</text>
+        <text class="s" x="293" y="47">line by line</text>
+        <text class="n" x="426" y="21" text-anchor="end">02</text>
 
-      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+        <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
 
-      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(492 25)">
-        <path d="M18 16.5H6l1.6-2.3V10a4.4 4.4 0 0 1 8.8 0v4.2Z"/>
-        <path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0"/>
-        <path d="M12 3.5v1.4"/>
-      </g>
-      <text class="t" x="532" y="31">Alert log</text>
-      <text class="s" x="532" y="47">email + webhook</text>
-      <text class="n" x="665" y="21" text-anchor="end">03</text>
+        <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+        <g class="icon" transform="translate(492 25)">
+          <rect x="2" y="3.5" width="20" height="17" rx="1.5"/><path d="M5 8h1M9 8h10M5 12h1M9 12h10M5 16h1M9 16h10"/>
+        </g>
+        <text class="t" x="532" y="31">Session log</text>
+        <text class="s" x="532" y="47">local records</text>
+        <text class="n" x="665" y="21" text-anchor="end">03</text>
 
-      <text class="d" x="3" y="82">Fetch on schedule,</text>
-      <text class="d" x="3" y="93.5">store the HTML</text>
-      <text class="d" x="242" y="82">Diff against the</text>
-      <text class="d" x="242" y="93.5">previous snapshot</text>
-      <text class="d" x="481" y="82">Alert only when</text>
-      <text class="d" x="481" y="93.5">a page rule matches</text>
-    </svg>
-    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
-      <defs>
-        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path class="arrow" d="M0 0 8 4 0 8Z"/>
-        </marker>
-      </defs>
-      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 19)">
-        <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
-        <path d="M1.5 8.5h21"/>
-        <path d="M4.5 6h.01M7 6h.01"/>
-        <path d="M5 12h9M5 15.5h12"/>
-      </g>
-      <text class="t" x="56" y="27">Source pages</text>
-      <text class="s" x="56" y="42">5 URLs · schedule</text>
-      <text class="d" x="56" y="58">Fetch on schedule, store HTML</text>
-      <text class="n" x="306" y="16" text-anchor="end">01</text>
+        <text class="d" x="3" y="82">Press Compare to</text>
+        <text class="d" x="3" y="93.5">start one run</text>
+        <text class="d" x="242" y="82">Check against the</text>
+        <text class="d" x="242" y="93.5">last good snapshot</text>
+        <text class="d" x="481" y="82">Inspect raw records</text>
+        <text class="d" x="481" y="93.5">or filter by result</text>
+      </svg>
+      <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="arrow" d="M0 0 8 4 0 8Z"/>
+          </marker>
+        </defs>
+        <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+        <g class="icon" transform="translate(16 19)">
+          <rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/>
+          <path d="M1.5 8.5h21"/>
+          <path d="M4.5 6h.01M7 6h.01"/>
+          <path d="M5 12h9M5 15.5h12"/>
+        </g>
+        <text class="t" x="56" y="27">Local samples</text>
+        <text class="s" x="56" y="42">5 text fixtures</text>
+        <text class="d" x="56" y="58">Start one run manually</text>
+        <text class="n" x="306" y="16" text-anchor="end">01</text>
 
-      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+        <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
 
-      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 122)">
-        <circle cx="10.5" cy="10.5" r="6.5"/>
-        <path d="m15.2 15.2 5.3 5.3"/>
-        <path d="M7.5 9h6M7.5 12h4"/>
-      </g>
-      <text class="t" x="56" y="130">Change detection</text>
-      <text class="s" x="56" y="145">snapshot diff</text>
-      <text class="d" x="56" y="161">Diff against the last snapshot</text>
-      <text class="n" x="306" y="119" text-anchor="end">02</text>
+        <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+        <g class="icon" transform="translate(16 122)">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.2 15.2 5.3 5.3"/>
+          <path d="M7.5 9h6M7.5 12h4"/>
+        </g>
+        <text class="t" x="56" y="130">Compare</text>
+        <text class="s" x="56" y="145">line by line</text>
+        <text class="d" x="56" y="161">Use the last good snapshot</text>
+        <text class="n" x="306" y="119" text-anchor="end">02</text>
 
-      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+        <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
 
-      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 225)">
-        <path d="M18 16.5H6l1.6-2.3V10a4.4 4.4 0 0 1 8.8 0v4.2Z"/>
-        <path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0"/>
-        <path d="M12 3.5v1.4"/>
-      </g>
-      <text class="t" x="56" y="233">Alert log</text>
-      <text class="s" x="56" y="248">email + webhook</text>
-      <text class="d" x="56" y="264">Alert only when a rule matches</text>
-      <text class="n" x="306" y="207" text-anchor="end">03</text>
-    </svg>
-    <figcaption>Pipeline · pages are fetched on a schedule, diffed against the last stored snapshot, and only a rule match reaches the alert log.</figcaption>
-  </figure>
-  <section class="panel" aria-labelledby="how-head">
-    <div class="panel-head">
-      <h2 id="how-head">How it works</h2>
-      <span class="hint">In-app notes for reviewers</span>
-    </div>
-    <div class="how-grid">
-      <div>
-        <h3>What it does</h3>
-        <p>Runs scheduled checks on selected pages, keeps a snapshot, compares it with the previous run, and sends an alert only when one of the page’s rules matches.</p>
-      </div>
-      <div>
-        <h3>Architecture</h3>
-        <ul>
-          <li>This page: one static HTML file, vanilla JS, no libraries.</li>
-          <li>Fixture data lives in the page script; there is no backend in the demo.</li>
-          <li>A production build would run the fetcher, diff and alert jobs on a server, with a store for snapshots.</li>
-          <li>Alerts would leave through the client’s email or webhook.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Data</h3>
-        <p>Synthetic: five fictional pages under <code>demo-shop.example</code>, with generated check times, diff lines and alert rows. No live site is fetched and no client data is used.</p>
-      </div>
-      <div>
-        <h3>Try it</h3>
-        <ol>
-          <li>Select each page in “Monitored pages”.</li>
-          <li>Compare the highlighted before/after lines for Pricing and Changelog.</li>
-          <li>Filter the alert log to Changes, then Errors.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Limits</h3>
-        <p>The checks are a fixed replay: no fetch, no email or webhook, and no new snapshots are written. A real build runs on a schedule against the client’s URL list.</p>
-      </div>
-      <div>
-        <h3>Run locally</h3>
-        <p>Build with <code>node scripts/build.mjs</code>, serve <code>dist/</code>, then open <code>/demos/website-monitoring/</code>. No environment variables.</p>
-      </div>
-    </div>
+        <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+        <g class="icon" transform="translate(16 225)">
+          <rect x="2" y="3.5" width="20" height="17" rx="1.5"/><path d="M5 8h1M9 8h10M5 12h1M9 12h10M5 16h1M9 16h10"/>
+        </g>
+        <text class="t" x="56" y="233">Session log</text>
+        <text class="s" x="56" y="248">local records</text>
+        <text class="d" x="56" y="264">Filter or inspect records</text>
+        <text class="n" x="306" y="207" text-anchor="end">03</text>
+      </svg>
+      <figcaption>Only manual comparisons create local records. Simulated failures keep the last good text. No alerts leave this tab.</figcaption>
+    </figure>
   </section>
 </main>
 <footer class="demo-foot">
   <div class="wrap">
-    <p>The data on this page is synthetic sample data. The real build runs on the client’s own pages, schedule and alert rules.</p>
-    <p>Demo only — not client work. Built by Harry OneZion. <a href="/hire/">Need this run on your own pages?</a> · <a href="/demos/">All demos</a></p>
+    Personal demo by Harry OneZion, not client work.<br>
+    <a href="/hire/">Work with me</a> <a href="/demos/">All demos</a>
   </div>
 </footer>
 <script>
 (function(){
   "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  function esc(v){
-    return String(v).replace(/[&<>"]/g, function(ch){
-      return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&quot;';
+  const byId = id => document.getElementById(id);
+  const samples = [
+    {
+      id: 'pricing', name: 'Pricing',
+      original: ['Pro plan', 'HK$1,280 / month', 'Annual billing: save 15%', 'Includes 5 seats', 'Billed in HKD'],
+      next: ['Pro plan', 'HK$1,380 / month', 'Annual billing: save 10%', 'Includes 5 seats', 'Billed in HKD']
+    },
+    {
+      id: 'changelog', name: 'Changelog',
+      original: ['v2.4 · Faster exports', 'v2.3 · Saved filters', 'v2.2 · CSV templates'],
+      next: ['v2.5 · Scheduled exports', 'v2.4 · Faster exports', 'v2.3 · Saved filters', 'v2.2 · CSV templates']
+    },
+    {
+      id: 'careers', name: 'Careers',
+      original: ['Open roles: 3', 'Operations assistant', 'Account manager', 'Support engineer']
+    },
+    {
+      id: 'status', name: 'Status page',
+      original: ['All systems operational', 'API · operational', 'Dashboard · operational'],
+      error: 'Simulated HTTP 503. No new text to compare. The last good snapshot is kept.'
+    },
+    {
+      id: 'terms', name: 'Terms',
+      original: ['1. Using the service', '2. Accounts', '3. Payment', '4. Cancellation']
+    }
+  ];
+
+  // Only button presses create records. Arrays come from immutable fixtures;
+  // the last good snapshot is never replaced on a simulated error.
+  const records = [];
+  const latest = new Map();
+  const good = new Map();
+  const labels = {change: 'Changed', ok: 'Unchanged', error: 'Error'};
+  const filters = document.querySelectorAll('[data-filter]');
+  const buttons = new Map();
+  let selected = samples[0];
+  let filter = 'all';
+
+  function compare(sample, minute){
+    const before = good.get(sample.id) || sample.original;
+    const after = sample.error ? null : sample.next || sample.original;
+    const changed = after && (before.length !== after.length || before.some((line, i) => line !== after[i]));
+    const record = {
+      simulatedMinute: minute,
+      page: sample.name,
+      kind: sample.error ? 'error' : changed ? 'change' : 'ok',
+      before, after, error: sample.error || null
+    };
+    if (after) good.set(sample.id, after);
+    latest.set(sample.id, record);
+    records.push(record);
+  }
+
+  function el(tag, text, className){
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function column(label, lines, other, sign){
+    const box = el('div', undefined, 'diff-col');
+    box.append(el('h4', label));
+    if (!lines){
+      box.append(el('p', selected.error));
+      return box;
+    }
+    const list = el('ol');
+    lines.forEach(line => {
+      // These small samples have distinct lines. Compare by content so an
+      // inserted heading does not mark every following line as changed.
+      const changed = other && !other.includes(line);
+      const row = el('li', undefined, changed ? 'mark' : '');
+      row.append(el('span', changed ? sign : '', 'sign'), el('span', line));
+      list.append(row);
     });
-  }
-
-  var PAGES = [
-    {
-      id: 'pricing',
-      name: 'Pricing',
-      url: 'https://demo-shop.example/pricing',
-      schedule: 'Every 30 min',
-      intervalMin: 30,
-      last: '2026-12-14 09:45',
-      status: 'changed',
-      statusText: 'Change detected',
-      summary: '2 lines changed in the price block. An alert went out by email and webhook.',
-      rule: 'Rule: alert when the price block changes; ignore whitespace and the cookie banner.',
-      beforeLabel: 'Before · 07 Dec 2026',
-      afterLabel: 'After · 14 Dec 2026',
-      before: ['Pro plan', 'HK$1,280 / month', 'Annual billing: save 15%', 'Includes 5 seats', 'Billed in HKD'],
-      after: ['Pro plan', 'HK$1,380 / month', 'Annual billing: save 10%', 'Includes 5 seats', 'Billed in HKD'],
-      marksBefore: [1, 2],
-      marksAfter: [1, 2]
-    },
-    {
-      id: 'changelog',
-      name: 'Changelog',
-      url: 'https://demo-shop.example/changelog',
-      schedule: 'Daily · 08:00',
-      intervalMin: 1440,
-      last: '2026-12-14 08:00',
-      status: 'new',
-      statusText: 'New entry',
-      summary: 'A new entry appeared at the top of the page. An alert went out by email.',
-      rule: 'Rule: alert when a new entry appears; ignore navigation and the footer.',
-      beforeLabel: 'Before · 13 Dec 2026',
-      afterLabel: 'After · 14 Dec 2026',
-      before: ['v2.4 — Faster exports', 'v2.3 — Saved filters', 'v2.2 — CSV templates'],
-      after: ['v2.5 — Scheduled exports', 'v2.4 — Faster exports', 'v2.3 — Saved filters', 'v2.2 — CSV templates'],
-      marksBefore: [],
-      marksAfter: [0]
-    },
-    {
-      id: 'careers',
-      name: 'Careers',
-      url: 'https://demo-shop.example/careers',
-      schedule: 'Every hour',
-      intervalMin: 60,
-      last: '2026-12-14 09:30',
-      status: 'ok',
-      statusText: 'No change',
-      summary: 'The last check found no difference. No alert was sent.',
-      rule: 'Rule: alert when the number of open roles changes.',
-      snapshot: true,
-      snapshotLabel: 'Current snapshot · 14 Dec 2026',
-      after: ['Open roles: 3', 'Operations assistant', 'Account manager', 'Support engineer']
-    },
-    {
-      id: 'status',
-      name: 'Status page',
-      url: 'https://status.demo-shop.example/',
-      schedule: 'Every 5 min',
-      intervalMin: 5,
-      last: '2026-12-14 09:50',
-      status: 'error',
-      statusText: 'Fetch error',
-      summary: 'The check failed before a comparison could run, so the last good snapshot stays in place.',
-      rule: 'Rule: retry 3 times, then alert; keep the last good snapshot.',
-      error: 'HTTP 503 after 3 retries (2s, 4s, 8s). Last successful snapshot: 14 Dec 2026 09:35.',
-      snapshot: true,
-      snapshotLabel: 'Last good snapshot · 14 Dec 2026 09:35',
-      after: ['All systems operational', 'API — operational', 'Dashboard — operational']
-    },
-    {
-      id: 'terms',
-      name: 'Terms of service',
-      url: 'https://demo-shop.example/terms',
-      schedule: 'Weekly · Mon 08:00',
-      intervalMin: 10080,
-      last: '2026-12-14 08:00',
-      status: 'ok',
-      statusText: 'No change',
-      summary: 'The last check found no difference since 07 Dec. No alert was sent.',
-      rule: 'Rule: alert on section headings only; ignore the “last updated” line.',
-      snapshot: true,
-      snapshotLabel: 'Current snapshot · 14 Dec 2026',
-      after: ['1. Using the service', '2. Accounts', '3. Payment', '4. Cancellation']
-    }
-  ];
-
-  var LOG = [
-    { time: '09:45', page: 'Pricing', check: '2 lines changed in the price block', result: 'Alert sent · email + webhook', alert: true, kind: 'change' },
-    { time: '09:30', page: 'Careers', check: 'No change', result: 'No alert', alert: false, kind: 'ok' },
-    { time: '09:12', page: 'Status page', check: 'Fetch failed after 3 retries (HTTP 503)', result: 'Alert sent · email', alert: true, kind: 'error' },
-    { time: '08:00', page: 'Changelog', check: 'New section: “Scheduled exports”', result: 'Alert sent · email', alert: true, kind: 'change' },
-    { time: '07:45', page: 'Pricing', check: 'No change', result: 'No alert', alert: false, kind: 'ok' },
-    { time: '07:15', page: 'Terms of service', check: 'No change', result: 'No alert', alert: false, kind: 'ok' },
-    { time: '06:45', page: 'Pricing', check: 'No change', result: 'No alert', alert: false, kind: 'ok' }
-  ];
-
-  var selected = 'pricing';
-  var filter = 'all';
-  var filterButtons = document.querySelectorAll('.filter-btn');
-
-  function renderKpis(){
-    var checks = PAGES.reduce(function(sum, p){
-      return sum + (p.intervalMin <= 1440 ? Math.floor(1440 / p.intervalMin) : 1);
-    }, 0);
-    var changes = PAGES.filter(function(p){ return p.status === 'changed' || p.status === 'new'; }).length;
-    var failed = PAGES.filter(function(p){ return p.status === 'error'; }).length;
-    var items = [
-      ['Pages monitored', String(PAGES.length)],
-      ['Checks in the last 24h', String(checks)],
-      ['Changes detected', String(changes)],
-      ['Failed checks', String(failed)]
-    ];
-    $('kpis').innerHTML = items.map(function(item){
-      return '<div><dt>' + esc(item[0]) + '</dt><dd>' + esc(item[1]) + '</dd></div>';
-    }).join('');
-  }
-
-  function diffColumn(label, lines, marks, sign){
-    var html = '<div class="diff-col"><h3>' + esc(label) + '</h3><ol>';
-    for (var i = 0; i < lines.length; i++){
-      var marked = marks.indexOf(i) !== -1;
-      html += '<li' + (marked ? ' class="mark"' : '') + '>' +
-        '<span class="ln">' + (i + 1) + '</span>' +
-        '<span class="sign">' + (marked ? sign : ' ') + '</span>' +
-        '<span class="line-text">' + esc(lines[i]) + '</span>' +
-        '</li>';
-    }
-    return html + '</ol></div>';
+    box.append(list);
+    return box;
   }
 
   function renderDetail(){
-    var p = PAGES.filter(function(x){ return x.id === selected; })[0];
-    if (!p) return;
-    var html = '<div class="change-head">' +
-      '<div><h2 id="change-head" tabindex="-1">' + esc(p.name) + ' · last result</h2>' +
-      '<span class="page-url">' + esc(p.url) + '</span></div>' +
-      '<span class="status status-' + p.status + '">' + esc(p.statusText) + '</span>' +
-      '</div>' +
-      '<p class="change-meta">Checked ' + esc(p.last) + ' · ' + esc(p.schedule) + '</p>' +
-      '<p style="margin:0">' + esc(p.summary) + '</p>' +
-      '<p class="rule">' + esc(p.rule) + '</p>';
-
-    if (p.error){
-      html += '<div class="callout"><p><strong>Check failed.</strong> ' + esc(p.error) + '</p></div>';
-    }
-    if (p.snapshot){
-      html += '<div class="diff diff-single">' +
-        diffColumn(p.snapshotLabel, p.after, [], ' ') +
-        '</div>';
-    } else if (p.before && p.after){
-      html += '<div class="diff">' +
-        diffColumn(p.beforeLabel, p.before, p.marksBefore || [], '−') +
-        diffColumn(p.afterLabel, p.after, p.marksAfter || [], '+') +
-        '</div>';
-    }
-    $('change-detail').innerHTML = html;
-  }
-
-  function renderPages(){
-    $('pages-body').innerHTML = PAGES.map(function(p){
-      return '<tr data-select="' + p.id + '"' + (p.id === selected ? ' class="is-selected"' : '') + '>' +
-        '<td data-label="Page"><button type="button" class="page-btn">' + esc(p.name) + '</button>' +
-        '<span class="page-url">' + esc(p.url.replace(/^https?:\/\//, '')) + '</span></td>' +
-        '<td data-label="Schedule">' + esc(p.schedule) + '</td>' +
-        '<td data-label="Last check" class="num">' + esc(p.last) + '</td>' +
-        '<td data-label="Status"><span class="status status-' + p.status + '">' + esc(p.statusText) + '</span></td>' +
-        '</tr>';
-    }).join('');
-  }
-
-  // Toggle the selected row in place: re-rendering the table would throw away
-  // the keyboard focus that selected it.
-  function selectPage(id){
-    selected = id;
-    var rows = $('pages-body').querySelectorAll('tr[data-select]');
-    for (var i = 0; i < rows.length; i++){
-      if (rows[i].getAttribute('data-select') === id) rows[i].classList.add('is-selected');
-      else rows[i].classList.remove('is-selected');
-    }
-    renderDetail();
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (window.matchMedia('(max-width: 760px)').matches){
-      var change = document.getElementById('change');
-      if (change) change.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
-    }
-    var heading = document.getElementById('change-head');
-    if (heading) heading.focus({ preventScroll: true });
-  }
-
-  $('pages-body').addEventListener('click', function(e){
-    var row = e.target.closest('tr[data-select]');
-    if (row) selectPage(row.getAttribute('data-select'));
-  });
-
-  function applyFilter(){
-    var rows = LOG.filter(function(r){ return filter === 'all' || r.kind === filter; });
-    $('log-body').innerHTML = rows.length
-      ? rows.map(function(r){
-          return '<tr data-kind="' + r.kind + '"><td data-label="Time">' + esc(r.time) + '</td><td data-label="Page">' + esc(r.page) + '</td>' +
-            '<td data-label="Check">' + esc(r.check) + '</td><td data-label="Result" class="result' + (r.alert ? ' alert' : '') + '">' + esc(r.result) + '</td></tr>';
-        }).join('')
-      : '<tr><td colspan="4" class="empty">No checks match this filter.</td></tr>';
-    $('log-count').textContent = rows.length + (rows.length === 1 ? ' check shown' : ' checks shown');
-    for (var j = 0; j < filterButtons.length; j++){
-      filterButtons[j].setAttribute('aria-pressed', String(filterButtons[j].getAttribute('data-filter') === filter));
-    }
-  }
-  for (var i = 0; i < filterButtons.length; i++){
-    filterButtons[i].addEventListener('click', function(){
-      filter = this.getAttribute('data-filter');
-      applyFilter();
+    buttons.forEach((button, id) => {
+      button.setAttribute('aria-pressed', String(selected.id === id));
+      const result = latest.get(id);
+      button.querySelector('span').textContent = result ? labels[result.kind] : 'Not run';
     });
+    const record = latest.get(selected.id);
+    const detail = byId('change-detail');
+    const before = record ? record.before : selected.original;
+    const after = record ? record.after : selected.error ? null : selected.next || selected.original;
+    const title = record ? labels[record.kind] + ' · simulated minute ' + record.simulatedMinute : 'Preview only';
+    const heading = el('h3', selected.name + ' · ' + title);
+    heading.id = 'change-head';
+    heading.tabIndex = -1;
+    detail.replaceChildren(heading);
+    const message = !record ? 'Compare all samples to record a result.' :
+      record.kind === 'error' ? 'No comparison. The earlier snapshot is still available.' :
+      record.kind === 'ok' ? 'The text matches the last good snapshot.' :
+      '− Removed lines and + added lines are highlighted below.';
+    detail.append(el('p', message, 'hint'));
+    const diff = el('div', undefined, 'diff');
+    diff.append(column('Before', before, record && after, '−'),
+      column(record ? 'After' : 'Next sample', after, record && before, '+'));
+    detail.append(diff);
   }
 
-  renderKpis();
-  renderPages();
-  renderDetail();
-  applyFilter();
+  function renderLog(){
+    filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter)));
+    const results = records.filter(row => filter === 'all' || row.kind === filter);
+    byId('log-count').textContent = results.length + ' of ' + records.length + ' checks shown.';
+    const list = byId('log-body');
+    list.replaceChildren();
+    if (!results.length) {
+      list.append(el('li', records.length ? 'No results match this filter.' : 'No checks yet. Compare the samples to begin.'));
+      return;
+    }
+    for (const result of results.reverse()){
+      const item = el('li');
+      item.dataset.kind = result.kind;
+      const details = el('details');
+      const title = 'Simulated minute ' + result.simulatedMinute + ' · ' + result.page + ' · ' + labels[result.kind];
+      details.append(el('summary', title), el('pre', JSON.stringify(result, null, 2)));
+      item.append(details);
+      list.append(item);
+    }
+  }
+
+  function render(){
+    byId('total').textContent = records.length;
+    byId('changed').textContent = records.filter(row => row.kind === 'change').length;
+    byId('unchanged').textContent = records.filter(row => row.kind === 'ok').length;
+    byId('failed').textContent = records.filter(row => row.kind === 'error').length;
+    byId('reset').disabled = records.length === 0;
+    renderDetail();
+    renderLog();
+  }
+  samples.forEach(sample => {
+    const button = el('button', sample.name, 'page-btn');
+    button.type = 'button';
+    button.dataset.select = sample.id;
+    button.setAttribute('aria-controls', 'change-detail');
+    button.append(el('span'));
+    button.addEventListener('click', () => {
+      selected = sample;
+      renderDetail();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const phone = window.matchMedia('(max-width: 760px)').matches;
+      byId('change').scrollIntoView({
+        block: phone ? 'start' : 'nearest',
+        behavior: reduced || !phone ? 'auto' : 'smooth'
+      });
+      byId('change-head').focus({ preventScroll: true });
+    });
+    buttons.set(sample.id, button);
+    byId('pages-body').append(button);
+  });
+  filters.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    renderLog();
+  }));
+  byId('run-demo').addEventListener('click', () => {
+    const minute = records.length / samples.length + 1;
+    samples.forEach(sample => compare(sample, minute));
+    const run = records.slice(-samples.length);
+    const changes = run.filter(row => row.kind === 'change').length;
+    const errors = run.filter(row => row.kind === 'error').length;
+    byId('state').textContent = 'Simulated minute ' + minute + ': ' + changes + ' changed, ' +
+      (run.length - errors - changes) + ' unchanged, ' + errors + ' failed. Totals below include all runs.';
+    render();
+  });
+  const initialMessage = byId('state').textContent;
+  byId('reset').addEventListener('click', () => {
+    records.length = 0;
+    latest.clear();
+    good.clear();
+    selected = samples[0];
+    filter = 'all';
+    byId('state').textContent = initialMessage;
+    render();
+    byId('run-demo').focus();
+  });
+  render();
 })();
 </script>
 </body>

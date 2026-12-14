@@ -5,8 +5,9 @@
       "zh-Hant": "示範 — Harry OneZion"
     },
     "description": {
-      "en": "Working samples you can open: spreadsheet cleanup, data extraction, dashboards, monitoring, a client-side copy generator and a finished landing page.",
-      "zh-Hant": "可以打開的示範：表格整理、網頁轉表格、儀表板、監控、在瀏覽器內運行的文案產生器，同一個完整的落地頁。"
+      "en": "Try local tools, explore fixed examples and step through simulations. Each card explains what happens in your browser.",
+      "zh-Hant": "試用本機工具、查看固定範例或操作模擬流程。每張卡片都說明了瀏覽器內可完成的工作。",
+      "zh-Hans": "试用本地工具、查看固定示例或操作模拟流程。每张卡片都说明了浏览器内可完成的工作。"
     },
     "eyebrow": {
       "en": "Demos",
@@ -17,12 +18,14 @@
       "zh-Hant": "示範集"
     },
     "lede": {
-      "en": "Working samples you can open — each shows a piece of what we build.",
-      "zh-Hant": "可以直接打開的示範，每一個展示我們做的一部分工作。"
+      "en": "Pick a demo to see its inputs, outputs and limits.",
+      "zh-Hant": "選一個示範，看看需要甚麼資料、能得到甚麼結果，以及有哪些限制。",
+      "zh-Hans": "选择一个示例，了解需要哪些数据、能得到什么结果，以及有哪些限制。"
     },
     "note": {
-      "en": "Pages marked “Sample data” run on generated or saved fixture data, not client data.",
-      "zh-Hant": "標有「示範資料」的頁面使用生成或預先保存的資料，不是客戶資料。"
+      "en": "REAL runs the named task locally. SHOWCASE uses a fixed example or template. SIMULATION models a workflow without connecting to a live service. Sample data is synthetic.",
+      "zh-Hant": "實作（REAL）在瀏覽器內完成指定工作。展示（SHOWCASE）使用固定範例或範本。模擬（SIMULATION）演示流程，不連接實際服務。示範資料皆為合成資料。",
+      "zh-Hans": "实作（REAL）在浏览器内完成指定工作。展示（SHOWCASE）使用固定示例或模板。模拟（SIMULATION）演示流程，不连接实际服务。示例数据均为合成数据。"
     },
     "hireLink": {
       "en": "Fixed-price jobs",
@@ -59,6 +62,19 @@
     "live": {
       "en": "In use",
       "zh-Hant": "使用中"
+    },
+    "real": {
+      "en": "REAL",
+      "zh-Hant": "實作"
+    },
+    "showcase": {
+      "en": "SHOWCASE",
+      "zh-Hant": "展示"
+    },
+    "simulation": {
+      "en": "SIMULATION",
+      "zh-Hant": "模擬",
+      "zh-Hans": "模拟"
     }
   },
   "items": [
@@ -93,13 +109,14 @@
         "zh-Hant": "Clean My Sheet 表格整理"
       },
       "note": {
-        "en": "Paste a messy CSV: duplicates removed, dates and currency normalised, every empty cell counted. Runs in your browser.",
-        "zh-Hant": "貼上一份未整理的 CSV：去重、統一日期與貨幣格式、數出每一個空格。全部在瀏覽器內運行。"
+        "en": "Paste CSV to remove duplicate rows, standardise supported dates and amounts, and count blank cells in your browser.",
+        "zh-Hant": "貼上 CSV，在瀏覽器內去除重複列、統一支援的日期和金額格式，並統計空白欄位。",
+        "zh-Hans": "粘贴 CSV，在浏览器内去除重复行、统一支持的日期和金额格式，并统计空白字段。"
       },
       "tags": [
         "data"
       ],
-      "badge": "sample",
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Try it",
@@ -116,14 +133,15 @@
         "zh-Hant": "網頁 → 表格"
       },
       "note": {
-        "en": "An extractor pulls the title, price and table rows out of a saved product page into a table and JSON.",
-        "zh-Hant": "從一個已保存的產品頁讀出標題、價錢和表格行，輸出成表格和 JSON。"
+        "en": "Extract product fields and table rows from saved HTML in your browser. View the JSON without fetching a live page.",
+        "zh-Hant": "在瀏覽器內從已保存的 HTML 提取產品欄位及表格行，查看 JSON 結果，不連接原網站。",
+        "zh-Hans": "在浏览器内从已保存的 HTML 提取产品字段和表格行，查看 JSON 结果，不连接原网站。"
       },
       "tags": [
         "data",
         "web"
       ],
-      "badge": "sample",
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Try it",
@@ -136,24 +154,25 @@
       "id": "website-monitoring",
       "hire": true,
       "title": {
-        "en": "Website Monitoring Scraper",
-        "zh-Hant": "網站監控爬蟲"
+        "en": "Website monitoring simulator",
+        "zh-Hant": "網站監控模擬器",
+        "zh-Hans": "网站监控模拟器"
       },
       "note": {
-        "en": "A monitoring dashboard: scheduled checks, an old-vs-new diff for a detected change, and an alert log. Every page and check here is synthetic.",
-        "zh-Hant": "監控儀表板：定時檢查、偵測到變化時的新舊對照，以及通知記錄。頁面和檢查都是示範資料。"
+        "en": "Compare five synthetic page snapshots and inspect example changes. No websites are polled and no alerts are sent.",
+        "zh-Hant": "對照五個合成網頁快照，查看範例變更。不會定時檢查網站或發送通知。",
+        "zh-Hans": "对照五个合成网页快照，查看示例变化。不会定时检查网站或发送通知。"
       },
       "tags": [
         "data",
         "web"
       ],
-      "badge": "sample",
-      "status": "not-deployed",
-      "last_checked": null,
+      "badge": "simulation",
       "primary": {
         "label": {
-          "en": "Open the monitor",
-          "zh-Hant": "打開監控台"
+          "en": "Compare snapshots",
+          "zh-Hant": "比較快照",
+          "zh-Hans": "比较快照"
         },
         "url": "/demos/website-monitoring/"
       }
@@ -162,24 +181,22 @@
       "id": "linkedin-automation",
       "hire": true,
       "title": {
-        "en": "Blog → LinkedIn Automation",
-        "zh-Hant": "博客 → LinkedIn 自動化"
+        "en": "LinkedIn draft studio",
+        "zh-Hant": "LinkedIn 草稿工作室"
       },
       "note": {
-        "en": "One sample article becomes three post variants for LinkedIn, with a small queue that tracks draft, queued and posted. All content is synthetic.",
-        "zh-Hant": "示範內容生成三個 LinkedIn 貼文版本，附一個小型排程隊列，顯示草稿、排隊和已發佈的狀態。所有內容都是示範資料。"
+        "en": "Edit and copy example LinkedIn drafts for a sample article. No AI generation, scheduling or posting.",
+        "zh-Hant": "修改並複製範例文章的 LinkedIn 草稿。不使用 AI 生成內容，也不會排程或發佈。",
+        "zh-Hans": "修改并复制示例文章的 LinkedIn 草稿。不使用 AI 生成内容，也不会排期或发布。"
       },
       "tags": [
-        "agent",
         "web"
       ],
-      "badge": "sample",
-      "status": "not-deployed",
-      "last_checked": null,
+      "badge": "showcase",
       "primary": {
         "label": {
-          "en": "Open the automation",
-          "zh-Hant": "打開自動化"
+          "en": "Edit sample drafts",
+          "zh-Hant": "修改示範草稿"
         },
         "url": "/demos/linkedin-automation/"
       }
@@ -192,16 +209,15 @@
         "zh-Hant": "Finance MIS 儀表板"
       },
       "note": {
-        "en": "Revenue against budget, gross margin, cash and cost centres for one month, with two charts and a cost-centre table. Figures are generated sample data.",
-        "zh-Hant": "一個月的收入對預算、毛利率、現金和成本中心，附兩個圖表和一個成本中心表。數字都是生成的示範資料。"
+        "en": "Choose a month to recalculate revenue, margin and cost-centre variances from a synthetic ledger. No account connection.",
+        "zh-Hant": "選擇月份，以合成帳目重新計算收入、毛利率及各成本中心的預算差額。不連接真實帳戶。",
+        "zh-Hans": "选择月份，以合成账目重新计算收入、毛利率及各成本中心的预算差额。不连接真实账户。"
       },
       "tags": [
         "data",
         "web"
       ],
-      "badge": "sample",
-      "status": "not-deployed",
-      "last_checked": null,
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Open the dashboard",
@@ -214,17 +230,18 @@
       "id": "document-extraction",
       "hire": true,
       "title": {
-        "en": "Document extraction",
-        "zh-Hant": "文件資料提取"
+        "en": "Invoice text extraction",
+        "zh-Hant": "單據文字提取"
       },
       "note": {
-        "en": "Rule-based invoice parsing over a bundled sample: line items, discount, tax and total reconciled, with a confidence and visible basis for every field. Editable and exportable as JSON.",
-        "zh-Hant": "以內建樣本作規則式單據解析：對帳行列與總額，每個欄位附信心度與依據。可修改並匯出 JSON。"
+        "en": "Parse pasted invoice text, reconcile the line items and export corrected JSON locally. No PDF upload or OCR.",
+        "zh-Hant": "貼上單據文字，核對明細和總額，並在本機匯出修正後的 JSON。不接受 PDF 上傳，也不作 OCR。",
+        "zh-Hans": "粘贴单据文字，核对明细和总额，并在本地导出修正后的 JSON。不接受 PDF 上传，也不做 OCR。"
       },
       "tags": [
         "data"
       ],
-      "badge": "sample",
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Try the extractor",
@@ -237,21 +254,22 @@
       "id": "quiz-automation",
       "hire": true,
       "title": {
-        "en": "Quiz automation",
-        "zh-Hant": "測驗自動化"
+        "en": "Quiz parser & marker",
+        "zh-Hant": "測驗解析與評分"
       },
       "note": {
-        "en": "Generates a quiz from bundled lesson text and marks it for real, with a per-question score and half credit for a one-letter typo. Empty answers handled.",
-        "zh-Hant": "從內建課文生成測驗並批改，逐題計分，單字母錯字可獲半分，空白答案亦有處理。"
+        "en": "Load existing question-and-answer pairs and score your answers in the browser. It does not generate questions from prose.",
+        "zh-Hant": "讀取已有的問答對，在瀏覽器內作答和評分。不會從文章自動出題。",
+        "zh-Hans": "读取已有的问答对，在浏览器内作答和评分。不会从文章自动出题。"
       },
       "tags": [
         "learning"
       ],
-      "badge": "sample",
+      "badge": "real",
       "primary": {
         "label": {
-          "en": "Try the generator",
-          "zh-Hant": "試用生成器"
+          "en": "Try the quiz",
+          "zh-Hant": "試做測驗"
         },
         "url": "/demos/quiz-automation/"
       }
@@ -260,21 +278,22 @@
       "id": "youtube-course",
       "hire": true,
       "title": {
-        "en": "Video course",
-        "zh-Hant": "影片課程"
+        "en": "Practice timeline",
+        "zh-Hant": "練習時間線"
       },
       "note": {
-        "en": "A course landing with an interactive timeline and a player driven by real step data. Completion and saved notes persist across reloads; play, pause, scrub, skip and speed all work.",
-        "zh-Hant": "課程頁附互動時間線與由真實資料驅動的播放器。完成度與筆記重新載入後仍在；播放、跳段與變速都可運作。"
+        "en": "Follow a timed practice exercise, move between steps and take notes. The timeline is simulated, with no video or audio stream.",
+        "zh-Hant": "按計時練習的步驟切換進度並記錄筆記。時間線為模擬效果，並無影片或音訊串流。",
+        "zh-Hans": "按计时练习的步骤切换进度并记录笔记。时间线为模拟效果，没有视频或音频流。"
       },
       "tags": [
         "learning"
       ],
-      "badge": "sample",
+      "badge": "simulation",
       "primary": {
         "label": {
-          "en": "Open the course",
-          "zh-Hant": "打開課程"
+          "en": "Try the exercise",
+          "zh-Hant": "試做練習"
         },
         "url": "/demos/youtube-course/"
       }
@@ -308,24 +327,25 @@
       "id": "pdf-chatbot",
       "hire": true,
       "title": {
-        "en": "Ask the contract — document Q&A",
-        "zh-Hant": "問合約：文件問答"
+        "en": "Sample contract search",
+        "zh-Hant": "示範合約搜尋",
+        "zh-Hans": "示例合同搜索"
       },
       "note": {
-        "en": "Ask a question about a bundled three-page sample contract; local TF-IDF search returns the answer sentences and highlights them in the document. No model or API.",
-        "zh-Hant": "就一份內附的三頁示範合約提問，本機 TF-IDF 會找出答案句子並在文件中標示。不需要模型或 API。"
+        "en": "Search a single synthetic contract for matching passages. This is local text retrieval, not a PDF upload or an AI chat.",
+        "zh-Hant": "在一份合成合約中查找相關段落。只提供本機文字搜尋，不會上傳 PDF 或使用 AI 對話。",
+        "zh-Hans": "在一份合成合同中查找相关段落。只提供本地文字搜索，不会上传 PDF 或使用 AI 对话。"
       },
       "tags": [
-        "agent",
+        "data",
         "web"
       ],
-      "badge": "sample",
-      "status": "not-deployed",
-      "last_checked": null,
+      "badge": "showcase",
       "primary": {
         "label": {
-          "en": "Ask the document",
-          "zh-Hant": "向文件提問"
+          "en": "Search the contract",
+          "zh-Hant": "搜尋合約",
+          "zh-Hans": "搜索合同"
         },
         "url": "/demos/pdf-chatbot/"
       }
@@ -338,16 +358,15 @@
         "zh-Hant": "電郵 → 表格"
       },
       "note": {
-        "en": "Seven synthetic emails are parsed in the browser into editable sender, subject, date, amount, reference and category rows, with unparsed fields flagged and a real CSV download.",
-        "zh-Hant": "在瀏覽器內把七個示範電郵解析成可編輯的發件人、標題、日期、金額、編號和分類，未能讀取的欄位會標示，並可下載 CSV。"
+        "en": "Parse seven synthetic emails into editable rows. Review missing fields and download the updated CSV. No mailbox connection.",
+        "zh-Hant": "把七封合成電郵解析成可修改的表格，核對空白欄位並下載更新後的 CSV。不連接郵箱。",
+        "zh-Hans": "把七封合成邮件解析成可修改的表格，核对空白字段并下载更新后的 CSV。不连接邮箱。"
       },
       "tags": [
         "data",
         "web"
       ],
-      "badge": "sample",
-      "status": "not-deployed",
-      "last_checked": null,
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Open the extractor",
@@ -458,17 +477,18 @@
       "id": "landing-page",
       "hire": true,
       "title": {
-        "en": "Premium landing page",
-        "zh-Hant": "高級落地頁"
+        "en": "Interactive landing page",
+        "zh-Hant": "互動落地頁"
       },
       "note": {
-        "en": "A finished one-page site for a fictional B2B operations studio: sticky anchors, an interactive before/after board, a contact form with real validation, and an honest success state.",
-        "zh-Hant": "一個虛構 B2B 營運工作室的完整單頁網站：固定導覽、可切換的前後對照、有真實驗證的聯絡表單，同清楚的完成狀態。"
+        "en": "Switch a fictional studio’s before/after board and validate a sample brief locally. No message is sent and no call is booked.",
+        "zh-Hant": "切換虛構工作室的前後對照看板，在本機驗證示範表單。不會傳送訊息或安排通話。",
+        "zh-Hans": "切换虚构工作室的前后对照看板，在本地验证示例表单。不会发送消息或安排通话。"
       },
       "tags": [
         "web"
       ],
-      "badge": "sample",
+      "badge": "real",
       "primary": {
         "label": {
           "en": "Open the page",
@@ -481,17 +501,18 @@
       "id": "copy-generator",
       "hire": true,
       "title": {
-        "en": "Copy generator",
-        "zh-Hant": "文案產生器"
+        "en": "Copy templates",
+        "zh-Hant": "文案範本"
       },
       "note": {
-        "en": "Enter a product, an audience and two or three selling points; the page composes three editable drafts in the tone you pick. Regenerate reshuffles a real phrase bank.",
-        "zh-Hant": "輸入產品、讀者同兩至三個賣點，頁面會用你選的寫法寫出三個可編輯草稿。重新生成會從真實詞庫換句。"
+        "en": "Fill fixed templates with your product details and edit the drafts. Regenerate cycles through preset wording in order, without AI.",
+        "zh-Hant": "填入產品資料來套用固定範本，並修改草稿。重新生成會按次序輪換預設用語，不使用 AI。",
+        "zh-Hans": "填入产品信息来套用固定模板，并修改草稿。重新生成会按顺序轮换预设用语，不使用 AI。"
       },
       "tags": [
         "web"
       ],
-      "badge": "sample",
+      "badge": "showcase",
       "primary": {
         "label": {
           "en": "Write a draft",

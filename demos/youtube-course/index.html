@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
-<title>Video Course — working demo</title>
-<meta name="description" content="A course landing page with an interactive lesson timeline, simulated playback over real step data, completion tracking and saved notes.">
+<title>From prompt to brief · Practice timeline simulation</title>
+<meta name="description" content="A local six-lesson practice timer with text prompts, manual checkmarks and browser notes. No YouTube stream, video or audio.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -60,8 +60,6 @@
   .screen-lesson { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--sp-1); }
   .screen h3 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.15 var(--serif); margin: 0 0 var(--sp-2); }
   .screen p { margin: 0; max-width: 46ch; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
-  .screen-num { font: 400 3.5rem/1 var(--serif); color: var(--line-strong); position: absolute; right: var(--sp-4); top: var(--sp-4); opacity: .7; }
-  .screen-wrap { position: relative; }
   .controls { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
   .controls .btn { padding: 7px 11px; }
   .controls .btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -86,8 +84,40 @@
   .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
   @media (max-width: 560px) {
     .screen { padding: var(--sp-4); min-height: 230px; }
-    .screen-num { font-size: 2.5rem; top: var(--sp-2); right: var(--sp-3); opacity: .4; }
-    .controls label.section-note { width: 100%; margin: var(--sp-1) 0 0 !important; }
+  }
+  .section.demo-hero{padding:var(--sp-5) 0 0}
+  .demo-hero h1{margin:0 0 var(--sp-2);text-wrap:balance}
+  .demo-hero .lede{margin:0}
+  .course-cta,.demo-meta{margin-bottom:var(--sp-3)}
+  #curriculum{padding-top:var(--sp-3)}
+  #demo,#curriculum,.timeline-panel,.player-main,#note{scroll-margin-top:116px}
+  .screen-top,.progress-label{flex-wrap:wrap}
+  .player-main,.panel,.lesson-main,.lesson-btn{min-width:0;overflow-wrap:anywhere}
+  .lesson-btn{color:var(--text);font-family:var(--ui)}
+  .screen .screen-lesson{font:12px/1.5 var(--mono);margin-bottom:var(--sp-2)}
+  .screen #screen-summary{color:var(--text);font-size:1.025rem}
+  .screen-state{color:var(--text);border-color:var(--line-strong)}
+  .screen-top .chip{white-space:normal}
+  .screen{background-image:none;gap:var(--sp-3)}
+  .player-main .seek{min-height:44px;cursor:pointer}
+  .controls .btn:disabled{opacity:.48;cursor:not-allowed}
+  #speed,#note{font-size:16px;max-width:100%}
+  .speed-control{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
+  .speed-control label.section-note{margin:0}
+  #note{overflow-wrap:anywhere}
+  #detail-points [aria-current="step"]{color:var(--text);font-weight:600}
+  .progress-label,.note-status,.lesson-time{line-height:1.5}
+  .how,.course-stats{margin:var(--sp-4) 0}
+  .how summary{line-height:44px;min-height:44px}
+  @media(max-width:560px){
+    .panel{padding:var(--sp-3)}
+    .screen{padding:var(--sp-3);min-height:210px}
+    .controls .btn{font-size:12px;padding:6px 8px}
+    .controls #mark-complete{flex:1 1 100%}
+    .controls #playpause{min-width:98px}
+    .player-main .seek-row{gap:var(--sp-2);margin-top:var(--sp-2)}
+    .screen .screen-lesson{letter-spacing:.03em}
+    .lesson-btn{grid-template-columns:20px minmax(0,1fr) auto}
   }
 </style>
 </head>
@@ -106,40 +136,14 @@
   <section class="section demo-hero">
     <div class="wrap-wide">
       <div class="demo-meta">
-        <span class="badge">Demo B3</span>
-        <span class="chip">Course landing</span>
-        <span class="chip">Interactive timeline</span>
-        <span class="chip">Synthetic course</span>
+        <span class="badge">Simulation</span>
+        <span class="chip" id="header-stats"></span>
       </div>
-      <h1>From prompt to brief: a repeatable research workflow</h1>
-      <p class="lede">A six-lesson course landing page with a player that runs on real step data. The timeline, durations and progress are computed; the player is simulated because no video file is bundled.</p>
-
+      <h1>From prompt to brief</h1>
+      <p class="lede">Follow timed text prompts to write a research brief. No YouTube stream, video or audio.</p>
       <div class="course-cta">
-        <button class="btn btn-solid" type="button" id="start-course">Start course</button>
-        <a class="btn" href="#curriculum">See the curriculum</a>
-      </div>
-
-      <dl class="course-stats" aria-label="Course at a glance">
-        <div class="stat"><dt>Lessons</dt><dd id="stat-lessons">—</dd></div>
-        <div class="stat"><dt>Runtime</dt><dd id="stat-runtime">—</dd></div>
-        <div class="stat"><dt>Level</dt><dd id="stat-level">—</dd></div>
-        <div class="stat"><dt>Data</dt><dd>Synthetic</dd></div>
-      </dl>
-
-
-      <div class="outcomes">
-        <article class="outcome">
-          <h3>A scoped brief</h3>
-          <p>Turn a vague request into questions, constraints and acceptance checks someone else can act on.</p>
-        </article>
-        <article class="outcome">
-          <h3>A source log</h3>
-          <p>Keep every claim tied to a source, with the evidence and the date it was checked.</p>
-        </article>
-        <article class="outcome">
-          <h3>A review pass</h3>
-          <p>Red-team the draft for unsupported claims before it reaches a client or teammate.</p>
-        </article>
+        <button class="btn btn-solid" type="button" id="start-course">Start practice</button>
+        <a class="btn" href="#lessons">Browse lessons</a>
       </div>
     </div>
   </section>
@@ -147,31 +151,30 @@
   <section class="section" id="curriculum">
     <div class="wrap-wide">
       <div class="panel-head">
-        <h2 class="marker" style="margin-bottom:0"><span class="hash" aria-hidden="true">#</span>Course timeline</h2>
-        <p>Click a lesson to seek · completion is saved locally</p>
+        <h2 class="marker" style="margin-bottom:0"><span class="hash" aria-hidden="true">#</span>Practice timeline</h2>
+        <p>Only you can mark lessons complete.</p>
       </div>
 
       <div class="player-grid">
-        <aside class="panel timeline-panel" aria-labelledby="timeline-title">
+        <aside id="lessons" class="panel timeline-panel" aria-labelledby="timeline-title">
           <div class="panel-head">
             <h3 id="timeline-title">Lessons</h3>
             <p id="timeline-progress">0 / 0 complete</p>
           </div>
           <ol class="timeline" id="timeline"></ol>
           <div class="lesson-meta" style="margin-top:var(--sp-3)">
-            <button class="btn" type="button" id="reset-progress">Reset progress</button>
+            <button class="btn" type="button" id="reset-progress">Reset checks</button>
           </div>
           <p class="note-status" id="progress-status" role="status" aria-live="polite"></p>
         </aside>
 
         <div class="player-main">
           <section class="panel" aria-labelledby="player-title">
-            <h2 id="player-title" class="visually-hidden" style="position:absolute;left:-9999px">Course player</h2>
+            <h2 id="player-title" class="visually-hidden" style="position:absolute;left:-9999px">Simulated practice timer</h2>
             <div class="screen-wrap">
               <div class="screen">
-                <span class="screen-num" id="screen-num" aria-hidden="true">01</span>
                 <div class="screen-top">
-                  <span class="chip">Simulated player · no video bundled</span>
+                  <span class="chip">Timer simulation</span>
                   <span class="screen-state" id="screen-state">Paused</span>
                 </div>
                 <div>
@@ -183,25 +186,27 @@
             </div>
 
             <div class="controls" style="margin-top:var(--sp-3)">
-              <button class="btn" type="button" id="playpause" aria-pressed="false">Play</button>
-              <button class="btn" type="button" id="prev">← Previous</button>
+              <button class="btn" type="button" id="playpause" aria-pressed="false">Start timer</button>
+              <button class="btn" type="button" id="prev">← Prev</button>
               <button class="btn" type="button" id="next">Next →</button>
               <button class="btn" type="button" id="mark-complete">Mark lesson complete</button>
-              <label class="section-note" for="speed" style="margin:0 0 0 auto">Speed</label>
-              <select id="speed" aria-label="Playback speed">
-                <option value="1">1×</option>
-                <option value="4">4×</option>
-                <option value="12">12×</option>
-                <option value="60" selected>60×</option>
-              </select>
+              <div class="speed-control">
+                <label class="section-note" for="speed">Timer speed</label>
+                <select id="speed" aria-label="Simulation timer speed">
+                  <option value="1">1× real time</option>
+                  <option value="4">4×</option>
+                  <option value="12">12×</option>
+                  <option value="60" selected>60× preview</option>
+                </select>
+              </div>
             </div>
 
             <div class="seek-row">
-              <input class="seek" id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Seek through the course">
+              <input class="seek" id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Seek on practice timeline">
               <span class="time" id="time-label">00:00 / 00:00</span>
             </div>
             <div class="progress-wrap">
-              <div class="progress-label"><span>Playhead</span><span id="playhead-label">0%</span></div>
+              <div class="progress-label"><span>Timer position</span><span id="playhead-label">0%</span></div>
               <div class="progress"><span id="playhead-bar"></span></div>
             </div>
           </section>
@@ -229,25 +234,46 @@
         </div>
       </div>
 
+      <dl class="course-stats" aria-label="Course at a glance">
+        <div class="stat"><dt>Lessons</dt><dd id="stat-lessons">—</dd></div>
+        <div class="stat"><dt>Timer at 1×</dt><dd id="stat-runtime">—</dd></div>
+        <div class="stat"><dt>Level</dt><dd id="stat-level">—</dd></div>
+        <div class="stat"><dt>Data</dt><dd>Synthetic</dd></div>
+      </dl>
+
       <details class="how card" open>
         <summary>How it works</summary>
         <ol class="how-list">
-          <li>Architecture: one static HTML file. Lesson data ships in the page; completion and notes use this origin's <code>localStorage</code>. No backend or external service.</li>
-          <li>Lesson titles, durations, summaries, key points and transcripts live in one JS data array. The hero stats, timeline and player are rendered from it; nothing is hardcoded into the markup.</li>
-          <li>The player is a simulated transport over the real step durations: play/pause, scrub, previous/next lesson and speed all change a single elapsed-time state. There is no video file and no network stream.</li>
-          <li>Clicking a timeline step seeks to its start. “Mark lesson complete” toggles that step; completion and per-lesson notes are stored in this browser and restored on reload.</li>
-          <li>Try it: start the course at 60× speed, scrub to lesson 4, save a note, mark two lessons complete, then reload — progress and notes come back.</li>
-          <li>Limits: no accounts, no server, no real video or captions. If browser storage is unavailable, notes still work for this visit and the status says so. Run locally by serving the repo root and opening <code>/demos/youtube-course/</code>; no environment variables.</li>
+          <li>This is a local player simulation. The six fictional lessons and their prompts are part of this page. No YouTube stream, audio or video is loaded.</li>
+          <li>The timer moves through three text prompts per lesson. At 60×, a 38-minute timeline takes 38 seconds. Changing speed only changes the clock.</li>
+          <li>Choose a lesson or scrub the slider to jump. Use Tab, then Space or Enter on a button. In the lesson list, use the arrow keys to move focus.</li>
+          <li>The timer pauses when you start a note or leave this tab. It never checks off lessons for you. Resetting the checkmarks keeps your notes.</li>
+          <li>Notes and manual checks use this browser’s local storage when available. Reload resets only the timer. Clearing site data removes saved work.</li>
         </ol>
       </details>
-      <p class="foot-note">Synthetic course only. The course, lesson titles, transcripts and instructor are fictional, created for this demo. Completion and notes are stored under this page's origin in your browser; clearing site data removes them.</p>
+
+      <div class="outcomes">
+        <article class="outcome">
+          <h3>A scoped brief</h3>
+          <p>Turn a vague request into questions, constraints and acceptance checks someone else can act on.</p>
+        </article>
+        <article class="outcome">
+          <h3>A source log</h3>
+          <p>Keep every claim tied to a source, with the evidence and the date it was checked.</p>
+        </article>
+        <article class="outcome">
+          <h3>A review pass</h3>
+          <p>Red-team the draft for unsupported claims before it reaches a client or teammate.</p>
+        </article>
+      </div>
+      <p class="foot-note">Fictional practice course. Your notes and checkmarks stay in this browser. No account, certification or server sync.</p>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap-wide">
-    <p>Demo B3 of the batch B set. Built with the site's own tokens and no external libraries.</p>
+    <p>From prompt to brief · Local timer simulation</p>
     <p><a href="/demos/">← Back to all demos</a></p>
   </div>
 </footer>
@@ -364,7 +390,8 @@
 
   var timelineEl = document.getElementById("timeline");
   var timelineProgress = document.getElementById("timeline-progress");
-  var screenNum = document.getElementById("screen-num");
+  var lastTick = performance.now();
+  var notesPersisted = true;
   var screenLesson = document.getElementById("screen-lesson");
   var screenTitle = document.getElementById("screen-title");
   var screenSummary = document.getElementById("screen-summary");
@@ -433,11 +460,12 @@
   }
 
   function persistNotes() {
-    return storageSet(STORE_NOTES, state.notes);
+    notesPersisted = storageSet(STORE_NOTES, state.notes);
+    return notesPersisted;
   }
 
   function fmtTime(seconds) {
-    var safe = Math.max(0, Math.round(seconds));
+    var safe = Math.max(0, Math.floor(seconds));
     var minutes = Math.floor(safe / 60);
     var rest = safe % 60;
     return String(minutes).padStart(2, "0") + ":" + String(rest).padStart(2, "0");
@@ -456,6 +484,7 @@
   }
 
   function renderStats() {
+    document.getElementById("header-stats").textContent = lessons.length + " lessons · " + Math.round(total / 60) + " min";
     document.getElementById("stat-lessons").textContent = String(lessons.length);
     document.getElementById("stat-runtime").textContent = Math.round(total / 60) + " min";
     document.getElementById("stat-level").textContent = COURSE.level;
@@ -468,7 +497,7 @@
         '<button type="button" class="lesson-btn" data-index="' + index + '" aria-current="false">' +
         '<span class="lesson-num">' + String(index + 1).padStart(2, "0") + '</span>' +
         '<span class="lesson-main"><span class="lesson-title">' + esc(lesson.title) + '</span>' +
-        '<span class="lesson-time">' + fmtTime(starts[index]) + '–' + fmtTime(end) + ' · ' + Math.round(lesson.duration / 60) + ' min</span></span>' +
+        '<span class="lesson-time">' + fmtTime(starts[index]) + '–' + fmtTime(end) + ' · ' + fmtTime(lesson.duration) + '</span></span>' +
         '<span class="lesson-state" data-lesson-state>' + (state.completed[lesson.id] ? "✓ done" : "›") + '</span>' +
         '</button></li>';
     }).join("");
@@ -490,33 +519,48 @@
     var done = completedCount();
     timelineProgress.textContent = done + " / " + lessons.length + " complete";
     startBtn.textContent = state.completed[lessons[0].id] || done > 0
-      ? (done === lessons.length ? "Replay course" : "Resume course")
-      : "Start course";
+      ? (done === lessons.length ? "Restart practice" : "First unchecked lesson")
+      : "Start practice";
     updatePlayerButtons();
   }
 
   function updatePlayerButtons() {
     var lesson = lessons[state.index];
     markBtn.textContent = state.completed[lesson.id] ? "Mark lesson incomplete" : "Mark lesson complete";
-    playBtn.textContent = state.playing ? "Pause" : (state.elapsed >= total ? "Replay" : "Play");
+    markBtn.setAttribute("aria-pressed", String(!!state.completed[lesson.id]));
+    document.getElementById("prev").disabled = state.index === 0;
+    document.getElementById("next").disabled = state.index === lessons.length - 1;
+    playBtn.textContent = state.playing ? "Pause timer" : (state.elapsed >= total ? "Restart" : "Start timer");
     playBtn.setAttribute("aria-pressed", state.playing ? "true" : "false");
   }
 
   function updatePlayhead() {
     seek.max = String(total);
-    seek.value = String(Math.min(total, Math.round(state.elapsed)));
+    seek.value = String(Math.min(total, Math.floor(state.elapsed)));
     timeLabel.textContent = fmtTime(state.elapsed) + " / " + fmtTime(total);
     var percent = total ? (state.elapsed / total) * 100 : 0;
-    playheadLabel.textContent = Math.round(percent) + "%";
+    playheadLabel.textContent = Math.floor(percent) + "%";
     playheadBar.style.width = percent + "%";
-    screenState.textContent = state.playing ? "Playing" : (state.elapsed >= total ? "Ended" : "Paused");
+    screenState.textContent = state.playing ? "Running" : (state.elapsed >= total ? "Time up" : "Paused");
+    seek.setAttribute("aria-valuetext", timeLabel.textContent);
+    var lesson = lessons[state.index];
+    var fraction = (state.elapsed - starts[state.index]) / lesson.duration;
+    var step = Math.min(lesson.points.length - 1, Math.floor(fraction * lesson.points.length));
+    if (screenSummary.textContent !== lesson.points[step]) {
+      screenLesson.textContent = "Lesson " + (state.index + 1) + "/" + lessons.length +
+        " · Prompt " + (step + 1) + "/" + lesson.points.length;
+      screenSummary.textContent = lesson.points[step];
+      Array.prototype.forEach.call(detailPoints.children, function (point, i) {
+        point.setAttribute("aria-current", i === step ? "step" : "false");
+      });
+    }
     updatePlayerButtons();
   }
 
   function captureNote() {
     var lesson = lessons[state.index];
-    var value = noteEl.value.trim();
-    if (value) state.notes[lesson.id] = value;
+    var value = noteEl.value;
+    if (value.trim()) state.notes[lesson.id] = value;
     else delete state.notes[lesson.id];
     persistNotes();
   }
@@ -525,19 +569,19 @@
     window.clearTimeout(state.noteTimer);
     var note = state.notes[lessons[state.index].id] || "";
     noteEl.value = note;
-    noteStatus.textContent = note ? "Saved note loaded." : "No note for this lesson.";
-    noteStatus.setAttribute("data-tone", "");
+    noteStatus.textContent = notesPersisted
+      ? (note ? "Saved note loaded." : "No note for this lesson.")
+      : "Browser storage unavailable. Changes apply to this visit only.";
+    noteStatus.setAttribute("data-tone", notesPersisted ? "" : "warn");
   }
 
   function loadLesson(index) {
     var changed = index !== state.index || !noteLoaded;
-    if (index !== state.index) captureNote();
+    if (index !== state.index && noteEl.value !== (state.notes[lessons[state.index].id] || "")) captureNote();
     state.index = index;
     var lesson = lessons[index];
-    screenNum.textContent = String(index + 1).padStart(2, "0");
-    screenLesson.textContent = "Lesson " + (index + 1) + " of " + lessons.length;
     screenTitle.textContent = lesson.title;
-    screenSummary.textContent = lesson.summary;
+    screenSummary.textContent = "";
     detailTime.textContent = fmtTime(starts[index]) + "–" + fmtTime(starts[index] + lesson.duration);
     detailArtifact.textContent = lesson.artifact;
     detailSummary.textContent = lesson.summary;
@@ -553,42 +597,39 @@
 
   function selectLesson(index, play) {
     var clamped = Math.max(0, Math.min(lessons.length - 1, index));
+    lastTick = performance.now();
     state.elapsed = starts[clamped];
     if (play !== undefined) state.playing = play;
     loadLesson(clamped);
-    updatePlayhead();
   }
 
   function setPlaying(playing) {
-    if (playing && state.elapsed >= total) state.elapsed = 0;
+    lastTick = performance.now();
     state.playing = playing;
     updatePlayhead();
   }
 
   function tick() {
     if (!state.playing) return;
-    state.elapsed += 0.25 * state.speed;
+    var now = performance.now();
+    state.elapsed += Math.max(0, now - lastTick) / 1000 * state.speed;
+    lastTick = now;
     if (state.elapsed >= total) {
       state.elapsed = total;
       state.playing = false;
     }
     var index = activeIndexFor(state.elapsed);
     if (index !== state.index) loadLesson(index);
-    updatePlayhead();
+    else updatePlayhead();
   }
 
-  function saveNote(explicit) {
+  function saveNote() {
     window.clearTimeout(state.noteTimer);
-    var lesson = lessons[state.index];
-    var value = noteEl.value.trim();
-    if (value) state.notes[lesson.id] = value;
-    else delete state.notes[lesson.id];
-    var ok = persistNotes();
-    var now = new Date();
-    noteStatus.textContent = (value ? "Note saved" : "Note cleared") + " at " +
-      String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") +
-      (ok ? "." : " — browser storage unavailable, kept for this visit.");
-    noteStatus.setAttribute("data-tone", ok ? "" : "warn");
+    captureNote();
+    noteStatus.textContent = notesPersisted
+      ? (noteEl.value.trim() ? "Note saved on this browser." : "Note cleared.")
+      : "Browser storage unavailable. Changes apply to this visit only.";
+    noteStatus.setAttribute("data-tone", notesPersisted ? "" : "warn");
   }
 
   loadSaved();
@@ -596,12 +637,22 @@
   renderTimeline();
   seek.max = String(total);
   loadLesson(0);
-  updatePlayhead();
 
   timelineEl.addEventListener("click", function (event) {
     var button = event.target.closest("button[data-index]");
     if (!button) return;
     selectLesson(Number(button.getAttribute("data-index")));
+    if (window.matchMedia("(max-width: 900px)").matches) showPractice();
+  });
+
+  timelineEl.addEventListener("keydown", function (event) {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    var button = event.target.closest("button[data-index]");
+    if (!button || !/^Arrow(Up|Down|Left|Right)$/.test(event.key)) return;
+    event.preventDefault();
+    var move = /Up|Left/.test(event.key) ? -1 : 1;
+    var next = Number(button.dataset.index) + move;
+    if (next >= 0 && next < lessons.length) timelineEl.querySelectorAll("button")[next].focus();
   });
 
   playBtn.addEventListener("click", function () {
@@ -641,45 +692,54 @@
 
   seek.addEventListener("input", function () {
     state.elapsed = Number(seek.value);
+    lastTick = performance.now();
+    if (state.elapsed >= total) state.playing = false;
     var index = activeIndexFor(state.elapsed);
     if (index !== state.index) loadLesson(index);
-    updatePlayhead();
+    else updatePlayhead();
   });
 
   speedSelect.addEventListener("change", function () {
+    tick();
     state.speed = Number(speedSelect.value) || 1;
   });
 
+  noteEl.addEventListener("focus", function () { if (state.playing) setPlaying(false); });
   noteEl.addEventListener("input", function () {
+    if (state.playing) setPlaying(false);
     noteStatus.textContent = "Unsaved change — saving…";
     noteStatus.setAttribute("data-tone", "warn");
     window.clearTimeout(state.noteTimer);
-    state.noteTimer = window.setTimeout(function () { saveNote(false); }, 700);
+    state.noteTimer = window.setTimeout(saveNote, 700);
   });
 
-  document.getElementById("save-note").addEventListener("click", function () { saveNote(true); });
+  document.getElementById("save-note").addEventListener("click", saveNote);
 
   document.getElementById("clear-note").addEventListener("click", function () {
-    var lesson = lessons[state.index];
-    delete state.notes[lesson.id];
     noteEl.value = "";
-    var ok = persistNotes();
-    noteStatus.textContent = "Note cleared." + (ok ? "" : " Browser storage unavailable.");
-    noteStatus.setAttribute("data-tone", ok ? "" : "warn");
+    saveNote();
   });
+
+  function showPractice() {
+    document.querySelector(".player-main").scrollIntoView({ block: "start", behavior: "instant" });
+    playBtn.focus({ preventScroll: true });
+  }
 
   startBtn.addEventListener("click", function () {
     var firstIncomplete = lessons.findIndex(function (lesson) { return !state.completed[lesson.id]; });
     var index = firstIncomplete === -1 ? 0 : firstIncomplete;
     selectLesson(index, true);
-    state.elapsed = starts[index];
-    setPlaying(true);
-    document.getElementById("curriculum").scrollIntoView({ behavior: "smooth", block: "start" });
+    showPractice();
   });
 
-  window.addEventListener("beforeunload", function () {
-    if (noteEl.value.trim() !== (state.notes[lessons[state.index].id] || "")) captureNote();
+  function pauseAndSave() {
+    if (state.playing) setPlaying(false);
+    if (noteEl.value !== (state.notes[lessons[state.index].id] || "")) saveNote();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pauseAndSave();
   });
+  window.addEventListener("pagehide", pauseAndSave);
 
   window.setInterval(tick, 250);
 })();

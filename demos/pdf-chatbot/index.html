@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask the contract — document Q&amp;A demo</title>
-<meta name="description" content="A working document Q&A demo: ask a question about a bundled three-page sample contract and a local TF-IDF search finds the answer sentences and highlights them in the document.">
+<title>Contract search · OneZion</title>
+<meta name="description" content="Search the text of one fictional contract and trace each matching quote to its exact source. No file upload or AI service.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -116,6 +116,35 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
   .ask-row{flex-wrap:wrap}
   .ask-row .btn{width:100%;justify-content:center}
 }
+main.wrap{padding-block:var(--sp-5)}
+.msg,.answer,.source-btn,.term,.doc-panel{overflow-wrap:anywhere;max-width:100%;min-width:0}
+.ask-row{border:0;padding:0;flex-wrap:nowrap}
+.ask-row .btn{width:auto}
+#q{font:16px var(--ui)}
+.source-btn,.samples summary{min-height:44px}
+#q,#chat-head,#doc-scroll,.sentence{scroll-margin-top:116px}
+.source-btn{font-size:12px;border-color:var(--line-strong);padding:6px 9px}
+.suggestions button{font-size:12px;padding:6px 8px}
+.transcript{gap:var(--sp-2);margin:var(--sp-3) 0 0}
+.msg-q{border-color:transparent}
+.msg-a{padding:var(--sp-3)}
+.msg-a .answer{font:400 1.08rem/1.55 var(--serif)}
+.msg .who{margin-bottom:4px}
+.field-label{margin:0 0 6px}
+.hint{color:var(--muted);font-size:12px}
+.hint:empty,.transcript:empty{display:none}
+.empty{margin-top:var(--sp-3)}
+.samples{margin-top:var(--sp-3);border-top:1px solid var(--line)}
+.samples summary{font:13px/1.5 var(--mono);color:var(--muted);cursor:pointer;padding:12px 0}
+.samples summary:hover{color:var(--text)}
+.sentence.hit{background:var(--surface-2);box-shadow:0 0 0 3px var(--surface-2)}
+.page-head{flex-wrap:wrap;color:var(--muted)}
+@media (max-width:720px){
+  main.wrap{padding-block:var(--sp-4)}
+  .chat-panel{padding:var(--sp-3)}
+  .suggestions,.suggestions button{width:100%}
+  .suggestions li{flex-basis:100%}
+}
 </style>
 </head>
 <body class="dz-page dz-tool">
@@ -129,10 +158,10 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
   </div>
 </header>
 <main class="wrap">
-  <p class="eyebrow">Sample · document Q&amp;A</p>
-  <h1>Ask the contract</h1>
-  <p class="lede">A three-page sample services agreement, searched in your browser. Ask about fees, dates, revisions or ownership; the page finds the sentences that answer and marks them in the document. No network call and no model API.</p>
-  <p class="note"><strong>What this demonstrates:</strong> retrieval over a fixed document with stop-word filtering, basic stemming and TF-IDF sentence scoring. The agreement and its parties are invented for this page — synthetic data, not a client contract.</p>
+  <p class="eyebrow">Showcase · text only</p>
+  <h1>Contract search</h1>
+  <p class="lede">Find a clause in one fictional agreement. Each result is an exact quote you can check against the source.</p>
+  <p class="note">Local keyword search · No PDF upload, file parsing or AI answers.</p>
 
   <div class="layout">
     <section class="panel chat-panel" aria-labelledby="chat-head">
@@ -142,26 +171,29 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
           <button class="btn" id="clear" type="button">Clear</button>
         </div>
       </div>
-      <ul class="suggestions" id="suggestions" aria-label="Suggested questions">
-        <li><button type="button">How much is the deposit?</button></li>
-        <li><button type="button">When is the final payment due?</button></li>
-        <li><button type="button">How many revision rounds are included?</button></li>
-        <li><button type="button">Who owns the final files?</button></li>
-        <li><button type="button">Can I cancel the project?</button></li>
-        <li><button type="button">What happens if feedback is late?</button></li>
-        <li><button type="button">Is hosting included?</button></li>
-      </ul>
-      <p class="empty" id="empty">No questions yet. Pick a suggestion or type your own below.</p>
-      <ol class="transcript" id="transcript" role="log" aria-live="polite" aria-relevant="additions"></ol>
       <form id="ask-form" novalidate>
-        <label class="field-label" for="q">Your question</label>
+        <label class="field-label" for="q">Search the sample contract</label>
         <div class="ask-row">
-          <input id="q" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. What is the notice period?">
+          <input id="q" name="q" type="text" maxlength="240" autocomplete="off" spellcheck="false" placeholder="e.g. Is hosting included?" aria-describedby="live">
           <button class="btn btn-solid" type="submit">Ask</button>
         </div>
+        <p class="hint" id="live" role="status"></p>
       </form>
-      <p class="hint">Search runs on the bundled text only. If it finds no good match, it says so.</p>
-      <p class="sr-only" id="live" aria-live="polite"></p>
+      <p class="empty" id="empty">Pick a suggestion or type a question above.</p>
+      <ol class="transcript" id="transcript" aria-live="polite" aria-atomic="true"></ol>
+      <details class="samples">
+        <summary>Try another question</summary>
+        <ul class="suggestions" id="suggestions" aria-label="Suggested questions">
+          <li><button type="button">How much is the deposit?</button></li>
+          <li><button type="button">When is the final payment due?</button></li>
+          <li><button type="button">How many revision rounds are included?</button></li>
+          <li><button type="button">Who owns the final files?</button></li>
+          <li><button type="button">Can I cancel the project?</button></li>
+          <li><button type="button">What happens if feedback is late?</button></li>
+          <li><button type="button">Is hosting included?</button></li>
+          <li><button type="button">What is the warranty period?</button></li>
+        </ul>
+      </details>
     </section>
 
     <section class="panel doc-panel" id="document-panel" aria-labelledby="doc-head">
@@ -178,25 +210,15 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
 
   <section class="how" aria-labelledby="how-head">
     <h2 id="how-head">How it works</h2>
-    <p>The document below is a fixture: three pages of plain sentences held in this HTML file. A question is tokenised, stop words are dropped, and each sentence is scored against the query with TF-IDF and cosine similarity. The best one to three sentences become the answer, and the same sentences are highlighted in the document. There is no model, no API key and no network request.</p>
+    <p>The three sample pages are plain text saved in this file. The parties, dates and sums are invented. Nothing is uploaded or saved. Each search replaces the previous result.</p>
     <ul>
-      <li><strong>Frontend:</strong> one static HTML file with inline CSS and JavaScript; no framework, fonts or libraries.</li>
-      <li><strong>Retrieval:</strong> lowercase + tokenise &rarr; drop <em>the</em>, <em>how</em>, <em>what</em>, etc. &rarr; light stemming (<em>payments</em> &rarr; <em>payment</em>) &rarr; TF-IDF weights &rarr; cosine score per sentence.</li>
-      <li><strong>Answer rule:</strong> the best sentence, plus adjacent sentences from the same section, capped at three. A question must match enough of its own weighted terms, otherwise the answer says the document does not cover it.</li>
-      <li><strong>Data:</strong> a fictional agreement between Northfield Retail Ltd. and OneZion Studio. Names, amounts, dates and references are invented; nothing leaves the page.</li>
-      <li><strong>State:</strong> the conversation and highlights live in memory only. Reloading resets the page.</li>
+      <li>Common words and generic terms such as “contract” are ignored. We reduce word endings and map a few common phrases, such as “final payment” to “balance”.</li>
+      <li>We compare keywords with individual sentences using TF-IDF. A result must contain every remaining term and reach a cosine similarity of at least 0.15. This measures word overlap, not factual confidence.</li>
+      <li>Check the highlighted sentence in context. Try “warranty period”: the notice period alone is not evidence of a warranty.</li>
     </ul>
-    <h3>Try this order</h3>
-    <ol class="flow">
-      <li>Ask “How much is the deposit?”</li>
-      <li>Ask “Who owns the final files?”</li>
-      <li>Ask something absent, e.g. “Do you build iOS mobile apps?”</li>
-      <li>Press a source chip to jump to the marked sentence</li>
-      <li>Press Clear</li>
-    </ol>
     <h3>Known limits</h3>
     <ul>
-      <li>English only, and the scoring is lexical: a synonym the document never uses will not match.</li>
+      <li>English only, and the scoring is lexical: unrecognised synonyms or extra words can hide a relevant section.</li>
       <li>Sentence-level retrieval, not paragraph summarisation; answers quote the document rather than paraphrase it.</li>
       <li>This is a demo of the retrieval pattern, not a contract review or legal advice.</li>
     </ul>
@@ -352,7 +374,18 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
 
   var SENTENCES = [];
   var idf = new Map();
-  var maxIdf = 1;
+  var MIN_SCORE = 0.15;
+  var FILLERS = new Set(("many long about tell please happen happens project agreement document contract client studio sample question services").split(" "));
+
+  function queryTerms(query){
+    var text = String(query).toLowerCase()
+      .replace(/\bfinal payment\b/g, "balance")
+      .replace(/\bhow long (?:is|does) (?:the )?(?:email )?support(?: last)?\b/g, "days support")
+      .replace(/\b(?:cancel(?:lation)?|termination) notice\b/g, "written notice")
+      .replace(/\btotal cost\b/g, "total fee")
+      .replace(/\b(?:late|overdue) invoices?\b/g, "late payments");
+    return Array.from(new Set(tokenise(text).filter(function(t){ return !FILLERS.has(t); }).map(stem)));
+  }
 
   function buildIndex(){
     var df = new Map();
@@ -363,13 +396,11 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
         s.terms.set(t, (s.terms.get(t) || 0) + 1);
         if (!seen.has(t)) { seen.add(t); df.set(t, (df.get(t) || 0) + 1); }
       });
-      s.seen = seen;
     });
     var n = SENTENCES.length;
     df.forEach(function(count, term){
       idf.set(term, Math.log((n + 1) / (count + 1)) + 1);
     });
-    maxIdf = Math.log(n + 1) + 1;
     SENTENCES.forEach(function(s){
       var sum = 0;
       s.weights = new Map();
@@ -382,101 +413,30 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
     });
   }
 
-  function idfOf(term){ return idf.has(term) ? idf.get(term) : maxIdf; }
-
   function search(query){
-    var qTerms = terms(query);
-    var unique = [];
-    var seen = new Set();
-    qTerms.forEach(function(t){ if (!seen.has(t)) { seen.add(t); unique.push(t); } });
+    var unique = queryTerms(query);
     if (!unique.length) return { status: "empty" };
+    var miss = { status: "miss", query: query, terms: unique };
+    // Unknown terms must never vanish from the denominator (e.g. "warranty period").
+    if (unique.some(function(t){ return !idf.has(t); })) return miss;
+    if (unique.length === 1 && /^(period|due|include|date|final|day|late|work|cost|round)$/.test(unique[0])) return miss;
 
-    var qWeights = new Map();
-    var qNormSq = 0;
-    unique.forEach(function(t){
-      var w = idfOf(t);
-      qWeights.set(t, w);
-      qNormSq += w * w;
+    var qNorm = Math.sqrt(unique.reduce(function(sum, t){
+      return sum + idf.get(t) * idf.get(t);
+    }, 0));
+    var top = null;
+    SENTENCES.forEach(function(s, i){
+      if (!unique.every(function(t){ return s.terms.has(t); })) return;
+      var dot = unique.reduce(function(sum, t){ return sum + idf.get(t) * s.weights.get(t); }, 0);
+      var score = dot / (qNorm * s.norm);
+      if (score >= MIN_SCORE && (!top || score > top.score)) {
+        top = { i: i, s: s, score: score, matched: unique, coverage: 1 };
+      }
     });
-    var qNorm = Math.sqrt(qNormSq) || 1;
-    var totalIdf = 0;
-    unique.forEach(function(t){ totalIdf += idfOf(t); });
-
-    var ranked = SENTENCES.map(function(s, i){
-      var dot = 0;
-      var matched = [];
-      qWeights.forEach(function(qw, term){
-        if (s.weights.has(term)) {
-          dot += qw * s.weights.get(term);
-          matched.push(term);
-        }
-      });
-      var matchedIdf = 0;
-      matched.forEach(function(t){ matchedIdf += idfOf(t); });
-      return {
-        i: i,
-        s: s,
-        score: dot / (qNorm * s.norm),
-        matched: matched,
-        coverage: totalIdf ? matchedIdf / totalIdf : 0
-      };
-    }).filter(function(r){ return r.score > 0; }).sort(function(a, b){
-      return b.score - a.score || a.i - b.i;
-    });
-
-    if (!ranked.length || ranked[0].score < 0.08 || ranked[0].coverage < 0.34) {
-      return {
-        status: "miss",
-        query: query,
-        terms: unique,
-        bestCoverage: ranked.length ? ranked[0].coverage : 0
-      };
-    }
-
-    var top = ranked[0];
-    var byIndex = new Map();
-    ranked.forEach(function(r){ byIndex.set(r.i, r); });
-    var picked = [top];
-    var sectionPeers = SENTENCES.map(function(s, i){
-      return { i: i, s: s, rank: byIndex.get(i) || null };
-    }).filter(function(x){
-      return x.s.section === top.s.section && x.i !== top.i;
-    }).sort(function(a, b){
-      var da = Math.abs(a.i - top.i);
-      var db = Math.abs(b.i - top.i);
-      if (da !== db) return da - db;
-      return (b.rank ? b.rank.score : 0) - (a.rank ? a.rank.score : 0);
-    });
-
-    for (var p = 0; p < sectionPeers.length && picked.length < 3; p++) {
-      var peer = sectionPeers[p];
-      var near = Math.abs(peer.i - top.i) === 1;
-      var scored = peer.rank && peer.rank.score >= top.score * 0.25;
-      if (near || scored) picked.push(peer.rank || { i: peer.i, s: peer.s, score: 0, matched: [] });
-      if (picked.length >= 3) break;
-    }
-    picked.sort(function(a, b){ return a.i - b.i; });
-
-    var matchedTerms = [];
-    var seenTerm = new Set();
-    picked.forEach(function(r){
-      r.matched.forEach(function(t){ if (!seenTerm.has(t)) { seenTerm.add(t); matchedTerms.push(t); } });
-    });
-    var sections = [];
-    var sectionSeen = new Set();
-    picked.forEach(function(r){
-      var key = r.s.section.n;
-      if (!sectionSeen.has(key)) { sectionSeen.add(key); sections.push(r.s.section); }
-    });
-
+    if (!top) return miss;
     return {
-      status: "hit",
-      query: query,
-      picked: picked,
-      terms: unique,
-      matchedTerms: matchedTerms,
-      sections: sections,
-      top: top
+      status: "hit", query: query, picked: [top], terms: unique,
+      matchedTerms: top.matched, sections: [top.s.section], top: top
     };
   }
 
@@ -568,123 +528,82 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
       highlighted.push(r.s);
     });
     if (highlighted.length && window.matchMedia("(min-width: 900px)").matches) {
-      highlighted[0].el.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Scroll just the source pane. Seeding the example must not move the page.
+      var section = highlighted[0].el.closest(".doc-section");
+      docScroll.scrollTop += section.getBoundingClientRect().top - docScroll.getBoundingClientRect().top - 16;
     }
   }
 
   function focusSentence(id){
     var s = SENTENCES.filter(function(x){ return x.id === id; })[0];
     if (!s) return;
-    s.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    s.el.scrollIntoView({ block: "center", behavior: "instant" });
     s.el.focus({ preventScroll: true });
   }
 
-  function addMessage(role, build){
+  function addMessage(role, label, build){
     empty.hidden = true;
     var li = el("li", "msg msg-" + role);
     var who = el("p", "who");
-    who.textContent = role === "q" ? "You" : "Document search";
+    who.textContent = label;
     li.appendChild(who);
     build(li);
     transcript.appendChild(li);
     return li;
   }
 
-  function answerQuestion(raw){
-    var query = String(raw || "").trim();
-    if (!query) {
-      input.focus();
-      live.textContent = "Type a question first.";
-      return;
-    }
-    addMessage("q", function(li){
-      var p = el("p"); p.textContent = query; li.appendChild(p);
-    });
-
-    var started = performance.now();
-    var result = search(query);
-    var ms = Math.max(0, performance.now() - started);
-
-    var li = addMessage("a", function(li){
-      var answer = el("p", "answer");
-
-      if (result.status === "empty") {
-        answer.textContent = "That question has no searchable words. Try asking about fees, dates, revisions, ownership or termination.";
-        li.appendChild(answer);
-        var note = el("p", "meta");
-        note.textContent = "No terms left after stop-word removal";
-        li.appendChild(note);
-        return;
-      }
-
-      if (result.status === "miss") {
-        answer.textContent = "The document does not cover that. It covers the parties, scope, fees and payment, timeline, revisions, client responsibilities, ownership, confidentiality, termination, liability and support.";
-        li.appendChild(answer);
-        var note = el("p", "meta");
-        var parts = [];
-        parts.push("No sentence passed the match threshold");
-        parts.push("best coverage " + Math.round((result.bestCoverage || 0) * 100) + "%");
-        parts.push(ms.toFixed(1) + " ms");
-        note.textContent = parts.join(" · ");
-        li.appendChild(note);
-        return;
-      }
-
-      result.picked.forEach(function(r){
-        var span = el("span", "sentence-answer");
-        span.textContent = r.s.text;
-        answer.appendChild(span);
-      });
-      li.appendChild(answer);
-
-      var meta = el("p", "meta");
-      var parts = [];
-      parts.push("Matched " + result.matchedTerms.length + " of " + result.terms.length + " terms");
-      parts.push("§" + result.top.s.section.n + " " + result.top.s.section.title);
-      parts.push("similarity " + result.top.score.toFixed(2));
-      parts.push(ms.toFixed(1) + " ms");
-      meta.textContent = parts.join(" · ");
-      li.appendChild(meta);
-
-      if (result.matchedTerms.length) {
-        var termRow = el("p", "terms");
-        result.matchedTerms.forEach(function(t){
-          var chip = el("span", "term"); chip.textContent = t; termRow.appendChild(chip);
-        });
-        li.appendChild(termRow);
-      }
-
-      var sources = el("p", "sources");
-      result.sections.forEach(function(sec){
-        var btn = el("button", "source-btn");
-        btn.type = "button";
-        btn.textContent = "§" + sec.n + " " + sec.title;
-        btn.addEventListener("click", function(){
-          var first = result.picked.filter(function(r){ return r.s.section === sec; })[0];
-          if (first) focusSentence(first.s.id);
-        });
-        sources.appendChild(btn);
-      });
-      li.appendChild(sources);
-    });
-
-    if (result.status === "hit") {
-      highlight(result.picked, result.terms.concat(result.matchedTerms));
-      live.textContent = "Answer found in section " + result.top.s.section.n + ", " + result.top.s.section.title + ".";
-    } else if (result.status === "miss") {
-      clearHighlights();
-      live.textContent = "The document does not cover that question.";
-    } else {
-      clearHighlights();
-      live.textContent = "That question had no searchable words.";
-    }
-
-    input.value = "";
-    input.focus();
-    return li;
+  function resetSearch(){
+    transcript.textContent = "";
+    clearHighlights();
+    empty.hidden = false;
+    live.textContent = "";
+    input.removeAttribute("aria-invalid");
   }
 
-  // ------------------------------------------------------------- listeners
+  function answerQuestion(raw, example){
+    resetSearch();
+    var query = String(raw || "").trim();
+    if (!query || query.length > input.maxLength) {
+      input.setAttribute("aria-invalid", "true");
+      live.textContent = query ? "Use at most 240 characters." : "Type a question first.";
+      input.focus();
+      return;
+    }
+    var result = search(query);
+    addMessage("q", example ? "Example question" : "Your question", function(li){
+      var p = el("p"); p.textContent = query; li.appendChild(p);
+    });
+    addMessage("a", result.status === "hit" ? "Exact excerpt" : "No reliable match", function(li){
+      var answer = el("p", "answer");
+      li.appendChild(answer);
+      if (result.status !== "hit") {
+        answer.textContent = result.status === "empty"
+          ? "Try a specific term such as deposit, revisions or hosting."
+          : "No single sentence matched well enough. Try a shorter question or check the document.";
+        return;
+      }
+      var s = result.top.s;
+      var excerpt = el("span", "sentence-answer");
+      excerpt.textContent = s.text;
+      answer.appendChild(excerpt);
+      var meta = el("p", "meta");
+      var count = result.matchedTerms.length;
+      meta.textContent = "Matched " + count + "/" + result.terms.length + " search " + (count === 1 ? "term" : "terms")
+        + " · similarity " + result.top.score.toFixed(2) + " (min " + MIN_SCORE + ")";
+      li.appendChild(meta);
+      var sources = el("p", "sources");
+      var btn = el("button", "source-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-controls", s.id);
+      btn.textContent = "View p. " + s.page + " · §" + s.section.n + " " + s.section.title + " →";
+      btn.addEventListener("click", function(){ focusSentence(s.id); });
+      sources.appendChild(btn);
+      li.appendChild(sources);
+      highlight(result.picked, result.matchedTerms);
+    });
+    input.value = "";
+  }
+
   $("ask-form").addEventListener("submit", function(e){
     e.preventDefault();
     answerQuestion(input.value);
@@ -693,19 +612,20 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
   $("suggestions").addEventListener("click", function(e){
     var btn = e.target.closest("button");
     if (!btn) return;
+    btn.closest("details").open = false;
     answerQuestion(btn.textContent);
+    $("chat-head").scrollIntoView({ block: "start", behavior: "instant" });
+    input.focus({ preventScroll: true });
   });
 
   $("clear").addEventListener("click", function(){
-    transcript.textContent = "";
-    empty.hidden = false;
-    clearHighlights();
+    resetSearch();
     input.value = "";
     input.focus();
-    live.textContent = "Conversation cleared.";
   });
 
   renderDocument();
+  answerQuestion("How much is the deposit?", true);
 
   // Test hook: pure functions are exposed for the build verification pass.
   window.__demoPdfChat = {

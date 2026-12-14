@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(
 .back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
 .badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
-main{padding:var(--sp-6) 0 var(--sp-6)}
+main.wrap{padding-block:var(--sp-5)}
 .eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
@@ -138,7 +138,26 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
   .flow-figure .flow-wide{display:none}
   .flow-figure .flow-narrow{display:block}
   .flow-figure figcaption{margin-top:var(--sp-2)}
+  .panel{padding:var(--sp-3)}
+  .panel-head{gap:var(--sp-2)}
+  .cc-head{flex-wrap:wrap;row-gap:2px}
+  .kpis{gap:var(--sp-4)}
+  .controls select{font-size:16px}
 }
+html{scroll-padding-top:5rem}
+.dz-brand,.skip:focus,.demo-foot a{display:inline-flex;align-items:center;min-height:44px}
+.skip{z-index:30}
+@media(max-width:360px){
+  .dz-bar-inner{column-gap:6px}
+  .dz-brand{font-size:14px}
+}
+.chart .axis{font-size:13px}
+.chart .bar-budget,.chart .band{stroke:var(--muted)}
+.key:not(.key-solid){border-color:var(--muted)}
+.chart .band{stroke-width:1}
+.cc-mark{background:var(--muted)}
+.cc-flag.neutral{color:var(--text)}
+@media(max-width:360px){.kpis dd:not(.kpi-sub){font-size:1.35rem}}
 </style>
 </head>
 <body class="dz-page dz-tool">
@@ -148,11 +167,11 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
     <a class="dz-brand" href="/">Harry OneZion</a>
     <span class="dz-crumb" aria-hidden="true">/</span>
     <a class="dz-back" href="/demos/">All demos</a>
-    <span class="dz-badge">Sample data</span>
+    <span class="dz-badge">Real</span>
   </div>
 </header>
 <main class="wrap" id="dashboard">
-  <p class="eyebrow">Sample · finance MIS</p>
+  <p class="eyebrow">Local dashboard · synthetic ledger</p>
   <h1>Finance MIS Dashboard</h1>
   <p class="what"><b>What this demonstrates</b>One month of finance KPIs — revenue against budget, gross margin, cash and cost centres — with two charts and a cost-centre table that follow the month selector.</p>
   <p class="note">Every figure below is generated sample data for a fictional business. No client ledger, name or metric is used.</p>
@@ -160,7 +179,7 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
 
   <div class="controls">
     <label for="month">Month</label>
-    <select id="month">
+    <select id="month" disabled>
       <option value="0">January 2026</option>
       <option value="1">February 2026</option>
       <option value="2">March 2026</option>
@@ -190,8 +209,8 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
       <span class="legend"><span><span class="key key-solid"></span>Actual</span><span><span class="key"></span>Budget</span></span>
     </div>
     <div class="chart" id="rev-chart"></div>
-    <p class="chart-note" id="rev-note">Selected month: November 2026 · actual HK$4.62m vs HK$4.55m budget (+1.5%).</p>
-    <noscript><p class="chart-note">The charts need JavaScript. The table below still shows the month’s cost centres.</p></noscript>
+    <p class="chart-note" id="rev-note" role="status">Selected month: November 2026 · actual HK$4.62m vs HK$4.55m budget (+1.5%).</p>
+    <noscript><p class="chart-note">Enable JavaScript for charts and month selection. The table below shows November 2026.</p></noscript>
   </section>
 
   <div class="lower">
@@ -215,15 +234,15 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
             <tr><th scope="col">Cost centre</th><th scope="col" class="r">Budget</th><th scope="col" class="r">Actual</th><th scope="col" class="r">Variance</th><th scope="col">Status</th></tr>
           </thead>
           <tbody id="cc-body">
-            <tr><td>Sales &amp; marketing</td><td class="r">820</td><td class="r">869</td><td class="r">+49</td><td><span class="status status-over">Over</span></td></tr>
-            <tr><td>Engineering</td><td class="r">640</td><td class="r">659</td><td class="r">+19</td><td><span class="status status-over">Over</span></td></tr>
-            <tr><td>Operations</td><td class="r">510</td><td class="r">495</td><td class="r">−15</td><td><span class="status status-within">Within</span></td></tr>
-            <tr><td>Customer support</td><td class="r">240</td><td class="r">238</td><td class="r">−2</td><td><span class="status status-within">Within</span></td></tr>
-            <tr><td>Finance</td><td class="r">180</td><td class="r">169</td><td class="r">−11</td><td><span class="status status-within">Within</span></td></tr>
-            <tr><td>People</td><td class="r">150</td><td class="r">144</td><td class="r">−6</td><td><span class="status status-within">Within</span></td></tr>
+            <tr><td data-label="Cost centre">Sales &amp; marketing</td><td data-label="Budget" class="r">820</td><td data-label="Actual" class="r">869</td><td data-label="Variance" class="r">+49</td><td data-label="Status"><span class="status status-over">Over</span></td></tr>
+            <tr><td data-label="Cost centre">Engineering</td><td data-label="Budget" class="r">640</td><td data-label="Actual" class="r">659</td><td data-label="Variance" class="r">+19</td><td data-label="Status"><span class="status status-over">Over</span></td></tr>
+            <tr><td data-label="Cost centre">Operations</td><td data-label="Budget" class="r">510</td><td data-label="Actual" class="r">495</td><td data-label="Variance" class="r">−15</td><td data-label="Status"><span class="status status-within">Under</span></td></tr>
+            <tr><td data-label="Cost centre">Customer support</td><td data-label="Budget" class="r">240</td><td data-label="Actual" class="r">238</td><td data-label="Variance" class="r">−2</td><td data-label="Status"><span class="status status-within">Under</span></td></tr>
+            <tr><td data-label="Cost centre">Finance</td><td data-label="Budget" class="r">180</td><td data-label="Actual" class="r">169</td><td data-label="Variance" class="r">−11</td><td data-label="Status"><span class="status status-within">Under</span></td></tr>
+            <tr><td data-label="Cost centre">People</td><td data-label="Budget" class="r">150</td><td data-label="Actual" class="r">144</td><td data-label="Variance" class="r">−6</td><td data-label="Status"><span class="status status-within">Under</span></td></tr>
           </tbody>
           <tfoot id="cc-foot">
-            <tr><td>Total</td><td class="r">2,540</td><td class="r">2,574</td><td class="r">+34</td><td></td></tr>
+            <tr><td data-label="Cost centre">Total</td><td data-label="Budget" class="r">2,540</td><td data-label="Actual" class="r">2,574</td><td data-label="Variance" class="r">+34</td><td></td></tr>
           </tfoot>
         </table>
       </div>
@@ -350,14 +369,14 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
       </div>
       <div>
         <h3>Data</h3>
-        <p>Generated sample data for a fictional business, in HKD thousands. No client ledger, chart of accounts or name is used.</p>
+        <p>Generated figures for a fictional business. Revenue and cash use HK$ millions, cost centres HK$ thousands. No client ledger, chart of accounts or name is used.</p>
       </div>
       <div>
         <h3>Try it</h3>
         <ol>
           <li>Switch between January (revenue below budget) and November (above budget).</li>
           <li>Watch the highlighted bar, KPI variances, cost-centre bars and table change together.</li>
-          <li>Pick December to see a different over-budget pair.</li>
+          <li>Pick April: Operations spends exactly its budget, so its variance is zero.</li>
         </ol>
       </div>
       <div>
@@ -373,7 +392,7 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
 </main>
 <footer class="demo-foot">
   <div class="wrap">
-    <p>The data on this page is synthetic sample data. The real build runs on the client’s own ledger and chart of accounts.</p>
+    <p>The calculations run locally on synthetic figures. No accounts are connected.</p>
     <p>Demo only — not client work. Built by Harry OneZion. <a href="/hire/">Need this run on your own numbers?</a> · <a href="/demos/">All demos</a></p>
   </div>
 </footer>
@@ -420,8 +439,14 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
     var sign = n > 0 ? '+' : n < 0 ? '−' : '';
     return sign + Math.abs(n).toLocaleString('en-HK');
   }
-  function arrow(n){ return n >= 0 ? '▲' : '▼'; }
-  function pct(n){ return (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(1) + '%'; }
+  function arrow(n){ return n > 0 ? '▲' : n < 0 ? '▼' : ''; }
+  function formatChange(n, unit, neutral){
+    if (Math.abs(n).toFixed(1) === '0.0') return neutral;
+    return arrow(n) + (n > 0 ? ' +' : ' −') + Math.abs(n).toFixed(1) + unit;
+  }
+  function varianceLabel(row){
+    return row.variance > 0 ? 'Over' : row.variance < 0 ? 'Under' : 'On budget';
+  }
 
   function centreRows(m){
     return CENTRES.map(function(c, i){
@@ -439,9 +464,9 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
     var monthsCash = m.cash / (totalBudget / 1000);
     $('kpis').innerHTML =
       '<div><dt>Revenue</dt><dd>' + money(m.rev) + '</dd>' +
-        '<dd class="kpi-sub"><span class="move">' + arrow(revDelta) + ' ' + pct(revDelta) + '</span> vs ' + money(m.bud) + ' budget</dd></div>' +
+        '<dd class="kpi-sub"><span class="move">' + formatChange(revDelta, '%', 'On budget') + '</span> vs ' + money(m.bud) + ' budget</dd></div>' +
       '<div><dt>Gross margin</dt><dd>' + (m.gm * 100).toFixed(1) + '%</dd>' +
-        '<dd class="kpi-sub"><span class="move">' + arrow(marginPp) + ' ' + (marginPp >= 0 ? '+' : '−') + Math.abs(marginPp).toFixed(1) + ' pp</span> vs 62.0% target</dd></div>' +
+        '<dd class="kpi-sub"><span class="move">' + formatChange(marginPp, ' pp', 'On target') + '</span> vs 62.0% target</dd></div>' +
       '<div><dt>Cash</dt><dd>' + money(m.cash) + '</dd>' +
         '<dd class="kpi-sub">' + monthsCash.toFixed(1) + ' months of budgeted opex</dd></div>' +
       '<div><dt>Cost centres</dt><dd>' + CENTRES.length + '</dd>' +
@@ -449,11 +474,40 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
   }
 
   function revenueChart(selected){
-    var W = 960, H = 260, L = 48, R = 16, T = 20, B = 34;
+    // Use CSS pixels, not a scaled-down 960px artboard. On a narrow screen
+    // each month gets a row with both values visible without hover or scroll.
+    var W = Math.max(180, $('rev-chart').clientWidth);
+    var H = 260, L = 40, R = 12, T = 24, B = 34, max = 5.2;
+    var desc = MONTHS.map(function(d){
+      return d.m + ': ' + d.rev.toFixed(2) + ' actual, ' + d.bud.toFixed(2) + ' budget.';
+    }).join(' ');
+    function svg(height, content){
+      return '<svg viewBox="0 0 ' + W + ' ' + height + '" role="img" aria-labelledby="rev-title rev-desc">' +
+        '<title id="rev-title">Revenue against budget, January to December 2026</title>' +
+        '<desc id="rev-desc">HK$ millions. ' + MONTH_FULL[selected] + ' highlighted. ' + desc + '</desc>' +
+        content.join('') + '</svg>';
+    }
+    if (W < 600) {
+      var rowH = 29, top = 30, plot = W - L - 116;
+      var rows = ['<text class="axis" x="4" y="17">HK$m</text>',
+        '<text class="axis" x="' + (W - 6) + '" y="17" text-anchor="end">Actual / Budget</text>'];
+      MONTHS.forEach(function(d, i){
+        var y = top + rowH * i;
+        var cls = i === selected ? 'axis strong' : 'axis';
+        if (i === selected) {
+          rows.push('<rect class="band" x="1" y="' + y + '" width="' + (W - 2) + '" height="' + (rowH - 1) + '"/>');
+        }
+        rows.push('<text class="' + cls + '" x="6" y="' + (y + 18) + '">' + d.m + '</text>');
+        rows.push('<rect class="bar-actual" x="' + L + '" y="' + (y + 6) + '" width="' + (d.rev / max * plot).toFixed(1) + '" height="7"/>');
+        rows.push('<rect class="bar-budget" x="' + L + '" y="' + (y + 16) + '" width="' + (d.bud / max * plot).toFixed(1) + '" height="6"/>');
+        rows.push('<text class="' + cls + '" x="' + (W - 6) + '" y="' + (y + 18) + '" text-anchor="end">' +
+          d.rev.toFixed(2) + ' / ' + d.bud.toFixed(2) + '</text>');
+      });
+      return svg(top + rowH * MONTHS.length, rows);
+    }
     var plotW = W - L - R, plotH = H - T - B;
-    var max = 5.2;
     var groupW = plotW / MONTHS.length;
-    var barW = 20;
+    var barW = Math.min(20, groupW * .31);
     var parts = [];
 
     for (var g = 0; g <= 5; g++){
@@ -476,10 +530,7 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
       parts.push('<text class="axis' + (i === selected ? ' strong' : '') + '" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + d.m + '</text>');
     }
 
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="rev-title rev-desc">' +
-      '<title id="rev-title">Revenue against budget, January to December 2026</title>' +
-      '<desc id="rev-desc">Grouped bars for each month, with ' + esc(MONTH_FULL[selected]) + ' highlighted.</desc>' +
-      parts.join('') + '</svg>';
+    return svg(H, parts);
   }
 
   function renderCentres(m){
@@ -490,9 +541,11 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
       var width = (r.actual / max) * 100;
       var mark = (r.budget / max) * 100;
       var delta = (r.variance / r.budget) * 100;
+      var label = r.variance === 0 ? 'On budget' :
+        arrow(r.variance) + ' ' + Math.abs(delta).toFixed(0) + '% ' + varianceLabel(r).toLowerCase();
       return '<div class="cc-row">' +
         '<div class="cc-head"><span class="cc-name">' + esc(r.name) + '</span>' +
-        '<span class="cc-value">HK$' + r.actual.toLocaleString('en-HK') + 'k <span class="cc-flag' + (over ? '' : ' under') + '">' + arrow(r.variance) + ' ' + Math.abs(delta).toFixed(0) + '% ' + (over ? 'over' : 'under') + '</span></span></div>' +
+        '<span class="cc-value">HK$' + r.actual.toLocaleString('en-HK') + 'k <span class="cc-flag' + (over ? '' : r.variance ? ' under' : ' neutral') + '">' + label + '</span></span></div>' +
         '<div class="cc-track"><span class="cc-bar' + (over ? ' over' : '') + '" style="width:' + width.toFixed(1) + '%"></span>' +
         '<span class="cc-mark" style="left:' + mark.toFixed(1) + '%" title="Budget HK$' + r.budget.toLocaleString('en-HK') + 'k"></span></div>' +
         '</div>';
@@ -507,7 +560,7 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
         '<td data-label="Budget" class="r">' + r.budget.toLocaleString('en-HK') + '</td>' +
         '<td data-label="Actual" class="r">' + r.actual.toLocaleString('en-HK') + '</td>' +
         '<td data-label="Variance" class="r">' + signed(r.variance) + '</td>' +
-        '<td data-label="Status"><span class="status ' + (over ? 'status-over' : 'status-within') + '">' + (over ? 'Over' : 'Within') + '</span></td></tr>';
+        '<td data-label="Status"><span class="status ' + (over ? 'status-over' : 'status-within') + '">' + varianceLabel(r) + '</span></td></tr>';
     }).join('');
     var totalBudget = rows.reduce(function(s, r){ return s + r.budget; }, 0);
     var totalActual = rows.reduce(function(s, r){ return s + r.actual; }, 0);
@@ -522,7 +575,7 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
     $('rev-chart').innerHTML = revenueChart(index);
     var delta = (m.rev - m.bud) / m.bud * 100;
     $('rev-note').textContent = 'Selected month: ' + MONTH_FULL[index] + ' 2026 · actual ' + money(m.rev) +
-      ' vs ' + money(m.bud) + ' budget (' + pct(delta) + ').';
+      ' vs ' + money(m.bud) + ' budget (' + formatChange(delta, '%', 'On budget') + ').';
     $('table-period').textContent = MONTH_FULL[index] + ' 2026 · HK$ thousands';
     renderCentres(m);
     renderTable(m);
@@ -533,6 +586,17 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
   });
 
   render(Number($('month').value));
+  $('month').disabled = false;
+  var chartWidth = $('rev-chart').clientWidth;
+  function resizeChart(){
+    var width = $('rev-chart').clientWidth;
+    if (width > 0 && width !== chartWidth) {
+      chartWidth = width;
+      $('rev-chart').innerHTML = revenueChart(Number($('month').value));
+    }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resizeChart).observe($('rev-chart'));
+  else window.addEventListener('resize', resizeChart);
 })();
 </script>
 </body>
