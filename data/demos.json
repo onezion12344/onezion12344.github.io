@@ -211,6 +211,58 @@
       }
     },
     {
+      "id": "pdf-chatbot",
+      "hire": true,
+      "title": {
+        "en": "Ask the contract — document Q&A",
+        "zh-Hant": "問合約：文件問答"
+      },
+      "note": {
+        "en": "Ask a question about a bundled three-page sample contract; local TF-IDF search returns the answer sentences and highlights them in the document. No model or API.",
+        "zh-Hant": "就一份內附的三頁示範合約提問，本機 TF-IDF 會找出答案句子並在文件中標示。不需要模型或 API。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Ask the document",
+          "zh-Hant": "向文件提問"
+        },
+        "url": "/demos/pdf-chatbot/"
+      }
+    },
+    {
+      "id": "email-to-sheet",
+      "hire": true,
+      "title": {
+        "en": "Email → Sheet",
+        "zh-Hant": "電郵 → 表格"
+      },
+      "note": {
+        "en": "Seven synthetic emails are parsed in the browser into editable sender, subject, date, amount, reference and category rows, with unparsed fields flagged and a real CSV download.",
+        "zh-Hant": "在瀏覽器內把七個示範電郵解析成可編輯的發件人、標題、日期、金額、編號和分類，未能讀取的欄位會標示，並可下載 CSV。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the extractor",
+          "zh-Hant": "打開工具"
+        },
+        "url": "/demos/email-to-sheet/"
+      }
+    },
+    {
       "id": "we-writes",
       "hire": true,
       "title": {
