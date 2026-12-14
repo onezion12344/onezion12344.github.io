@@ -68,6 +68,22 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
 .demo-foot a{color:var(--text)}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.wrap{padding:0 var(--sp-4)}}
+main.wrap{padding-block:var(--sp-5)}
+.panel,.grid>*,.fields .v{min-width:0;overflow-wrap:anywhere}
+#tool,#source,.table-scroll,#json{scroll-margin-top:116px}
+.status{line-height:1.55}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.table-scroll{max-height:320px}
+th,td{min-width:4rem;overflow-wrap:anywhere}
+.real{margin:0;border:1px solid var(--line)}
+.real li{margin-bottom:var(--sp-2)}
+.real code{color:var(--text);font:13px var(--mono)}
+textarea{min-height:270px;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:720px){
+  main.wrap{padding-block:var(--sp-4)}
+  .panel{padding:var(--sp-3)}
+  textarea{min-height:180px;font-size:16px}
+}
 </style>
 </head>
 <body class="dz-page dz-tool">
@@ -81,23 +97,23 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
   </div>
 </header>
 <main class="wrap">
-  <p class="eyebrow">Sample · web scraping &amp; data entry</p>
+  <p class="eyebrow">Data extraction · browser only</p>
   <h1>Page → Table</h1>
-  <p class="lede">Run an extractor over a saved product page and pull out the title, price and table rows. It is a demo: the page is a fixture saved here, and nothing is fetched from another website.</p>
-  <p class="note">The real service reads public pages with permission — up to 1,000 pages, CSV or JSON out, and a reason written down for every page it skips.</p>
+  <p class="lede">Paste saved HTML to extract product fields and the first table as JSON. Edit the fictional listing below to try it.</p>
+  <p class="note">No live URLs, network requests or script execution. Up to 250,000 characters.</p>
 
   <section class="panel" id="tool" aria-labelledby="source-head">
     <div class="panel-head">
-      <h2 id="source-head">1 · Saved page</h2>
+      <h2 id="source-head">1 · Source HTML</h2>
       <div class="panel-actions">
         <button class="btn" id="reset" type="button">Reset fixture</button>
         <button class="btn btn-solid" id="run" type="button">Run extraction</button>
       </div>
     </div>
-    <label class="field-label" for="source">HTML of the saved page — a fictional product listing, not a real client or shop</label>
+    <label class="field-label" for="source">Saved HTML · editable</label>
     <textarea id="source" spellcheck="false"></textarea>
-    <p class="status" id="status">Ready. This demo only parses the HTML above.</p>
-    <p class="error" id="error" hidden></p>
+    <p class="status" id="status" role="status">Ready. This demo only parses the HTML above.</p>
+    <p class="error" id="error" role="alert" hidden></p>
   </section>
 
   <div class="grid">
@@ -110,32 +126,34 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
         <li><span class="k">table rows</span><span class="v">—</span></li>
       </ul>
       <h3>Table</h3>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Extracted table"><table id="table"><tbody><tr><td class="muted">Run the extraction to see rows here.</td></tr></tbody></table></div>
+      <p class="muted" id="table-message">Run extraction to see rows here.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Extracted table">
+        <table id="table" hidden></table>
+      </div>
       <h3>JSON</h3>
       <pre id="json" tabindex="0" aria-label="Extracted JSON">{}</pre>
     </section>
 
-    <section class="panel real" aria-labelledby="real-head" style="margin-top:0;border-top:0;padding-top:var(--sp-4)">
-      <div class="panel-head"><h2 id="real-head">What the paid job does</h2></div>
+    <section class="panel real" aria-labelledby="real-head">
+      <div class="panel-head"><h2 id="real-head">What gets extracted</h2></div>
       <ul>
-        <li>Reads public pages with the site owner's permission, respecting robots.txt and the terms of use.</li>
-        <li>Up to 1,000 pages per job, with the field map agreed before work starts.</li>
-        <li>Every skipped page gets a reason; the second run produces the same output.</li>
-        <li>CSV or JSON, plus a short validation report on what mapped and what did not.</li>
+        <li><strong>Title:</strong> <code>h1</code>, then <code>title</code>, Open Graph title or <code>data-title</code>.</li>
+        <li><strong>Price:</strong> text in a <code>data-price</code> element or its attribute if empty. Next: price metadata, <code>.price</code>, then the first currency amount.</li>
+        <li><strong>Description:</strong> standard or Open Graph description metadata, then <code>data-description</code>.</li>
+        <li><strong>Rows:</strong> first table only. Header rows supply column names, not records. Footer and blank rows are skipped. A row label beside data cells is retained. Merged cells are not expanded.</li>
+        <li><strong>Empty heading or cell:</strong> use <code>data-value</code>, <code>data-price</code>, <code>alt</code>, <code>title</code> or image <code>src</code> as plain text. Links and image addresses are never opened.</li>
       </ul>
-      <p class="muted">A browser cannot fetch most third-party pages safely, so this demo never tries. It shows the extraction step that the server-side job runs.</p>
-      <p><a class="btn" href="/hire/#offers">Website scraper on the hire page →</a></p>
+      <p class="muted">Missing fields stay empty in JSON. Check the source if more than one product is present.</p>
     </section>
   </div>
 
   <section class="dz-how" aria-labelledby="how-head">
     <h2 id="how-head">How it works</h2>
-    <p>The extractor runs once over the saved HTML above, in the browser, and writes the same result to both the table and the JSON.</p>
+    <p>The browser reads the sample on load. Editing the HTML clears the previous result. Select “Run extraction” to read your changes, or “Reset fixture” to restore the sample.</p>
     <ul>
-      <li><strong>Parse:</strong> the HTML is read with the browser's own <code>DOMParser</code>. Parsing is tolerant: incomplete markup is recovered where the browser can, so a partial title or table may come back; the visible error is for empty input or a parser exception.</li>
-      <li><strong>Fields:</strong> the title comes from the page's <code>h1</code> (falling back to <code>title</code>), the price from the <code>data-price</code> element, the description from the meta description, and rows from the first table's header and body cells.</li>
-      <li><strong>Output:</strong> the table and the JSON are rendered from one in-memory result, so a reviewer can check one against the other.</li>
-      <li><strong>Limits:</strong> this demo reads the fixture in the box and never fetches a live URL — a browser cannot fetch most third-party pages safely. It demonstrates only the extraction step; the separate production scraper service is not run from this page.</li>
+      <li><strong>Parse:</strong> an inert HTML template keeps pasted elements off the live page. The browser can repair incomplete markup, so check partially extracted rows against your source.</li>
+      <li><strong>Output:</strong> the table and JSON come from the same result. Only text is displayed, never active HTML.</li>
+      <li><strong>Limits:</strong> the parser works on the supplied text only. It does not fetch websites, follow links or run scripts. Empty input, a URL by itself, oversized input or a parsing error clears the results and shows a message.</li>
     </ul>
   </section>
 </main>
@@ -177,110 +195,148 @@ h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
     '</html>'
   ].join('\n');
 
-  function text(el){
-    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  function clean(value){
+    return (value || '').replace(/\s+/g, ' ').trim();
   }
 
-  function esc(v){
-    return String(v).replace(/[&<>"]/g, function(ch){
-      return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&quot;';
-    });
+  // Only return strings. Never insert a node or URL from the pasted document.
+  function valueOf(el, attributes){
+    if (!el) return '';
+    var text = clean(el.textContent);
+    if (text) return text;
+    for (var i = 0; i < attributes.length; i++) {
+      var attr = attributes[i];
+      var candidate = clean(el.getAttribute(attr));
+      if (candidate) return candidate;
+      var child = el.querySelector(attr === 'src' ? 'img[src]' : '[' + attr + ']');
+      if (child && clean(child.getAttribute(attr))) return clean(child.getAttribute(attr));
+    }
+    return '';
   }
 
   function extract(html){
-    var doc = new DOMParser().parseFromString(html, 'text/html');
-    var heading = doc.querySelector('h1');
-    var title = text(heading) || text(doc.querySelector('title'));
-    var priceEl = doc.querySelector('[data-price]');
-    var price = priceEl ? text(priceEl) : '';
-    if (!price){
-      var m = text(doc.body).match(/(?:HK\$|US\$|[$€£¥])\s?[\d,]+(?:\.\d+)?/);
-      price = m ? m[0] : '';
+    // Template contents belong to an inert document. No pasted nodes are activated.
+    var template = document.createElement('template');
+    template.innerHTML = html;
+    var doc = template.content;
+    doc.querySelectorAll('script,style,noscript,iframe,object,embed,template,svg,base,link').forEach(function(el){
+      el.remove();
+    });
+
+    function attr(selector, attribute){
+      var el = doc.querySelector(selector);
+      return el ? clean(el.getAttribute(attribute)) : '';
     }
-    var descEl = doc.querySelector('meta[name="description"]');
-    var description = descEl ? (descEl.getAttribute('content') || '').trim() : '';
+
+    var fallbacks = ['data-value', 'data-price', 'alt', 'title', 'src'];
+    var title = valueOf(doc.querySelector('h1'), fallbacks) || valueOf(doc.querySelector('title'), []) ||
+      attr('meta[property="og:title"]', 'content') || attr('[data-title]', 'data-title');
+    var description = attr('meta[name="description"]', 'content') ||
+      attr('meta[property="og:description"]', 'content') || attr('[data-description]', 'data-description');
+    var price = valueOf(doc.querySelector('[data-price]'), ['data-price']) ||
+      valueOf(doc.querySelector('[itemprop~="price"]'), ['content', 'value']) ||
+      attr('meta[property="product:price:amount"]', 'content') ||
+      valueOf(doc.querySelector('.price'), ['content', 'data-value']);
+    if (!price) {
+      var match = clean(doc.textContent).match(/(?:HK\$|US\$|[$€£¥])\s?[\d,]+(?:\.\d+)?/);
+      price = match ? match[0] : '';
+    }
 
     var table = doc.querySelector('table');
     var headers = [], rows = [];
-    if (table){
-      headers = [].map.call(table.querySelectorAll('thead th'), function(th){ return text(th); });
-      var bodyRows = [].slice.call(table.querySelectorAll('tbody tr'));
-      if (!bodyRows.length) bodyRows = [].slice.call(table.querySelectorAll('tr')).slice(1);
-      rows = bodyRows.map(function(tr){
-        return [].map.call(tr.querySelectorAll('td'), function(td){ return text(td); });
+    if (table) {
+      Array.from(table.rows).forEach(function(row){
+        if (row.parentElement.tagName === 'TFOOT') return;
+        var cells = Array.from(row.cells);
+        var values = cells.map(function(cell){ return valueOf(cell, fallbacks); });
+        if (!values.some(Boolean)) return;
+        if (row.parentElement.tagName === 'THEAD' || !cells.some(function(cell){ return cell.tagName === 'TD'; })) {
+          if (!headers.length && !rows.length) headers = values;
+          return;
+        }
+        rows.push(values);
       });
-      if (!headers.length && bodyRows.length){
-        headers = [].map.call(bodyRows[0].querySelectorAll('td'), function(td, i){ return 'Column ' + (i + 1); });
+      var width = rows.reduce(function(n, row){ return Math.max(n, row.length); }, headers.length);
+      for (var i = 0; i < width; i++) {
+        if (!headers[i]) headers[i] = 'Column ' + (i + 1);
       }
     }
-    return { title: title, price: price, description: description, headers: headers, rows: rows };
+    return {
+      source: html === FIXTURE ? 'fictional fixture' : 'edited HTML (local)',
+      title: title, price: price, description: description, columns: headers, rows: rows
+    };
   }
 
   function render(data){
-    var fields = [
-      ['title', data.title || '—'],
-      ['price', data.price || '—'],
-      ['description', data.description || '—'],
-      ['table rows', String(data.rows.length)]
-    ];
-    $('fields').innerHTML = fields.map(function(f){
-      return '<li><span class="k">' + esc(f[0]) + '</span><span class="v">' + esc(f[1]) + '</span></li>';
-    }).join('');
+    var values = data ? [data.title, data.price, data.description, String(data.rows.length)] : [];
+    $('fields').querySelectorAll('.v').forEach(function(el, i){ el.textContent = values[i] || '—'; });
 
     var table = $('table');
-    if (!data.rows.length){
-      table.innerHTML = '<tbody><tr><td class="muted">No table found in this HTML.</td></tr></tbody>';
-    } else {
-      var head = data.headers.length
-        ? '<thead><tr>' + data.headers.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>'
-        : '';
-      var body = '<tbody>' + data.rows.map(function(r){
-        return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
-      }).join('') + '</tbody>';
-      table.innerHTML = head + body;
+    table.replaceChildren();
+    table.hidden = !data || !data.rows.length;
+    table.parentElement.hidden = table.hidden;
+    $('table-message').hidden = !table.hidden;
+    $('table-message').textContent = data ? 'No data rows in the first table.' : 'Run extraction to see rows here.';
+    if (!table.hidden) {
+      var heading = table.createTHead().insertRow();
+      data.columns.forEach(function(title){
+        var th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = title;
+        heading.appendChild(th);
+      });
+      var body = table.createTBody();
+      data.rows.forEach(function(values){
+        var row = body.insertRow();
+        values.forEach(function(value){ row.insertCell().textContent = value; });
+      });
     }
+    $('json').textContent = JSON.stringify(data || {}, null, 2);
+  }
 
-    var payload = {
-      source: 'saved fixture (not a live page)',
-      title: data.title,
-      price: data.price,
-      description: data.description,
-      columns: data.headers,
-      rows: data.rows
-    };
-    $('json').textContent = JSON.stringify(payload, null, 2);
+  function clearOutput(message){
+    render(null);
+    $('status').textContent = message;
+    $('error').textContent = '';
+    $('error').hidden = true;
+    $('source').removeAttribute('aria-invalid');
+  }
+
+  function showError(message){
+    clearOutput('');
+    $('source').setAttribute('aria-invalid', 'true');
+    $('error').textContent = message;
+    $('error').hidden = false;
   }
 
   function run(){
-    var err = $('error');
-    err.hidden = true;
     var html = $('source').value;
-    if (!html.trim()){
-      err.textContent = 'The saved page is empty. Press “Reset fixture” to load the demo page.';
-      err.hidden = false;
-      return;
-    }
+    if (!html.trim()) return showError('Paste saved HTML or reset the fixture first.');
+    if (html.length > 250000) return showError('Use a smaller sample, up to 250,000 characters.');
+    if (/^https?:\/\/\S+$/i.test(html.trim())) return showError('Paste saved HTML, not a URL. Nothing is fetched.');
+    clearOutput('');
     try {
       var data = extract(html);
       render(data);
-      $('status').textContent = 'Parsed ' + html.length.toLocaleString() + ' characters · ' +
-        (data.title ? 'title found' : 'no title') + ' · ' +
-        (data.price ? 'price found' : 'no price') + ' · ' +
-        data.rows.length + ' table rows.';
+      var count = [data.title, data.price, data.description].filter(Boolean).length;
+      $('status').textContent = count + '/3 fields found · ' + data.rows.length +
+        (data.rows.length === 1 ? ' data row' : ' data rows') + ' · ' + data.source + '.';
     } catch (e){
-      err.textContent = 'That HTML could not be parsed: ' + e.message;
-      err.hidden = false;
+      showError('Could not extract this HTML. Check the markup or reset the fixture.');
     }
   }
 
-  $('source').value = FIXTURE;
-  $('run').addEventListener('click', run);
-  $('reset').addEventListener('click', function(){
+  function reset(){
     $('source').value = FIXTURE;
-    $('status').textContent = 'Fixture restored. Press “Run extraction”.';
-    $('error').hidden = true;
+    run();
+  }
+
+  $('source').addEventListener('input', function(){
+    clearOutput('Source changed. Run extraction to update the result.');
   });
-  run();
+  $('run').addEventListener('click', run);
+  $('reset').addEventListener('click', reset);
+  reset();
 })();
 </script>
 </body>

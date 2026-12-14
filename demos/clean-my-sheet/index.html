@@ -9,33 +9,10 @@
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{
-  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
-  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
-  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){
-  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--text);outline-offset:2px}
-.wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
-.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
-.back:hover{color:var(--text)}
-.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
-main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
-h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
-.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
+.wrap{max-width:var(--wide)}
+main.wrap{padding-block:var(--sp-5)}
+.eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+.lede{margin-bottom:var(--sp-3)}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:74ch;margin:0 0 var(--sp-5)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
@@ -48,14 +25,15 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .file-btn{position:relative;overflow:hidden}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .field-label{display:block;font:12px var(--mono);color:var(--muted);margin:0 0 var(--sp-1)}
-textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:var(--sp-2);font:13px/1.55 var(--mono)}
+textarea{width:100%;min-height:10rem;resize:vertical;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:var(--sp-2);font:1rem/1.5 var(--mono)}
 textarea#output{min-height:200px}
-.options{border:1px solid var(--line);border-radius:var(--radius);margin:var(--sp-3) 0 0;padding:var(--sp-2) var(--sp-3);display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4)}
+textarea::placeholder{color:var(--muted);opacity:1}
+.options{min-width:0;border:1px solid var(--line);border-radius:var(--radius);margin:var(--sp-3) 0 0;padding:var(--sp-2) var(--sp-3);display:flex;flex-wrap:wrap;gap:0 var(--sp-4)}
 .options legend{font:12px var(--mono);color:var(--muted);padding:0 var(--sp-1)}
 .options label{display:flex;align-items:center;gap:6px;font-size:.9375rem;color:var(--muted)}
-.options input{accent-color:var(--text)}
+.options input{flex:none;width:18px;height:18px;accent-color:var(--text);margin:0}
 .run-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-3) 0 0}
-.hint{font:12px var(--mono);color: var(--muted)}
+.hint{font:12px var(--mono);color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0 0 var(--sp-4);padding:0;border-top:1px solid var(--line)}
 .stats>div{padding-top:var(--sp-2)}
 .stats dt{font:12px var(--mono);color:var(--muted)}
@@ -63,7 +41,7 @@ textarea#output{min-height:200px}
 h3{font:400 1.125rem/1.3 var(--serif);margin:var(--sp-4) 0 var(--sp-2)}
 table{width:100%;border-collapse:collapse;font-size:.9375rem}
 th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
-th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+th{font:12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 .report-wrap{overflow-x:auto}
 .issues{margin:0;padding-left:18px;color:var(--muted);font-size:.9375rem}
@@ -73,6 +51,46 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot a{color:var(--text)}
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 var(--sp-4)}}
+ .btn,.options label{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+.btn,.options label{cursor:pointer}
+.btn,textarea{border-color:var(--muted)}
+.btn{justify-content:center;max-width:100%;font-size:13px;overflow-wrap:anywhere}
+.btn:disabled{color:var(--muted);cursor:not-allowed;background:none;border-style:dashed}
+.file-btn input{width:100%;height:100%;margin:0}
+.file-btn:focus-within,.options label:focus-within,#result-head:focus{outline:2px solid var(--text);outline-offset:3px}
+.field-label,.hint,.note,.options legend{font-size:.875rem;line-height:1.5}
+.panel-actions{max-width:100%}
+.note{margin-bottom:var(--sp-4)}
+.report-wrap th,.report-wrap td{overflow-wrap:anywhere}
+.report-wrap th:not(:first-child){width:25%}
+.demo-foot a{margin-inline-end:var(--sp-3)}
+@media(max-width:520px){
+  .panel{padding:var(--sp-3)}
+  .panel-actions{width:100%}
+  .panel-actions .btn{flex:1 1 auto;padding-inline:8px}
+  .panel-head{gap:var(--sp-2)}
+  .stats dt{font-size:.875rem}
+  .issues,.options label{font-size:.875rem}
+}
+
+.dz-page textarea { border-color: var(--muted); }
+#copy-status:empty { margin: 0; }
+.options label:has(input:focus-visible) input { outline: none; }
+/* Keep focused controls clear of the sticky studio bar. */
+html { scroll-padding-top: 80px; }
+.dz-brand, .skip, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.dz-crumb { color: var(--muted); }
+.dz-bar-inner { gap: 4px 8px; }
+main { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .wrap, .wrap-wide { padding-inline: 16px; }
+  .dz-page .btn { padding-inline: 9px; }
+}
+@media (max-width: 380px) {
+  html { scroll-padding-top: 108px; }
+  .dz-crumb { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body class="dz-page dz-tool">
@@ -82,52 +100,54 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     <a class="dz-brand" href="/">Harry OneZion</a>
     <span class="dz-crumb" aria-hidden="true">/</span>
     <a class="dz-back" href="/demos/">All demos</a>
-    <span class="dz-badge">Sample data</span>
+    <span class="dz-badge">Real</span>
   </div>
 </header>
 <main class="wrap">
-  <p class="eyebrow">Sample · Excel &amp; CSV cleanup</p>
+  <p class="eyebrow">Local CSV cleanup · Synthetic sample</p>
   <h1>Clean My Sheet</h1>
-  <p class="lede">Paste a messy CSV. The page removes duplicate rows, normalises dates and currency, and writes down every empty cell. It is a demo: no client data is used, and nothing is uploaded.</p>
-  <p class="note">Everything runs in this tab. The file you pick is read locally with the browser File API and never leaves your machine.</p>
+  <p class="lede">Paste a CSV, choose the cleanup rules and download the result. You’ll see duplicate and empty cell counts, or the first row that needs fixing.</p>
+  <p class="note">Files stay in your browser. Use a UTF-8 CSV, not an Excel workbook.</p>
+  <noscript>Enable JavaScript to clean a CSV in this tab.</noscript>
 
   <section class="panel" id="tool" aria-labelledby="input-head">
     <div class="panel-head">
       <h2 id="input-head">1 · Input</h2>
       <div class="panel-actions">
-        <button class="btn" id="load-sample" type="button">Load a messy sample</button>
+        <button class="btn" id="load-sample" type="button">Load sample</button>
         <label class="btn file-btn">Choose CSV<input type="file" id="file" accept=".csv,text/csv,text/plain"></label>
         <button class="btn" id="clear" type="button">Clear</button>
       </div>
     </div>
-    <label class="field-label" for="input">Paste the CSV (first row is the header)</label>
+    <label class="field-label" for="input">CSV text · first row is the header</label>
     <textarea id="input" spellcheck="false" placeholder="Name,Signup Date,Plan,Amount&#10;Alice Chan,2024/3/5,Pro,&quot;HK$1,280.00&quot;"></textarea>
     <fieldset class="options">
       <legend>Clean-up rules</legend>
-      <label><input type="checkbox" id="opt-dedupe" checked> Remove duplicate rows</label>
+      <label><input type="checkbox" id="opt-dedupe" checked> Remove exact duplicates</label>
       <label><input type="checkbox" id="opt-dates" checked> Dates → YYYY-MM-DD</label>
       <label><input type="checkbox" id="opt-money" checked> Currency → plain numbers</label>
-      <label><input type="checkbox" id="opt-trim" checked> Trim whitespace</label>
+      <label><input type="checkbox" id="opt-trim" checked> Trim outer spaces</label>
     </fieldset>
+    <p class="hint">Duplicates are checked before date and currency changes. Ambiguous dates use day first. Currency labels are removed without conversion.</p>
     <p class="run-row">
       <button class="btn btn-solid" id="run" type="button">Clean it</button>
-      <span class="hint">Nothing is sent anywhere.</span>
+      <span class="hint" id="state" role="status">Use the sample to try all four rules.</span>
     </p>
-    <p class="error" id="error" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
   </section>
 
   <section class="panel" id="result" hidden aria-labelledby="result-head">
     <div class="panel-head">
-      <h2 id="result-head">2 · Result</h2>
+      <h2 id="result-head" tabindex="-1">2 · Result</h2>
       <div class="panel-actions">
-        <button class="btn" id="copy" type="button">Copy CSV</button>
-        <button class="btn btn-solid" id="download" type="button">Download CSV</button>
+        <button class="btn" id="copy" type="button" disabled>Copy CSV</button>
+        <button class="btn btn-solid" id="download" type="button" disabled>Download CSV</button>
       </div>
     </div>
     <dl class="stats" id="stats"></dl>
-    <h3>Null report</h3>
-    <p class="note" style="margin-bottom:8px">Counted after cleaning. A row can be valid and still have an empty cell; the paid job writes down every one.</p>
-    <div class="report-wrap" tabindex="0" role="region" aria-label="Null report table">
+    <h3>Empty cells by column</h3>
+    <p class="note" style="margin-bottom:8px">Counts use the rows remaining after cleanup.</p>
+    <div class="report-wrap" tabindex="0" role="region" aria-label="Empty cells by column">
       <table>
         <thead><tr><th scope="col">Column</th><th scope="col">Empty cells</th><th scope="col">Empty %</th></tr></thead>
         <tbody id="null-body"></tbody>
@@ -135,24 +155,25 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     </div>
     <ul class="issues" id="issues"></ul>
     <h3>Cleaned CSV</h3>
-    <label class="field-label" for="output">This is the file the download button gives you</label>
+    <label class="field-label" for="output">Review before copying or downloading. Formulas are not evaluated or removed.</label>
+    <p class="note" id="copy-status" role="status"></p>
     <textarea id="output" readonly spellcheck="false"></textarea>
   </section>
 
   <section class="dz-how" aria-labelledby="how-head">
     <h2 id="how-head">How it works</h2>
-    <p>Everything below runs in this tab. The text or file you provide is parsed, cleaned and reported by the page's own JavaScript; nothing is uploaded.</p>
+    <p>All four rules run in this tab. The sample is synthetic. Your CSV isn’t uploaded.</p>
     <ul>
-      <li><strong>Parse:</strong> a small CSV parser keeps quoted fields with commas or line breaks together, so cleaning never splits a value it should keep whole.</li>
-      <li><strong>Rules:</strong> duplicate rows are compared whole; dates in ISO, slash and month-name forms become <code>YYYY-MM-DD</code>; currency symbols and thousands separators are removed; whitespace is trimmed when that rule is on. A value that cannot be read is left empty and listed, not guessed.</li>
-      <li><strong>Report:</strong> the null report counts empty cells per column after cleaning, and the cleaned CSV is built from the same rows as the counts, so the file and the report cannot disagree.</li>
-      <li><strong>Limits:</strong> a browser tab has a memory ceiling, so very large files belong in the production job. No network request is made at any point.</li>
+      <li><strong>Parse:</strong> commas and line breaks inside quoted cells are preserved. Rows with too many or too few fields stop the run. Blank lines are counted separately from empty fields.</li>
+      <li><strong>Rules:</strong> trimming removes outer spaces. Exact duplicates are compared across every column before date or currency formatting. A date such as <code>05/03/2024</code> is read as 5 March. Unrecognized values are left in place.</li>
+      <li><strong>Report:</strong> empty cell counts and the download use the same cleaned rows. Changing the input, file or rules clears the result until you run it again.</li>
+      <li><strong>Limits:</strong> the CSV must fit in browser memory. Inspect formulas and currency labels before opening a file in a spreadsheet.</li>
     </ul>
   </section>
 </main>
 <footer class="demo-foot">
   <div class="wrap">
-    Demo only — not client work. Built by Harry OneZion. <a href="/hire/">Need this run on your own file?</a> · <a href="/demos/">All demos</a>
+    Personal demo by Harry OneZion, not client work.<br><a href="/hire/">Work with me</a> <a href="/demos/">All demos</a>
   </div>
 </footer>
 <script>
@@ -173,29 +194,58 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 
   var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 
+  // Validate each record before cleanup. Track physical lines separately:
+  // a quoted cell may contain a newline, so a row index is not a line number.
   function parseCsv(text){
-    text = String(text).replace(/^﻿/, '');
-    var rows = [], row = [], field = '', inQuotes = false, i, c;
-    for (i = 0; i < text.length; i++){
-      c = text[i];
-      if (inQuotes){
+    text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var rows = [], row = [], field = '', quoted = false, closed = false;
+    var line = 1, start = 1, emptyLines = 0;
+    function location(){
+      return 'Row ' + (rows.length + 1) + (start !== rows.length + 1 ? ' (line ' + start + ')' : '') + ': ';
+    }
+    function finishRow(){
+      // A blank line is not the same as an explicit empty record (e.g. , or "").
+      if (!row.length && !field && !closed) { emptyLines++; return; }
+      row.push(field);
+      if (rows.length && row.length !== rows[0].length) {
+        throw new Error(location() + 'expected ' + rows[0].length + ' columns from the header, found ' +
+          row.length + '. Check commas and quotes. Use a comma for an empty field.');
+      }
+      rows.push(row);
+      row = [];
+      field = '';
+      closed = false;
+    }
+    for (var i = 0; i < text.length; i++){
+      var c = text[i];
+      if (quoted){
         if (c === '"'){
           if (text[i+1] === '"'){ field += '"'; i++; }
-          else inQuotes = false;
-        } else field += c;
-        continue;
+          else { quoted = false; closed = true; }
+        } else {
+          if (c === '\n') line++;
+          field += c;
+        }
+      } else if (c === '\n'){
+        finishRow();
+        start = ++line;
+      } else if (c === ','){
+        row.push(field);
+        field = '';
+        closed = false;
+      } else if (closed){
+        throw new Error(location() + 'expected a comma after the closing quote.');
+      } else if (c === '"'){
+        if (field) throw new Error(location() + 'a quoted field must start with a quote.');
+        quoted = true;
+      } else {
+        field += c;
       }
-      if (c === '"'){ inQuotes = true; continue; }
-      if (c === ','){ row.push(field); field = ''; continue; }
-      if (c === '\r' || c === '\n'){
-        if (c === '\r' && text[i+1] === '\n') i++;
-        row.push(field); rows.push(row); row = []; field = '';
-        continue;
-      }
-      field += c;
     }
-    if (field.length || row.length){ row.push(field); rows.push(row); }
-    return rows;
+    if (quoted) throw new Error(location() + 'missing closing quote.');
+    if (field || row.length || closed) finishRow();
+    if (rows.length < 2) throw new Error('Include a header and at least one data row.');
+    return { rows: rows, blankLines: emptyLines };
   }
 
   function isoDate(y, m, d){
@@ -245,14 +295,13 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
       /\b(?:HKD|USD|EUR|GBP|CNY|RMB)$/i.test(s);
     if (!paren && !hasSymbol && s.indexOf(',') === -1) return null;
     if (paren) s = s.slice(1, -1).trim();
-    s = s.replace(/^(?:HK\$|US\$|S\$|A\$|C\$|[$€£¥])\s*/i, '').replace(/\s*(?:HKD|USD|EUR|GBP|CNY|RMB)$/i, '');
-    s = s.replace(/,/g, '');
-    if (!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
-    var n = Number(s);
-    if (!isFinite(n)) return null;
-    if (paren) n = -Math.abs(n);
-    var out = Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
-    return { value: out, wasNegativeParentheses: paren };
+    s = s.replace(/^(?:HK\$|US\$|S\$|A\$|C\$|[$€£¥]|(?:HKD|USD|EUR|GBP|CNY|RMB)\b)\s*/i, '')
+      .replace(/\s*(?:HKD|USD|EUR|GBP|CNY|RMB)$/i, '');
+    // Only strip well-formed thousands separators; never round via Number().
+    if (!/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s)) return null;
+    var value = s.replace(/,/g, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    if (paren && !value.startsWith('-')) value = '-' + value;
+    return { value: value };
   }
 
   function csvEscape(v){
@@ -262,49 +311,67 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 
   function toCsv(header, rows){
     return [header].concat(rows).map(function(r){
-      return r.map(csvEscape).join(',');
+      return r.length === 1 && r[0] === '' ? '""' : r.map(csvEscape).join(',');
     }).join('\r\n');
   }
 
-  function run(){
-    var err = $('error');
-    err.hidden = true;
-    var raw = $('input').value;
-    if (!raw.trim()){
-      err.textContent = 'Paste a CSV first, or press “Load a messy sample”.';
-      err.hidden = false;
-      return;
-    }
-    var all = parseCsv(raw);
-    var blankRows = 0;
-    all = all.filter(function(r){
-      if (r.every(function(c){ return String(c).trim() === ''; })){ blankRows++; return false; }
-      return true;
-    });
-    if (all.length < 2){
-      err.textContent = 'Need a header row and at least one data row.';
-      err.hidden = false;
-      return;
-    }
-    var header = all[0].map(function(h, i){
-      var t = String(h).replace(/\s+/g, ' ').trim();
-      return t || ('Column ' + (i + 1));
-    });
-    var rows = all.slice(1).map(function(r){
-      return header.map(function(_, i){ return r[i] === undefined ? '' : String(r[i]); });
-    });
+  // Textareas normalize CRLF to LF; retain the actual CSV bytes for download.
+  var exportCsv = '';
+  var revision = 0;
+  var fileRequest = 0;
 
+  function invalidate(message){
+    revision++;
+    $('state').textContent = message || '';
+    $('error').hidden = true;
+    $('error').textContent = '';
+    $('result').hidden = true;
+    $('copy').disabled = $('download').disabled = true;
+    exportCsv = '';
+    $('output').value = '';
+    $('copy-status').textContent = '';
+    ['stats', 'null-body', 'issues'].forEach(function(id){ $(id).textContent = ''; });
+  }
+
+  function fail(message){
+    invalidate();
+    $('error').textContent = message;
+    $('error').hidden = false;
+    $('error').scrollIntoView({block: 'nearest'});
+  }
+
+  function run(){
+    invalidate();
+    var raw = $('input').value;
+    if (!raw.trim()) return fail('Paste a CSV first or choose Load sample.');
+    var parsed;
+    try { parsed = parseCsv(raw); }
+    catch (error) { return fail(error.message); }
     var optTrim = $('opt-trim').checked;
     var optDates = $('opt-dates').checked;
     var optMoney = $('opt-money').checked;
     var optDedupe = $('opt-dedupe').checked;
+    var all = parsed.rows;
+    if (optTrim) all = all.map(function(row){ return row.map(function(cell){ return cell.trim(); }); });
+    var header = all[0];
+    var rows = all.slice(1);
+    var inputCount = rows.length;
+    var duplicates = 0;
+    if (optDedupe){
+      var seen = new Set();
+      rows = rows.filter(function(row){
+        var key = JSON.stringify(row);
+        if (seen.has(key)){ duplicates++; return false; }
+        seen.add(key);
+        return true;
+      });
+    }
 
     var dates = 0, ambiguous = 0, badDates = 0;
     var money = 0;
     var cleaned = rows.map(function(r){
       return r.map(function(cell){
         var c = cell;
-        if (optTrim) c = c.replace(/\s+/g, ' ').trim();
         if (optDates){
           var d = parseDate(c);
           if (d){
@@ -322,17 +389,6 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
       });
     });
 
-    var duplicates = 0;
-    if (optDedupe){
-      var seen = Object.create(null);
-      cleaned = cleaned.filter(function(r){
-        var key = r.map(function(c){ return c.toLowerCase(); }).join('\u0001');
-        if (seen[key]){ duplicates++; return false; }
-        seen[key] = true;
-        return true;
-      });
-    }
-
     var nulls = header.map(function(_, i){
       return cleaned.filter(function(r){ return r[i] === ''; }).length;
     });
@@ -342,7 +398,7 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     }).length;
 
     var stats = [
-      ['Rows in', String(rows.length + blankRows)],
+      ['Rows in', String(inputCount)],
       ['Rows out', String(cleaned.length)],
       ['Duplicates removed', String(duplicates)],
       ['Empty cells', String(emptyCells)]
@@ -353,12 +409,12 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
 
     $('null-body').innerHTML = header.map(function(h, i){
       var pct = cleaned.length ? ((nulls[i] / cleaned.length) * 100).toFixed(1) + '%' : '—';
-      return '<tr><td>' + h.replace(/[<>&]/g, function(ch){ return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&amp;'; }) +
+      return '<tr><td>' + (h || 'Column ' + (i + 1) + ' (unnamed)').replace(/[<>&]/g, function(ch){ return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&amp;'; }) +
         '</td><td class="num">' + nulls[i] + '</td><td class="num">' + pct + '</td></tr>';
     }).join('');
 
     var issues = [];
-    issues.push('Blank rows dropped before cleaning: ' + blankRows + '.');
+    if (parsed.blankLines) issues.push('Blank lines ignored: ' + parsed.blankLines + '. Empty fields are retained.');
     issues.push('Rows with at least one empty cell: ' + rowsWithEmpty + ' of ' + cleaned.length + '.');
     if (optDates){
       issues.push('Dates normalised: ' + dates + '.');
@@ -369,48 +425,82 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     if (!optDedupe) issues.push('Duplicate removal was off.');
     $('issues').innerHTML = issues.map(function(t){ return '<li>' + t.replace(/[<>&]/g, '') + '</li>'; }).join('');
 
-    var csv = toCsv(header, cleaned);
-    $('output').value = csv;
+    exportCsv = toCsv(header, cleaned);
+    $('output').value = exportCsv;
     $('result').hidden = false;
-    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('copy').disabled = $('download').disabled = false;
+    $('state').textContent = 'Cleaned ' + inputCount + ' rows. Review the result before exporting.';
+    $('result-head').focus({preventScroll: true});
+    $('result').scrollIntoView({ block: 'start' });
   }
 
+  function changeInput(message){
+    fileRequest++;
+    $('run').disabled = false;
+    $('file').value = '';
+    invalidate(message);
+  }
+
+  $('input').addEventListener('input', function(){
+    changeInput('Input changed. Run cleanup to update the result.');
+  });
+  document.querySelector('.options').addEventListener('change', function(){
+    invalidate('Rules changed. Run cleanup to update the result.');
+  });
   $('load-sample').addEventListener('click', function(){
+    changeInput('Sample loaded. Choose Clean it to see the result.');
     $('input').value = SAMPLE;
     $('input').focus();
   });
   $('clear').addEventListener('click', function(){
+    changeInput('Input cleared.');
     $('input').value = '';
-    $('result').hidden = true;
     $('input').focus();
   });
-  $('file').addEventListener('change', function(e){
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function(){
-      $('input').value = String(reader.result);
-      $('error').hidden = true;
-    };
-    reader.onerror = function(){
-      $('error').textContent = 'Could not read that file. Try pasting the text instead.';
-      $('error').hidden = false;
-    };
-    reader.readAsText(f);
+  $('file').addEventListener('change', async function(e){
+    var file = e.target.files[0];
+    changeInput(file ? 'Reading CSV locally…' : 'No file selected.');
+    if (!file) return;
+    var token = fileRequest;
+    $('run').disabled = true;
+    try {
+      var bytes = await file.arrayBuffer();
+      if (token !== fileRequest) return;
+      $('input').value = new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+      invalidate('File loaded. Choose Clean it to check the rows.');
+    } catch (error) {
+      if (token === fileRequest) fail('Could not read this file as UTF-8. Previous text kept. Choose another CSV or paste the data.');
+    } finally {
+      if (token === fileRequest) $('run').disabled = false;
+    }
   });
   $('run').addEventListener('click', run);
-  $('copy').addEventListener('click', function(){
-    var text = $('output').value;
-    if (!text) return;
-    var btn = this, label = btn.textContent;
-    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ selectOutput(); done(); });
-    } else { selectOutput(); done(); }
+  $('copy').addEventListener('click', async function(){
+    if ($('result').hidden || this.disabled) return;
+    var current = revision;
+    this.disabled = true;
+    $('copy-status').textContent = 'Copying…';
+    try {
+      var write = navigator.clipboard.writeText($('output').value);
+      if (!write || typeof write.then !== 'function') throw new Error('No clipboard confirmation');
+      await write;
+      if (current === revision) {
+        $('copy-status').textContent = 'Copied CSV to the clipboard.';
+        $('copy-status').scrollIntoView({ block: 'nearest' });
+      }
+    } catch (error) {
+      if (current !== revision) return;
+      $('copy-status').textContent = 'Automatic copy failed. Use Copy, Ctrl+C or ⌘C on the selected CSV.';
+      $('output').focus();
+      $('output').select();
+      $('copy-status').scrollIntoView({ block: 'nearest' });
+    } finally {
+      if (current === revision) this.disabled = false;
+    }
   });
   $('download').addEventListener('click', function(){
-    var text = $('output').value;
-    if (!text) return;
+    var text = exportCsv;
+    if (!text || $('result').hidden || this.disabled) return;
     var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -422,11 +512,6 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
   });
 
-  function selectOutput(){
-    var out = $('output');
-    out.focus();
-    out.select();
-  }
 })();
 </script>
 </body>

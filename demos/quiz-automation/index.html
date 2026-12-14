@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
-<title>Quiz Automation — working demo</title>
-<meta name="description" content="A working quiz generator and auto-marker: extract questions and the answer key from bundled text, then score each answer.">
+<title>Quiz parser &amp; marker · Harry OneZion</title>
+<meta name="description" content="Paste authored Q1. and Answer: lines to build a local quiz and check responses against your own keys. Includes a synthetic sample.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .demo-hero { padding-bottom: var(--sp-5); }
+.demo-hero { padding-block: var(--sp-5); }
   .demo-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-4); }
-  .how { margin: 0 0 var(--sp-5); }
+  .how { margin-top: var(--sp-5); }
   .how summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .how summary:hover { color: var(--text); }
   .how[open] summary { margin-bottom: var(--sp-3); }
@@ -24,7 +24,7 @@
   .panel h2 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-1); }
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
   .panel-head p { margin: 0; font: 12px var(--mono); color: var(--muted); }
-  .source { width: 100%; min-height: 27rem; resize: vertical; font: 12px/1.55 var(--mono); white-space: pre; overflow: auto; }
+  .source { width: 100%; min-height: 19rem; resize: vertical; font: 1rem/1.5 var(--mono); white-space: pre-wrap; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
   .actions .btn { padding: 7px 11px; }
   .status { margin: var(--sp-3) 0 0; font: 12px var(--mono); color: var(--muted); min-height: 1.5em; }
@@ -32,8 +32,8 @@
   .key-table { width: 100%; font-size: 12px; margin-top: var(--sp-2); }
   .key-table th { padding: var(--sp-2) 4px; }
   .key-table td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: top; }
-  .key-table td:first-child { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
-  .key-table .type { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  .key-table td:first-child { font: 12px var(--mono); color: var(--muted); white-space: normal; }
+  .key-table .type { font: 12px var(--mono); color: var(--muted); white-space: normal; }
   details.key { margin-top: var(--sp-4); border-top: 1px solid var(--line); padding-top: var(--sp-3); }
   details.key summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .04em; color: var(--muted); }
   details.key summary:hover { color: var(--text); }
@@ -49,12 +49,12 @@
   .q legend { padding: 0 5px; font: 12px var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
   .q-prompt { margin: 0 0 var(--sp-2); font-size: .9375rem; line-height: 1.5; }
   .opts { display: grid; gap: var(--sp-1); }
-  .opt { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border: 1px solid var(--line); padding: 8px 10px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
-  .opt:hover { border-color: var(--line-strong); }
+  .opt { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border: 1px solid var(--muted); padding: 8px 10px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
+  .opt:hover { border-color: var(--text); }
   .opt:has(input:checked) { background: var(--text); color: var(--bg); border-color: var(--text); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
-  .opt input:focus-visible { outline: none; }
-  .opt input { margin-top: 2px; accent-color: var(--text); flex: none; }
+  .dz-page .opt:has(input:focus-visible) input { outline: none; }
+  .opt input { margin: 0; width: 18px; height: 18px; accent-color: var(--text); flex: none; }
   .opt-letter { font: 12px var(--mono); flex: none; }
   .short-answer { width: 100%; margin-top: var(--sp-2); }
   .q-feedback { margin: var(--sp-2) 0 0; font: 12px/1.5 var(--mono); color: var(--muted); display: none; }
@@ -67,6 +67,45 @@
   .quiz-actions-top { margin: 0 0 var(--sp-3); }
   .empty { border: 1px dashed var(--line-strong); padding: var(--sp-4); color: var(--muted); font-size: .9375rem; }
   .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
+
+  .panel, .q, .opts, .opt > span, .demo-grid > * { min-width: 0; }
+  .section-note, .status, .quiz-top p, .panel-head p, .q-feedback, .key-table { font-size: .875rem; line-height: 1.5; }
+  .status { white-space: pre-line; }
+  .q legend { max-width: 100%; }
+  .chip, .key-table th { font-size: 12px; }
+  .raw-source { border-top: 1px solid var(--line); margin-top: var(--sp-3); }
+  .raw-source > summary::after { content: "+"; }
+  .raw-source[open] > summary::after { content: "−"; }
+  #source-help { margin: 0 0 var(--sp-2); }
+  summary, .short-answer { min-height: 44px; }
+  .how summary, details.key summary { padding-block: 13px; font-size: 13px; line-height: 1.4; }
+  .btn, #source, #quiz-form .short-answer { border-color: var(--muted); }
+  .btn { font-size: 13px; }
+  .btn:disabled { cursor: not-allowed; color: var(--muted); border-style: dashed; background: none; }
+  #score-card:focus { outline: 2px solid var(--text); outline-offset: 3px; }
+  .short-answer::placeholder { color: var(--muted); opacity: 1; }
+  @media (max-width: 720px) {
+    .demo-meta, .lede { margin-bottom: var(--sp-2); }
+    .source { min-height: 12rem; }
+    .panel { padding: var(--sp-3); }
+    .panel-head { gap: 4px 12px; margin-bottom: var(--sp-2); }
+    .panel-head p, .quiz-top p { font-size: .8125rem; }
+  }
+/* Keep focused controls clear of the sticky studio bar. */
+html { scroll-padding-top: 80px; }
+.dz-brand, .skip, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.dz-crumb { color: var(--muted); }
+.dz-bar-inner { gap: 4px 8px; }
+main { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .wrap, .wrap-wide { padding-inline: 16px; }
+  .dz-page .btn { padding-inline: 9px; }
+}
+@media (max-width: 380px) {
+  html { scroll-padding-top: 108px; }
+  .dz-crumb { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body class="dz-page dz-tool">
@@ -76,7 +115,7 @@
     <a class="dz-brand" href="/">Harry OneZion</a>
     <span class="dz-crumb" aria-hidden="true">/</span>
     <a class="dz-back" href="/demos/">All demos</a>
-    <span class="dz-badge">Sample data</span>
+    <span class="dz-badge">Real</span>
   </div>
 </header>
 
@@ -84,45 +123,42 @@
   <section class="section demo-hero">
     <div class="wrap-wide">
       <div class="demo-meta">
-        <span class="badge">Demo B2</span>
-        <span class="chip">Runs in the browser</span>
-        <span class="chip">No network calls</span>
-        <span class="chip">Synthetic lesson text</span>
+        <span class="chip">Local grading</span>
+        <span class="chip">Synthetic sample</span>
       </div>
-      <h1>Generate a quiz, then mark it for real</h1>
-      <p class="lede">The generator parses the bundled lesson text into questions, options and an answer key. The quiz below is built from that extraction; marking scores every question and accepts a one-letter typo on short answers at half credit.</p>
-
+      <h1>Quiz parser &amp; marker</h1>
+      <p class="lede">Turn your own <code>Q1.</code> and <code>Answer:</code> lines into a quiz and check the answers locally. This parses authored questions, not prose. No AI is used.</p>
+      <noscript>This local quiz needs JavaScript to parse and mark answers.</noscript>
 
       <div class="demo-grid">
         <section class="panel" aria-labelledby="source-title">
           <div class="panel-head">
-            <h2 id="source-title">Lesson + answer key</h2>
-            <p id="source-meta">bundled sample</p>
+            <h2 id="source-title">1 · Questions &amp; key</h2>
+            <p id="source-meta"></p>
           </div>
           <div class="actions">
-            <button class="btn" type="button" id="generate">Generate quiz</button>
+            <button class="btn btn-solid" type="button" id="generate">Build quiz</button>
             <button class="btn" type="button" id="load-sample">Load sample</button>
           </div>
-          <p class="status" id="gen-status" role="status" aria-live="polite"></p>
+          <p class="status" id="gen-status" role="status"></p>
           <details class="raw-source" open>
-            <summary>Lesson text and answer key</summary>
-          <label class="section-note" for="source">Editable source text</label>
-          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
-          <p class="section-note" id="source-help">Change the text, then generate. Generation replaces the quiz and clears the current attempt.</p>
-
-          <details class="key" id="key-details">
-            <summary id="key-summary">Answer key</summary>
-            <table class="key-table">
-              <thead><tr><th>Q</th><th>Type</th><th>Accepted answer</th></tr></thead>
-              <tbody id="key-rows"></tbody>
-            </table>
-          </details>
+            <summary>Edit questions &amp; answers</summary>
+            <label class="section-note" for="source">Editable source text</label>
+            <p class="section-note" id="source-help">Use the sample or replace it. Rebuilding clears your attempt.</p>
+            <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help" rows="9"></textarea>
+            <details class="key" id="key-details">
+              <summary id="key-summary">Answer key</summary>
+              <table class="key-table">
+                <thead><tr><th scope="col">Q</th><th scope="col">Type</th><th scope="col">Accepted answer</th></tr></thead>
+                <tbody id="key-rows"></tbody>
+              </table>
+            </details>
           </details>
         </section>
 
         <section class="panel" aria-labelledby="quiz-title">
           <div class="quiz-top">
-            <h2 id="quiz-title">Generated quiz</h2>
+            <h2 id="quiz-title">2 · Take the quiz</h2>
             <p id="quiz-meta"></p>
           </div>
           <div class="score-card" id="score-card" hidden tabindex="-1" aria-live="polite">
@@ -134,11 +170,11 @@
           </div>
           <form id="quiz-form" novalidate>
             <div class="quiz-actions quiz-actions-top">
-              <button class="btn" type="submit">Mark answers</button>
+              <button class="btn btn-solid" id="mark-top" type="submit">Mark answers</button>
             </div>
             <div id="quiz-body"></div>
             <div class="quiz-actions">
-              <button class="btn" type="submit" id="mark">Mark answers</button>
+              <button class="btn btn-solid" type="submit" id="mark">Mark answers</button>
               <button class="btn" type="button" id="reset-attempt">Reset attempt</button>
             </div>
             <p class="status" id="mark-status" role="status" aria-live="polite"></p>
@@ -147,24 +183,21 @@
       </div>
 
       <details class="how card" open>
-        <summary>How it works</summary>
+        <summary>How it works · format &amp; scoring rules</summary>
         <ol class="how-list">
-          <li>Architecture: one static HTML file. Extraction and marking run in the browser — no backend, database or external service, and no model call.</li>
-          <li>The bundled synthetic lesson contains numbered questions (<code>Q1.</code>), options (<code>A)</code>…<code>D)</code>) and an <code>Answer:</code> line. Nothing is hand-authored into the quiz markup.</li>
-          <li>Generation splits the text into question blocks, classifies each as multiple-choice or short-answer, and parses the answer key. Alternative short answers are separated by <code>|</code>.</li>
-          <li>Marking compares each response with the key: multiple-choice is exact; short answers are normalised (case, punctuation, spacing) and accepted at half credit when one edit away from an accepted answer.</li>
-          <li>Try it: mark without answering to see the empty-answer state, answer correctly and incorrectly, then edit the source (for example remove a question) and regenerate. The quiz rebuilds from the text. Reloading clears the attempt.</li>
-          <li>Run locally: serve the repo root (for example <code>python3 -m http.server</code>) and open <code>/demos/quiz-automation/</code>. No environment variables.</li>
+          <li>Write one prompt per line starting with <code>Q1.</code>, <code>Q2.</code> and so on. Finish each question with one <code>Answer:</code> line. Text before the first question is ignored.</li>
+          <li>For multiple choice, give at least two different option letters, e.g. <code>A) Rain</code> and <code>B) Snow</code>. The key must be one listed letter, e.g. <code>Answer: B</code>.</li>
+          <li>For short answers, separate alternatives with <code>|</code>. Spaces and case are normalized. Signed decimals must match in value: <code>−5.0</code> equals <code>-5</code>, not <code>5</code>. Other symbols and scripts are preserved.</li>
+          <li>Only single A–Z words of four or more letters allow half credit for one inserted, deleted or replaced letter. Numbers and all other answers use exact matching. Blank responses score zero; invalid questions are listed and left out of the total.</li>
         </ol>
       </details>
-      <p class="foot-note">Synthetic sample only. The water-cycle text and its questions were written for this demo; no third-party question bank is used. Source-format guide: <code>Q1.</code> starts a question, <code>A)</code> starts an option, <code>Answer:</code> sets the key; short answers use <code>|</code> between accepted forms.</p>
+      <p class="foot-note">Personal demo by Harry OneZion, not client work. The water-cycle questions are synthetic. Nothing is uploaded or saved by this tool.</p>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap-wide">
-    <p>Demo B2 of the batch B set. Built with the site's own tokens and no external libraries.</p>
     <p><a href="/demos/">← Back to all demos</a></p>
   </div>
 </footer>
@@ -174,19 +207,6 @@
   "use strict";
 
   var SAMPLE = [
-    "READING — THE WATER CYCLE",
-    "Synthetic lesson text for this demo. Written on 2026-12-14.",
-    "",
-    "Water is constantly moving between the ocean, the atmosphere and the land.",
-    "Energy from the sun drives evaporation, lifting water vapour into the air.",
-    "As the vapour rises it cools and condenses into tiny droplets that form clouds.",
-    "When droplets grow heavy enough they fall as precipitation: rain, snow, sleet or hail.",
-    "Some water soaks into the soil by infiltration and is stored as groundwater.",
-    "Plants take up groundwater and release it again through transpiration.",
-    "The cycle has no starting point; it is a loop, not a line.",
-    "",
-    "QUESTIONS AND ANSWER KEY",
-    "",
     "Q1. What is the main energy source that drives the water cycle?",
     "A) Heat from the Earth's core",
     "B) Energy from the sun",
@@ -238,98 +258,98 @@
   var form = document.getElementById("quiz-form");
 
   var questions = [];
+  var omitted = [];
+  var markButton = document.getElementById("mark");
+  var topMarkButton = document.getElementById("mark-top");
+  var resetButton = document.getElementById("reset-attempt");
 
   function esc(value) {
-    return String(value == null ? "" : value)
+    return String(value)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  // Canonical decimal strings, not floats: adjacent large integers and high
+  // precision decimals must not collapse to the same JS Number.
+  function normalize(value) {
+    var text = value.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+    var decimal = text.replace(/^−/, "-");
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(decimal)) return text;
+    var parts = decimal.replace(/^[+-]/, "").split(".");
+    var whole = parts[0].replace(/^0+/, "") || "0";
+    var fraction = (parts[1] || "").replace(/0+$/, "");
+    var sign = decimal[0] === "-" && (whole !== "0" || fraction) ? "-" : "";
+    return sign + whole + (fraction ? "." + fraction : "");
+  }
+
+  // Do not apply spelling credit to numbers, units, CJK or short codes.
+  function oneLetterOff(a, b) {
+    if (!/^[a-z]{4,}$/.test(a) || !/^[a-z]{4,}$/.test(b) || Math.abs(a.length - b.length) > 1) return false;
+    var i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + (a.length >= b.length ? 1 : 0)) === b.slice(i + (b.length >= a.length ? 1 : 0));
+  }
+
   function extract(text) {
-    var lines = text.split(/\r?\n/);
     var blocks = [];
     var current = null;
-    lines.forEach(function (line) {
-      var q = line.match(/^\s*Q(\d+)[.)]\s*(.+?)\s*$/i);
+    text.split(/\r?\n/).forEach(function (line) {
+      var q = line.match(/^\s*Q(\d+)[.)]\s*(.*)$/i);
       if (q) {
         current = {
-          number: Number(q[1]),
+          number: q[1].replace(/^0+(?=\d)/, ""),
           prompt: q[2].replace(/^short\s*answer\s*:\s*/i, "").trim(),
           options: [],
-          answerRaw: ""
+          keys: []
         };
         blocks.push(current);
         return;
       }
-      if (!current) return;
-      var option = line.match(/^\s*([A-H])[.)]\s*(.+?)\s*$/);
-      if (option) {
-        current.options.push({ letter: option[1].toUpperCase(), text: option[2].trim() });
-        return;
-      }
-      var answer = line.match(/^\s*Answer\s*:\s*(.+?)\s*$/i);
-      if (answer) {
-        current.answerRaw = answer[1].trim();
-      }
+      if (!current || !line.trim()) return;
+      var option = line.match(/^\s*([a-z])[.)]\s*(.*)$/i);
+      var answer = line.match(/^\s*Answer\s*[:：]\s*(.*)$/i);
+      if (option) current.options.push({ letter: option[1].toUpperCase(), text: option[2].trim() });
+      else if (answer) current.keys.push(answer[1].trim());
+      else current.malformed = true;
     });
 
-    return blocks.map(function (block) {
-      var type = block.options.length >= 2 ? "mcq" : "short";
-      var accepted = [];
-      if (type === "mcq") {
-        var letterMatch = block.answerRaw.match(/^([A-H])\b/i);
-        accepted = letterMatch ? [letterMatch[1].toUpperCase()] : [];
+    var used = new Set();
+    var duplicates = new Set();
+    blocks.forEach(function (block) {
+      if (used.has(block.number)) duplicates.add(block.number);
+      used.add(block.number);
+    });
+    omitted = [];
+    return blocks.filter(function (block) {
+      function skip(reason) {
+        omitted.push("Q" + block.number + ": " + reason + ".");
+        return false;
+      }
+      if (duplicates.has(block.number)) return skip("repeated question number");
+      if (!block.prompt) return skip("missing prompt");
+      if (block.malformed) return skip("unrecognized line, check the format");
+      if (block.keys.length > 1) return skip("use a single Answer: line");
+      var key = block.keys[0];
+      if (!key) return skip("missing answer key");
+      block.type = block.options.length ? "mcq" : "short";
+      if (block.type === "mcq") {
+        var letters = block.options.map(function (o) { return o.letter; });
+        if (new Set(letters).size < 2 || letters.length !== new Set(letters).size ||
+            block.options.some(function (o) { return !o.text; })) {
+          return skip("provide at least two nonempty options with distinct letters");
+        }
+        var index = letters.indexOf(key.toUpperCase());
+        if (!/^[a-z]$/i.test(key) || index < 0) return skip("answer must be one of " + letters.join(", "));
+        block.accepted = [letters[index]];
+        block.keyLabel = letters[index] + " · " + block.options[index].text;
       } else {
-        accepted = block.answerRaw.split("|").map(function (value) {
-          return normalize(value);
-        }).filter(Boolean);
+        var alternatives = key.split("|").map(function (v) { return v.trim(); });
+        if (alternatives.some(function (v) { return !v; })) return skip("empty answer alternative");
+        block.accepted = alternatives.map(normalize);
+        block.keyLabel = alternatives.join(" / ");
       }
-      return {
-        number: block.number,
-        prompt: block.prompt,
-        options: block.options,
-        type: type,
-        answerRaw: block.answerRaw,
-        accepted: accepted,
-        keyLabel: keyLabel(block, type, accepted)
-      };
+      return true;
     });
-  }
-
-  function keyLabel(block, type, accepted) {
-    if (!accepted.length) return "No key extracted";
-    if (type === "mcq") {
-      var letter = accepted[0];
-      var option = block.options.filter(function (item) { return item.letter === letter; })[0];
-      return letter + (option ? " — " + option.text : "");
-    }
-    return accepted.join(" / ");
-  }
-
-  function normalize(value) {
-    return String(value)
-      .toLowerCase()
-      .replace(/[‘’]/g, "'")
-      .replace(/[^a-z0-9'\s]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function levenshtein(a, b) {
-    if (a === b) return 0;
-    if (!a.length) return b.length;
-    if (!b.length) return a.length;
-    var previous = [];
-    for (var j = 0; j <= b.length; j += 1) previous[j] = j;
-    for (var i = 1; i <= a.length; i += 1) {
-      var current = [i];
-      for (var k = 1; k <= b.length; k += 1) {
-        var cost = a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1;
-        current[k] = Math.min(current[k - 1] + 1, previous[k] + 1, previous[k - 1] + cost);
-      }
-      previous = current;
-    }
-    return previous[b.length];
   }
 
   function renderKey() {
@@ -342,14 +362,14 @@
   }
 
   function renderQuiz() {
+    markButton.disabled = topMarkButton.disabled = resetButton.disabled = !questions.length;
     if (!questions.length) {
-      quizBody.innerHTML = '<p class="empty">No questions found. The generator looks for lines beginning <code>Q1.</code>, options <code>A)</code>, and <code>Answer:</code>. Fix the source and generate again.</p>';
-      quizMeta.textContent = "0 questions";
-      scoreCard.hidden = true;
+      quizBody.innerHTML = '<p class="empty">No gradable questions. Check the numbered prompts and answer keys, then build again.</p>';
+      quizMeta.textContent = "0 gradable";
       return;
     }
     quizBody.innerHTML = questions.map(function (question) {
-      var prompt = '<p class="q-prompt">' + esc(question.prompt) + '</p>';
+      var prompt = '<p class="q-prompt" id="prompt-' + question.number + '">' + esc(question.prompt) + '</p>';
       var body;
       if (question.type === "mcq") {
         body = '<div class="opts">' + question.options.map(function (option) {
@@ -358,16 +378,16 @@
         }).join("") + '</div>';
       } else {
         body = '<label class="section-note" for="short-' + question.number + '">Your answer</label>' +
-          '<input class="short-answer" id="short-' + question.number + '" name="q' + question.number + '" type="text" autocomplete="off" placeholder="Type the answer">';
+          '<input class="short-answer" id="short-' + question.number + '" name="q' + question.number + '" type="text" aria-describedby="prompt-' + question.number + '" autocomplete="off" placeholder="Type the answer">';
       }
-      return '<fieldset class="q" data-q="' + question.number + '">' +
+      return '<fieldset class="q" aria-describedby="prompt-' + question.number + '" data-q="' + question.number + '">' +
         '<legend>Q' + question.number + ' · ' + (question.type === "mcq" ? "multiple choice" : "short answer") + '</legend>' +
         prompt + body +
         '<p class="q-feedback" data-feedback></p>' +
         '</fieldset>';
     }).join("");
     var mcq = questions.filter(function (q) { return q.type === "mcq"; }).length;
-    quizMeta.textContent = questions.length + " questions · " + mcq + " multiple choice · " + (questions.length - mcq) + " short answer";
+    quizMeta.textContent = questions.length + " gradable · " + mcq + " multiple choice · " + (questions.length - mcq) + " short answer";
   }
 
   function generate(text) {
@@ -376,13 +396,11 @@
     renderKey();
     renderQuiz();
     scoreCard.hidden = true;
-    var missingKeys = questions.filter(function (q) { return !q.accepted.length; }).length;
-    genStatus.textContent = questions.length
-      ? "Extracted " + questions.length + " questions and " + (questions.length - missingKeys) + " answer keys." +
-        (missingKeys ? " " + missingKeys + " question(s) have no key." : "")
-      : "No questions found in the current source.";
-    genStatus.setAttribute("data-tone", questions.length && !missingKeys ? "" : "warn");
-    return questions;
+    var summary = questions.length + " gradable. ";
+    genStatus.textContent = omitted.length
+      ? summary + omitted.length + " excluded from the score:\n" + omitted.join("\n")
+      : questions.length ? summary + "All keys valid." : "No questions found. Start each one with Q1., Q2. or similar.";
+    genStatus.setAttribute("data-tone", questions.length && !omitted.length ? "" : "warn");
   }
 
   function mark() {
@@ -403,36 +421,20 @@
         response = input ? input.value : "";
       }
 
-      if (!question.accepted.length) {
-        state = "no key";
-      } else if (!String(response).trim()) {
+      if (!response.trim()) {
         state = "no answer";
-      } else if (question.type === "mcq") {
-        if (response.toUpperCase() === question.accepted[0]) {
+      } else {
+        var given = question.type === "mcq" ? response : normalize(response);
+        if (question.accepted.includes(given)) {
           score = 1;
           state = "correct";
+        } else if (question.type === "short" && question.accepted.some(function (key) {
+          return oneLetterOff(given, key);
+        })) {
+          score = 0.5;
+          state = "close";
         } else {
           state = "incorrect";
-        }
-      } else {
-        var given = normalize(response);
-        var exact = question.accepted.some(function (value) { return value === given; });
-        if (exact) {
-          score = 1;
-          state = "correct";
-        } else {
-          var close = question.accepted.some(function (value) {
-            if (!given || !value) return false;
-            var distance = levenshtein(given, value);
-            var limit = Math.max(value.length, given.length) >= 8 ? 2 : 1;
-            return distance <= limit;
-          });
-          if (close) {
-            score = 0.5;
-            state = "close";
-          } else {
-            state = "incorrect";
-          }
         }
       }
 
@@ -452,10 +454,11 @@
     scorePercent.textContent = percent + "%";
     scoreBreak.textContent = details.map(function (item) {
       return "Q" + item.number + " " + formatScore(item.score);
-    }).join(" · ") + (possible ? " · " + percent + "% overall" : "");
+    }).join(" · ") + (omitted.length ? " · " + omitted.length + " excluded (see source)" : "");
     scoreCard.hidden = false;
     markStatus.textContent = "Marked " + questions.length + " question" + (questions.length === 1 ? "" : "s") + ".";
-    scoreCard.focus();
+    scoreCard.focus({ preventScroll: true });
+    scoreCard.scrollIntoView({ block: "nearest" });
   }
 
   function formatScore(value) {
@@ -466,7 +469,6 @@
     if (state === "correct") return "Correct";
     if (state === "close") return "Close — half credit for a one-letter typo";
     if (state === "no answer") return "No answer";
-    if (state === "no key") return "No answer key extracted";
     return "Incorrect";
   }
 
@@ -489,7 +491,16 @@
   generate(SAMPLE);
 
   sourceEl.addEventListener("input", function () {
-    genStatus.textContent = "Source edited — generate again to rebuild the quiz.";
+    questions = [];
+    omitted = [];
+    renderKey();
+    clearGraded();
+    markButton.disabled = topMarkButton.disabled = resetButton.disabled = true;
+    quizMeta.textContent = "Not built";
+    sourceMeta.textContent = "Edited source";
+    quizBody.innerHTML = '<p class="empty">Build the quiz to use your changes.</p>';
+    markStatus.textContent = "";
+    genStatus.textContent = "Source changed. Build again to check the new keys.";
     genStatus.setAttribute("data-tone", "warn");
   });
 
@@ -507,8 +518,9 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!questions.length) {
-      genStatus.textContent = "Nothing to mark: generate a quiz from the source first.";
+      genStatus.textContent = "Nothing to mark. Check the source and build again.";
       genStatus.setAttribute("data-tone", "warn");
+      raw.open = true;
       sourceEl.focus();
       return;
     }

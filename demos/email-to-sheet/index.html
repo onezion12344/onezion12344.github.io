@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
 .badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
-main{padding:var(--sp-6) 0 var(--sp-6)}
+main.wrap{padding-block:var(--sp-5)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
@@ -61,15 +61,15 @@ th:last-child,td:last-child{border-right:0}
 tbody tr:last-child td{border-bottom:0}
 th{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;background:var(--surface);position:relative}
 td{background:transparent}
-.c-sender{width:9.75rem}
-.c-subject{width:9.75rem}
+.c-sender{width:9rem}
+.c-subject{width:9rem}
 .c-date{width:6rem}
 .c-amount{width:6.75rem}
 .c-ref{width:6.75rem}
 .c-cat{width:7rem}
 .c-notes{width:9rem}
-.c-act{width:2.25rem}
-.cell-edit{padding:7px 6px;font:13px/1.45 var(--ui);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;height:2.2em}
+.c-act{width:3.375rem}
+.cell-edit{padding:8px 6px;font:14px/1.45 var(--ui);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;height:44px}
 .cell-edit:hover{background:var(--surface)}
 .cell-edit:focus{outline:2px solid var(--text);outline-offset:-2px;background:var(--surface)}
 .cell-edit.is-empty{background:var(--surface-2)}
@@ -120,39 +120,54 @@ td.del-cell{text-align:center;padding:6px 4px}
   .empty-row td{display:block;text-align:left}
   .empty-row td::before{content:none}
   td.cell-edit.is-empty::after{content:"missing — tap to fill";grid-column:2;font:12px var(--ui);color:var(--muted)}
-  td.cell-edit{min-height:44px}
+  td.cell-edit{height:auto;min-height:44px;padding-block:10px;font-size:16px}
+  td.cell-edit::before{padding-top:3px;pointer-events:none;user-select:none}
+  .cell-select{font:16px/1.4 var(--ui)}
+  td.notes{font:14px/1.5 var(--ui);overflow-wrap:anywhere}
+  .mail-raw,.hint,.legend,.status{font-size:13px}
+  tr+tr{border-top:5px solid var(--surface)}
   .notes{grid-template-columns:6.5rem minmax(0,1fr)}
 }
+html{scroll-padding-top:5rem}
+.dz-brand,.skip:focus,.demo-foot a{display:inline-flex;align-items:center;min-height:44px}
+.skip{z-index:30}
+@media(max-width:360px){
+  .dz-bar-inner{column-gap:6px}
+  .dz-brand{font-size:14px}
+}
+.btn:disabled{cursor:not-allowed;color:var(--muted);background:transparent}
+.warn-list{overflow-wrap:anywhere}
 </style>
 </head>
 <body class="dz-page dz-tool">
-<a class="skip" href="#inbox-head">Skip to the demo</a>
+<a class="skip" href="#review">Skip to the demo</a>
 <header class="dz-bar">
   <div class="dz-bar-inner">
     <a class="dz-brand" href="/">Harry OneZion</a>
     <span class="dz-crumb" aria-hidden="true">/</span>
     <a class="dz-back" href="/demos/">All demos</a>
-    <span class="dz-badge">Sample data</span>
+    <span class="dz-badge">Real</span>
   </div>
 </header>
 <main class="wrap">
-  <p class="eyebrow">Sample · email parsing &amp; data entry</p>
+  <p class="eyebrow">Local parser · synthetic inbox</p>
   <h1>Email → Sheet</h1>
   <p class="lede">Seven synthetic emails, parsed in your browser into an editable table: sender, subject, date, amount, reference and a category guess. Correct any cell, delete a row, then download the result as CSV.</p>
-  <p class="note"><strong>What this demonstrates:</strong> regex and rule-based extraction from raw email text, with fields that cannot be read left empty and flagged instead of guessed. The inbox is invented for this page — synthetic data, not client mail.</p>
+  <p class="note">This page reads the sample below, not your mailbox. Notes flag uncertain matches and blank cells.</p>
 
-    <section class="panel" aria-labelledby="table-head">
+  <section class="panel" id="review" aria-labelledby="table-head">
     <div class="panel-head">
-      <h2 id="table-head">2 · Editable table</h2>
+      <h2 id="table-head">Editable table</h2>
       <div class="panel-actions">
-        <button class="btn btn-solid" id="extract" type="button">Extract rows</button>
-        <button class="btn" id="csv" type="button">Download CSV</button>
+        <button class="btn btn-solid" id="extract" type="button" disabled>Extract rows</button>
+        <button class="btn" id="csv" type="button" disabled>Download CSV</button>
       </div>
     </div>
+    <noscript><p class="note">Enable JavaScript to parse the sample and download a CSV.</p></noscript>
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <div class="table-scroll" id="table-scroll" tabindex="0" role="region" aria-label="Extracted email table" aria-describedby="table-hint">
       <table id="table">
-        <caption class="sr-only">One row per synthetic email. Every parsed cell is an editable field; Notes lists fields the parser left empty.</caption>
+        <caption class="sr-only">One row per synthetic email. Every parsed cell is an editable field; Notes update as fields are edited.</caption>
         <colgroup>
           <col class="c-sender">
           <col class="c-subject">
@@ -178,8 +193,8 @@ td.del-cell{text-align:center;padding:6px 4px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="hint" id="table-hint">Every cell except Notes is editable; edits and deletions go into the CSV exactly as shown. On a narrow screen each row becomes a labelled card.</p>
-    <p class="legend">Notes lists what the parser could not fill; those cells stay empty and shaded. Nothing is invented to complete a row.</p>
+    <p class="hint" id="table-hint">Edit any field except Notes. Download CSV includes your edits and omits deleted rows. Extract rows restores the original inbox.</p>
+    <p class="legend">Shaded cells are empty. Enter a value to clear its note; other notes stay with the row. Edits are not independently verified.</p>
   </section>
 
 <details class="panel inbox-details" id="inbox" open>
@@ -188,7 +203,6 @@ td.del-cell{text-align:center;padding:6px 4px}
       <span class="panel-meta" id="mail-count">7 emails</span>
     </summary>
     <div class="mail-grid" id="mail-list"></div>
-    <noscript><p class="note">This demo needs JavaScript to parse the emails.</p></noscript>
   </details>
 
   <section class="how" aria-labelledby="how-head">
@@ -209,7 +223,7 @@ td.del-cell{text-align:center;padding:6px 4px}
       <li>Delete a row</li>
       <li>Download the CSV</li>
       <li>Check the Notes column on the quote and meeting emails</li>
-      <li>Open the collapsed inbox below to read the source</li>
+      <li>Open the synthetic inbox to read the source</li>
     </ol>
     <h3>Known limits</h3>
     <ul>
@@ -502,19 +516,19 @@ td.del-cell{text-align:center;padding:6px 4px}
     var amount = parseAmount(parts.body);
     var reference = parseReference(subject.value, parts.body);
     var category = guessCategory(subject.value, parts.body);
-    var warnings = [];
-    [sender, subject, date, amount, reference, category].forEach(function(field){
-      if (field.warning) warnings.push(field.warning);
+    var fields = { sender: sender, subject: subject, date: date, amount: amount, reference: reference, category: category };
+    var row = { notes: {} };
+    Object.keys(fields).forEach(function(key){
+      row[key] = fields[key].value;
+      row.notes[key] = fields[key].warning || "";
     });
-    return {
-      sender: sender.value,
-      subject: subject.value,
-      date: date.value,
-      amount: amount.value,
-      reference: reference.value,
-      category: category.value,
-      warnings: warnings
-    };
+    return row;
+  }
+
+  // One live source for the cells, review count and CSV. Preserve unresolved
+  // parser reasons on other fields when a user corrects a single field.
+  function warnings(row){
+    return Object.values(row.notes).filter(Boolean);
   }
 
   // -------------------------------------------------------------------- csv
@@ -529,7 +543,7 @@ td.del-cell{text-align:center;padding:6px 4px}
     list.forEach(function(row){
       lines.push([
         row.sender, row.subject, row.date, row.amount, row.reference, row.category,
-        (row.warnings || []).join("; ")
+        (row.notes ? warnings(row) : row.warnings || []).join("; ")
       ].map(csvCell).join(","));
     });
     return lines.join("\r\n");
@@ -561,6 +575,20 @@ td.del-cell{text-align:center;padding:6px 4px}
     $("mail-count").textContent = EMAILS.length + " emails";
   }
 
+  function showNotes(tr, row){
+    var cell = tr.querySelector(".notes");
+    var current = warnings(row);
+    cell.textContent = current.length ? "" : "—";
+    if (!current.length) return;
+    var list = el("ul", "warn-list");
+    current.forEach(function(note){
+      var item = el("li");
+      item.textContent = note;
+      list.appendChild(item);
+    });
+    cell.appendChild(list);
+  }
+
   function editableCell(row, key, label, index){
     var td = el("td", "cell-edit");
     td.contentEditable = "true";
@@ -574,7 +602,13 @@ td.del-cell{text-align:center;padding:6px 4px}
     }
     td.addEventListener("input", function(){
       row[key] = td.innerText.replace(/\s*\n\s*/g, " ").trim();
-      td.classList.toggle("is-empty", row[key] === "");
+      row.notes[key] = row[key] ? "" : label + " is empty";
+      td.classList.toggle("is-empty", !row[key]);
+      td.title = row.notes[key];
+      showNotes(td.parentElement, row);
+      if (key === "subject") {
+        td.parentElement.querySelector(".del").setAttribute("aria-label", "Delete row " + (index + 1) + ": " + (row.subject || "untitled"));
+      }
       setStatus("edited — the CSV uses the table as shown");
     });
     td.addEventListener("keydown", function(e){
@@ -646,6 +680,8 @@ td.del-cell{text-align:center;padding:6px 4px}
       select.value = row.category;
       select.addEventListener("change", function(){
         row.category = select.value;
+        row.notes.category = "";
+        showNotes(tr, row);
         setStatus("edited — the CSV uses the table as shown");
       });
       catTd.appendChild(select);
@@ -653,18 +689,8 @@ td.del-cell{text-align:center;padding:6px 4px}
 
       var notesTd = el("td", "notes");
       notesTd.dataset.label = "Notes";
-      if (row.warnings.length) {
-        var list = el("ul", "warn-list");
-        row.warnings.forEach(function(warning){
-          var item = el("li");
-          item.textContent = warning;
-          list.appendChild(item);
-        });
-        notesTd.appendChild(list);
-      } else {
-        notesTd.textContent = "—";
-      }
       tr.appendChild(notesTd);
+      showNotes(tr, row);
 
       var delTd = el("td", "del-cell");
       var del = el("button", "del");
@@ -690,11 +716,9 @@ td.del-cell{text-align:center;padding:6px 4px}
 
   function setStatus(note){
     var count = rows.length;
-    var flagged = rows.filter(function(row){ return row.warnings.length; }).length;
+    var flagged = rows.filter(function(row){ return warnings(row).length; }).length;
     var text = count + (count === 1 ? " row" : " rows") + " from " + EMAILS.length + " emails";
-    if (flagged) {
-      text += " · " + flagged + (flagged === 1 ? " row has" : " rows have") + " empty fields, listed in Notes";
-    }
+    text += " · " + flagged + (flagged === 1 ? " row needs" : " rows need") + " review";
     if (note) text += " · " + note;
     status.textContent = text + ".";
   }
@@ -729,17 +753,22 @@ td.del-cell{text-align:center;padding:6px 4px}
   if (inboxPanel && window.matchMedia("(max-width: 720px)").matches) inboxPanel.open = false;
   renderInbox();
   extract();
+  extractBtn.disabled = false;
 
   // Test hook: the build verification pass uses these pure functions.
   window.__demoEmailSheet = {
     emails: EMAILS.slice(),
-    parse: function(){ return EMAILS.map(parseOne); },
+    parse: function(){ return EMAILS.map(function(raw){
+      var row = parseOne(raw);
+      row.warnings = warnings(row);
+      return row;
+    }); },
     toCsv: toCsv,
     currentRows: function(){
       return rows.map(function(row){
         return {
           sender: row.sender, subject: row.subject, date: row.date, amount: row.amount,
-          reference: row.reference, category: row.category, warnings: row.warnings.slice()
+          reference: row.reference, category: row.category, warnings: warnings(row)
         };
       });
     },
