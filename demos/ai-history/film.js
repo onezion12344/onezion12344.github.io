@@ -56,7 +56,7 @@
     play.classList.toggle('playing', playing);
     label(play, playing ? 'Pause' : 'Play');
     if (playing && !cover.hidden) {
-      if (document.activeElement === cover) play.focus({preventScroll: true});
+      if (document.activeElement === cover) video.focus({preventScroll: true});
       cover.hidden = true;
     }
   }
@@ -128,6 +128,12 @@
   video.addEventListener('pause', () => {
     status.textContent = '';
     showPlaying(false);
+  });
+  video.addEventListener('keydown', event => {
+    if (event.code === 'Space' || event.key === 'Enter') {
+      event.preventDefault();
+      toggle();
+    }
   });
   play.addEventListener('click', toggle);
   cover.addEventListener('click', () => start());
