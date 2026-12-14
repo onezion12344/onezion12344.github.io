@@ -211,6 +211,75 @@
       }
     },
     {
+      "id": "document-extraction",
+      "hire": true,
+      "title": {
+        "en": "Document extraction",
+        "zh-Hant": "文件資料提取"
+      },
+      "note": {
+        "en": "Rule-based invoice parsing over a bundled sample: line items, discount, tax and total reconciled, with a confidence and visible basis for every field. Editable and exportable as JSON.",
+        "zh-Hant": "以內建樣本作規則式單據解析：對帳行列與總額，每個欄位附信心度與依據。可修改並匯出 JSON。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try the extractor",
+          "zh-Hant": "試用提取器"
+        },
+        "url": "/demos/document-extraction/"
+      }
+    },
+    {
+      "id": "quiz-automation",
+      "hire": true,
+      "title": {
+        "en": "Quiz automation",
+        "zh-Hant": "測驗自動化"
+      },
+      "note": {
+        "en": "Generates a quiz from bundled lesson text and marks it for real, with a per-question score and half credit for a one-letter typo. Empty answers handled.",
+        "zh-Hant": "從內建課文生成測驗並批改，逐題計分，單字母錯字可獲半分，空白答案亦有處理。"
+      },
+      "tags": [
+        "learning"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try the generator",
+          "zh-Hant": "試用生成器"
+        },
+        "url": "/demos/quiz-automation/"
+      }
+    },
+    {
+      "id": "youtube-course",
+      "hire": true,
+      "title": {
+        "en": "Video course",
+        "zh-Hant": "影片課程"
+      },
+      "note": {
+        "en": "A course landing with an interactive timeline and a player driven by real step data. Completion and saved notes persist across reloads; play, pause, scrub, skip and speed all work.",
+        "zh-Hant": "課程頁附互動時間線與由真實資料驅動的播放器。完成度與筆記重新載入後仍在；播放、跳段與變速都可運作。"
+      },
+      "tags": [
+        "learning"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the course",
+          "zh-Hant": "打開課程"
+        },
+        "url": "/demos/youtube-course/"
+      }
+    },
+    {
       "id": "pdf-chatbot",
       "hire": true,
       "title": {
