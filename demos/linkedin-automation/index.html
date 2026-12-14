@@ -74,6 +74,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .chars{font: 12px var(--mono);color:var(--muted);white-space:nowrap}
 .variant-text{white-space:pre-line;font-size:.9375rem;line-height:1.6;margin:0 0 var(--sp-3)}
 .variant-actions{margin-top:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.variants-status{margin:0 0 var(--sp-2)}
 .btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -104,6 +105,11 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   .variants{grid-template-columns:1fr}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
   .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .variant-head{order:0}
+  .variant-actions{order:1;margin-top:0;margin-bottom:var(--sp-2)}
+  .variant-text{order:2}
 }
 @media (max-width:620px){
   .week{grid-template-columns:1fr}
@@ -166,6 +172,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
     <h2 id="variants-head">3 generated variants</h2>
     <span class="hint">Same article, three angles. Copy one or put it in the queue.</span>
   </div>
+  <p class="queue-status variants-status" id="variants-status" role="status" hidden></p>
   <ul class="variants" aria-labelledby="variants-head">
     <li class="variant" data-variant="v1">
       <div class="variant-head"><span class="tone">Insight first</span><span class="chars" data-chars></span></div>
@@ -482,6 +489,11 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     }
   }
 
+  function setQueueStatus(text){
+    $('queue-status').textContent = text;
+    var vs = $('variants-status');
+    if (vs){ vs.textContent = text; vs.hidden = false; }
+  }
   function queueVariant(id){
     var v = VARIANTS[id];
     if (!v) return;
@@ -491,7 +503,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
       if (slots[i].getAttribute('data-status') === 'open'){ target = slots[i]; break; }
     }
     if (!target){
-      $('queue-status').textContent = 'No open slots left this week. Press “Reset queue” to try again.';
+      setQueueStatus('No open slots left this week. Press “Reset queue” to try again.');
       return;
     }
     var time = target.getAttribute('data-time');
@@ -500,7 +512,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     target.innerHTML = '<span class="status status-queued">Queued</span>' +
       '<p class="slot-title">' + esc(v.title) + '</p>' +
       '<p class="slot-meta">' + esc(time) + ' · ' + esc(v.name) + '</p>';
-    $('queue-status').textContent = v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.';
+    setQueueStatus(v.name + ' queued for ' + day + ', ' + time + '. Nothing was sent to LinkedIn.');
     updateQueueHint();
   }
 
@@ -534,7 +546,7 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
 
   $('reset').addEventListener('click', function(){
     $('week').innerHTML = initialWeek;
-    $('queue-status').textContent = 'Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.';
+    setQueueStatus('Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.');
     updateQueueHint();
   });
   var article = document.querySelector(".article-details");

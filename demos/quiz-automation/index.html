@@ -49,12 +49,13 @@
   .q legend { padding: 0 5px; font: 12px var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
   .q-prompt { margin: 0 0 var(--sp-2); font-size: .9375rem; line-height: 1.5; }
   .opts { display: grid; gap: var(--sp-1); }
-  .opt { display: flex; align-items: flex-start; gap: var(--sp-2); border: 1px solid var(--line); padding: 6px 8px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
+  .opt { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border: 1px solid var(--line); padding: 8px 10px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
   .opt:hover { border-color: var(--line-strong); }
   .opt:has(input:checked) { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .opt:has(input:focus-visible) { outline: 1px solid var(--text); outline-offset: 2px; }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .opt input:focus-visible { outline: none; }
   .opt input { margin-top: 2px; accent-color: var(--text); flex: none; }
-  .opt-letter { font: 12px var(--mono); flex: none; padding-top: 1px; }
+  .opt-letter { font: 12px var(--mono); flex: none; }
   .short-answer { width: 100%; margin-top: var(--sp-2); }
   .q-feedback { margin: var(--sp-2) 0 0; font: 12px/1.5 var(--mono); color: var(--muted); display: none; }
   .q.is-graded .q-feedback { display: block; }

@@ -212,5 +212,7 @@
   video.controls = false;
   player.querySelector('.controls').hidden = false;
   cover.hidden = !error.hidden;
-  if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fail();
+  // Only a real error is a failure. With preload=none the network state can be
+  // IDLE before Play and is not evidence that the sources are unusable.
+  if (video.error) fail();
 })();

@@ -909,9 +909,7 @@ function renderHire(lang) {
       <div class="wrap-wide">
         ${sectionHeading(loc(hire.demosHeading, lang))}
         <p class="section-note">${esc(loc(hire.demosNote, lang))}</p>
-        <ul class="demo-grid">
         ${demoCards}
-        </ul>
         <p class="more"><a class="btn" href="${esc(urlFor(lang, "demos/"))}">${esc(
           loc(hire.demosMore, lang),
         )} →</a></p>

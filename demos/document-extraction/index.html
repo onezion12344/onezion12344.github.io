@@ -25,7 +25,7 @@
   .panel h2 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-1); }
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
   .panel-head p { margin: 0; font: 12px var(--mono); color: var(--muted); }
-  .source { width: 100%; min-height: 31rem; resize: vertical; font: 12px/1.55 var(--mono); tab-size: 2; white-space: pre; overflow: auto; }
+  .source { width: 100%; min-height: 31rem; resize: vertical; font: 12px/1.55 var(--mono); tab-size: 2; white-space: pre; overflow: auto; border: 1px solid var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
   .actions .btn { padding: 7px 11px; }
   .status { margin: var(--sp-3) 0 0; font: 12px var(--mono); color: var(--muted); min-height: 1.5em; }
@@ -36,7 +36,8 @@
   .field-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: start; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
   .field-row label { padding-top: 5px; font: 12px var(--mono); color: var(--muted); letter-spacing: .03em; }
   .field-row input { width: 100%; padding: 4px 6px; font: 12.5px var(--mono); }
-  .field-row.is-edited input { border-color: var(--line-strong); background: var(--surface-2); }
+  #field-grid input { border-color: var(--muted); }
+  .field-row.is-edited input { border-color: var(--muted); background: var(--surface-2); }
   .basis { margin-top: 2px; font: 12px/1.4 var(--mono); color: var(--muted); }
   .conf { display: inline-block; border: 1px solid var(--line); border-radius: var(--radius); padding: 1px 5px; font: 12px var(--mono); letter-spacing: .03em; white-space: nowrap; }
   .conf-high { background: var(--text); color: var(--bg); border-color: var(--text); }
