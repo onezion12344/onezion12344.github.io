@@ -112,6 +112,14 @@
       }
     },
     {
+      "id": "demos",
+      "label": {
+        "en": "Demos",
+        "zh-Hant": "示範",
+        "zh-Hans": "示范"
+      }
+    },
+    {
       "id": "terms",
       "label": {
         "en": "Terms",
@@ -793,6 +801,21 @@
       }
     }
   ],
+  "demosHeading": {
+    "en": "Demos you can open",
+    "zh-Hant": "可以打開的示範",
+    "zh-Hans": "可以打开的示范"
+  },
+  "demosNote": {
+    "en": "working samples; “Sample data” means no client data",
+    "zh-Hant": "可運行的示範；「示範資料」即不含客戶資料",
+    "zh-Hans": "可运行的示范；“示范资料”即不含客户资料"
+  },
+  "demosMore": {
+    "en": "All demos",
+    "zh-Hant": "全部示範",
+    "zh-Hans": "全部示范"
+  },
   "projectsMore": {
     "en": "The full project index, with numbers and evidence.",
     "zh-Hant": "完整的項目索引，附數字與證據。",

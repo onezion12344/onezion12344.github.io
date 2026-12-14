@@ -43,6 +43,7 @@ export function loadData() {
   const projects = addSimplified(readJson("projects.json"), "projects", problems);
   const hire = addSimplified(readJson("hire.json"), "hire", problems);
   const i18n = addSimplified(readJson("i18n.json"), "i18n", problems);
+  const demos = addSimplified(readJson("demos.json"), "demos", problems);
 
   if (problems.length) {
     throw new BuildError(
@@ -54,6 +55,7 @@ export function loadData() {
   collectTodos(resume, "resume", todos);
   collectTodos(projects, "projects", todos);
   collectTodos(hire, "hire", todos);
+  collectTodos(demos, "demos", todos);
 
   const seen = new Set();
   const duplicateIds = [];
@@ -65,5 +67,5 @@ export function loadData() {
     throw new BuildError(`Duplicate project slug(s): ${duplicateIds.join(", ")}`);
   }
 
-  return { profile, resume, projects, hire, strings: i18n.strings, reviewed: i18n.reviewed, todos };
+  return { profile, resume, projects, hire, demos, strings: i18n.strings, reviewed: i18n.reviewed, todos };
 }
