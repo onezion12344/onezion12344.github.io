@@ -8,6 +8,9 @@
   const cover = byId('start');
   const time = byId('time');
   const seek = byId('seek');
+  const duration = player.querySelector('.duration');
+  // The authored range is available even before the first media request.
+  const previewSeconds = Number(seek.max);
   const sound = byId('sound');
   const cc = byId('captions');
   const full = byId('fullscreen');
@@ -77,12 +80,16 @@
     if (video.paused || !error.hidden) start();
     else video.pause();
   }
+  function clock(seconds) {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+  }
   function showTime(now) {
-    const text = '0:' + String(Math.floor(now)).padStart(2, '0');
+    const text = clock(now);
     time.dateTime = 'PT' + Math.floor(now) + 'S';
     time.textContent = text;
     seek.value = now;
-    seek.setAttribute('aria-valuetext', text + ' of 0:44');
+    seek.setAttribute('aria-valuetext', text + ' of ' + duration.textContent);
     const active = scenes.filter(scene => Number(scene.dataset.start) <= now).pop();
     if (currentScene !== active) {
       if (currentScene) currentScene.removeAttribute('aria-current');
@@ -91,15 +98,23 @@
     }
   }
 
+  function syncDuration() {
+    // A fallback encode can have a slightly different final timestamp.
+    const seconds = Number.isFinite(video.duration) && video.duration > 0
+      ? video.duration : previewSeconds;
+    seek.max = seconds;
+    duration.textContent = clock(seconds);
+    showTime(pendingTime ?? video.currentTime);
+  }
+  video.addEventListener('durationchange', syncDuration);
   video.addEventListener('loadedmetadata', () => {
-    seek.max = video.duration;
     byId('format').textContent = video.videoHeight + 'p ' +
-      (video.currentSrc.endsWith('.webm') ? 'WebM' : 'MP4');
+      (/\.webm(?:[?#]|$)/i.test(video.currentSrc) ? 'WebM' : 'MP4');
     if (pendingTime !== null) {
       video.currentTime = pendingTime;
       pendingTime = null;
     }
-    showTime(video.currentTime);
+    syncDuration();
   });
   video.addEventListener('timeupdate', () => showTime(pendingTime ?? video.currentTime));
   video.addEventListener('play', () => showPlaying(true));
