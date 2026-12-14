@@ -5,8 +5,8 @@
       "zh-Hant": "示範 — Harry OneZion"
     },
     "description": {
-      "en": "Working samples you can open: spreadsheet cleanup, data extraction, dashboards, AI agent systems and interactive lectures.",
-      "zh-Hant": "可以直接打開的示範：表格整理、網頁轉表格、儀表板、AI Agent 系統和互動講課。"
+      "en": "Working samples you can open: spreadsheet cleanup, data extraction, dashboards, monitoring, a client-side copy generator and a finished landing page.",
+      "zh-Hant": "可以打開的示範：表格整理、網頁轉表格、儀表板、監控、在瀏覽器內運行的文案產生器，同一個完整的落地頁。"
     },
     "eyebrow": {
       "en": "Demos",
@@ -306,6 +306,52 @@
           "zh-Hant": "打開網站"
         },
         "url": "/yellow-sheep/"
+      }
+    },
+    {
+      "id": "landing-page",
+      "hire": true,
+      "title": {
+        "en": "Premium landing page",
+        "zh-Hant": "高級落地頁"
+      },
+      "note": {
+        "en": "A finished one-page site for a fictional B2B operations studio: sticky anchors, an interactive before/after board, a contact form with real validation, and an honest success state.",
+        "zh-Hant": "一個虛構 B2B 營運工作室的完整單頁網站：固定導覽、可切換的前後對照、有真實驗證的聯絡表單，同清楚的完成狀態。"
+      },
+      "tags": [
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the page",
+          "zh-Hant": "打開頁面"
+        },
+        "url": "/demos/landing-page/"
+      }
+    },
+    {
+      "id": "copy-generator",
+      "hire": true,
+      "title": {
+        "en": "Copy generator",
+        "zh-Hant": "文案產生器"
+      },
+      "note": {
+        "en": "Enter a product, an audience and two or three selling points; the page composes three editable drafts in the tone you pick. Regenerate reshuffles a real phrase bank.",
+        "zh-Hant": "輸入產品、讀者同兩至三個賣點，頁面會用你選的寫法寫出三個可編輯草稿。重新生成會從真實詞庫換句。"
+      },
+      "tags": [
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Write a draft",
+          "zh-Hant": "寫一份草稿"
+        },
+        "url": "/demos/copy-generator/"
       }
     }
   ]

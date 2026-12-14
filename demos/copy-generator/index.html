@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Takes — a client-side copy generator (demo)</title>
+<meta name="description" content="A working copywriting demo: enter a product, audience and selling points, pick a tone, and get three editable drafts. The template engine and phrase bank run entirely in your browser; no API and no request.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  [hidden] { display: none !important; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- demo strip ---------- */
+  .demo-strip { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .demo-strip .wrap-wide {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3);
+    padding-top: var(--sp-2); padding-bottom: var(--sp-2);
+  }
+  .demo-strip p { margin: 0; font: 12px/1.5 var(--mono); color: var(--muted); max-width: 92ch; }
+  .demo-strip strong { color: var(--text); font-weight: 400; }
+
+  /* ---------- header ---------- */
+  .cg-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .cg-mark {
+    width: 24px; height: 24px; border: 1px solid var(--line-strong);
+    display: grid; place-items: center; font: 11px var(--mono); color: var(--muted);
+  }
+  .cg-nav { display: flex; gap: var(--sp-4); margin-left: auto; }
+  .cg-nav a { font: 13px var(--mono); letter-spacing: .03em; color: var(--muted); text-decoration: none; padding: 4px 0; }
+  .cg-nav a:hover { color: var(--text); }
+  .cg-nav-cta { margin-left: var(--sp-4); flex: none; }
+
+  /* ---------- hero ---------- */
+  .cg-hero { padding: clamp(44px, 6vw, 72px) 0 clamp(32px, 4vw, 48px); }
+  .cg-hero .wrap-wide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: clamp(24px, 5vw, 64px); align-items: end; }
+  .cg-hero h1 { font: 400 clamp(2.5rem, 5.2vw, 4rem)/1.03 var(--serif); letter-spacing: -.03em; margin: 0 0 var(--sp-3); }
+  .cg-hero .lede { font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 54ch; margin: 0; }
+  .cg-hero-side { border-left: 1px solid var(--line); padding-left: var(--sp-4); }
+  .cg-hero-side p { margin: 0 0 var(--sp-2); color: var(--muted); font-size: .9375rem; }
+  .cg-hero-side p:last-child { margin: 0; font: 11px/1.6 var(--mono); color: var(--dim); }
+
+  /* ---------- tool ---------- */
+  .cg-tool { padding: var(--sp-5) 0 clamp(48px, 7vw, 72px); }
+  .tool-grid { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: var(--sp-4); align-items: start; }
+
+  .brief { border: 1px solid var(--line); background: var(--surface); padding: var(--sp-4); }
+  .brief-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .brief-head h2 { font: 400 1.3rem/1.2 var(--serif); margin: 0; }
+  .brief-head span { font: 11px var(--mono); color: var(--dim); }
+  .form-status { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-strong); background: var(--bg); font: 13px/1.5 var(--ui); }
+  .field { margin: 0 0 var(--sp-3); }
+  .field label, .legend { display: block; font: 12px var(--mono); color: var(--muted); margin-bottom: 5px; }
+  .field .optional { color: var(--dim); }
+  .field input, .field textarea {
+    width: 100%; padding: 9px 10px; background: var(--bg); color: var(--text);
+    border: 1px solid var(--line); border-radius: var(--radius); font-size: .9375rem;
+  }
+  .field input[aria-invalid="true"] { border-color: var(--line-strong); }
+  .field-error { margin: 5px 0 0; padding-left: 8px; border-left: 2px solid var(--text); font: 12px/1.5 var(--mono); color: var(--text); }
+
+  .tone-set { border: 0; padding: 0; margin: 0 0 var(--sp-3); min-width: 0; }
+  .tone-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+  .tone-option { position: relative; border: 1px solid var(--line); padding: 8px 9px; cursor: pointer; display: block; min-width: 0; }
+  .tone-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tone-option strong { display: block; font: 400 13px/1.3 var(--ui); }
+  .tone-option small { display: block; color: var(--muted); font: 10px/1.35 var(--mono); margin-top: 1px; }
+  .tone-option:hover { border-color: var(--line-strong); }
+  .tone-option.on { border-color: var(--line-strong); background: var(--bg); }
+  .tone-option:focus-within { outline: 1px solid var(--text); outline-offset: 2px; }
+  .tone-hint { margin: 6px 0 0; font: 11px/1.5 var(--mono); color: var(--dim); }
+
+  .points { border: 0; padding: 0; margin: 0 0 var(--sp-3); min-width: 0; }
+  .points .field { margin-bottom: var(--sp-2); }
+  .form-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .form-fine { margin: var(--sp-3) 0 0; font: 11px/1.6 var(--mono); color: var(--dim); }
+
+  .output { min-width: 0; }
+  .drafts-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+  .drafts-head h2 { font: 400 1.3rem/1.2 var(--serif); margin: 0; }
+  .drafts-actions { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+  .stale { margin: 0 0 var(--sp-3); padding-left: 8px; border-left: 2px solid var(--text); font: 12px/1.5 var(--mono); color: var(--muted); }
+
+  .empty { border: 1px dashed var(--line-strong); padding: var(--sp-5); color: var(--muted); }
+  .empty h3 { font: 400 1.3rem/1.2 var(--serif); color: var(--text); margin: 0 0 var(--sp-2); }
+  .empty p { margin: 0 0 var(--sp-3); max-width: 48ch; }
+  .empty ol { margin: 0; padding-left: 18px; font-size: .9375rem; }
+  .empty li { margin: 2px 0; }
+
+  #drafts { display: grid; gap: var(--sp-3); }
+  .draft { border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+  .draft-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .draft-label { font: 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .draft-label b { color: var(--text); font-weight: 400; }
+  .draft-count { font: 11px var(--mono); color: var(--dim); white-space: nowrap; }
+  .draft textarea {
+    display: block; width: 100%; min-height: 178px; resize: vertical;
+    border: 0; border-radius: 0; background: transparent; color: var(--text);
+    padding: 12px; font: 15px/1.6 var(--ui);
+  }
+  .draft textarea:focus-visible { outline: 1px solid var(--text); outline-offset: -3px; }
+  .draft-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .copy-status { font: 11px/1.4 var(--mono); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+  .draft-foot .btn { font-size: 11px; padding: 5px 9px; }
+
+  /* ---------- how it works ---------- */
+  .cg-how { background: var(--surface); }
+  .how-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .how-item { padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .how-item h3 { font: 400 1rem/1.3 var(--ui); margin: 0 0 var(--sp-1); }
+  .how-item p { margin: 0; color: var(--muted); font-size: .9375rem; }
+  .how-run { margin: var(--sp-5) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); font: 12px/1.6 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .how-run code { color: var(--text); }
+
+  @media (max-width: 980px) {
+    .tool-grid { grid-template-columns: minmax(0, 1fr); }
+    .cg-hero .wrap-wide { grid-template-columns: minmax(0, 1fr); }
+    .cg-hero-side { border-left: 0; border-top: 1px solid var(--line); padding: var(--sp-3) 0 0; }
+  }
+  @media (max-width: 720px) {
+    .cg-head .head-row { flex-wrap: wrap; row-gap: var(--sp-2); }
+    .cg-nav { order: 3; width: 100%; margin-left: 0; gap: var(--sp-3); overflow-x: auto; padding-bottom: 2px; }
+    .cg-nav a { white-space: nowrap; }
+    .cg-nav-cta { margin-left: auto; }
+    .tone-options { grid-template-columns: minmax(0, 1fr); }
+    .how-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#generator">Skip to the generator</a>
+
+<header class="site-head cg-head">
+  <div class="wrap-wide head-row">
+    <a class="cg-brand" href="#top" aria-label="Three Takes, back to top">
+      <span class="cg-mark" aria-hidden="true">3</span>
+      <span class="brand">Three Takes</span>
+    </a>
+    <nav class="cg-nav" aria-label="Sections">
+      <a href="#generator">Generator</a>
+      <a href="#how">How it works</a>
+      <a href="/demos/landing-page/">Landing demo</a>
+      <a href="/demos/">All demos</a>
+    </nav>
+    <a class="btn btn-solid cg-nav-cta" href="#generator">Write a draft</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="demo-strip">
+    <div class="wrap-wide">
+      <span class="badge">Demo</span>
+      <p><strong>What this demonstrates:</strong> a fully client-side copywriting tool — a real template engine, tone rules, three editable drafts, working copy buttons and honest validation. No API, no model, no request leaves this tab.</p>
+    </div>
+  </div>
+
+  <section class="cg-hero" aria-labelledby="cg-title">
+    <div class="wrap-wide">
+      <div>
+        <p class="eyebrow">Sample demo · client-side tool</p>
+        <h1 id="cg-title">Three drafts. One brief.</h1>
+        <p class="lede">Type the product, the audience and what actually makes it good. Pick a tone. The page writes three different drafts you can edit, copy or throw away — all in this tab.</p>
+      </div>
+      <div class="cg-hero-side">
+        <p>Each draft uses a different structure: an outcome, a claim, an invitation. Regenerate reshuffles the phrase bank.</p>
+        <p>Sample phrase bank (English). Inputs and edits stay in this tab and disappear on reload.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cg-tool" id="generator" aria-labelledby="generator-title">
+    <div class="wrap-wide tool-grid">
+      <form class="brief" id="brief-form" novalidate>
+        <div class="brief-head">
+          <h2 id="generator-title">The brief</h2>
+          <span>2 required · 1 optional</span>
+        </div>
+        <p class="form-status" id="form-status" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="product">Product or service</label>
+          <input id="product" name="product" type="text" autocomplete="off" required aria-describedby="product-error" placeholder="e.g. a bookkeeping service for design studios">
+          <p class="field-error" id="product-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="audience">Who is it for?</label>
+          <input id="audience" name="audience" type="text" autocomplete="off" required aria-describedby="audience-error" placeholder="e.g. studio owners with 2–10 staff">
+          <p class="field-error" id="audience-error" hidden></p>
+        </div>
+
+        <fieldset class="tone-set">
+          <legend class="legend">Tone</legend>
+          <div class="tone-options">
+            <label class="tone-option on">
+              <input type="radio" name="tone" value="plain" checked>
+              <strong>Plain</strong>
+              <small>Short. Direct. No hype.</small>
+            </label>
+            <label class="tone-option">
+              <input type="radio" name="tone" value="warm">
+              <strong>Warm</strong>
+              <small>Human. Reassuring.</small>
+            </label>
+            <label class="tone-option">
+              <input type="radio" name="tone" value="bold">
+              <strong>Bold</strong>
+              <small>Confident. Sharp.</small>
+            </label>
+          </div>
+          <p class="tone-hint" id="tone-hint">Short sentences. No exclamation marks. Say the thing.</p>
+        </fieldset>
+
+        <fieldset class="points">
+          <legend class="legend">Selling points</legend>
+          <div class="field">
+            <label for="point1">Selling point 1</label>
+            <input id="point1" name="point1" type="text" autocomplete="off" required aria-describedby="point1-error" placeholder="e.g. closes the books in a day, not a week">
+            <p class="field-error" id="point1-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="point2">Selling point 2</label>
+            <input id="point2" name="point2" type="text" autocomplete="off" required aria-describedby="point2-error" placeholder="e.g. chases late invoices for you">
+            <p class="field-error" id="point2-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="point3">Selling point 3 <span class="optional">(optional)</span></label>
+            <input id="point3" name="point3" type="text" autocomplete="off" placeholder="e.g. shows every job's margin in one dashboard">
+            <p class="field-error" id="point3-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-solid" type="submit">Generate 3 drafts →</button>
+          <button class="btn" type="button" id="fill-example">Fill with an example</button>
+          <button class="btn" type="button" id="clear">Clear</button>
+        </div>
+        <p class="form-fine">Nothing is uploaded. The example uses a fictional product and made-up benefits; every word below is composed from the phrase bank in this page.</p>
+      </form>
+
+      <section class="output" aria-labelledby="drafts-title">
+        <div class="drafts-head">
+          <h2 id="drafts-title">Drafts</h2>
+          <div class="drafts-actions">
+            <span class="badge">Editable</span>
+            <button class="btn" type="button" id="regenerate" disabled>Regenerate phrasing</button>
+          </div>
+        </div>
+        <p class="stale" id="stale" role="status" hidden>Inputs changed. Regenerate to match.</p>
+
+        <div class="empty" id="empty">
+          <h3>No drafts yet.</h3>
+          <p>Fill in the brief, choose a tone, then generate. Three different structures appear here.</p>
+          <ol>
+            <li>Name the product or service.</li>
+            <li>Say who it is for.</li>
+            <li>Add two or three selling points.</li>
+          </ol>
+        </div>
+
+        <div id="drafts" hidden>
+          <article class="draft">
+            <div class="draft-head">
+              <span class="draft-label"><b>A</b> · Outcome</span>
+              <span class="draft-count" id="count-0">0 characters</span>
+            </div>
+            <textarea id="draft-0" aria-label="Draft A, editable copy" spellcheck="true"></textarea>
+            <div class="draft-foot">
+              <span class="copy-status" id="copy-status-0" role="status"></span>
+              <button class="btn" type="button" data-copy="0">Copy draft A</button>
+            </div>
+          </article>
+          <article class="draft">
+            <div class="draft-head">
+              <span class="draft-label"><b>B</b> · Claim</span>
+              <span class="draft-count" id="count-1">0 characters</span>
+            </div>
+            <textarea id="draft-1" aria-label="Draft B, editable copy" spellcheck="true"></textarea>
+            <div class="draft-foot">
+              <span class="copy-status" id="copy-status-1" role="status"></span>
+              <button class="btn" type="button" data-copy="1">Copy draft B</button>
+            </div>
+          </article>
+          <article class="draft">
+            <div class="draft-head">
+              <span class="draft-label"><b>C</b> · Invitation</span>
+              <span class="draft-count" id="count-2">0 characters</span>
+            </div>
+            <textarea id="draft-2" aria-label="Draft C, editable copy" spellcheck="true"></textarea>
+            <div class="draft-foot">
+              <span class="copy-status" id="copy-status-2" role="status"></span>
+              <button class="btn" type="button" data-copy="2">Copy draft C</button>
+            </div>
+          </article>
+        </div>
+        <p class="sr-only" role="status" id="draft-status"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section cg-how" id="how" aria-labelledby="how-title">
+    <div class="wrap-wide">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" class="marker" style="margin-bottom:var(--sp-3)">A template engine, not a model.</h2>
+      <div class="how-grid">
+        <div class="how-item">
+          <h3>Inputs</h3>
+          <p>The page trims five fields and validates them in the browser: product, audience, two required selling points, one optional. The tone is one of three radio choices.</p>
+        </div>
+        <div class="how-item">
+          <h3>Tone rules</h3>
+          <p>Each tone is a separate phrase bank: four positioning lines, benefit frames, three closers and three calls to action. Warm uses “we” and contractions; bold uses short declaratives.</p>
+        </div>
+        <div class="how-item">
+          <h3>Three structures</h3>
+          <p>Outcome leads with a positioning line, Claim leads with the first selling point, and Invitation addresses the audience directly. Selling points rotate order between drafts.</p>
+        </div>
+        <div class="how-item">
+          <h3>Regenerate</h3>
+          <p>Every generation shuffles the phrase bank with <code>Math.random</code> and recomposes all three drafts. No network request and no external API are involved.</p>
+        </div>
+        <div class="how-item">
+          <h3>Editing and copying</h3>
+          <p>The drafts are textareas: what you see is what you copy, including your edits. Copy uses the Clipboard API and falls back to selecting the text if the browser blocks it.</p>
+        </div>
+        <div class="how-item">
+          <h3>Known limits</h3>
+          <p>The bank is English only and the grammar adapts to verb-led versus noun-phrase selling points; unusual input can still read awkwardly. Nothing is saved, so a reload clears the brief and drafts.</p>
+        </div>
+      </div>
+      <p class="how-run">Run it: <code>node scripts/build.mjs</code>, serve <code>dist/</code>, then open <code>/demos/copy-generator/</code>. Try an empty brief, a single selling point, all three tones, and Regenerate twice.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap-wide">
+    <p>Three Takes is a sample demo. The phrase bank is written for this page; the example product is fictional.</p>
+    <p><a href="/demos/">← Demo collection</a> · <a href="/demos/landing-page/">Landing page demo</a> · <a href="/">onezion12344.github.io</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TONES = {
+    plain: {
+      key: "plain",
+      label: "Plain",
+      hint: "Short sentences. No exclamation marks. Say the thing.",
+      positioning: [
+        "{product} is built for {audience}.",
+        "{product} gives {audience} a simpler way to run the work.",
+        "For {audience}, {product} removes the busywork.",
+        "{product} is the practical choice for {audience}."
+      ],
+      bridge: "",
+      suffixes: [".", " — that is the whole point.", ". Nothing more complicated than that."],
+      closers: ["No new process to learn.", "Start with one workflow.", "It works with the tools you already use."],
+      ctas: ["See how it works", "Read the details", "Try it on one job"]
+    },
+    warm: {
+      key: "warm",
+      label: "Warm",
+      hint: "Second person, contractions, a little empathy.",
+      positioning: [
+        "We built {product} for {audience}.",
+        "You asked for a calmer week. {product} is for {audience}.",
+        "{product} is for {audience} — and we kept the sharp edges off it.",
+        "For {audience} who have enough on their plate, there is {product}."
+      ],
+      bridge: "Here is what that looks like.",
+      suffixes: [".", " — and that is the part we care about.", ". So your week has room in it."],
+      closers: ["We will help you settle in.", "You will not have to figure it out alone.", "Take your time. We will be here."],
+      ctas: ["Tell us what you need", "See if it fits", "Start a conversation"]
+    },
+    bold: {
+      key: "bold",
+      label: "Bold",
+      hint: "Short, confident, a little sharp. No hedging.",
+      positioning: [
+        "{product} was built for {audience}. Nothing extra.",
+        "{product}. For {audience} who want the work to move.",
+        "Meet {product}: the shortest path for {audience}.",
+        "{product} is what {audience} use when the old way stops working."
+      ],
+      bridge: "The short version:",
+      suffixes: [".", ". Full stop.", ". No workarounds."],
+      closers: ["No workarounds.", "Stop patching it. Start running it.", "Get it done."],
+      ctas: ["Get started", "See the difference", "Take the shortcut"]
+    }
+  };
+
+  var LABELS = ["A", "B", "C"];
+  var VERB = /^(cuts|saves|keeps|turns|gives|finds|removes|replaces|automates|tracks|shows|brings|lets|makes|helps|organi[sz]es|handles|sends|syncs|builds|closes|reduces|connects|adds|stops|avoids|surfaces|runs|plans|checks|collects|reports|onboards|sorts|cleans|flags|moves|puts|takes|works|pays|earns|wins|ends|starts|ships|arrives|feels|means|stays|grows|fits|chases|bills|invoices|schedules|books|answers|replies|reviews|approves|reconciles|matches|nags|reminds|follows|forecasts|budgets|gathers|prepares|updates|maintains|manages|coordinates|drafts|writes|edits|publishes|posts|monitors|alerts|notifies|logs|archives|backs|stores|shares|assigns|routes|measures|improves|boosts|increases|doubles|halves|eliminates|prevents|protects|secures|simplifies|speeds|streamlines|centrali[sz]es|frees|unblocks|delivers|provides|offers|covers|includes)\b/i;
+
+  function trim(value) { return (value || "").trim(); }
+  function cleanPhrase(value) { return trim(value).replace(/[.!?]+$/, ""); }
+  function cap(value) { return value ? value.charAt(0).toUpperCase() + value.slice(1) : value; }
+  function lower(value) { return value ? value.charAt(0).toLowerCase() + value.slice(1) : value; }
+
+  function fill(template, data) {
+    var out = template
+      .replace(/\{product\}/g, data.product)
+      .replace(/\{audience\}/g, data.audience);
+    return cap(out);
+  }
+
+  function shuffle(list) {
+    var copy = list.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function benefit(point, tone, suffixes, index) {
+    var phrase = cleanPhrase(point);
+    var verbLed = VERB.test(phrase);
+    var base = verbLed ? cap(phrase) : "You get " + lower(phrase);
+    return base + suffixes[index % suffixes.length];
+  }
+
+  function thirdHeadline(data, tone) {
+    if (tone.key === "warm") return data.audience + ": meet " + data.product + ".";
+    if (tone.key === "bold") return data.product + ". For " + data.audience + ". No noise.";
+    return "For " + data.audience + ": " + data.product + ".";
+  }
+
+  function composeDraft(index, ctx) {
+    var data = ctx.data;
+    var tone = ctx.tone;
+    var positions = ctx.positions;
+    var headline;
+    if (index === 0) {
+      headline = fill(positions[0], data);
+    } else if (index === 1) {
+      headline = data.product + (tone.key === "bold" ? ". " : " — ") + cap(cleanPhrase(data.points[0]));
+    } else {
+      headline = thirdHeadline(data, tone);
+    }
+
+    var bodyPosition = positions[index + 1] || positions[(index + 1) % positions.length];
+    var order = data.points.slice(index).concat(data.points.slice(0, index));
+    var sentences = order.map(function (point, k) {
+      return benefit(point, tone, ctx.suffixes, index + k);
+    });
+    var closer = ctx.closers[index % ctx.closers.length];
+    var cta = ctx.ctas[index % ctx.ctas.length];
+    var parts = [fill(bodyPosition, data), tone.bridge, sentences.join(" "), closer];
+    var body = parts.filter(function (part) { return part; }).join(" ");
+
+    return {
+      headline: headline,
+      body: body,
+      cta: cta,
+      text: headline + "\n\n" + body + "\n\n" + cta
+    };
+  }
+
+  var form = document.getElementById("brief-form");
+  var formStatus = document.getElementById("form-status");
+  var empty = document.getElementById("empty");
+  var draftsWrap = document.getElementById("drafts");
+  var regenerate = document.getElementById("regenerate");
+  var stale = document.getElementById("stale");
+  var draftStatus = document.getElementById("draft-status");
+  var toneHint = document.getElementById("tone-hint");
+  var toneInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="tone"]'));
+  var toneOptions = Array.prototype.slice.call(document.querySelectorAll(".tone-option"));
+  var draftTextareas = [0, 1, 2].map(function (i) { return document.getElementById("draft-" + i); });
+  var draftCounts = [0, 1, 2].map(function (i) { return document.getElementById("count-" + i); });
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
+  var hasDrafts = false;
+
+  var FIELDS = ["product", "audience", "point1", "point2", "point3"];
+  var LABELS_BY_ID = {
+    product: "Product or service",
+    audience: "Audience",
+    point1: "Selling point 1",
+    point2: "Selling point 2",
+    point3: "Selling point 3"
+  };
+
+  function field(id) { return document.getElementById(id); }
+  function errorFor(id) { return document.getElementById(id + "-error"); }
+
+  function setError(id, message) {
+    var input = field(id);
+    var error = errorFor(id);
+    if (!input || !error) return;
+    if (message) {
+      input.setAttribute("aria-invalid", "true");
+      error.textContent = message;
+      error.hidden = false;
+    } else {
+      input.removeAttribute("aria-invalid");
+      error.textContent = "";
+      error.hidden = true;
+    }
+  }
+
+  function clearErrors() {
+    FIELDS.forEach(function (id) { setError(id, ""); });
+    formStatus.hidden = true;
+    formStatus.textContent = "";
+  }
+
+  function selectedTone() {
+    for (var i = 0; i < toneInputs.length; i++) {
+      if (toneInputs[i].checked) return TONES[toneInputs[i].value];
+    }
+    return TONES.plain;
+  }
+
+  function paintTone() {
+    var tone = selectedTone();
+    toneHint.textContent = tone.hint;
+    toneOptions.forEach(function (option) {
+      var input = option.querySelector("input");
+      option.classList.toggle("on", input.checked);
+    });
+  }
+
+  function validate() {
+    var errors = [];
+    var product = cleanPhrase(field("product").value);
+    var audience = cleanPhrase(field("audience").value);
+    var rawPoints = [field("point1").value, field("point2").value, field("point3").value];
+
+    if (!product) {
+      setError("product", "Please add the product or service.");
+      errors.push("product");
+    } else {
+      setError("product", "");
+    }
+
+    if (!audience) {
+      setError("audience", "Please say who it is for.");
+      errors.push("audience");
+    } else {
+      setError("audience", "");
+    }
+
+    var points = [];
+    rawPoints.forEach(function (raw, index) {
+      var value = cleanPhrase(raw);
+      var id = "point" + (index + 1);
+      if (index < 2 && !value) {
+        setError(id, "Add a selling point.");
+        errors.push(id);
+      } else if (value && value.length < 3) {
+        setError(id, "Give this selling point a few more words.");
+        errors.push(id);
+      } else {
+        setError(id, "");
+        if (value) points.push(value);
+      }
+    });
+
+    return {
+      ok: errors.length === 0,
+      errors: errors,
+      data: { product: product, audience: audience, points: points }
+    };
+  }
+
+  function describeErrors(ids) {
+    return ids.map(function (id) { return LABELS_BY_ID[id]; }).join(", ");
+  }
+
+  function markStale() {
+    if (hasDrafts) stale.hidden = false;
+  }
+
+  function renderDrafts(data, tone) {
+    var ctx = {
+      data: data,
+      tone: tone,
+      positions: shuffle(tone.positioning),
+      suffixes: shuffle(tone.suffixes),
+      closers: shuffle(tone.closers),
+      ctas: shuffle(tone.ctas)
+    };
+    var drafts = [0, 1, 2].map(function (index) { return composeDraft(index, ctx); });
+
+    drafts.forEach(function (draft, index) {
+      draftTextareas[index].value = draft.text;
+      draftCounts[index].textContent = draft.text.length + " characters";
+      var status = document.getElementById("copy-status-" + index);
+      if (status) status.textContent = "";
+      var button = copyButtons[index];
+      if (button) {
+        button.textContent = "Copy draft " + LABELS[index];
+        button.disabled = false;
+      }
+      draftTextareas[index].setAttribute("aria-label", "Draft " + LABELS[index] + ", editable copy");
+    });
+
+    hasDrafts = true;
+    empty.hidden = true;
+    draftsWrap.hidden = false;
+    regenerate.disabled = false;
+    stale.hidden = true;
+    draftStatus.textContent = "Three drafts written in the " + tone.label.toLowerCase() + " tone.";
+  }
+
+  function generate(isRegenerate) {
+    var result = validate();
+    if (!result.ok) {
+      formStatus.textContent = "Please fix " + result.errors.length + " field" +
+        (result.errors.length === 1 ? "" : "s") + ": " + describeErrors(result.errors) + ".";
+      formStatus.hidden = false;
+      var first = field(result.errors[0]);
+      if (first) first.focus();
+      stale.hidden = true;
+      return;
+    }
+    clearErrors();
+    renderDrafts(result.data, selectedTone());
+    if (isRegenerate) {
+      draftStatus.textContent = "Drafts regenerated in the " + selectedTone().label.toLowerCase() + " tone.";
+    }
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    generate(false);
+  });
+
+  FIELDS.forEach(function (id) {
+    var input = field(id);
+    if (!input) return;
+    input.addEventListener("input", function () {
+      setError(id, "");
+      if (formStatus.hidden === false) {
+        var remaining = FIELDS.filter(function (key) { return field(key).getAttribute("aria-invalid") === "true"; });
+        if (!remaining.length) {
+          formStatus.hidden = true;
+          formStatus.textContent = "";
+        }
+      }
+      markStale();
+    });
+  });
+
+  toneInputs.forEach(function (input) {
+    input.addEventListener("change", function () {
+      paintTone();
+      if (hasDrafts) stale.hidden = false;
+    });
+  });
+
+  draftTextareas.forEach(function (textarea, index) {
+    textarea.addEventListener("input", function () {
+      draftCounts[index].textContent = textarea.value.length + " characters";
+    });
+  });
+
+  regenerate.addEventListener("click", function () {
+    generate(true);
+  });
+
+  document.getElementById("fill-example").addEventListener("click", function () {
+    field("product").value = "Ledgerline, a bookkeeping service for design studios";
+    field("audience").value = "studio owners with two to ten staff";
+    field("point1").value = "closes the books in a day, not a week";
+    field("point2").value = "chases late invoices without you writing a single email";
+    field("point3").value = "shows every job's margin in one dashboard";
+    toneInputs.forEach(function (input) { input.checked = input.value === "plain"; });
+    paintTone();
+    clearErrors();
+    generate(false);
+    field("product").focus();
+  });
+
+  document.getElementById("clear").addEventListener("click", function () {
+    form.reset();
+    toneInputs.forEach(function (input) { input.checked = input.value === "plain"; });
+    paintTone();
+    clearErrors();
+    hasDrafts = false;
+    draftsWrap.hidden = true;
+    empty.hidden = false;
+    regenerate.disabled = true;
+    stale.hidden = true;
+    draftStatus.textContent = "Cleared.";
+    draftTextareas.forEach(function (textarea, index) {
+      textarea.value = "";
+      draftCounts[index].textContent = "0 characters";
+      var status = document.getElementById("copy-status-" + index);
+      if (status) status.textContent = "";
+      copyButtons[index].textContent = "Copy draft " + LABELS[index];
+    });
+    field("product").focus();
+  });
+
+  function copyText(text, textarea, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        done(fallbackCopy(textarea));
+      });
+    } else {
+      done(fallbackCopy(textarea));
+    }
+  }
+
+  function fallbackCopy(textarea) {
+    var selected = false;
+    try {
+      textarea.focus();
+      textarea.select();
+      selected = document.execCommand("copy");
+    } catch (error) {
+      selected = false;
+    }
+    return selected;
+  }
+
+  copyButtons.forEach(function (button, index) {
+    button.addEventListener("click", function () {
+      var textarea = draftTextareas[index];
+      var status = document.getElementById("copy-status-" + index);
+      copyText(textarea.value, textarea, function (ok) {
+        if (ok) {
+          button.textContent = "Copied ✓";
+          status.textContent = "Draft " + LABELS[index] + " copied to the clipboard.";
+          setTimeout(function () {
+            button.textContent = "Copy draft " + LABELS[index];
+          }, 1800);
+        } else {
+          button.textContent = "Press Ctrl/Cmd+C";
+          status.textContent = "Clipboard access was blocked. The draft is selected — press Ctrl or Command and C.";
+          setTimeout(function () {
+            button.textContent = "Copy draft " + LABELS[index];
+          }, 4000);
+        }
+      });
+    });
+  });
+
+  paintTone();
+})();
+</script>
+</body>
+</html>
