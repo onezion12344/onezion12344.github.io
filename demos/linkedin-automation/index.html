@@ -6,6 +6,8 @@
 <title>Blog → LinkedIn Automation — Demo collection</title>
 <meta name="description" content="A content automation demo: one sample article, three generated LinkedIn post variants, and a small scheduling queue with draft, queued and posted statuses. All content is synthetic.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -31,18 +33,18 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
-.what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-5)}
 .flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
 .flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
 .flow-figure .flow-wide{max-width:780px}
 .flow-figure .flow-narrow{display:none;max-width:340px}
-.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font: 12px/1.6 var(--mono);color:var(--muted)}
 .flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
 .flow-figure .box-focus{stroke:var(--text)}
 .flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
@@ -59,7 +61,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .hint{font:12px var(--mono);color:var(--muted)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-5) 0 var(--sp-3)}
 .section-head h2{font:400 1.5rem/1.2 var(--serif);margin:0}
-.article-meta{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-2)}
+.article-meta{font: 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-2)}
 .article-title{font:400 clamp(1.5rem,3vw,2rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 var(--sp-2)}
 .article-dek{color:var(--muted);font-size:1.0625rem;margin:0 0 var(--sp-3);max-width:64ch}
 .article-body{max-width:70ch;border-top:1px solid var(--line);padding-top:var(--sp-3)}
@@ -70,8 +72,8 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .variants{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .variant{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4)}
 .variant-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin:0 0 var(--sp-2)}
-.tone{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
-.chars{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.tone{font: 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.chars{font: 12px var(--mono);color:var(--muted);white-space:nowrap}
 .variant-text{white-space:pre-line;font-size:.9375rem;line-height:1.6;margin:0 0 var(--sp-3)}
 .variant-actions{margin-top:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12px var(--mono);letter-spacing:.03em;cursor:pointer}
@@ -80,19 +82,19 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .btn-solid:hover{background:none;color:var(--text)}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
 .day{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);min-width:0}
-.day h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line)}
+.day h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:6px var(--sp-2);border-bottom:1px solid var(--line)}
 .day h3 span{color:var(--muted)}
 .slot{padding:var(--sp-2);min-height:96px}
 .slot-title{font-size:.9375rem;line-height:1.4;margin:var(--sp-2) 0 2px}
-.slot-meta{font:11px/1.5 var(--mono);color:var(--muted);margin:0}
-.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.slot-meta{font: 12px/1.5 var(--mono);color:var(--muted);margin:0}
+.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .status-posted{background:var(--text);color:var(--bg);border-color:var(--text)}
 .status-queued{border-color:var(--line-strong);color:var(--text)}
 .status-draft{color:var(--muted)}
 .status-open{border-style:dashed;color:var(--muted)}
 .queue-status{font:12px var(--mono);color:var(--muted);min-height:1.7em;margin:var(--sp-2) 0 0}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
-.how-grid h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.how-grid h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
 .how-grid ul,.how-grid ol{padding-left:18px}
 .how-grid li{margin:0 0 4px}
@@ -118,12 +120,14 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#source">Skip to the demo</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Sample data</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">

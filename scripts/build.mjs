@@ -698,22 +698,23 @@ function offerCard(o, lang) {
 // Site-relative demo links ("/x/") follow the page language; absolute URLs pass through.
 const demoUrl = (lang, url) => (url.startsWith("/") && !url.startsWith("/demos/") && !url.startsWith("/yellow-sheep/") ? urlFor(lang, url.slice(1)) : url);
 
-function demoCard(d, lang, { compact = false } = {}) {
+function demoCard(d, lang, { compact = false, index = 0 } = {}) {
   const tags = d.tags
     .map((k) => `<span class="chip">${esc(loc(demos.tags[k], lang))}</span>`)
     .join("");
   const badge = d.badge ? `<span class="badge">${esc(loc(demos.badges[d.badge], lang))}</span>` : "";
   const second = d.secondary
-    ? `<a href="${esc(demoUrl(lang, d.secondary.url))}">${esc(loc(d.secondary.label, lang))} →</a>`
+    ? `<a class="demo-second" href="${esc(demoUrl(lang, d.secondary.url))}">${esc(loc(d.secondary.label, lang))} →</a>`
     : "";
   return `<li class="card demo-card${compact ? " demo-card-compact" : ""}">
           <div class="demo-head">
+            ${index ? `<span class="demo-no" aria-hidden="true">${String(index).padStart(2, "0")}</span>` : ""}
             <h3><a href="${esc(demoUrl(lang, d.primary.url))}">${esc(loc(d.title, lang))}</a></h3>
             ${badge}
           </div>
           <p>${esc(loc(d.note, lang))}</p>
           <p class="demo-tags">${tags}</p>
-          <p class="demo-links"><a href="${esc(demoUrl(lang, d.primary.url))}">${esc(
+          <p class="demo-links"><a class="btn demo-cta" href="${esc(demoUrl(lang, d.primary.url))}">${esc(
             loc(d.primary.label, lang),
           )} →</a>${second}</p>
         </li>`;
@@ -721,7 +722,7 @@ function demoCard(d, lang, { compact = false } = {}) {
 
 function renderDemos(lang) {
   const P = demos.page;
-  const cards = demos.items.map((d) => demoCard(d, lang)).join("\n        ");
+  const cards = demos.items.map((d, i) => demoCard(d, lang, { index: i + 1 })).join("\n        ");
   const body = `<section class="section">
       <div class="wrap-wide">
         <p class="eyebrow">${esc(loc(P.eyebrow, lang))}</p>

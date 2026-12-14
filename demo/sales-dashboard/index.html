@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
 <title>Sales &amp; Revenue Dashboard | Synthetic demo</title>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{color-scheme:light;--ink:#142b28;--muted:#50645f;--paper:#f2f5f0;--line:#d9e4dc;--white:#fff;--accent:#087864;--ice:#e2f3eb;--night:#102f29}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1240px;margin:auto;padding:28px clamp(14px,4vw,46px)}
+main{max-width:1240px;margin:auto;padding:28px clamp(16px,4vw,46px)}
 h1,h2,p{margin:0} h1{font-size:clamp(32px,6vw,56px);line-height:1.04;letter-spacing:-.055em;margin:14px 0 10px} h2{font-size:21px;letter-spacing:-.025em;line-height:1.2}
 .hero{padding:clamp(22px,5vw,46px);border-radius:24px;background:var(--night);color:#fff;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:22px}
 .hero p{color:#c6e1d4}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.16em}.hero .eyebrow{color:#a8eacb}
@@ -39,6 +42,16 @@ th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:left;overfl
 </style>
 </head>
 <body>
+<a class="skip" href="#overview">Skip to the dashboard</a>
+<header class="dz-bar dz-bar-flat">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
+  </div>
+</header>
+
 <main>
   <header class="hero">
     <div><div class="eyebrow">Sales intelligence / 01</div><h1>Sales &amp; Revenue<br>Dashboard</h1><p>Track revenue over time and see what drives it.</p></div>

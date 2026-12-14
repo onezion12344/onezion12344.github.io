@@ -6,6 +6,8 @@
 <title>Ask the contract — document Q&amp;A demo</title>
 <meta name="description" content="A working document Q&A demo: ask a question about a bundled three-page sample contract and a local TF-IDF search finds the answer sentences and highlights them in the document.">
 <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
 :root{
   --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
@@ -31,7 +33,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
-.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
 main{padding:var(--sp-6) 0 var(--sp-6)}
 .eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
@@ -51,42 +53,42 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:var(--sp-4);align-items:start}
 .chat-panel{display:flex;flex-direction:column;min-height:20rem}
 .suggestions{list-style:none;margin:0 0 var(--sp-3);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-1)}
-.suggestions button{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);color:var(--muted);font:11px/1.4 var(--mono);padding:4px 7px;text-align:left;cursor:pointer}
+.suggestions button{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);color:var(--muted);font: 12px/1.4 var(--mono);padding:4px 7px;text-align:left;cursor:pointer}
 .suggestions button:hover{color:var(--text);border-color:var(--line-strong)}
 .transcript{list-style:none;margin:0 0 var(--sp-3);padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
 .empty{margin:0;border:1px dashed var(--line);border-radius:var(--radius);padding:var(--sp-4);color:var(--muted);font-size:.9375rem;text-align:center}
 .msg{border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-2) var(--sp-3);min-width:0}
 .msg-q{background:var(--surface-2)}
 .msg-a{border-color:var(--line-strong)}
-.who{margin:0 0 2px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who{margin:0 0 2px;font: 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .msg p{margin:0}
 .answer{font-size:.96875rem;line-height:1.6}
 .answer .sentence-answer{display:block}
 .answer .sentence-answer + .sentence-answer{margin-top:4px}
-.meta{margin-top:var(--sp-2)!important;font:11px/1.5 var(--mono);color:var(--muted)}
+.meta{margin-top:var(--sp-2)!important;font: 12px/1.5 var(--mono);color:var(--muted)}
 .meta .sep{color:var(--line-strong)}
 .terms{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1)!important}
-.term{border:1px solid var(--line);border-radius:var(--radius);padding:0 4px;font:10px var(--mono);color:var(--muted)}
+.term{border:1px solid var(--line);border-radius:var(--radius);padding:0 4px;font: 12px var(--mono);color:var(--muted)}
 .sources{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-2)!important}
-.source-btn{border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--text);font:11px/1.4 var(--mono);padding:3px 6px;cursor:pointer;text-align:left}
+.source-btn{border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--text);font: 12px/1.4 var(--mono);padding:3px 6px;cursor:pointer;text-align:left}
 .source-btn:hover{border-color:var(--text);background:var(--text);color:var(--bg)}
 .ask-row{display:flex;gap:var(--sp-2);margin-top:auto;padding-top:var(--sp-2);border-top:1px solid var(--line)}
 .field-label{display:block;font:12px var(--mono);color:var(--muted);margin:var(--sp-3) 0 var(--sp-1)}
 #q{flex:1;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:8px 10px;font-size:.9375rem}
-#q::placeholder{color:var(--dim)}
-.hint{font:11px/1.5 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0}
+#q::placeholder{color: var(--muted)}
+.hint{font: 12px/1.5 var(--mono);color: var(--muted);margin:var(--sp-2) 0 0}
 .doc-panel{padding:0;overflow:hidden}
 .doc-head{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .doc-head h2{font:400 1.25rem/1.2 var(--serif);margin:0}
-.doc-meta{font:11px var(--mono);color:var(--muted)}
+.doc-meta{font: 12px var(--mono);color:var(--muted)}
 .doc-scroll{padding:var(--sp-4)}
 .page{border:1px solid var(--line);background:var(--bg);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .page:last-child{margin-bottom:0}
-.page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);border-bottom:1px solid var(--line);padding-bottom:var(--sp-2);margin-bottom:var(--sp-3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);border-bottom:1px solid var(--line);padding-bottom:var(--sp-2);margin-bottom:var(--sp-3);font: 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color: var(--muted)}
 .doc-title{font:400 1.05rem/1.3 var(--serif);margin:0 0 var(--sp-3);color:var(--text)}
 .doc-section{margin:0 0 var(--sp-4)}
 .doc-section:last-child{margin-bottom:0}
-.doc-section h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-1)}
+.doc-section h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-1)}
 .doc-text{margin:0;font:15px/1.75 var(--serif);color:var(--text)}
 .sentence{border-radius:1px;transition:background .15s ease}
 .sentence:focus{outline:1px solid var(--text);outline-offset:2px}
@@ -98,9 +100,9 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
 .how ul{margin:0 0 var(--sp-3);padding-left:18px;color:var(--muted);font-size:.9375rem;max-width:74ch}
 .how li{margin:4px 0}
 .how code{font:12px var(--mono);color:var(--text)}
-.how h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
+.how h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
 .flow{display:flex;flex-wrap:wrap;gap:var(--sp-1);list-style:none;padding:0;margin:0}
-.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font:11px var(--mono);color:var(--muted)}
+.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font: 12px var(--mono);color:var(--muted)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot a{color:var(--text)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -118,12 +120,14 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
 }
 </style>
 </head>
-<body>
+<body class="dz-page dz-tool">
 <a class="skip" href="#q">Skip to the question box</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Synthetic document</span>
+<header class="dz-bar">
+  <div class="dz-bar-inner">
+    <a class="dz-brand" href="/">Harry OneZion</a>
+    <span class="dz-crumb" aria-hidden="true">/</span>
+    <a class="dz-back" href="/demos/">All demos</a>
+    <span class="dz-badge">Sample data</span>
   </div>
 </header>
 <main class="wrap">
@@ -167,7 +171,7 @@ mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
         <h2 id="doc-head">Sample document</h2>
         <span class="doc-meta" id="doc-meta">3 pages</span>
       </div>
-      <div class="doc-scroll" id="doc-scroll">
+      <div class="doc-scroll" id="doc-scroll" tabindex="0" role="region" aria-label="Sample contract document">
         <div id="doc-body"></div>
         <noscript><p class="note">This demo needs JavaScript to render and search the document.</p></noscript>
       </div>
