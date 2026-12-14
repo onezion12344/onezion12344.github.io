@@ -78,7 +78,7 @@ a:hover { text-decoration-thickness: 2px; }
 .kicker span { margin-inline: .4rem; }
 h1 { font-size: clamp(2.5rem, 5.7vw, 5rem); line-height: 1; }
 .lede { font-size: 1.1875rem; line-height: 1.45; max-width: 47ch; }
-.credit, .specs, .muted, .note, .making p, footer { color: var(--secondary); }
+.credit, .specs, .muted, .sources p, .making p, footer { color: var(--secondary); }
 .credit { font-size: .9375rem; margin-top: .375rem; }
 .screening {
   display: grid;
@@ -165,11 +165,20 @@ video::cue {
 details { border-block: 1px solid var(--rule); }
 summary { padding: .85rem .25rem; font-weight: 600; }
 summary:hover, summary::marker { color: var(--accent); }
-details ol { padding-block: .5rem; }
-details time { font: .875rem var(--mono); color: var(--accent); margin-right: .75rem; }
-details li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; padding-block: .45rem; }
-details a, .note { font-size: .9375rem; }
-details a { margin-block: .4rem; }
+#transcript ol { padding-block: .5rem; }
+#transcript time { font: .875rem var(--mono); color: var(--accent); margin-right: .75rem; }
+#transcript li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; padding-block: .45rem; }
+#transcript li .muted { grid-column: 2; margin-top: .25rem; font-size: .9375rem; }
+.sources { margin-bottom: 2rem; }
+.sources ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem 2rem;
+  padding-block: .5rem 1.5rem;
+}
+.sources li { min-width: 0; overflow-wrap: anywhere; }
+.sources a { font-weight: 600; line-height: 1.4; }
+.sources p { font-size: .9375rem; }
 .chapters h2 { margin-bottom: 1.125rem; }
 .chapters li { border-block-start: 1px solid var(--rule); }
 .chapters ol { border-block-end: 1px solid var(--rule); }
@@ -177,10 +186,10 @@ details a { margin-block: .4rem; }
   display: grid;
   width: 100%;
   text-align: left;
-  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
   align-items: center;
   gap: .6rem;
-  padding: 1.125rem .75rem;
+  padding: .9rem .75rem;
   min-height: 44px;
   font-size: 1rem;
   line-height: 1.35;
@@ -188,7 +197,7 @@ details a { margin-block: .4rem; }
 }
 .chapters button:enabled:hover { background: var(--tint); }
 .chapters button[aria-current] { box-shadow: inset 3px 0 var(--accent); background: var(--tint); }
-.chapters button span { font: 400 1.35rem var(--serif); color: var(--accent); }
+.chapters button span { font: 400 1.25rem var(--serif); color: var(--accent); white-space: nowrap; }
 .chapters time { font: .8125rem var(--mono); color: var(--secondary); }
 .making { margin-top: 3rem; }
 .making ol {
@@ -232,10 +241,34 @@ footer { border-top: 1px solid var(--rule); padding-block: .75rem 2rem; font-siz
 }
 @media (max-width: 370px) {
   .duration { display: none; }
-  .chapters button { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .375rem; padding-inline: .375rem; }
+  .chapters button { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .375rem; padding-inline: .375rem; }
 }
 @media (max-width: 325px) {
   #time { display: none; }
+}
+/* Respond to enlarged default text as well as a narrow viewport. */
+main.wrap { container-type: inline-size; }
+@container (max-width: 48rem) {
+  .screening, .intro { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: calc(220px + 7rem)) {
+  .duration { display: none; }
+}
+@container (max-width: calc(220px + 4rem)) {
+  #time { display: none; }
+}
+@container (max-width: 17.5rem) {
+  .chapters button { grid-template-columns: 1fr auto; row-gap: .25rem; }
+  .chapters button span { grid-area: 1 / 1; }
+  .chapters time { grid-area: 1 / 2; }
+}
+/* Keep the picture and the controls together on short landscape screens. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .player:not(:fullscreen) {
+    max-width: calc((100svh - 4.5rem) * 16 / 9);
+    min-width: min(100%, 20rem);
+    margin-inline: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto; animation: none; transition: none; }

@@ -1,48 +1,106 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:04.050
-In 1950, Alan Turing asked
-a simple question:
+1
+00:00:00.328 --> 00:00:01.880
+Can machines think?
 
-00:00:04.050 --> 00:00:05.966
-can machines think?
+2
+00:00:01.940 --> 00:00:05.405
+In 1950, Alan Turing
+proposed a game.
 
-00:00:05.966 --> 00:00:07.200
-[Soft electronic music]
+3
+00:00:05.465 --> 00:00:06.980
+Just from typed replies,
 
-00:00:07.200 --> 00:00:10.000
-By 1956, the question had a name:
+4
+00:00:07.040 --> 00:00:08.734
+could you tell who was human?
 
-00:00:10.000 --> 00:00:12.000
+5
+00:00:09.356 --> 00:00:11.305
+A 1955 proposal
+
+6
+00:00:11.365 --> 00:00:14.055
+for the 1956 Dartmouth workshop
+
+7
+00:00:14.115 --> 00:00:15.830
+gave the field a name:
+
+8
+00:00:15.890 --> 00:00:17.823
 artificial intelligence.
 
-00:00:12.000 --> 00:00:14.417
-Then came two long winters.
+9
+00:00:18.342 --> 00:00:20.530
+But how could machines learn?
 
-00:00:16.200 --> 00:00:18.950
-In 1986, backpropagation
+10
+00:00:20.590 --> 00:00:23.830
+In 1986, an influential paper
 
-00:00:18.950 --> 00:00:21.605
-taught neural networks
-to learn from error.
+11
+00:00:23.890 --> 00:00:26.830
+showed how to trace
+a network’s errors backwards
 
-00:00:22.800 --> 00:00:25.000
-In 2012, AlexNet cut
+12
+00:00:26.890 --> 00:00:28.559
+and adjust its connections.
 
-00:00:25.000 --> 00:00:27.100
-ImageNet's error rate in half.
+13
+00:00:29.000 --> 00:00:30.922
+Show a machine a photo.
 
-00:00:27.100 --> 00:00:29.434
-The deep learning era began.
+14
+00:00:30.982 --> 00:00:33.789
+Is the right answer
+in its top five guesses?
 
-00:00:31.200 --> 00:00:34.800
-In 2017, attention
-replaced recurrence.
+15
+00:00:34.448 --> 00:00:36.972
+In the 2012 ImageNet challenge,
 
-00:00:34.900 --> 00:00:38.755
-Scale followed — and language
-models began to talk.
+16
+00:00:37.032 --> 00:00:38.622
+the winning AlexNet entry
 
-00:00:40.800 --> 00:00:43.703
-The history of AI
-is still being written.
+17
+00:00:38.682 --> 00:00:41.822
+missed 15.3 percent of the time.
+
+18
+00:00:41.882 --> 00:00:44.959
+The runner-up missed
+26.2 percent.
+
+19
+00:00:45.756 --> 00:00:47.955
+In 2017, the Transformer
+
+20
+00:00:48.015 --> 00:00:50.905
+used attention to weigh
+words in context.
+
+21
+00:00:50.965 --> 00:00:52.080
+Take “bank.”
+
+22
+00:00:52.140 --> 00:00:54.384
+Now add “river” instead of “loan.”
+
+23
+00:00:55.135 --> 00:00:57.105
+Today, turn the game around.
+
+24
+00:00:57.165 --> 00:00:59.205
+When a machine sounds convincing,
+
+25
+00:00:59.265 --> 00:01:01.350
+what would you check?
