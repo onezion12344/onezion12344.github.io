@@ -40,6 +40,7 @@
   .basis { margin-top: 2px; font: 12px/1.4 var(--mono); color: var(--muted); }
   .conf { display: inline-block; border: 1px solid var(--line); border-radius: var(--radius); padding: 1px 5px; font: 12px var(--mono); letter-spacing: .03em; white-space: nowrap; }
   .conf-high { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .summary .conf-high, #check-summary .conf-high { color: var(--bg); }
   .conf-med { border-color: var(--line-strong); color: var(--text); }
   .conf-low { border-style: dashed; color: var(--muted); }
   .conf-none { color: var(--muted); }
@@ -99,6 +100,64 @@
       <p class="lede">A working extractor, not a mock-up: the parser reads the bundled invoice, reports where each value came from, scores its confidence, reconciles the arithmetic, and lets you correct every field before exporting JSON.</p>
 
 
+
+
+      <div class="demo-grid">
+        <section class="panel" aria-labelledby="source-title">
+          <div class="panel-head">
+            <h2 id="source-title">Invoice source</h2>
+            <p id="source-meta">bundled sample</p>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" id="parse">Parse invoice</button>
+            <button class="btn" type="button" id="reset-sample">Reset sample</button>
+          </div>
+          <p class="status" id="parse-status" role="status" aria-live="polite"></p>
+          <details class="raw-source" open>
+            <summary>Edit the invoice text</summary>
+          <label class="section-note" for="source">Plain-text invoice (editable)</label>
+          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
+          <p class="section-note" id="source-help">Edit the text, then re-parse. Re-parsing rebuilds the fields and clears corrections.</p>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-head">
+            <h2 id="result-title">Extracted fields</h2>
+            <p>confidence · basis</p>
+          </div>
+          <p class="summary" id="summary"></p>
+          <div class="field-grid" id="field-grid"></div>
+
+          <div class="subhead">
+            <h3>Line items</h3>
+            <span id="items-summary"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="items">
+              <thead>
+                <tr><th>Description</th><th class="qty">Qty</th><th class="money">Unit</th><th class="money">Amount</th><th>Check</th></tr>
+              </thead>
+              <tbody id="item-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-hint">Scroll the table sideways to reach every column.</p>
+
+          <div class="subhead">
+            <h3>Reconciliation</h3>
+            <span id="check-summary"></span>
+          </div>
+          <ul class="checks" id="checks"></ul>
+          <ul class="warnings" id="warnings"></ul>
+
+          <div class="export">
+            <button class="btn" type="button" id="copy-json">Copy JSON</button>
+            <button class="btn" type="button" id="download-json">Download JSON</button>
+            <button class="btn" type="button" id="reset-corrections">Reset corrections</button>
+            <p class="status" id="export-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
 
       <figure class="flow-figure">
         <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
@@ -191,61 +250,6 @@
         </svg>
         <figcaption>Flow · the source text is read, fields are anchored by rules and layout heuristics, then scored, reconciled and exported.</figcaption>
       </figure>
-
-      <div class="demo-grid">
-        <section class="panel" aria-labelledby="source-title">
-          <div class="panel-head">
-            <h2 id="source-title">Invoice source</h2>
-            <p id="source-meta">bundled sample</p>
-          </div>
-          <label class="section-note" for="source">Plain-text invoice (editable)</label>
-          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
-          <p class="section-note" id="source-help">Edit the text, then re-parse. Re-parsing rebuilds the fields and clears corrections.</p>
-          <div class="actions">
-            <button class="btn" type="button" id="parse">Parse invoice</button>
-            <button class="btn" type="button" id="reset-sample">Reset sample</button>
-          </div>
-          <p class="status" id="parse-status" role="status" aria-live="polite"></p>
-        </section>
-
-        <section class="panel" aria-labelledby="result-title">
-          <div class="panel-head">
-            <h2 id="result-title">Extracted fields</h2>
-            <p>confidence · basis</p>
-          </div>
-          <p class="summary" id="summary"></p>
-          <div class="field-grid" id="field-grid"></div>
-
-          <div class="subhead">
-            <h3>Line items</h3>
-            <span id="items-summary"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="items">
-              <thead>
-                <tr><th>Description</th><th class="qty">Qty</th><th class="money">Unit</th><th class="money">Amount</th><th>Check</th></tr>
-              </thead>
-              <tbody id="item-rows"></tbody>
-            </table>
-          </div>
-          <p class="table-hint">Scroll the table sideways to reach every column.</p>
-
-          <div class="subhead">
-            <h3>Reconciliation</h3>
-            <span id="check-summary"></span>
-          </div>
-          <ul class="checks" id="checks"></ul>
-          <ul class="warnings" id="warnings"></ul>
-
-          <div class="export">
-            <button class="btn" type="button" id="copy-json">Copy JSON</button>
-            <button class="btn" type="button" id="download-json">Download JSON</button>
-            <button class="btn" type="button" id="reset-corrections">Reset corrections</button>
-            <p class="status" id="export-status" role="status" aria-live="polite"></p>
-          </div>
-        </section>
-      </div>
-
       <details class="how card" open>
         <summary>How it works</summary>
         <ol class="how-list">
@@ -880,6 +884,8 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     setExportStatus("invoice-extraction.json downloaded.");
   });
+  var raw = document.querySelector(".raw-source");
+  if (raw && window.matchMedia("(max-width: 720px)").matches) raw.open = false;
 })();
 </script>
 </body>

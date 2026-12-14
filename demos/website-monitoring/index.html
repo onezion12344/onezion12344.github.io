@@ -27,15 +27,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
 .badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+.eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
 .what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -50,19 +48,19 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
 .flow-figure .arrow{fill:var(--line-strong)}
-.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
-.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
-.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
-.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
+.flow-figure .t{fill:var(--text);font:600 13px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:12.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:12.5px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:12.5px var(--mono)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-top:1px solid var(--line);margin:0 0 var(--sp-5);padding:var(--sp-3) 0 0}
 .kpis>div{min-width:0}
-.kpis dt{font:12px var(--mono);color:var(--muted)}
+.kpis dt{font:12.5px var(--mono);color:var(--muted)}
 .kpis dd{margin:2px 0 0;font:400 1.6rem/1.2 var(--serif)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
 .panel h3{font:400 1.125rem/1.3 var(--serif);margin:0}
-.hint{font:12px var(--mono);color:var(--muted)}
+.hint{font:12.5px var(--mono);color:var(--muted)}
 .table-scroll{overflow-x:auto}
 .pages-table{min-width:560px}
 .log{min-width:560px}
@@ -84,7 +82,7 @@ tbody tr:last-child td{border-bottom:0}
 .change-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .change-head h2{margin:0 0 2px}
 .change-head .page-url{margin:0}
-.change-meta{font:12px var(--mono);color:var(--muted);margin:var(--sp-2) 0}
+.change-meta{font:12.5px var(--mono);color:var(--muted);margin:var(--sp-2) 0}
 .rule{font:12px/1.6 var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
 .diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
 .diff-single{grid-template-columns:minmax(0,1fr)}
@@ -100,7 +98,7 @@ tbody tr:last-child td{border-bottom:0}
 .callout{border:1px dashed var(--line-strong);background:var(--surface-2);padding:var(--sp-3);font-size:.9375rem;margin:var(--sp-3) 0 0}
 .callout p{margin:0}
 .log-filters{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:5px 10px;font:12px var(--mono);letter-spacing:.03em;cursor:pointer}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:5px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .filter-btn[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .log .result{color:var(--muted)}
@@ -112,7 +110,7 @@ tbody tr:last-child td{border-bottom:0}
 .how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
 .how-grid ul,.how-grid ol{padding-left:18px}
 .how-grid li{margin:0 0 4px}
-.how-grid code{font:12px var(--mono);color:var(--text)}
+.how-grid code{font:12.5px var(--mono);color:var(--text)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
 .demo-foot a{color:var(--text)}
@@ -139,11 +137,11 @@ tbody tr:last-child td{border-bottom:0}
   .table-scroll{overflow:visible}
   .pages-table,.log{min-width:0}
   .pages-table,.log,.pages-table tbody,.log tbody,.pages-table tr,.log tr{display:block}
-  .pages-table thead,.log thead{display:none}
+  .pages-table thead,.log thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .pages-table tr,.log tr{border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
   .pages-table tr:last-child,.log tr:last-child{border-bottom:0}
   .pages-table td,.log td{display:block;border:0;padding:2px 6px;white-space:normal}
-  .pages-table td::before,.log td::before{display:block;content:attr(data-label);font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .pages-table td::before,.log td::before{display:block;content:attr(data-label);font:12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   .log td:first-child{white-space:normal}
   .log .empty::before{content:none}
   .diff ol{font-size:12px}
@@ -165,6 +163,54 @@ tbody tr:last-child td{border-bottom:0}
   <h1>Website Monitoring Scraper</h1>
   <p class="what"><b>What this demonstrates</b>Scheduled checks on selected pages, a readable old-vs-new diff when something changes, and alerts that fire only on the rules you set.</p>
   <p class="note">Every page, timestamp and alert below is synthetic fixture data. This demo does not fetch a real website, and no client data is used.</p>
+
+
+  <dl class="kpis" id="kpis">
+    <div><dt>Pages monitored</dt><dd>5</dd></div>
+    <div><dt>Checks in the last 24h</dt><dd>362</dd></div>
+    <div><dt>Changes detected</dt><dd>2</dd></div>
+    <div><dt>Failed checks</dt><dd>1</dd></div>
+  </dl>
+
+  <section class="panel" aria-labelledby="pages-head">
+    <div class="panel-head">
+      <h2 id="pages-head">Monitored pages</h2>
+      <span class="hint">Select a page to see its last result</span>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Monitored pages table">
+      <table class="pages-table">
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">Schedule</th><th scope="col">Last check</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody id="pages-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="change" aria-labelledby="change-head">
+    <div id="change-detail"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="log-head">
+    <div class="panel-head">
+      <h2 id="log-head">Alert log</h2>
+      <div class="log-filters" role="group" aria-label="Filter alert log">
+        <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="btn filter-btn" data-filter="change" aria-pressed="false">Changes</button>
+        <button type="button" class="btn filter-btn" data-filter="error" aria-pressed="false">Errors</button>
+      </div>
+    </div>
+    <p class="hint" id="log-count" style="margin:0 0 8px" role="status">7 checks shown</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Alert log table">
+      <table class="log">
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Page</th><th scope="col">Check</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <noscript><p class="hint" style="margin:8px 0 0">The alert log needs JavaScript in this demo.</p></noscript>
+  </section>
 
   <figure class="flow-figure">
     <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
@@ -261,54 +307,6 @@ tbody tr:last-child td{border-bottom:0}
     </svg>
     <figcaption>Pipeline · pages are fetched on a schedule, diffed against the last stored snapshot, and only a rule match reaches the alert log.</figcaption>
   </figure>
-
-  <dl class="kpis" id="kpis">
-    <div><dt>Pages monitored</dt><dd>5</dd></div>
-    <div><dt>Checks in the last 24h</dt><dd>362</dd></div>
-    <div><dt>Changes detected</dt><dd>2</dd></div>
-    <div><dt>Failed checks</dt><dd>1</dd></div>
-  </dl>
-
-  <section class="panel" aria-labelledby="pages-head">
-    <div class="panel-head">
-      <h2 id="pages-head">Monitored pages</h2>
-      <span class="hint">Select a page to see its last result</span>
-    </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Monitored pages table; scrolls sideways on narrow screens">
-      <table class="pages-table">
-        <thead>
-          <tr><th scope="col">Page</th><th scope="col">Schedule</th><th scope="col">Last check</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody id="pages-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="panel" id="change" aria-labelledby="change-head">
-    <div id="change-detail"></div>
-  </section>
-
-  <section class="panel" aria-labelledby="log-head">
-    <div class="panel-head">
-      <h2 id="log-head">Alert log</h2>
-      <div class="log-filters" role="group" aria-label="Filter alert log">
-        <button type="button" class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="btn filter-btn" data-filter="change" aria-pressed="false">Changes</button>
-        <button type="button" class="btn filter-btn" data-filter="error" aria-pressed="false">Errors</button>
-      </div>
-    </div>
-    <p class="hint" id="log-count" style="margin:0 0 8px" role="status">7 checks shown</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Alert log table; scrolls sideways on narrow screens">
-      <table class="log">
-        <thead>
-          <tr><th scope="col">Time</th><th scope="col">Page</th><th scope="col">Check</th><th scope="col">Result</th></tr>
-        </thead>
-        <tbody id="log-body"></tbody>
-      </table>
-    </div>
-    <noscript><p class="hint" style="margin:8px 0 0">The alert log needs JavaScript in this demo.</p></noscript>
-  </section>
-
   <section class="panel" aria-labelledby="how-head">
     <div class="panel-head">
       <h2 id="how-head">How it works</h2>

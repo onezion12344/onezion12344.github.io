@@ -58,9 +58,10 @@
   .field .optional { color: var(--muted); }
   .field input, .field textarea {
     width: 100%; padding: 9px 10px; background: var(--bg); color: var(--text);
-    border: 1px solid var(--line); border-radius: var(--radius); font-size: .9375rem;
+    border: 1px solid var(--muted); border-radius: var(--radius); font-size: .9375rem;
   }
   .field input[aria-invalid="true"] { border-color: var(--line-strong); }
+  #brief-form .field input, #brief-form .field textarea { border-color: var(--muted); }
   .field-error { margin: 5px 0 0; padding-left: 8px; border-left: 2px solid var(--text); font: 12px/1.5 var(--mono); color: var(--text); }
 
   .tone-set { border: 0; padding: 0; margin: 0 0 var(--sp-3); min-width: 0; }

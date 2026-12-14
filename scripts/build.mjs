@@ -698,7 +698,7 @@ function offerCard(o, lang) {
 // Site-relative demo links ("/x/") follow the page language; absolute URLs pass through.
 const demoUrl = (lang, url) => (url.startsWith("/") && !url.startsWith("/demos/") && !url.startsWith("/yellow-sheep/") ? urlFor(lang, url.slice(1)) : url);
 
-function demoCard(d, lang, { compact = false, index = 0 } = {}) {
+function demoCard(d, lang, { compact = false } = {}) {
   const tags = d.tags
     .map((k) => `<span class="chip">${esc(loc(demos.tags[k], lang))}</span>`)
     .join("");
@@ -706,32 +706,45 @@ function demoCard(d, lang, { compact = false, index = 0 } = {}) {
   const second = d.secondary
     ? `<a class="demo-second" href="${esc(demoUrl(lang, d.secondary.url))}">${esc(loc(d.secondary.label, lang))} →</a>`
     : "";
+  // The proof line leads; the title is the whole-card link. No ordinal, no
+  // repeated "Try it" button: the card itself is the action.
   return `<li class="card demo-card${compact ? " demo-card-compact" : ""}">
+          <p class="demo-proof">${esc(loc(d.note, lang))}</p>
           <div class="demo-head">
-            ${index ? `<span class="demo-no" aria-hidden="true">${String(index).padStart(2, "0")}</span>` : ""}
-            <h3><a href="${esc(demoUrl(lang, d.primary.url))}">${esc(loc(d.title, lang))}</a></h3>
+            <h3><a class="demo-hit" href="${esc(demoUrl(lang, d.primary.url))}">${esc(loc(d.title, lang))}</a></h3>
             ${badge}
           </div>
-          <p>${esc(loc(d.note, lang))}</p>
           <p class="demo-tags">${tags}</p>
-          <p class="demo-links"><a class="btn demo-cta" href="${esc(demoUrl(lang, d.primary.url))}">${esc(
-            loc(d.primary.label, lang),
-          )} →</a>${second}</p>
+          ${second ? `<p class="demo-links">${second}</p>` : ""}
         </li>`;
+}
+
+function demoGroups(items, lang, { compact = false, heading = "h2" } = {}) {
+  const groups = new Map();
+  for (const d of items) {
+    const key = d.tags[0] || "other";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(d);
+  }
+  return [...groups.entries()]
+    .map(([key, list]) => `<div class="demo-group">
+          <${heading} class="demo-group-head">${esc(loc(demos.tags[key], lang))}<span class="demo-group-count">${list.length}</span></${heading}>
+          <ul class="demo-grid">
+          ${list.map((d) => demoCard(d, lang, { compact })).join("\n          ")}
+          </ul>
+        </div>`)
+    .join("\n        ");
 }
 
 function renderDemos(lang) {
   const P = demos.page;
-  const cards = demos.items.map((d, i) => demoCard(d, lang, { index: i + 1 })).join("\n        ");
   const body = `<section class="section">
       <div class="wrap-wide">
         <p class="eyebrow">${esc(loc(P.eyebrow, lang))}</p>
         <h1>${esc(loc(P.heading, lang))}</h1>
         <p class="lede">${esc(loc(P.lede, lang))}</p>
         <p class="section-note">${esc(loc(P.note, lang))}</p>
-        <ul class="demo-grid">
-        ${cards}
-        </ul>
+        ${demoGroups(demos.items, lang)}
         <p class="more"><a class="btn" href="${esc(urlFor(lang, "hire/"))}#offers">${esc(
           loc(P.hireLink, lang),
         )} →</a></p>
@@ -814,10 +827,7 @@ function renderHire(lang) {
     )
     .join("\n        ");
 
-  const demoCards = demos.items
-    .filter((d) => d.hire)
-    .map((d) => demoCard(d, lang, { compact: true }))
-    .join("\n        ");
+  const demoCards = demoGroups(demos.items.filter((d) => d.hire), lang, { compact: true, heading: "h3" });
 
   const faq = hire.faq
     .map(

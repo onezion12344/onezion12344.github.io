@@ -63,6 +63,7 @@
   .q.is-graded .q-score.full { background: var(--text); color: var(--bg); border-color: var(--text); }
   .q.is-graded .q-score.zero { border-style: dashed; }
   .quiz-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); }
+  .quiz-actions-top { margin: 0 0 var(--sp-3); }
   .empty { border: 1px dashed var(--line-strong); padding: var(--sp-4); color: var(--muted); font-size: .9375rem; }
   .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
 </style>
@@ -97,14 +98,16 @@
             <h2 id="source-title">Lesson + answer key</h2>
             <p id="source-meta">bundled sample</p>
           </div>
-          <label class="section-note" for="source">Editable source text</label>
-          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
-          <p class="section-note" id="source-help">Change the text, then generate. Generation replaces the quiz and clears the current attempt.</p>
           <div class="actions">
             <button class="btn" type="button" id="generate">Generate quiz</button>
             <button class="btn" type="button" id="load-sample">Load sample</button>
           </div>
           <p class="status" id="gen-status" role="status" aria-live="polite"></p>
+          <details class="raw-source" open>
+            <summary>Lesson text and answer key</summary>
+          <label class="section-note" for="source">Editable source text</label>
+          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
+          <p class="section-note" id="source-help">Change the text, then generate. Generation replaces the quiz and clears the current attempt.</p>
 
           <details class="key" id="key-details">
             <summary id="key-summary">Answer key</summary>
@@ -112,6 +115,7 @@
               <thead><tr><th>Q</th><th>Type</th><th>Accepted answer</th></tr></thead>
               <tbody id="key-rows"></tbody>
             </table>
+          </details>
           </details>
         </section>
 
@@ -128,6 +132,9 @@
             <p class="score-break" id="score-break"></p>
           </div>
           <form id="quiz-form" novalidate>
+            <div class="quiz-actions quiz-actions-top">
+              <button class="btn" type="submit">Mark answers</button>
+            </div>
             <div id="quiz-body"></div>
             <div class="quiz-actions">
               <button class="btn" type="submit" id="mark">Mark answers</button>
@@ -514,6 +521,8 @@
   });
 
   document.getElementById("reset-attempt").addEventListener("click", resetAttempt);
+  var raw = document.querySelector(".raw-source");
+  if (raw && window.matchMedia("(max-width: 720px)").matches) raw.open = false;
 })();
 </script>
 </body>

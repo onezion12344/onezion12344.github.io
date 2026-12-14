@@ -27,8 +27,6 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .back{font:12px var(--mono);color:var(--muted);text-decoration:none}
@@ -129,7 +127,7 @@ td.num{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
     <dl class="stats" id="stats"></dl>
     <h3>Null report</h3>
     <p class="note" style="margin-bottom:8px">Counted after cleaning. A row can be valid and still have an empty cell; the paid job writes down every one.</p>
-    <div class="report-wrap" tabindex="0" role="region" aria-label="Null report table; scrolls sideways on narrow screens">
+    <div class="report-wrap" tabindex="0" role="region" aria-label="Null report table">
       <table>
         <thead><tr><th scope="col">Column</th><th scope="col">Empty cells</th><th scope="col">Empty %</th></tr></thead>
         <tbody id="null-body"></tbody>

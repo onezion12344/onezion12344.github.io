@@ -27,15 +27,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-w
 a{color:inherit}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
 .demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back{font:12.5px var(--mono);color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
 .badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font: 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+.eyebrow{font:12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
 h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
 .what b{display:block;font: 12px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -50,15 +48,15 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
 .flow-figure .arrow{fill:var(--line-strong)}
-.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
-.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
-.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
-.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
+.flow-figure .t{fill:var(--text);font:600 13px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:12.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:12.5px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:12.5px var(--mono)}
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
 .panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
 .panel-actions{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.hint{font:12px var(--mono);color:var(--muted)}
+.hint{font:12.5px var(--mono);color:var(--muted)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-5) 0 var(--sp-3)}
 .section-head h2{font:400 1.5rem/1.2 var(--serif);margin:0}
 .article-meta{font: 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-2)}
@@ -76,7 +74,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .chars{font: 12px var(--mono);color:var(--muted);white-space:nowrap}
 .variant-text{white-space:pre-line;font-size:.9375rem;line-height:1.6;margin:0 0 var(--sp-3)}
 .variant-actions{margin-top:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12px var(--mono);letter-spacing:.03em;cursor:pointer}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:6px 10px;font:12.5px var(--mono);letter-spacing:.03em;cursor:pointer}
 .btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-solid:hover{background:none;color:var(--text)}
@@ -92,13 +90,13 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .status-queued{border-color:var(--line-strong);color:var(--text)}
 .status-draft{color:var(--muted)}
 .status-open{border-style:dashed;color:var(--muted)}
-.queue-status{font:12px var(--mono);color:var(--muted);min-height:1.7em;margin:var(--sp-2) 0 0}
+.queue-status{font:12.5px var(--mono);color:var(--muted);min-height:1.7em;margin:var(--sp-2) 0 0}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
 .how-grid h3{font: 12px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
 .how-grid ul,.how-grid ol{padding-left:18px}
 .how-grid li{margin:0 0 4px}
-.how-grid code{font:12px var(--mono);color:var(--text)}
+.how-grid code{font:12.5px var(--mono);color:var(--text)}
 .demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
 .demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
 .demo-foot a{color:var(--text)}
@@ -136,105 +134,14 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
   <p class="what"><b>What this demonstrates</b>One article becomes three post variants for different angles, then moves through a small queue with draft, queued and posted states.</p>
   <p class="note">The article, the post text and every date below are synthetic sample content. The real build reads the client’s own articles and posts to their own LinkedIn page.</p>
 
-  <figure class="flow-figure">
-    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
-      <defs>
-        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path class="arrow" d="M0 0 8 4 0 8Z"/>
-        </marker>
-      </defs>
-      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(14 25)">
-        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
-        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
-      </g>
-      <text class="t" x="54" y="31">Article</text>
-      <text class="s" x="54" y="47">one source</text>
-      <text class="n" x="187" y="21" text-anchor="end">01</text>
-
-      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
-
-      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(253 25)">
-        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
-        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
-        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
-        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
-      </g>
-      <text class="t" x="293" y="31">3 post variants</text>
-      <text class="s" x="293" y="47">angle + tone</text>
-      <text class="n" x="426" y="21" text-anchor="end">02</text>
-
-      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
-
-      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
-      <g class="icon" transform="translate(492 25)">
-        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
-        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
-        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
-      </g>
-      <text class="t" x="532" y="31">Queue / calendar</text>
-      <text class="s" x="532" y="47">draft → posted</text>
-      <text class="n" x="665" y="21" text-anchor="end">03</text>
-
-      <text class="d" x="3" y="82">Read one article</text>
-      <text class="d" x="3" y="93.5">and its outline</text>
-      <text class="d" x="242" y="82">Rewrite for three</text>
-      <text class="d" x="242" y="93.5">angles and tones</text>
-      <text class="d" x="481" y="82">Draft → queued →</text>
-      <text class="d" x="481" y="93.5">posted on schedule</text>
-    </svg>
-    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
-      <defs>
-        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path class="arrow" d="M0 0 8 4 0 8Z"/>
-        </marker>
-      </defs>
-      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 19)">
-        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
-        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
-      </g>
-      <text class="t" x="56" y="27">Article</text>
-      <text class="s" x="56" y="42">one source</text>
-      <text class="d" x="56" y="58">Read one article and outline</text>
-      <text class="n" x="306" y="16" text-anchor="end">01</text>
-
-      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
-
-      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 122)">
-        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
-        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
-        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
-        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
-      </g>
-      <text class="t" x="56" y="130">3 post variants</text>
-      <text class="s" x="56" y="145">angle + tone</text>
-      <text class="d" x="56" y="161">Rewrite for three angles</text>
-      <text class="n" x="306" y="119" text-anchor="end">02</text>
-
-      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
-
-      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
-      <g class="icon" transform="translate(16 225)">
-        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
-        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
-        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
-      </g>
-      <text class="t" x="56" y="233">Queue / calendar</text>
-      <text class="s" x="56" y="248">draft → posted</text>
-      <text class="d" x="56" y="264">Draft → queued → posted</text>
-      <text class="n" x="306" y="207" text-anchor="end">03</text>
-    </svg>
-    <figcaption>Flow · one article is read once, rewritten into three angle-and-tone variants, then moved through the scheduling queue.</figcaption>
-  </figure>
 
   <section class="panel" id="source" aria-labelledby="source-head">
     <div class="panel-head">
       <h2 id="source-head">Source article</h2>
       <span class="hint" id="word-count">Sample article</span>
     </div>
+    <details class="article-details" open>
+      <summary>Read the sample article</summary>
     <p class="article-meta">Sample · finance operations</p>
     <h3 class="article-title">Why monthly reporting still takes a week</h3>
     <p class="article-dek">The report is not the bottleneck. Collecting the numbers is.</p>
@@ -252,6 +159,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
       <p>Before buying another BI tool, make one number traceable end to end. Name its owner. Write down where it comes from and when it was last refreshed. Then remove one handoff: the export that is downloaded and re-uploaded, the spreadsheet that exists only to reformat another spreadsheet.</p>
       <p>Teams that do this usually find the report gets faster before the dashboard gets better. The dashboard was never the slow part.</p>
     </div>
+    </details>
   </section>
 
   <div class="section-head">
@@ -370,6 +278,99 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     <p class="queue-status" id="queue-status" role="status">Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.</p>
   </section>
 
+  <figure class="flow-figure">
+    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(14 25)">
+        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
+        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
+      </g>
+      <text class="t" x="54" y="31">Article</text>
+      <text class="s" x="54" y="47">one source</text>
+      <text class="n" x="187" y="21" text-anchor="end">01</text>
+
+      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(253 25)">
+        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
+        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
+        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
+        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
+      </g>
+      <text class="t" x="293" y="31">3 post variants</text>
+      <text class="s" x="293" y="47">angle + tone</text>
+      <text class="n" x="426" y="21" text-anchor="end">02</text>
+
+      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(492 25)">
+        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
+        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
+        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
+      </g>
+      <text class="t" x="532" y="31">Queue / calendar</text>
+      <text class="s" x="532" y="47">draft → posted</text>
+      <text class="n" x="665" y="21" text-anchor="end">03</text>
+
+      <text class="d" x="3" y="82">Read one article</text>
+      <text class="d" x="3" y="93.5">and its outline</text>
+      <text class="d" x="242" y="82">Rewrite for three</text>
+      <text class="d" x="242" y="93.5">angles and tones</text>
+      <text class="d" x="481" y="82">Draft → queued →</text>
+      <text class="d" x="481" y="93.5">posted on schedule</text>
+    </svg>
+    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 19)">
+        <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
+        <path d="M7 7h10M7 10.5h10M7 14h7M7 17.5h4"/>
+      </g>
+      <text class="t" x="56" y="27">Article</text>
+      <text class="s" x="56" y="42">one source</text>
+      <text class="d" x="56" y="58">Read one article and outline</text>
+      <text class="n" x="306" y="16" text-anchor="end">01</text>
+
+      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 122)">
+        <rect x="1.5" y="5" width="6" height="14" rx="1"/>
+        <rect x="9" y="3.5" width="6" height="17" rx="1"/>
+        <rect x="16.5" y="5" width="6" height="14" rx="1"/>
+        <path d="M3.5 8.5h2M3.5 11.5h2M11 7h2M11 10h2M11 13h2M18.5 8.5h2M18.5 11.5h2"/>
+      </g>
+      <text class="t" x="56" y="130">3 post variants</text>
+      <text class="s" x="56" y="145">angle + tone</text>
+      <text class="d" x="56" y="161">Rewrite for three angles</text>
+      <text class="n" x="306" y="119" text-anchor="end">02</text>
+
+      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 225)">
+        <rect x="2.5" y="5" width="19" height="16" rx="1.5"/>
+        <path d="M2.5 9.5h19M8 3v4M16 3v4"/>
+        <path d="M6.5 13h2M11 13h2M15.5 13h2M6.5 17h2M11 17h2"/>
+      </g>
+      <text class="t" x="56" y="233">Queue / calendar</text>
+      <text class="s" x="56" y="248">draft → posted</text>
+      <text class="d" x="56" y="264">Draft → queued → posted</text>
+      <text class="n" x="306" y="207" text-anchor="end">03</text>
+    </svg>
+    <figcaption>Flow · one article is read once, rewritten into three angle-and-tone variants, then moved through the scheduling queue.</figcaption>
+  </figure>
   <section class="panel" aria-labelledby="how-head" style="margin-top:var(--sp-5)">
     <div class="panel-head">
       <h2 id="how-head">How it works</h2>
@@ -536,6 +537,8 @@ If 2–4 are hard to answer, the dashboard is not the bottleneck.
     $('queue-status').textContent = 'Queue is a fixture: the buttons change this page only, and nothing is sent to LinkedIn.';
     updateQueueHint();
   });
+  var article = document.querySelector(".article-details");
+  if (article && window.matchMedia("(max-width: 720px)").matches) article.open = false;
 })();
 </script>
 </body>
