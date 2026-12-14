@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance MIS Dashboard — Demo collection</title>
+<meta name="description" content="A finance MIS dashboard demo: revenue against budget, gross margin, cash and cost centres for a selected month, with two charts and a cost-centre table. All figures are synthetic.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<style>
+:root{
+  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
+  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 var(--sp-5)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
+.skip:focus{left:var(--sp-4);z-index:10}
+.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+main{padding:var(--sp-6) 0 var(--sp-6)}
+.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
+.what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
+.what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-4)}
+.controls{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-4)}
+.controls label{font:12px var(--mono);color:var(--muted)}
+select{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:5px 8px;font:13px var(--mono)}
+.hint{font:12px var(--mono);color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-top:1px solid var(--line);margin:0 0 var(--sp-4);padding:var(--sp-3) 0 0}
+.kpis>div{min-width:0}
+.kpis dt{font:12px var(--mono);color:var(--muted)}
+.kpis dd{margin:2px 0 0;font:400 1.6rem/1.2 var(--serif)}
+.kpi-sub{font:11px/1.5 var(--mono);color:var(--muted);margin:4px 0 0}
+.move{color:var(--text)}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-2)}
+.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.legend{display:flex;align-items:center;gap:10px;font:11px var(--mono);color:var(--muted);flex-wrap:wrap}
+.key{display:inline-block;width:10px;height:10px;border:1px solid var(--line-strong);vertical-align:-1px;margin-right:3px}
+.key-solid{background:var(--text);border-color:var(--text)}
+.key-hatch{background:repeating-linear-gradient(135deg,var(--text) 0 3px,var(--line-strong) 3px 6px)}
+.chart svg{display:block;width:100%;height:auto;margin-top:var(--sp-2)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{fill:var(--muted);font:11px var(--mono)}
+.chart .axis.strong{fill:var(--text);font-weight:700}
+.chart .band{fill:var(--surface-2)}
+.chart .bar-budget{fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.chart .bar-actual{fill:var(--text);fill-opacity:.88}
+.chart-note{font:11px/1.6 var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--sp-4);align-items:start}
+.lower .panel{margin:0}
+.cc-row{margin:0 0 var(--sp-3)}
+.cc-row:last-child{margin-bottom:0}
+.cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);font-size:.875rem;margin:0 0 4px}
+.cc-name{min-width:0}
+.cc-value{font:11px var(--mono);color:var(--muted);white-space:nowrap;text-align:right}
+.cc-flag{color:var(--text)}
+.cc-flag.under{color:var(--muted)}
+.cc-track{position:relative;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:1px}
+.cc-bar{display:block;height:100%;background:var(--text)}
+.cc-bar.over{background:repeating-linear-gradient(135deg,var(--text) 0 5px,var(--line-strong) 5px 10px)}
+.cc-mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--line-strong);transform:translateX(-1px)}
+.chart-caption{font:11px/1.6 var(--mono);color:var(--muted);margin:var(--sp-2) 0 0}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--text)}
+.status{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.status-over{border-color:var(--line-strong);color:var(--text)}
+.status-within{color:var(--muted)}
+.table-scroll{overflow-x:auto}
+.table-scroll table{min-width:520px}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
+.how-grid h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.how-grid p,.how-grid ul,.how-grid ol{margin:0;font-size:.9375rem;color:var(--muted)}
+.how-grid ul,.how-grid ol{padding-left:18px}
+.how-grid li{margin:0 0 4px}
+.how-grid code{font:12px var(--mono);color:var(--text)}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
+.demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
+.demo-foot a{color:var(--text)}
+@media (max-width:900px){
+  .lower{grid-template-columns:minmax(0,1fr)}
+  .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how-grid{grid-template-columns:1fr}
+  .wrap{padding:0 var(--sp-4)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#dashboard">Skip to the dashboard</a>
+<header class="demo-head">
+  <div class="wrap head-row">
+    <a class="back" href="/demos/">← Demo collection</a>
+    <span class="badge">Sample data</span>
+  </div>
+</header>
+<main class="wrap" id="dashboard">
+  <p class="eyebrow">Sample · finance MIS</p>
+  <h1>Finance MIS Dashboard</h1>
+  <p class="what"><b>What this demonstrates</b>One month of finance KPIs — revenue against budget, gross margin, cash and cost centres — with two charts and a cost-centre table that follow the month selector.</p>
+  <p class="note">Every figure below is generated sample data for a fictional business. No client ledger, name or metric is used.</p>
+
+  <div class="controls">
+    <label for="month">Month</label>
+    <select id="month">
+      <option value="0">January 2026</option>
+      <option value="1">February 2026</option>
+      <option value="2">March 2026</option>
+      <option value="3">April 2026</option>
+      <option value="4">May 2026</option>
+      <option value="5">June 2026</option>
+      <option value="6">July 2026</option>
+      <option value="7">August 2026</option>
+      <option value="8">September 2026</option>
+      <option value="9">October 2026</option>
+      <option value="10" selected>November 2026</option>
+      <option value="11">December 2026</option>
+    </select>
+    <span class="hint">Synthetic ledger · FY2026</span>
+  </div>
+
+  <dl class="kpis" id="kpis">
+    <div><dt>Revenue</dt><dd>HK$4.62m</dd><p class="kpi-sub"><span class="move">▲ +1.5%</span> vs HK$4.55m budget</p></div>
+    <div><dt>Gross margin</dt><dd>63.1%</dd><p class="kpi-sub"><span class="move">▲ +1.1 pp</span> vs 62.0% target</p></div>
+    <div><dt>Cash</dt><dd>HK$9.12m</dd><p class="kpi-sub">3.6 months of budgeted opex</p></div>
+    <div><dt>Cost centres</dt><dd>6</dd><p class="kpi-sub"><span class="move">2 over budget</span> · 4 within</p></div>
+  </dl>
+
+  <section class="panel" aria-labelledby="rev-head">
+    <div class="panel-head">
+      <h2 id="rev-head">Revenue vs budget</h2>
+      <span class="legend"><span><span class="key key-solid"></span>Actual</span><span><span class="key"></span>Budget</span></span>
+    </div>
+    <div class="chart" id="rev-chart"></div>
+    <p class="chart-note" id="rev-note">Selected month: November 2026 · actual HK$4.62m vs HK$4.55m budget (+1.5%).</p>
+    <noscript><p class="chart-note">The charts need JavaScript. The table below still shows the month’s cost centres.</p></noscript>
+  </section>
+
+  <div class="lower">
+    <section class="panel" aria-labelledby="cc-head">
+      <div class="panel-head">
+        <h2 id="cc-head">Cost centres vs budget</h2>
+        <span class="legend"><span><span class="key key-solid"></span>Actual</span><span><span class="key key-hatch"></span>Over budget</span></span>
+      </div>
+      <div id="cc-chart"></div>
+      <p class="chart-caption">Bar length is actual spend; the thin tick marks the budget. Hatched bars are over budget. Values in HK$ thousands.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="table-head">
+      <div class="panel-head">
+        <h2 id="table-head">Cost centre detail</h2>
+        <span class="hint" id="table-period">November 2026 · HK$ thousands</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Cost centre</th><th scope="col" class="r">Budget</th><th scope="col" class="r">Actual</th><th scope="col" class="r">Variance</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="cc-body">
+            <tr><td>Sales &amp; marketing</td><td class="r">820</td><td class="r">869</td><td class="r">+49</td><td><span class="status status-over">Over</span></td></tr>
+            <tr><td>Engineering</td><td class="r">640</td><td class="r">659</td><td class="r">+19</td><td><span class="status status-over">Over</span></td></tr>
+            <tr><td>Operations</td><td class="r">510</td><td class="r">495</td><td class="r">−15</td><td><span class="status status-within">Within</span></td></tr>
+            <tr><td>Customer support</td><td class="r">240</td><td class="r">238</td><td class="r">−2</td><td><span class="status status-within">Within</span></td></tr>
+            <tr><td>Finance</td><td class="r">180</td><td class="r">169</td><td class="r">−11</td><td><span class="status status-within">Within</span></td></tr>
+            <tr><td>People</td><td class="r">150</td><td class="r">144</td><td class="r">−6</td><td><span class="status status-within">Within</span></td></tr>
+          </tbody>
+          <tfoot id="cc-foot">
+            <tr><td>Total</td><td class="r">2,540</td><td class="r">2,574</td><td class="r">+34</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="how-head" style="margin-top:var(--sp-4)">
+    <div class="panel-head">
+      <h2 id="how-head">How it works</h2>
+      <span class="hint">In-app notes for reviewers</span>
+    </div>
+    <div class="how-grid">
+      <div>
+        <h3>What it does</h3>
+        <p>Presents one month of finance KPIs for a fictional business. The month selector recomputes revenue variance, gross margin, cash cover, both charts and the cost-centre table from the same fixture.</p>
+      </div>
+      <div>
+        <h3>Architecture</h3>
+        <ul>
+          <li>This page: one static HTML file, vanilla JS, no libraries.</li>
+          <li>Twelve months and six cost centres are generated fixture values in the page script.</li>
+          <li>The monthly chart is inline SVG; the cost-centre chart is CSS bars; the table is plain HTML.</li>
+          <li>A production build would read the client’s ledger extract and serve it from a backend.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data</h3>
+        <p>Generated sample data for a fictional business, in HKD thousands. No client ledger, chart of accounts or name is used.</p>
+      </div>
+      <div>
+        <h3>Try it</h3>
+        <ol>
+          <li>Switch between January (revenue below budget) and November (above budget).</li>
+          <li>Watch the highlighted bar, KPI variances, cost-centre bars and table change together.</li>
+          <li>Pick December to see a different over-budget pair.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <p>One fixed fixture, no live ledger and no drilldown. There is no loading or error state because the page makes no network request; a production build would wrap the ledger query in both.</p>
+      </div>
+      <div>
+        <h3>Run locally</h3>
+        <p>Build with <code>node scripts/build.mjs</code>, serve <code>dist/</code>, then open <code>/demos/finance-mis/</code>. No environment variables.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="demo-foot">
+  <div class="wrap">
+    <p>The data on this page is synthetic sample data. The real build runs on the client’s own ledger and chart of accounts.</p>
+    <p>Demo only — not client work. Built by Harry OneZion. <a href="/hire/">Need this run on your own numbers?</a> · <a href="/demos/">All demos</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(v){
+    return String(v).replace(/[&<>"]/g, function(ch){
+      return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : '&quot;';
+    });
+  }
+
+  var MONTHS = [
+    { m:'Jan', rev:3.74, bud:3.90, gm:0.594, cash:7.82, f:[0.94,0.97,1.02,0.96,0.99,1.01] },
+    { m:'Feb', rev:3.88, bud:3.95, gm:0.601, cash:7.95, f:[0.98,0.95,0.99,1.04,0.97,0.98] },
+    { m:'Mar', rev:4.02, bud:4.05, gm:0.608, cash:8.11, f:[1.01,0.99,0.98,0.95,1.02,0.97] },
+    { m:'Apr', rev:4.18, bud:4.10, gm:0.612, cash:8.24, f:[0.96,1.04,1.00,0.98,0.95,1.03] },
+    { m:'May', rev:4.09, bud:4.15, gm:0.606, cash:8.30, f:[1.03,1.01,0.97,1.02,0.98,0.96] },
+    { m:'Jun', rev:4.31, bud:4.20, gm:0.619, cash:8.46, f:[0.99,0.96,1.04,0.99,1.01,1.00] },
+    { m:'Jul', rev:4.22, bud:4.25, gm:0.614, cash:8.52, f:[0.97,1.02,0.99,0.97,0.96,1.05] },
+    { m:'Aug', rev:4.44, bud:4.30, gm:0.623, cash:8.71, f:[1.01,0.98,1.03,1.00,0.97,0.96] },
+    { m:'Sep', rev:4.39, bud:4.35, gm:0.620, cash:8.80, f:[0.95,1.05,1.01,1.03,0.99,0.98] },
+    { m:'Oct', rev:4.51, bud:4.40, gm:0.626, cash:8.94, f:[1.04,0.99,0.96,0.98,1.02,0.97] },
+    { m:'Nov', rev:4.62, bud:4.55, gm:0.631, cash:9.12, f:[1.06,1.03,0.97,0.99,0.94,0.96] },
+    { m:'Dec', rev:4.78, bud:4.70, gm:0.634, cash:9.36, f:[1.02,1.01,0.98,0.96,0.95,0.99] }
+  ];
+
+  var MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  var CENTRES = [
+    { name:'Sales & marketing', budget:820 },
+    { name:'Engineering', budget:640 },
+    { name:'Operations', budget:510 },
+    { name:'Customer support', budget:240 },
+    { name:'Finance', budget:180 },
+    { name:'People', budget:150 }
+  ];
+
+  var TARGET_MARGIN = 0.620;
+
+  function money(n){ return 'HK$' + n.toFixed(2) + 'm'; }
+  function signed(n){
+    var sign = n > 0 ? '+' : n < 0 ? '−' : '';
+    return sign + Math.abs(n).toLocaleString('en-HK');
+  }
+  function arrow(n){ return n >= 0 ? '▲' : '▼'; }
+  function pct(n){ return (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(1) + '%'; }
+
+  function centreRows(m){
+    return CENTRES.map(function(c, i){
+      var actual = Math.round(c.budget * m.f[i]);
+      return { name:c.name, budget:c.budget, actual:actual, variance:actual - c.budget };
+    });
+  }
+
+  function renderKpis(m){
+    var revDelta = (m.rev - m.bud) / m.bud * 100;
+    var marginPp = m.gm * 100 - TARGET_MARGIN * 100;
+    var totalBudget = CENTRES.reduce(function(sum, c){ return sum + c.budget; }, 0);
+    var rows = centreRows(m);
+    var over = rows.filter(function(r){ return r.variance > 0; }).length;
+    var monthsCash = m.cash / (totalBudget / 1000);
+    $('kpis').innerHTML =
+      '<div><dt>Revenue</dt><dd>' + money(m.rev) + '</dd>' +
+        '<p class="kpi-sub"><span class="move">' + arrow(revDelta) + ' ' + pct(revDelta) + '</span> vs ' + money(m.bud) + ' budget</p></div>' +
+      '<div><dt>Gross margin</dt><dd>' + (m.gm * 100).toFixed(1) + '%</dd>' +
+        '<p class="kpi-sub"><span class="move">' + arrow(marginPp) + ' ' + (marginPp >= 0 ? '+' : '−') + Math.abs(marginPp).toFixed(1) + ' pp</span> vs 62.0% target</p></div>' +
+      '<div><dt>Cash</dt><dd>' + money(m.cash) + '</dd>' +
+        '<p class="kpi-sub">' + monthsCash.toFixed(1) + ' months of budgeted opex</p></div>' +
+      '<div><dt>Cost centres</dt><dd>' + CENTRES.length + '</dd>' +
+        '<p class="kpi-sub"><span class="move">' + over + ' over budget</span> · ' + (CENTRES.length - over) + ' within</p></div>';
+  }
+
+  function revenueChart(selected){
+    var W = 960, H = 260, L = 48, R = 16, T = 20, B = 34;
+    var plotW = W - L - R, plotH = H - T - B;
+    var max = 5.2;
+    var groupW = plotW / MONTHS.length;
+    var barW = 20;
+    var parts = [];
+
+    for (var g = 0; g <= 5; g++){
+      var y = T + plotH - (g / max) * plotH;
+      parts.push('<line class="grid" x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '"/>');
+      parts.push('<text class="axis" x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + g + '</text>');
+    }
+    parts.push('<text class="axis" x="' + L + '" y="' + (T - 7) + '">HK$m</text>');
+
+    var bandX = L + selected * groupW;
+    parts.push('<rect class="band" x="' + bandX.toFixed(1) + '" y="' + T + '" width="' + groupW.toFixed(1) + '" height="' + plotH + '"/>');
+
+    for (var i = 0; i < MONTHS.length; i++){
+      var d = MONTHS[i];
+      var cx = L + i * groupW + groupW / 2;
+      var bh = (d.bud / max) * plotH;
+      var ah = (d.rev / max) * plotH;
+      parts.push('<rect class="bar-budget" x="' + (cx - barW - 2).toFixed(1) + '" y="' + (T + plotH - bh).toFixed(1) + '" width="' + barW + '" height="' + bh.toFixed(1) + '" rx="1"><title>' + esc(MONTH_FULL[i]) + ' budget HK$' + d.bud.toFixed(2) + 'm</title></rect>');
+      parts.push('<rect class="bar-actual" x="' + (cx + 2).toFixed(1) + '" y="' + (T + plotH - ah).toFixed(1) + '" width="' + barW + '" height="' + ah.toFixed(1) + '" rx="1"><title>' + esc(MONTH_FULL[i]) + ' actual HK$' + d.rev.toFixed(2) + 'm</title></rect>');
+      parts.push('<text class="axis' + (i === selected ? ' strong' : '') + '" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + d.m + '</text>');
+    }
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="rev-title rev-desc">' +
+      '<title id="rev-title">Revenue against budget, January to December 2026</title>' +
+      '<desc id="rev-desc">Grouped bars for each month, with ' + esc(MONTH_FULL[selected]) + ' highlighted.</desc>' +
+      parts.join('') + '</svg>';
+  }
+
+  function renderCentres(m){
+    var rows = centreRows(m);
+    var max = Math.max.apply(null, rows.map(function(r){ return Math.max(r.actual, r.budget); })) * 1.12;
+    $('cc-chart').innerHTML = rows.map(function(r){
+      var over = r.variance > 0;
+      var width = (r.actual / max) * 100;
+      var mark = (r.budget / max) * 100;
+      var delta = (r.variance / r.budget) * 100;
+      return '<div class="cc-row">' +
+        '<div class="cc-head"><span class="cc-name">' + esc(r.name) + '</span>' +
+        '<span class="cc-value">HK$' + r.actual.toLocaleString('en-HK') + 'k <span class="cc-flag' + (over ? '' : ' under') + '">' + arrow(r.variance) + ' ' + Math.abs(delta).toFixed(0) + '% ' + (over ? 'over' : 'under') + '</span></span></div>' +
+        '<div class="cc-track"><span class="cc-bar' + (over ? ' over' : '') + '" style="width:' + width.toFixed(1) + '%"></span>' +
+        '<span class="cc-mark" style="left:' + mark.toFixed(1) + '%" title="Budget HK$' + r.budget.toLocaleString('en-HK') + 'k"></span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderTable(m){
+    var rows = centreRows(m);
+    $('cc-body').innerHTML = rows.map(function(r){
+      var over = r.variance > 0;
+      return '<tr><td>' + esc(r.name) + '</td>' +
+        '<td class="r">' + r.budget.toLocaleString('en-HK') + '</td>' +
+        '<td class="r">' + r.actual.toLocaleString('en-HK') + '</td>' +
+        '<td class="r">' + signed(r.variance) + '</td>' +
+        '<td><span class="status ' + (over ? 'status-over' : 'status-within') + '">' + (over ? 'Over' : 'Within') + '</span></td></tr>';
+    }).join('');
+    var totalBudget = rows.reduce(function(s, r){ return s + r.budget; }, 0);
+    var totalActual = rows.reduce(function(s, r){ return s + r.actual; }, 0);
+    $('cc-foot').innerHTML = '<tr><td>Total</td><td class="r">' + totalBudget.toLocaleString('en-HK') + '</td>' +
+      '<td class="r">' + totalActual.toLocaleString('en-HK') + '</td>' +
+      '<td class="r">' + signed(totalActual - totalBudget) + '</td><td></td></tr>';
+  }
+
+  function render(index){
+    var m = MONTHS[index];
+    renderKpis(m);
+    $('rev-chart').innerHTML = revenueChart(index);
+    var delta = (m.rev - m.bud) / m.bud * 100;
+    $('rev-note').textContent = 'Selected month: ' + MONTH_FULL[index] + ' 2026 · actual ' + money(m.rev) +
+      ' vs ' + money(m.bud) + ' budget (' + pct(delta) + ').';
+    $('table-period').textContent = MONTH_FULL[index] + ' 2026 · HK$ thousands';
+    renderCentres(m);
+    renderTable(m);
+  }
+
+  $('month').addEventListener('change', function(){
+    render(Number(this.value));
+  });
+
+  render(Number($('month').value));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Extraction — working demo</title>
+<meta name="description" content="A browser-only invoice extractor: rule-based parsing, per-field confidence, live arithmetic validation and editable corrections.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .demo-hero { padding-bottom: var(--sp-5); }
+  .demo-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-4); }
+  .demo-hero .lede { margin-bottom: var(--sp-3); }
+  .how { margin: 0 0 var(--sp-5); }
+  .how summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .how summary:hover { color: var(--text); }
+  .how[open] summary { margin-bottom: var(--sp-3); }
+  .how-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9375rem; max-width: 72ch; }
+  .how-list li { margin-bottom: var(--sp-1); }
+  .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: var(--sp-4); align-items: start; }
+  @media (max-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--sp-4); }
+  .panel h2 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-1); }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
+  .panel-head p { margin: 0; font: 11px var(--mono); color: var(--muted); }
+  .source { width: 100%; min-height: 31rem; resize: vertical; font: 12px/1.55 var(--mono); tab-size: 2; white-space: pre; overflow: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .actions .btn { padding: 7px 11px; }
+  .status { margin: var(--sp-3) 0 0; font: 11px var(--mono); color: var(--muted); min-height: 1.5em; }
+  .status[data-tone="warn"] { color: var(--text); }
+  .summary { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; margin: 0 0 var(--sp-3); font: 11px var(--mono); color: var(--muted); }
+  .summary strong { color: var(--text); font-weight: 400; }
+  .field-grid { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .field-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: start; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .field-row label { padding-top: 5px; font: 11px var(--mono); color: var(--muted); letter-spacing: .03em; }
+  .field-row input { width: 100%; padding: 4px 6px; font: 12.5px var(--mono); }
+  .field-row.is-edited input { border-color: var(--line-strong); background: var(--surface-2); }
+  .basis { margin-top: 2px; font: 10px/1.4 var(--mono); color: var(--dim); }
+  .conf { display: inline-block; border: 1px solid var(--line); border-radius: var(--radius); padding: 1px 5px; font: 10px var(--mono); letter-spacing: .03em; white-space: nowrap; }
+  .conf-high { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .conf-med { border-color: var(--line-strong); color: var(--text); }
+  .conf-low { border-style: dashed; color: var(--muted); }
+  .conf-none { color: var(--dim); }
+  .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+  .table-hint { display: none; margin: var(--sp-1) 0 0; font: 10px var(--mono); color: var(--dim); }
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .field-row label { grid-column: 1 / -1; padding-top: 0; }
+    .field-row > div { grid-column: 1; }
+    .field-row .conf { grid-column: 2; align-self: start; }
+    .table-hint { display: block; }
+  }
+  table.items { width: 100%; min-width: 560px; font-size: 12.5px; }
+  table.items th { padding: var(--sp-2) 4px; }
+  table.items td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+  table.items input { width: 100%; padding: 3px 5px; font: 12px var(--mono); }
+  table.items td.num { text-align: right; font: 12px var(--mono); white-space: nowrap; }
+  table.items .qty { width: 64px; }
+  table.items .money { width: 92px; }
+  .subhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-2); }
+  .subhead h3 { font: 400 1rem/1.25 var(--serif); margin: 0; }
+  .subhead span { font: 11px var(--mono); color: var(--muted); }
+  .checks { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .checks li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-2); padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .check-state { font: 10px var(--mono); letter-spacing: .05em; color: var(--muted); padding-top: 1px; }
+  .checks li.ok .check-state { color: var(--text); }
+  .checks li.bad .check-state { color: var(--text); font-weight: 700; }
+  .check-detail { display: block; color: var(--muted); font: 10.5px/1.45 var(--mono); }
+  .warnings { margin: var(--sp-2) 0 0; padding: 0 0 0 16px; font-size: 12px; color: var(--muted); }
+  .warnings li { margin-bottom: 2px; }
+  .export { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-4); }
+  .export .status { margin: 0; }
+  .foot-note { margin: var(--sp-5) 0 0; font: 11px/1.6 var(--mono); color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to demo</a>
+<header class="site-head">
+  <div class="wrap-wide head-row">
+    <a class="brand" href="/">Harry OneZion</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/demos/" aria-current="page">All demos</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main id="demo">
+  <section class="section demo-hero">
+    <div class="wrap-wide">
+      <p class="back"><a href="/demos/">← All demos</a></p>
+      <div class="demo-meta">
+        <span class="badge">Demo B1</span>
+        <span class="chip">Runs in the browser</span>
+        <span class="chip">No network calls</span>
+        <span class="chip">Synthetic invoice</span>
+      </div>
+      <h1>Turn invoice text into structured fields</h1>
+      <p class="lede">A working extractor, not a mock-up: the parser reads the bundled invoice, reports where each value came from, scores its confidence, reconciles the arithmetic, and lets you correct every field before exporting JSON.</p>
+
+      <details class="how card" open>
+        <summary>How it works</summary>
+        <ol class="how-list">
+          <li>Architecture: one static HTML file. Parsing, validation and JSON export all run in the browser — no backend, database or external service.</li>
+          <li>The sample on the left is a bundled synthetic invoice. Parsing happens entirely in this page — no upload, no server.</li>
+          <li>Labelled fields (invoice number, dates, terms, totals) use anchored regular expressions. Vendor, customer and line items use letterhead and fixed-column heuristics.</li>
+          <li>Confidence starts from the match type (labelled ≈97%, heuristic ≈60–80%) and is adjusted by cross-checks: line items against the subtotal, and subtotal + discount + tax against the total.</li>
+          <li>Every field and every item quantity/price is editable. An edit overrides the parsed value, re-runs the checks live, and is labelled as a correction in the JSON export.</li>
+          <li>Run locally: serve the repo root (for example <code>python3 -m http.server</code>) and open <code>/demos/document-extraction/</code>. No environment variables.</li>
+        </ol>
+      </details>
+
+      <div class="demo-grid">
+        <section class="panel" aria-labelledby="source-title">
+          <div class="panel-head">
+            <h2 id="source-title">Invoice source</h2>
+            <p id="source-meta">bundled sample</p>
+          </div>
+          <label class="section-note" for="source">Plain-text invoice (editable)</label>
+          <textarea class="source" id="source" spellcheck="false" aria-describedby="source-help"></textarea>
+          <p class="section-note" id="source-help">Edit the text, then re-parse. Re-parsing rebuilds the fields and clears corrections.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="parse">Parse invoice</button>
+            <button class="btn" type="button" id="reset-sample">Reset sample</button>
+          </div>
+          <p class="status" id="parse-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-head">
+            <h2 id="result-title">Extracted fields</h2>
+            <p>confidence · basis</p>
+          </div>
+          <p class="summary" id="summary"></p>
+          <div class="field-grid" id="field-grid"></div>
+
+          <div class="subhead">
+            <h3>Line items</h3>
+            <span id="items-summary"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="items">
+              <thead>
+                <tr><th>Description</th><th class="qty">Qty</th><th class="money">Unit</th><th class="money">Amount</th><th>Check</th></tr>
+              </thead>
+              <tbody id="item-rows"></tbody>
+            </table>
+          </div>
+          <p class="table-hint">Scroll the table sideways to reach every column.</p>
+
+          <div class="subhead">
+            <h3>Reconciliation</h3>
+            <span id="check-summary"></span>
+          </div>
+          <ul class="checks" id="checks"></ul>
+          <ul class="warnings" id="warnings"></ul>
+
+          <div class="export">
+            <button class="btn" type="button" id="copy-json">Copy JSON</button>
+            <button class="btn" type="button" id="download-json">Download JSON</button>
+            <button class="btn" type="button" id="reset-corrections">Reset corrections</button>
+            <p class="status" id="export-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <p class="foot-note">Synthetic sample only. Northwind Office Supplies, Meridian Design Studio, the invoice number, bank details and all figures are fictional. The parser is rule-based; it is not an OCR product and does not send data anywhere.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap-wide">
+    <p>Demo B1 of the batch B set. Built with the site's own tokens and no external libraries.</p>
+    <p><a href="/demos/">← Back to all demos</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SAMPLE = [
+    "NORTHWIND OFFICE SUPPLIES LTD.",
+    "Unit 12, Harbour Industrial Centre, Kwun Tong, Hong Kong",
+    "VAT / CR No. 4821-9930",
+    "",
+    "INVOICE",
+    "",
+    "Invoice No.: NOS-2026-0417",
+    "Issue Date: 2026-04-17",
+    "Due Date: 2026-05-17",
+    "Purchase Order: PO-88421",
+    "Payment Terms: Net 30",
+    "Bill To:",
+    "  Meridian Design Studio",
+    "  18F, 99 Wellington Street",
+    "  Central, Hong Kong",
+    "Currency: HKD",
+    "",
+    "Description                         Qty    Unit Price      Amount",
+    "Ergonomic mesh chair                 6      1,280.00     7,680.00",
+    "Height-adjustable desk               3      2,450.00     7,350.00",
+    "Monitor arm (dual)                   6        420.00     2,520.00",
+    "USB-C docking station                4      1,180.00     4,720.00",
+    "Shipping & handling                  1        260.00       260.00",
+    "",
+    "Subtotal:                                              22,530.00",
+    "Discount (5%):                                         -1,126.50",
+    "Tax (0%):                                                   0.00",
+    "Total Due:                                             21,403.50",
+    "",
+    "Notes: Please quote the invoice number with your payment.",
+    "Payment: bank transfer to Example Bank 000-000000-000."
+  ].join("\n");
+
+  var MONEY = /^[-−]?\s*\(?[\d,]+\.\d{2}\)?$/;
+  var NUM_CAPTURE = "([-−]?\\s*\\(?[\\d,]+\\.\\d{2}\\)?)";
+
+  var FIELDS = [
+    { key: "vendor", label: "Vendor" },
+    { key: "customer", label: "Bill to" },
+    { key: "customerAddress", label: "Address" },
+    { key: "invoiceNumber", label: "Invoice no." },
+    { key: "issueDate", label: "Issue date" },
+    { key: "dueDate", label: "Due date" },
+    { key: "purchaseOrder", label: "PO number" },
+    { key: "paymentTerms", label: "Terms" },
+    { key: "currency", label: "Currency" },
+    { key: "subtotal", label: "Subtotal" },
+    { key: "discount", label: "Discount" },
+    { key: "tax", label: "Tax" },
+    { key: "total", label: "Total due" }
+  ];
+
+  var sourceEl = document.getElementById("source");
+  var fieldGrid = document.getElementById("field-grid");
+  var itemRows = document.getElementById("item-rows");
+  var summaryEl = document.getElementById("summary");
+  var itemsSummary = document.getElementById("items-summary");
+  var checkSummary = document.getElementById("check-summary");
+  var checksEl = document.getElementById("checks");
+  var warningsEl = document.getElementById("warnings");
+  var statusEl = document.getElementById("parse-status");
+  var sourceMeta = document.getElementById("source-meta");
+  var exportStatus = document.getElementById("export-status");
+
+  var parsed = null;
+  var corrections = {};
+  var itemEdits = {};
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function num(raw) {
+    if (raw == null) return NaN;
+    var text = String(raw).trim();
+    if (!text) return NaN;
+    var negative = /^\(.*\)$/.test(text) || /[-−]/.test(text);
+    text = text.replace(/[()−]/g, "").replace(/-/g, "").replace(/,/g, "").replace(/[^\d.]/g, "");
+    if (!text) return NaN;
+    var value = parseFloat(text);
+    if (!isFinite(value)) return NaN;
+    return negative ? -Math.abs(value) : value;
+  }
+
+  function fmt(value) {
+    if (!isFinite(value)) return "—";
+    return Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .replace(/^/, value < 0 ? "−" : "");
+  }
+
+  function field(value, confidence, basis) {
+    if (value == null || String(value).trim() === "") {
+      return { value: "", confidence: 0, basis: "not found" };
+    }
+    return { value: String(value).trim(), confidence: confidence, basis: basis };
+  }
+
+  function matchValue(lines, re) {
+    for (var i = 0; i < lines.length; i += 1) {
+      var m = lines[i].match(re);
+      if (m) return m[1].trim();
+    }
+    return null;
+  }
+
+  function parseItems(lines) {
+    var items = [];
+    var inTable = false;
+    for (var i = 0; i < lines.length; i += 1) {
+      var line = lines[i].replace(/\s+$/, "");
+      if (!inTable) {
+        if (/^\s*description\s{2,}qty\s{2,}unit\s*price\s{2,}amount\s*$/i.test(line)) {
+          inTable = true;
+        }
+        continue;
+      }
+      if (!line.trim()) {
+        if (items.length) break;
+        continue;
+      }
+      if (/^\s*(subtotal|discount|tax|total|notes?|payment)\b/i.test(line)) break;
+      if (/^[\s\-=_]+$/.test(line)) continue;
+      var parts = line.trim().split(/\s{2,}/);
+      if (parts.length < 4) continue;
+      var amountRaw = parts.pop();
+      var unitRaw = parts.pop();
+      var qtyRaw = parts.pop();
+      var description = parts.join(" ").trim();
+      if (!/^\d+(?:\.\d+)?$/.test(qtyRaw.trim())) continue;
+      if (!MONEY.test(unitRaw.trim()) || !MONEY.test(amountRaw.trim())) continue;
+      var qty = num(qtyRaw);
+      var unit = num(unitRaw);
+      var amount = num(amountRaw);
+      var mathsOk = isFinite(qty * unit) && Math.abs(qty * unit - amount) <= 0.01;
+      items.push({
+        description: description,
+        qty: qty,
+        unitPrice: unit,
+        amount: amount,
+        confidence: mathsOk ? 0.94 : 0.58,
+        basis: mathsOk ? "columns + arithmetic" : "columns; arithmetic mismatch"
+      });
+    }
+    return items;
+  }
+
+  function parseInvoice(text) {
+    var lines = text.split(/\r?\n/);
+    var result = { fields: {}, items: [], warnings: [], raw: text };
+
+    var vendorLine = "";
+    for (var i = 0; i < lines.length; i += 1) {
+      var candidate = lines[i].trim();
+      if (!candidate) continue;
+      if (/^invoice$/i.test(candidate)) continue;
+      if (/^(invoice|issue date|due date|purchase order|payment terms|bill to|currency)\b/i.test(candidate)) continue;
+      vendorLine = candidate;
+      break;
+    }
+
+    var customer = "";
+    var address = "";
+    var billAt = -1;
+    for (var b = 0; b < lines.length; b += 1) {
+      if (/^\s*bill\s*to\s*:?\s*$/i.test(lines[b])) { billAt = b; break; }
+    }
+    if (billAt >= 0) {
+      var block = [];
+      for (var j = billAt + 1; j < lines.length; j += 1) {
+        var row = lines[j].trim();
+        if (!row) { if (block.length) break; continue; }
+        if (/^(currency|invoice|issue date|due date|purchase order|payment terms)\b/i.test(row)) break;
+        block.push(row);
+      }
+      customer = block[0] || "";
+      address = block.slice(1).join(", ");
+    }
+
+    var invoiceNo = matchValue(lines, /^\s*invoice\s*(?:no\.?|number|#)\s*[:\-]\s*(.+?)\s*$/i);
+    var issue = matchValue(lines, /^\s*issue\s*date\s*[:\-]\s*(.+?)\s*$/i);
+    var due = matchValue(lines, /^\s*due\s*date\s*[:\-]\s*(.+?)\s*$/i);
+    var po = matchValue(lines, /^\s*(?:purchase\s*order|p\.?o\.?)\s*(?:no\.?|#)?\s*[:\-]\s*(.+?)\s*$/i);
+    var terms = matchValue(lines, /^\s*payment\s*terms\s*[:\-]\s*(.+?)\s*$/i);
+    var currency = matchValue(lines, /^\s*currency\s*[:\-]\s*([A-Z]{3})\s*$/i);
+    var subtotalRaw = matchValue(lines, new RegExp("^\\s*subtotal\\b[^:]*[:\\-]\\s*" + NUM_CAPTURE + "\\s*$", "i"));
+    var discountRaw = matchValue(lines, new RegExp("^\\s*discount\\b[^:]*[:\\-]\\s*" + NUM_CAPTURE + "\\s*$", "i"));
+    var taxRaw = matchValue(lines, new RegExp("^\\s*(?:tax|vat|gst)\\b[^:]*[:\\-]\\s*" + NUM_CAPTURE + "\\s*$", "i"));
+    var totalRaw = matchValue(lines, new RegExp("^\\s*(?:total\\s*due|amount\\s*due|grand\\s*total|total)\\b[^:]*[:\\-]\\s*" + NUM_CAPTURE + "\\s*$", "i"));
+
+    result.fields.vendor = field(vendorLine, 0.66, "first line · letterhead heuristic");
+    result.fields.customer = field(customer, customer ? 0.82 : 0, "block under “Bill To”");
+    result.fields.customerAddress = field(address, address ? 0.78 : 0, "remaining “Bill To” lines");
+    result.fields.invoiceNumber = field(invoiceNo, invoiceNo ? 0.98 : 0, "labelled line");
+    result.fields.issueDate = field(issue, issue ? 0.97 : 0, "labelled date line");
+    result.fields.dueDate = field(due, due ? 0.97 : 0, "labelled date line");
+    result.fields.purchaseOrder = field(po, po ? 0.96 : 0, "labelled line");
+    result.fields.paymentTerms = field(terms, terms ? 0.96 : 0, "labelled line");
+    result.fields.currency = field(currency, currency ? 0.98 : 0, "labelled ISO code");
+    result.fields.subtotal = field(subtotalRaw, subtotalRaw ? 0.96 : 0, "labelled total line");
+    result.fields.discount = field(discountRaw, discountRaw ? 0.93 : 0, "labelled total line");
+    result.fields.tax = field(taxRaw, taxRaw ? 0.93 : 0, "labelled total line");
+    result.fields.total = field(totalRaw, totalRaw ? 0.96 : 0, "labelled total line");
+
+    if (result.fields.issueDate.value && isNaN(Date.parse(result.fields.issueDate.value))) {
+      result.fields.issueDate.confidence = 0.45;
+      result.fields.issueDate.basis = "labelled date; unparseable";
+      result.warnings.push("The issue date could not be parsed as a date.");
+    }
+    if (result.fields.dueDate.value && isNaN(Date.parse(result.fields.dueDate.value))) {
+      result.fields.dueDate.confidence = 0.45;
+      result.fields.dueDate.basis = "labelled date; unparseable";
+      result.warnings.push("The due date could not be parsed as a date.");
+    }
+
+    result.items = parseItems(lines);
+    var itemSum = result.items.reduce(function (sum, item) { return sum + item.amount; }, 0);
+
+    var subtotal = num(result.fields.subtotal.value);
+    if (result.items.length && isFinite(subtotal)) {
+      if (Math.abs(itemSum - subtotal) <= 0.02) {
+        result.fields.subtotal.confidence = 0.99;
+        result.fields.subtotal.basis = "labelled line · reconciles with items";
+        result.items.forEach(function (item) {
+          if (item.confidence >= 0.9) {
+            item.confidence = 0.99;
+            item.basis = "columns + arithmetic · reconciles with subtotal";
+          }
+        });
+      } else {
+        result.fields.subtotal.confidence = 0.6;
+        result.fields.subtotal.basis = "labelled line; does not match items";
+        result.items.forEach(function (item) { item.confidence = Math.min(item.confidence, 0.7); });
+        result.warnings.push("Line items add to " + fmt(itemSum) + " but the invoice says " + fmt(subtotal) + ".");
+      }
+    }
+
+    var discount = num(result.fields.discount.value);
+    var tax = num(result.fields.tax.value);
+    var total = num(result.fields.total.value);
+    if (isFinite(subtotal) && isFinite(total)) {
+      var expected = subtotal + (isFinite(discount) ? discount : 0) + (isFinite(tax) ? tax : 0);
+      if (Math.abs(expected - total) <= 0.02) {
+        result.fields.total.confidence = 0.99;
+        result.fields.total.basis = "labelled line · reconciles with subtotal, discount and tax";
+      } else {
+        result.fields.total.confidence = 0.58;
+        result.fields.total.basis = "labelled line; arithmetic mismatch";
+        result.warnings.push("Subtotal + discount + tax is " + fmt(expected) + ", not the stated total of " + fmt(total) + ".");
+      }
+    }
+    if (result.fields.currency.value && !/^[A-Z]{3}$/.test(result.fields.currency.value)) {
+      result.fields.currency.confidence = 0.55;
+      result.fields.currency.basis = "labelled value; not a 3-letter code";
+    }
+
+    FIELDS.forEach(function (f) {
+      if (!result.fields[f.key].value) {
+        result.warnings.push("No value found for “" + f.label + "”.");
+      }
+    });
+
+    return result;
+  }
+
+  function effectiveField(key) {
+    if (Object.prototype.hasOwnProperty.call(corrections, key)) return corrections[key];
+    return parsed.fields[key] ? parsed.fields[key].value : "";
+  }
+
+  function effectiveItems() {
+    return parsed.items.map(function (item, index) {
+      var edit = itemEdits[index] || {};
+      var qty = Object.prototype.hasOwnProperty.call(edit, "qty") ? num(edit.qty) : item.qty;
+      var unit = Object.prototype.hasOwnProperty.call(edit, "unitPrice") ? num(edit.unitPrice) : item.unitPrice;
+      return {
+        description: Object.prototype.hasOwnProperty.call(edit, "description") ? edit.description : item.description,
+        qty: qty,
+        unitPrice: unit,
+        amount: isFinite(qty) && isFinite(unit) ? qty * unit : NaN,
+        confidence: item.confidence,
+        edited: Object.keys(edit).length > 0
+      };
+    });
+  }
+
+  function confLabel(c) {
+    if (c >= 0.9) return "conf-high";
+    if (c >= 0.7) return "conf-med";
+    if (c > 0) return "conf-low";
+    return "conf-none";
+  }
+
+  function confText(c) {
+    if (!c) return "missing";
+    var label = c >= 0.9 ? "high" : c >= 0.7 ? "medium" : "low";
+    return Math.round(c * 100) + "% " + label;
+  }
+
+  function renderFields() {
+    fieldGrid.innerHTML = FIELDS.map(function (f) {
+      var data = parsed.fields[f.key];
+      return '<div class="field-row" data-key="' + f.key + '">' +
+        '<label for="f-' + f.key + '">' + esc(f.label) + '</label>' +
+        '<div><input id="f-' + f.key + '" data-field="' + f.key + '" type="text" value="' + esc(data.value) + '"' +
+        (f.key === "discount" ? ' aria-describedby="discount-hint"' : '') + '>' +
+        '<div class="basis" data-basis>' + esc(data.basis) + '</div></div>' +
+        '<span class="conf ' + confLabel(data.confidence) + '" data-conf>' + confText(data.confidence) + '</span>' +
+        '</div>';
+    }).join("");
+    var hint = document.getElementById("discount-hint");
+    if (!hint) {
+      var discountInput = document.getElementById("f-discount");
+      if (discountInput) {
+        var note = document.createElement("div");
+        note.id = "discount-hint";
+        note.className = "basis";
+        note.textContent = "Use a negative amount for a discount.";
+        discountInput.parentNode.appendChild(note);
+      }
+    }
+  }
+
+  function renderItems() {
+    var items = effectiveItems();
+    itemRows.innerHTML = items.map(function (item, index) {
+      return '<tr data-item="' + index + '">' +
+        '<td><input data-item-field="description" type="text" value="' + esc(item.description) + '" aria-label="Item ' + (index + 1) + ' description"></td>' +
+        '<td class="qty"><input data-item-field="qty" inputmode="decimal" type="text" value="' + esc(isFinite(item.qty) ? item.qty : "") + '" aria-label="Item ' + (index + 1) + ' quantity"></td>' +
+        '<td class="money"><input data-item-field="unitPrice" inputmode="decimal" type="text" value="' + esc(isFinite(item.unitPrice) ? item.unitPrice : "") + '" aria-label="Item ' + (index + 1) + ' unit price"></td>' +
+        '<td class="num" data-amount>' + fmt(item.amount) + '</td>' +
+        '<td><span class="conf ' + confLabel(item.confidence) + '" data-item-conf>' + (item.edited ? "edited" : confText(item.confidence)) + '</span></td>' +
+        '</tr>';
+    }).join("");
+  }
+
+  function updateSummary() {
+    var present = FIELDS.filter(function (f) { return parsed.fields[f.key].value; }).length;
+    var scores = FIELDS.map(function (f) { return parsed.fields[f.key]; })
+      .filter(function (f) { return f.value && f.confidence > 0; })
+      .map(function (f) { return f.confidence; });
+    var avg = scores.length ? scores.reduce(function (a, b) { return a + b; }, 0) / scores.length : 0;
+    var correctionCount = Object.keys(corrections).filter(function (key) {
+      return corrections[key] !== parsed.fields[key].value;
+    }).length;
+    var itemCorrections = Object.keys(itemEdits).filter(function (key) {
+      return Object.keys(itemEdits[key]).length > 0;
+    }).length;
+    var corrected = correctionCount + itemCorrections;
+    summaryEl.innerHTML = '<span><strong>' + present + '</strong>/' + FIELDS.length + ' fields</span>' +
+      '<span><strong>' + parsed.items.length + '</strong> items</span>' +
+      '<span>avg confidence <strong>' + (avg ? Math.round(avg * 100) + "%" : "—") + '</strong></span>' +
+      '<span><strong data-correction-count>' + corrected + '</strong> corrections</span>';
+  }
+
+  function updateAmounts() {
+    var items = effectiveItems();
+    Array.prototype.forEach.call(itemRows.querySelectorAll("tr[data-item]"), function (row, index) {
+      var amountCell = row.querySelector("[data-amount]");
+      var confCell = row.querySelector("[data-item-conf]");
+      var item = items[index];
+      if (amountCell) amountCell.textContent = fmt(item.amount);
+      if (confCell) {
+        if (item.edited) {
+          confCell.className = "conf conf-med";
+          confCell.textContent = "edited";
+        } else {
+          confCell.className = "conf " + confLabel(item.confidence);
+          confCell.textContent = confText(item.confidence);
+        }
+      }
+    });
+  }
+
+  function updateChecks() {
+    var items = effectiveItems();
+    var itemSum = items.reduce(function (sum, item) { return sum + (isFinite(item.amount) ? item.amount : 0); }, 0);
+    var invalidItems = items.filter(function (item) { return !isFinite(item.qty) || !isFinite(item.unitPrice); }).length;
+    var subtotal = num(effectiveField("subtotal"));
+    var discount = num(effectiveField("discount"));
+    var tax = num(effectiveField("tax"));
+    var total = num(effectiveField("total"));
+    var issue = Date.parse(effectiveField("issueDate"));
+    var due = Date.parse(effectiveField("dueDate"));
+    var checks = [
+      {
+        ok: items.length > 0 && invalidItems === 0,
+        label: "Line items have a quantity and a unit price",
+        detail: items.length + " item(s); " + invalidItems + " incomplete"
+      },
+      {
+        ok: items.length > 0 && isFinite(subtotal) && Math.abs(itemSum - subtotal) <= 0.02,
+        label: "Line items reconcile with the subtotal",
+        detail: "items " + fmt(itemSum) + " vs subtotal " + fmt(subtotal)
+      },
+      {
+        ok: isFinite(subtotal) && isFinite(total) && Math.abs(subtotal + (isFinite(discount) ? discount : 0) + (isFinite(tax) ? tax : 0) - total) <= 0.02,
+        label: "Subtotal + discount + tax equals the total",
+        detail: fmt(subtotal) + " " + (discount < 0 ? "−" : "+") + " " + fmt(Math.abs(isFinite(discount) ? discount : 0)) +
+          " + " + fmt(isFinite(tax) ? tax : 0) + " = " + fmt(subtotal + (isFinite(discount) ? discount : 0) + (isFinite(tax) ? tax : 0)) +
+          "; stated " + fmt(total)
+      },
+      {
+        ok: isFinite(issue) && isFinite(due) && due >= issue,
+        label: "Due date is on or after the issue date",
+        detail: isFinite(issue) && isFinite(due) ? effectiveField("issueDate") + " → " + effectiveField("dueDate") : "a date could not be parsed"
+      },
+      {
+        ok: !!effectiveField("invoiceNumber"),
+        label: "Invoice number is present",
+        detail: effectiveField("invoiceNumber") || "missing"
+      },
+      {
+        ok: /^[A-Z]{3}$/.test(effectiveField("currency")),
+        label: "Currency is a three-letter ISO code",
+        detail: effectiveField("currency") || "missing"
+      }
+    ];
+
+    var failed = checks.filter(function (check) { return !check.ok; }).length;
+    checkSummary.innerHTML = failed
+      ? '<span class="conf conf-low" style="border-style: solid">' + failed + ' to review</span>'
+      : '<span class="conf conf-high">reconciled</span>';
+    checksEl.innerHTML = checks.map(function (check) {
+      return '<li class="' + (check.ok ? "ok" : "bad") + '">' +
+        '<span class="check-state">' + (check.ok ? "PASS" : "FAIL") + '</span>' +
+        '<span>' + esc(check.label) + '<span class="check-detail">' + esc(check.detail) + '</span></span>' +
+        '</li>';
+    }).join("");
+
+    warningsEl.innerHTML = parsed.warnings.map(function (warning) {
+      return "<li>" + esc(warning) + "</li>";
+    }).join("");
+
+    itemsSummary.innerHTML = '<span>' + items.length + ' rows · ' + fmt(itemSum) + '</span>';
+    updateSummary();
+    return checks;
+  }
+
+  function updateBasisForCorrections() {
+    Array.prototype.forEach.call(fieldGrid.querySelectorAll(".field-row"), function (row) {
+      var key = row.getAttribute("data-key");
+      var input = row.querySelector("input[data-field]");
+      var conf = row.querySelector("[data-conf]");
+      var basis = row.querySelector("[data-basis]");
+      if (!input || !conf || !basis) return;
+      var original = parsed.fields[key];
+      var edited = Object.prototype.hasOwnProperty.call(corrections, key) && corrections[key] !== original.value;
+      row.classList.toggle("is-edited", edited);
+      conf.className = "conf " + (edited ? "conf-med" : confLabel(original.confidence));
+      conf.textContent = edited ? "edited" : confText(original.confidence);
+      basis.textContent = edited ? "corrected by you · was “" + original.value + "”" : original.basis;
+    });
+  }
+
+  function renderAll() {
+    renderFields();
+    renderItems();
+    updateChecks();
+  }
+
+  function currentExport() {
+    var items = effectiveItems();
+    var checks = updateChecks();
+    var correctionsOut = {};
+    Object.keys(corrections).forEach(function (key) {
+      if (corrections[key] !== parsed.fields[key].value) correctionsOut[key] = corrections[key];
+    });
+    var itemCorrections = {};
+    Object.keys(itemEdits).forEach(function (index) {
+      if (Object.keys(itemEdits[index]).length) itemCorrections[index] = itemEdits[index];
+    });
+    var fields = {};
+    FIELDS.forEach(function (f) { fields[f.key] = effectiveField(f.key); });
+    return {
+      source: "synthetic sample invoice (bundled with demo)",
+      extractedAt: new Date().toISOString(),
+      fields: fields,
+      lineItems: items.map(function (item) {
+        return {
+          description: item.description,
+          qty: item.qty,
+          unitPrice: item.unitPrice,
+          amount: isFinite(item.amount) ? Number(item.amount.toFixed(2)) : null
+        };
+      }),
+      corrections: {
+        count: Object.keys(correctionsOut).length + Object.keys(itemCorrections).length,
+        fields: correctionsOut,
+        items: itemCorrections
+      },
+      validation: {
+        ok: checks.every(function (check) { return check.ok; }),
+        checks: checks.map(function (check) {
+          return { check: check.label, pass: check.ok, detail: check.detail };
+        })
+      }
+    };
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      return;
+    }
+    done(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function setExportStatus(text) {
+    exportStatus.textContent = text;
+  }
+
+  function doParse(raw) {
+    parsed = parseInvoice(raw);
+    corrections = {};
+    itemEdits = {};
+    sourceMeta.textContent = raw === SAMPLE ? "bundled sample · " + raw.split(/\r?\n/).length + " lines" : "edited source · " + raw.split(/\r?\n/).length + " lines";
+    statusEl.textContent = "Parsed " + FIELDS.length + " fields and " + parsed.items.length + " line items. " +
+      (parsed.warnings.length ? parsed.warnings.length + " warning(s)." : "No parse warnings.");
+    statusEl.setAttribute("data-tone", parsed.warnings.length ? "warn" : "");
+    renderAll();
+    setExportStatus("");
+  }
+
+  sourceEl.value = SAMPLE;
+  doParse(SAMPLE);
+
+  sourceEl.addEventListener("input", function () {
+    statusEl.textContent = "Source edited — parse again to rebuild the extracted fields.";
+    statusEl.setAttribute("data-tone", "warn");
+  });
+
+  document.getElementById("parse").addEventListener("click", function () {
+    doParse(sourceEl.value);
+  });
+
+  document.getElementById("reset-sample").addEventListener("click", function () {
+    sourceEl.value = SAMPLE;
+    doParse(SAMPLE);
+  });
+
+  fieldGrid.addEventListener("input", function (event) {
+    var input = event.target;
+    var key = input.getAttribute("data-field");
+    if (!key) return;
+    corrections[key] = input.value;
+    updateBasisForCorrections();
+    updateChecks();
+    setExportStatus("");
+  });
+
+  itemRows.addEventListener("input", function (event) {
+    var input = event.target;
+    var fieldName = input.getAttribute("data-item-field");
+    if (!fieldName) return;
+    var row = input.closest("tr[data-item]");
+    if (!row) return;
+    var index = Number(row.getAttribute("data-item"));
+    itemEdits[index] = itemEdits[index] || {};
+    itemEdits[index][fieldName] = input.value;
+    updateAmounts();
+    updateChecks();
+    setExportStatus("");
+  });
+
+  document.getElementById("reset-corrections").addEventListener("click", function () {
+    corrections = {};
+    itemEdits = {};
+    renderAll();
+    setExportStatus("Corrections cleared.");
+  });
+
+  document.getElementById("copy-json").addEventListener("click", function () {
+    var text = JSON.stringify(currentExport(), null, 2);
+    copyText(text, function (ok) {
+      setExportStatus(ok ? "JSON copied to the clipboard." : "Copy failed — select the JSON in the download instead.");
+    });
+  });
+
+  document.getElementById("download-json").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(currentExport(), null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "invoice-extraction.json";
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setExportStatus("invoice-extraction.json downloaded.");
+  });
+})();
+</script>
+</body>
+</html>

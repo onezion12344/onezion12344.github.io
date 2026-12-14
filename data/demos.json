@@ -1,0 +1,479 @@
+{
+  "page": {
+    "title": {
+      "en": "Demos — Harry OneZion",
+      "zh-Hant": "示範 — Harry OneZion"
+    },
+    "description": {
+      "en": "Working samples you can open: spreadsheet cleanup, data extraction, dashboards, monitoring, a client-side copy generator and a finished landing page.",
+      "zh-Hant": "可以打開的示範：表格整理、網頁轉表格、儀表板、監控、在瀏覽器內運行的文案產生器，同一個完整的落地頁。"
+    },
+    "eyebrow": {
+      "en": "Demos",
+      "zh-Hant": "示範"
+    },
+    "heading": {
+      "en": "Demo collection",
+      "zh-Hant": "示範集"
+    },
+    "lede": {
+      "en": "Working samples you can open — each shows a piece of what we build.",
+      "zh-Hant": "可以直接打開的示範，每一個展示我們做的一部分工作。"
+    },
+    "note": {
+      "en": "Pages marked “Sample data” run on generated or saved fixture data, not client data.",
+      "zh-Hant": "標有「示範資料」的頁面使用生成或預先保存的資料，不是客戶資料。"
+    },
+    "hireLink": {
+      "en": "Fixed-price jobs",
+      "zh-Hant": "定價工作"
+    }
+  },
+  "tags": {
+    "data": {
+      "en": "Spreadsheet / Data",
+      "zh-Hant": "表格 / 資料"
+    },
+    "web": {
+      "en": "Web",
+      "zh-Hant": "網頁"
+    },
+    "agent": {
+      "en": "AI agent",
+      "zh-Hant": "AI Agent"
+    },
+    "learning": {
+      "en": "Video / Learning",
+      "zh-Hant": "影片 / 學習"
+    }
+  },
+  "badges": {
+    "sample": {
+      "en": "Sample data",
+      "zh-Hant": "示範資料"
+    },
+    "demo": {
+      "en": "Demo",
+      "zh-Hant": "示範"
+    },
+    "live": {
+      "en": "In use",
+      "zh-Hant": "使用中"
+    }
+  },
+  "items": [
+    {
+      "id": "sales-dashboard",
+      "hire": true,
+      "title": {
+        "en": "Sales & Revenue Dashboard",
+        "zh-Hant": "營收儀表板"
+      },
+      "note": {
+        "en": "Interactive views by product, customer and region, with daily, weekly and monthly trends. All figures are generated.",
+        "zh-Hant": "按產品、客戶、地點切換的互動圖表，可看每日到每月的變化。所有數字都是生成的。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the dashboard",
+          "zh-Hant": "打開儀表板"
+        },
+        "url": "https://onezion12344.github.io/demo/sales-dashboard/"
+      }
+    },
+    {
+      "id": "clean-my-sheet",
+      "hire": true,
+      "title": {
+        "en": "Clean My Sheet",
+        "zh-Hant": "Clean My Sheet 表格整理"
+      },
+      "note": {
+        "en": "Paste a messy CSV: duplicates removed, dates and currency normalised, every empty cell counted. Runs in your browser.",
+        "zh-Hant": "貼上一份未整理的 CSV：去重、統一日期與貨幣格式、數出每一個空格。全部在瀏覽器內運行。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try it",
+          "zh-Hant": "試用"
+        },
+        "url": "/demos/clean-my-sheet/"
+      }
+    },
+    {
+      "id": "page-to-table",
+      "hire": true,
+      "title": {
+        "en": "Page → Table",
+        "zh-Hant": "網頁 → 表格"
+      },
+      "note": {
+        "en": "An extractor pulls the title, price and table rows out of a saved product page into a table and JSON.",
+        "zh-Hant": "從一個已保存的產品頁讀出標題、價錢和表格行，輸出成表格和 JSON。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try it",
+          "zh-Hant": "試用"
+        },
+        "url": "/demos/page-to-table/"
+      }
+    },
+    {
+      "id": "website-monitoring",
+      "hire": true,
+      "title": {
+        "en": "Website Monitoring Scraper",
+        "zh-Hant": "網站監控爬蟲"
+      },
+      "note": {
+        "en": "A monitoring dashboard: scheduled checks, an old-vs-new diff for a detected change, and an alert log. Every page and check here is synthetic.",
+        "zh-Hant": "監控儀表板：定時檢查、偵測到變化時的新舊對照，以及通知記錄。頁面和檢查都是示範資料。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the monitor",
+          "zh-Hant": "打開監控台"
+        },
+        "url": "/demos/website-monitoring/"
+      }
+    },
+    {
+      "id": "linkedin-automation",
+      "hire": true,
+      "title": {
+        "en": "Blog → LinkedIn Automation",
+        "zh-Hant": "博客 → LinkedIn 自動化"
+      },
+      "note": {
+        "en": "One sample article becomes three post variants for LinkedIn, with a small queue that tracks draft, queued and posted. All content is synthetic.",
+        "zh-Hant": "示範內容生成三個 LinkedIn 貼文版本，附一個小型排程隊列，顯示草稿、排隊和已發佈的狀態。所有內容都是示範資料。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the automation",
+          "zh-Hant": "打開自動化"
+        },
+        "url": "/demos/linkedin-automation/"
+      }
+    },
+    {
+      "id": "finance-mis",
+      "hire": true,
+      "title": {
+        "en": "Finance MIS Dashboard",
+        "zh-Hant": "Finance MIS 儀表板"
+      },
+      "note": {
+        "en": "Revenue against budget, gross margin, cash and cost centres for one month, with two charts and a cost-centre table. Figures are generated sample data.",
+        "zh-Hant": "一個月的收入對預算、毛利率、現金和成本中心，附兩個圖表和一個成本中心表。數字都是生成的示範資料。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the dashboard",
+          "zh-Hant": "打開儀表板"
+        },
+        "url": "/demos/finance-mis/"
+      }
+    },
+    {
+      "id": "document-extraction",
+      "hire": true,
+      "title": {
+        "en": "Document extraction",
+        "zh-Hant": "文件資料提取"
+      },
+      "note": {
+        "en": "Rule-based invoice parsing over a bundled sample: line items, discount, tax and total reconciled, with a confidence and visible basis for every field. Editable and exportable as JSON.",
+        "zh-Hant": "以內建樣本作規則式單據解析：對帳行列與總額，每個欄位附信心度與依據。可修改並匯出 JSON。"
+      },
+      "tags": [
+        "data"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try the extractor",
+          "zh-Hant": "試用提取器"
+        },
+        "url": "/demos/document-extraction/"
+      }
+    },
+    {
+      "id": "quiz-automation",
+      "hire": true,
+      "title": {
+        "en": "Quiz automation",
+        "zh-Hant": "測驗自動化"
+      },
+      "note": {
+        "en": "Generates a quiz from bundled lesson text and marks it for real, with a per-question score and half credit for a one-letter typo. Empty answers handled.",
+        "zh-Hant": "從內建課文生成測驗並批改，逐題計分，單字母錯字可獲半分，空白答案亦有處理。"
+      },
+      "tags": [
+        "learning"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Try the generator",
+          "zh-Hant": "試用生成器"
+        },
+        "url": "/demos/quiz-automation/"
+      }
+    },
+    {
+      "id": "youtube-course",
+      "hire": true,
+      "title": {
+        "en": "Video course",
+        "zh-Hant": "影片課程"
+      },
+      "note": {
+        "en": "A course landing with an interactive timeline and a player driven by real step data. Completion and saved notes persist across reloads; play, pause, scrub, skip and speed all work.",
+        "zh-Hant": "課程頁附互動時間線與由真實資料驅動的播放器。完成度與筆記重新載入後仍在；播放、跳段與變速都可運作。"
+      },
+      "tags": [
+        "learning"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the course",
+          "zh-Hant": "打開課程"
+        },
+        "url": "/demos/youtube-course/"
+      }
+    },
+    {
+      "id": "pdf-chatbot",
+      "hire": true,
+      "title": {
+        "en": "Ask the contract — document Q&A",
+        "zh-Hant": "問合約：文件問答"
+      },
+      "note": {
+        "en": "Ask a question about a bundled three-page sample contract; local TF-IDF search returns the answer sentences and highlights them in the document. No model or API.",
+        "zh-Hant": "就一份內附的三頁示範合約提問，本機 TF-IDF 會找出答案句子並在文件中標示。不需要模型或 API。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Ask the document",
+          "zh-Hant": "向文件提問"
+        },
+        "url": "/demos/pdf-chatbot/"
+      }
+    },
+    {
+      "id": "email-to-sheet",
+      "hire": true,
+      "title": {
+        "en": "Email → Sheet",
+        "zh-Hant": "電郵 → 表格"
+      },
+      "note": {
+        "en": "Seven synthetic emails are parsed in the browser into editable sender, subject, date, amount, reference and category rows, with unparsed fields flagged and a real CSV download.",
+        "zh-Hant": "在瀏覽器內把七個示範電郵解析成可編輯的發件人、標題、日期、金額、編號和分類，未能讀取的欄位會標示，並可下載 CSV。"
+      },
+      "tags": [
+        "data",
+        "web"
+      ],
+      "badge": "sample",
+      "status": "not-deployed",
+      "last_checked": null,
+      "primary": {
+        "label": {
+          "en": "Open the extractor",
+          "zh-Hant": "打開工具"
+        },
+        "url": "/demos/email-to-sheet/"
+      }
+    },
+    {
+      "id": "we-writes",
+      "hire": true,
+      "title": {
+        "en": "WeWrites — paper generation and marking",
+        "zh-Hant": "WeWrites：出卷與批改"
+      },
+      "note": {
+        "en": "A production system for DSE English Paper 3: question book, marking scheme and listening audio, then automatic marking.",
+        "zh-Hant": "DSE 英文 Paper 3 的出卷生產線：試卷、評分參考、聆聽錄音，之後自動批改。"
+      },
+      "tags": [
+        "agent",
+        "web"
+      ],
+      "badge": "live",
+      "primary": {
+        "label": {
+          "en": "Live site",
+          "zh-Hant": "線上網站"
+        },
+        "url": "https://www.wewrites.ai/"
+      },
+      "secondary": {
+        "label": {
+          "en": "Product tour",
+          "zh-Hant": "產品導覽"
+        },
+        "url": "https://dse.onezion.top/tour"
+      }
+    },
+    {
+      "id": "comp2119-lectures",
+      "hire": true,
+      "title": {
+        "en": "COMP2119 Lectures",
+        "zh-Hant": "COMP2119 講課"
+      },
+      "note": {
+        "en": "Narrated algorithm lectures where each slide element appears as it is explained, with steppable recursion, sorting and graphs.",
+        "zh-Hant": "有旁白的演算法講課，每個元素在講到時才出現；遞迴、排序和圖都可以一步步看。"
+      },
+      "tags": [
+        "learning",
+        "web"
+      ],
+      "primary": {
+        "label": {
+          "en": "Open the lectures",
+          "zh-Hant": "打開講課"
+        },
+        "url": "https://onezion12344.github.io/comp2119-lectures/"
+      }
+    },
+    {
+      "id": "integrated-personal-agent",
+      "hire": true,
+      "title": {
+        "en": "OneZion Connect — personal agent",
+        "zh-Hant": "OneZion Connect：個人 Agent"
+      },
+      "note": {
+        "en": "A self-hosted agent: phone and computer context feeds a personal wiki, and a coordinator bot plans and delegates the work.",
+        "zh-Hant": "自己部署的 Agent：手機和桌面的資訊進入個人 wiki，由一個 COO Bot 規劃工作並交給其他 Bot 去做。"
+      },
+      "tags": [
+        "agent"
+      ],
+      "primary": {
+        "label": {
+          "en": "Project page",
+          "zh-Hant": "項目頁"
+        },
+        "url": "/projects/integrated-personal-agent/"
+      }
+    },
+    {
+      "id": "yellow-sheep",
+      "hire": false,
+      "title": {
+        "en": "Yellow Sheep microsite",
+        "zh-Hant": "黃羊小網站"
+      },
+      "note": {
+        "en": "A small product site for an animated sticker set and apparel capsule, with downloads and checkout.",
+        "zh-Hant": "一套動態貼紙與服裝系列的產品小網站，附下載與付款。"
+      },
+      "tags": [
+        "web"
+      ],
+      "primary": {
+        "label": {
+          "en": "Open the site",
+          "zh-Hant": "打開網站"
+        },
+        "url": "/yellow-sheep/"
+      }
+    },
+    {
+      "id": "landing-page",
+      "hire": true,
+      "title": {
+        "en": "Premium landing page",
+        "zh-Hant": "高級落地頁"
+      },
+      "note": {
+        "en": "A finished one-page site for a fictional B2B operations studio: sticky anchors, an interactive before/after board, a contact form with real validation, and an honest success state.",
+        "zh-Hant": "一個虛構 B2B 營運工作室的完整單頁網站：固定導覽、可切換的前後對照、有真實驗證的聯絡表單，同清楚的完成狀態。"
+      },
+      "tags": [
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Open the page",
+          "zh-Hant": "打開頁面"
+        },
+        "url": "/demos/landing-page/"
+      }
+    },
+    {
+      "id": "copy-generator",
+      "hire": true,
+      "title": {
+        "en": "Copy generator",
+        "zh-Hant": "文案產生器"
+      },
+      "note": {
+        "en": "Enter a product, an audience and two or three selling points; the page composes three editable drafts in the tone you pick. Regenerate reshuffles a real phrase bank.",
+        "zh-Hant": "輸入產品、讀者同兩至三個賣點，頁面會用你選的寫法寫出三個可編輯草稿。重新生成會從真實詞庫換句。"
+      },
+      "tags": [
+        "web"
+      ],
+      "badge": "sample",
+      "primary": {
+        "label": {
+          "en": "Write a draft",
+          "zh-Hant": "寫一份草稿"
+        },
+        "url": "/demos/copy-generator/"
+      }
+    }
+  ]
+}
