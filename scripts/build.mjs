@@ -1253,7 +1253,9 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
-// Self-contained demo pages (English only) sit next to the generated /demos/ index.
+// Working demo previews. They are self-contained static pages, unindexed, and
+// share the site's tokens rather than the generated three-language shell; the
+// /demos/ index itself is generated from data/demos.json above.
 fs.cpSync(path.join(ROOT, "demos"), path.join(DIST, "demos"), { recursive: true });
 // Static sample pages under demo/ (e.g. demo/sales-dashboard/, PR #21) ship as-is once present.
 if (fs.existsSync(path.join(ROOT, "demo"))) {
