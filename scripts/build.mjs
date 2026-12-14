@@ -1179,6 +1179,9 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
+// Working demo previews. They are self-contained static pages, unindexed, and
+// share the site's tokens rather than the generated three-language shell.
+fs.cpSync(path.join(ROOT, "demos"), path.join(DIST, "demos"), { recursive: true });
 
 // ------------------------------------------------------------ link checking
 

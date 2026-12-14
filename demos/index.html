@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos — batch B</title>
+<meta name="description" content="Three working browser demos: invoice extraction, quiz automation, and an interactive course timeline.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .demo-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+  @media (max-width: 900px) { .demo-cards { grid-template-columns: minmax(0, 1fr); } }
+  .demo-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); padding: var(--sp-4); }
+  .demo-card .badge { align-self: flex-start; }
+  .demo-card h2 { font: 400 1.375rem/1.2 var(--serif); margin: var(--sp-2) 0 var(--sp-2); }
+  .demo-card p { margin: 0 0 var(--sp-2); color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+  .demo-card ul { margin: 0 0 var(--sp-4); padding-left: 17px; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+  .demo-card li { margin-bottom: 2px; }
+  .demo-card .btn { margin-top: auto; align-self: flex-start; }
+  .note { margin-top: var(--sp-5); font: 11px/1.7 var(--mono); color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#demos">Skip to demos</a>
+<header class="site-head">
+  <div class="wrap-wide head-row">
+    <a class="brand" href="/">Harry OneZion</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/demos/" aria-current="page">All demos</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main id="demos">
+  <section class="section">
+    <div class="wrap-wide">
+      <div class="demo-meta" style="display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4)">
+        <span class="badge">Batch B</span>
+        <span class="chip">Client-side only</span>
+        <span class="chip">No external libraries</span>
+        <span class="chip">Synthetic data</span>
+      </div>
+      <h1>Three demos that actually run</h1>
+      <p class="lede">Each page does the work in the browser: parsing, scoring, state and persistence where it is promised. Data is synthetic and labelled inside every demo.</p>
+
+      <div class="demo-cards">
+        <article class="demo-card">
+          <span class="badge">B1</span>
+          <h2>Document extraction</h2>
+          <p>A rule-based invoice parser over a bundled sample. Extracted fields carry confidence and a visible basis.</p>
+          <ul>
+            <li>Parses the raw invoice text in the page</li>
+            <li>Reconciles line items, discount, tax and total</li>
+            <li>Every field is editable; exports corrected JSON</li>
+          </ul>
+          <a class="btn" href="/demos/document-extraction/">Open extractor →</a>
+        </article>
+
+        <article class="demo-card">
+          <span class="badge">B2</span>
+          <h2>Quiz automation</h2>
+          <p>Generates a quiz from bundled lesson text and marks it for real, including a per-question score.</p>
+          <ul>
+            <li>Extracts questions, options and the answer key</li>
+            <li>Auto-marks multiple choice and short answers</li>
+            <li>Half credit for a one-letter typo; empty answers handled</li>
+          </ul>
+          <a class="btn" href="/demos/quiz-automation/">Open generator →</a>
+        </article>
+
+        <article class="demo-card">
+          <span class="badge">B3</span>
+          <h2>Video course</h2>
+          <p>A course landing with a timeline and a player driven by real step data, plus local progress and notes.</p>
+          <ul>
+            <li>Play, pause, scrub, skip and change speed</li>
+            <li>Completion and notes persist across reloads</li>
+            <li>Partial, completed and reset states are all visible</li>
+          </ul>
+          <a class="btn" href="/demos/youtube-course/">Open course →</a>
+        </article>
+      </div>
+
+      <p class="note">These pages are unindexed previews. Each has its own “How it works” panel and a synthetic-data label. No analytics, no uploads, no third-party requests.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap-wide">
+    <p>Batch B demos. Built with the site's own tokens and no external libraries.</p>
+    <p><a href="/">← Home</a></p>
+  </div>
+</footer>
+</body>
+</html>
