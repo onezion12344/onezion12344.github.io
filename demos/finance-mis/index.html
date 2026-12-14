@@ -38,6 +38,20 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;mar
 .what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
 .what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-4)}
+.flow-figure{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin:0 0 var(--sp-4);padding:var(--sp-4) var(--sp-4) var(--sp-3)}
+.flow-figure svg{display:block;width:100%;height:auto;margin:0 auto}
+.flow-figure .flow-wide{max-width:780px}
+.flow-figure .flow-narrow{display:none;max-width:340px}
+.flow-figure figcaption{max-width:780px;margin:var(--sp-3) auto 0;padding-top:var(--sp-2);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted)}
+.flow-figure .box{fill:var(--bg);stroke:var(--line-strong);stroke-width:1}
+.flow-figure .box-focus{stroke:var(--text)}
+.flow-figure .icon{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.flow-figure .wire{fill:none;stroke:var(--line-strong);stroke-width:1}
+.flow-figure .arrow{fill:var(--line-strong)}
+.flow-figure .t{fill:var(--text);font:600 12.5px var(--mono)}
+.flow-figure .s{fill:var(--muted);font:10.5px var(--mono)}
+.flow-figure .n{fill:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+.flow-figure .d{fill:var(--muted);font:10px var(--mono)}
 .controls{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-4)}
 .controls label{font:12px var(--mono);color:var(--muted)}
 select{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:5px 8px;font:13px var(--mono)}
@@ -106,6 +120,12 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
   .how-grid{grid-template-columns:1fr}
   .wrap{padding:0 var(--sp-4)}
 }
+@media (max-width:640px){
+  .flow-figure{padding:var(--sp-3)}
+  .flow-figure .flow-wide{display:none}
+  .flow-figure .flow-narrow{display:block}
+  .flow-figure figcaption{margin-top:var(--sp-2)}
+}
 </style>
 </head>
 <body>
@@ -121,6 +141,106 @@ tfoot td{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--tex
   <h1>Finance MIS Dashboard</h1>
   <p class="what"><b>What this demonstrates</b>One month of finance KPIs — revenue against budget, gross margin, cash and cost centres — with two charts and a cost-centre table that follow the month selector.</p>
   <p class="note">Every figure below is generated sample data for a fictional business. No client ledger, name or metric is used.</p>
+
+  <figure class="flow-figure">
+    <svg class="flow-wide" viewBox="0 0 680 104" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="1" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(14 25)">
+        <ellipse cx="12" cy="6" rx="7.5" ry="3"/>
+        <path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>
+        <path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>
+      </g>
+      <text class="t" x="54" y="31">Source data</text>
+      <text class="s" x="54" y="47">ledger · budget</text>
+      <text class="n" x="187" y="21" text-anchor="end">01</text>
+
+      <line class="wire" x1="199" y1="37.5" x2="237" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box box-focus" x="240" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(253 25)">
+        <rect x="2.5" y="3.5" width="8" height="7" rx="1"/>
+        <rect x="13.5" y="3.5" width="8" height="7" rx="1"/>
+        <rect x="2.5" y="13.5" width="8" height="7" rx="1"/>
+        <rect x="13.5" y="13.5" width="8" height="7" rx="1"/>
+        <path d="M4.5 8.5h4M15.5 8.5h4M4.5 18.5h4M15.5 18.5h4"/>
+      </g>
+      <text class="t" x="293" y="31">KPI tiles</text>
+      <text class="s" x="293" y="47">monthly roll-up</text>
+      <text class="n" x="426" y="21" text-anchor="end">02</text>
+
+      <line class="wire" x1="438" y1="37.5" x2="476" y2="37.5" marker-end="url(#flow-arrow)"/>
+
+      <rect class="box" x="479" y="8.5" width="198" height="58" rx="2"/>
+      <g class="icon" transform="translate(492 25)">
+        <path d="M2.5 21h19"/>
+        <rect x="4.5" y="12" width="3.5" height="9"/>
+        <rect x="10.2" y="8" width="3.5" height="13"/>
+        <rect x="15.9" y="4" width="3.5" height="17"/>
+      </g>
+      <text class="t" x="532" y="31">Views</text>
+      <text class="s" x="532" y="47">charts · table</text>
+      <text class="n" x="665" y="21" text-anchor="end">03</text>
+
+      <text class="d" x="3" y="82">Ledger, budget and</text>
+      <text class="d" x="3" y="93.5">cost-centre actuals</text>
+      <text class="d" x="242" y="82">Roll up revenue,</text>
+      <text class="d" x="242" y="93.5">margin and cash</text>
+      <text class="d" x="481" y="82">Charts, cost-centre</text>
+      <text class="d" x="481" y="93.5">bars and a table</text>
+    </svg>
+    <svg class="flow-narrow" viewBox="0 0 320 282" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="flow-arrow-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0 8 4 0 8Z"/>
+        </marker>
+      </defs>
+      <rect class="box" x="0.5" y="0.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 19)">
+        <ellipse cx="12" cy="6" rx="7.5" ry="3"/>
+        <path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>
+        <path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>
+      </g>
+      <text class="t" x="56" y="27">Source data</text>
+      <text class="s" x="56" y="42">ledger · budget</text>
+      <text class="d" x="56" y="58">Ledger, budget, cost-centre actuals</text>
+      <text class="n" x="306" y="16" text-anchor="end">01</text>
+
+      <line class="wire" x1="160" y1="74.5" x2="160" y2="101.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box box-focus" x="0.5" y="103.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 122)">
+        <rect x="2.5" y="3.5" width="8" height="7" rx="1"/>
+        <rect x="13.5" y="3.5" width="8" height="7" rx="1"/>
+        <rect x="2.5" y="13.5" width="8" height="7" rx="1"/>
+        <rect x="13.5" y="13.5" width="8" height="7" rx="1"/>
+        <path d="M4.5 8.5h4M15.5 8.5h4M4.5 18.5h4M15.5 18.5h4"/>
+      </g>
+      <text class="t" x="56" y="130">KPI tiles</text>
+      <text class="s" x="56" y="145">monthly roll-up</text>
+      <text class="d" x="56" y="161">Roll up the month’s KPIs</text>
+      <text class="n" x="306" y="119" text-anchor="end">02</text>
+
+      <line class="wire" x1="160" y1="177.5" x2="160" y2="204.5" marker-end="url(#flow-arrow-n)"/>
+
+      <rect class="box" x="0.5" y="206.5" width="319" height="74" rx="2"/>
+      <g class="icon" transform="translate(16 225)">
+        <path d="M2.5 21h19"/>
+        <rect x="4.5" y="12" width="3.5" height="9"/>
+        <rect x="10.2" y="8" width="3.5" height="13"/>
+        <rect x="15.9" y="4" width="3.5" height="17"/>
+      </g>
+      <text class="t" x="56" y="233">Views</text>
+      <text class="s" x="56" y="248">charts · table</text>
+      <text class="d" x="56" y="264">Charts, cost centres, table</text>
+      <text class="n" x="306" y="207" text-anchor="end">03</text>
+    </svg>
+    <figcaption>Flow · ledger, budget and cost-centre actuals roll up into monthly KPIs, then into charts and the cost-centre table.</figcaption>
+  </figure>
 
   <div class="controls">
     <label for="month">Month</label>
