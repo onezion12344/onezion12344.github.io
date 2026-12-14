@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email → Sheet — Demo collection</title>
+<meta name="description" content="A working browser demo: seven synthetic emails are parsed into an editable table with sender, subject, date, amount, reference and category, then exported as CSV.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<style>
+:root{
+  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
+  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
+.skip:focus{left:var(--sp-4);z-index:10}
+.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
+main{padding:var(--sp-6) 0 var(--sp-6)}
+.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
+.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
+.note{font:12px/1.7 var(--mono);color:var(--muted);max-width:74ch;margin:0 0 var(--sp-5)}
+.note strong{color:var(--text);font-weight:400}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.panel-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:7px 11px;font:12px var(--mono);letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid:hover{background:none;color:var(--text)}
+.panel-meta{font:11px var(--mono);color:var(--muted)}
+.hint{font:11px/1.6 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0;max-width:74ch}
+.mail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin:0}
+.mail{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:var(--sp-3);min-width:0}
+.mail-tag{margin:0 0 var(--sp-2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mail-raw{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--mono);color:var(--muted)}
+.status{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 var(--sp-3)}
+.status:empty{display:none}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);max-width:100%}
+table{width:100%;min-width:57rem;border-collapse:collapse;table-layout:fixed;font-size:.875rem}
+th,td{text-align:left;vertical-align:top;padding:4px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child td{border-bottom:0}
+th{font:10px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;background:var(--surface);position:relative}
+td{background:transparent}
+.c-sender{width:9.75rem}
+.c-subject{width:9.75rem}
+.c-date{width:6rem}
+.c-amount{width:6.75rem}
+.c-ref{width:6.75rem}
+.c-cat{width:7rem}
+.c-notes{width:9rem}
+.c-act{width:2.25rem}
+.cell-edit{padding:7px 6px;font:13px/1.45 var(--ui);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;height:2.2em}
+.cell-edit:hover{background:var(--surface)}
+.cell-edit:focus{outline:1px solid var(--text);outline-offset:-1px;background:var(--surface)}
+.cell-edit.is-empty{background:var(--surface-2)}
+.cell-select{display:block;width:100%;min-width:0;border:1px solid transparent;border-radius:1px;background:transparent;color:var(--text);padding:6px 4px;font:12px/1.45 var(--mono)}
+.cell-select:hover{border-color:var(--line)}
+.cell-select:focus{border-color:var(--line-strong);background:var(--surface)}
+td.notes{font:11px/1.5 var(--mono);color:var(--muted);padding:8px 6px}
+.warn-list{margin:0;padding-left:14px}
+.warn-list li{margin:1px 0}
+td.del-cell{text-align:center;padding:6px 4px}
+.del{border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--muted);width:28px;height:28px;padding:0;font:15px/1 var(--mono);cursor:pointer}
+.del:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.empty-row td{color:var(--muted);font:12px var(--mono);padding:var(--sp-4);text-align:center;border-right:0}
+.legend{font:11px/1.6 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0;max-width:74ch}
+.how{border-top:1px solid var(--line);margin-top:var(--sp-6);padding-top:var(--sp-4)}
+.how h2{font:400 1.5rem/1.2 var(--serif);margin:0 0 var(--sp-2)}
+.how p{color:var(--muted);font-size:.9375rem;max-width:74ch;margin:0 0 var(--sp-3)}
+.how ul{margin:0 0 var(--sp-3);padding-left:18px;color:var(--muted);font-size:.9375rem;max-width:74ch}
+.how li{margin:4px 0}
+.how code{font:12px var(--mono);color:var(--text)}
+.how h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
+.flow{display:flex;flex-wrap:wrap;gap:var(--sp-1);list-style:none;padding:0;margin:0}
+.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font:11px var(--mono);color:var(--muted)}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
+.demo-foot a{color:var(--text)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:860px){
+  .mail-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 var(--sp-4)}
+  .panel{padding:var(--sp-3)}
+  .panel-actions{width:100%}
+  .panel-actions .btn{flex:1;justify-content:center}
+  .mail{padding:var(--sp-2)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inbox-head">Skip to the demo</a>
+<header class="demo-head">
+  <div class="wrap head-row">
+    <a class="back" href="/demos/">← Demo collection</a>
+    <span class="badge">Synthetic inbox</span>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Sample · email parsing &amp; data entry</p>
+  <h1>Email → Sheet</h1>
+  <p class="lede">Seven synthetic emails, parsed in your browser into an editable table: sender, subject, date, amount, reference and a category guess. Correct any cell, delete a row, then download the result as CSV.</p>
+  <p class="note"><strong>What this demonstrates:</strong> regex and rule-based extraction from raw email text, with fields that cannot be read left empty and flagged instead of guessed. The inbox is invented for this page — synthetic data, not client mail.</p>
+
+  <section class="panel" aria-labelledby="inbox-head" id="inbox">
+    <div class="panel-head">
+      <h2 id="inbox-head">1 · Synthetic inbox</h2>
+      <span class="panel-meta" id="mail-count">7 emails</span>
+    </div>
+    <div class="mail-grid" id="mail-list"></div>
+    <noscript><p class="note">This demo needs JavaScript to parse the emails.</p></noscript>
+  </section>
+
+  <section class="panel" aria-labelledby="table-head">
+    <div class="panel-head">
+      <h2 id="table-head">2 · Editable table</h2>
+      <div class="panel-actions">
+        <button class="btn btn-solid" id="extract" type="button">Extract rows</button>
+        <button class="btn" id="csv" type="button">Download CSV</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="table-scroll" id="table-scroll" tabindex="0" role="region" aria-label="Extracted email table; scrolls sideways on narrow screens" aria-describedby="table-hint">
+      <table id="table">
+        <caption class="sr-only">One row per synthetic email. Every parsed cell is an editable field; Notes lists fields the parser left empty.</caption>
+        <colgroup>
+          <col class="c-sender">
+          <col class="c-subject">
+          <col class="c-date">
+          <col class="c-amount">
+          <col class="c-ref">
+          <col class="c-cat">
+          <col class="c-notes">
+          <col class="c-act">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Sender</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Date</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Reference</th>
+            <th scope="col">Category</th>
+            <th scope="col">Notes</th>
+            <th scope="col"><span class="sr-only">Delete row</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="table-hint">The table scrolls sideways on narrow screens. Every cell except Notes is editable; edits and deletions go into the CSV exactly as shown.</p>
+    <p class="legend">Notes lists what the parser could not fill; those cells stay empty and shaded. Nothing is invented to complete a row.</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-head">
+    <h2 id="how-head">How it works</h2>
+    <p>Each message is split at the first blank line into headers and body. Headers give the sender, subject and date. The body is searched with currency and reference patterns, and a keyword rule picks a category. Extraction runs locally: no network request, no model, no library.</p>
+    <ul>
+      <li><strong>Sender:</strong> a <code>From:</code> header of the form <code>Name &lt;address&gt;</code> is kept whole; a bare address is kept as-is.</li>
+      <li><strong>Date:</strong> ISO, <code>D Mon YYYY</code> and unambiguous slash dates become <code>YYYY-MM-DD</code>. <code>03/07/2026</code> is left empty because day/month order is unknown.</li>
+      <li><strong>Amount:</strong> a currency regex finds every figure; context words (<em>total</em>, <em>amount charged</em>, <em>balance</em>, <em>deposit</em>) choose between them. If no single figure is clearly labelled, the cell stays empty.</li>
+      <li><strong>Reference:</strong> labelled IDs after <em>invoice</em>, <em>order</em>, <em>ref</em>, <em>receipt</em> or <em>tracking</em>, or a standalone ID such as <code>ST-88214</code>.</li>
+      <li><strong>Category:</strong> a keyword rule over the subject first, then the body. No match means <em>Other</em>, not a guess.</li>
+      <li><strong>CSV:</strong> built from the table's current values, with quotes and commas escaped; the download is a local Blob.</li>
+    </ul>
+    <h3>Try this order</h3>
+    <ol class="flow">
+      <li>Read an email in the inbox</li>
+      <li>Press Extract rows</li>
+      <li>Edit an amount or category</li>
+      <li>Delete a row</li>
+      <li>Download the CSV</li>
+      <li>Check the Notes column on the quote and meeting emails</li>
+    </ol>
+    <h3>Known limits</h3>
+    <ul>
+      <li>English only, and the patterns are tuned to the formats in this fixture.</li>
+      <li>A real mailbox needs MIME and HTML parsing, attachments, threads, locale-specific dates and multi-currency totals.</li>
+      <li>The category is a keyword guess, not a trained classifier, and the CSV is not an accounting import — check the figures before using them.</li>
+    </ul>
+  </section>
+</main>
+<footer class="demo-foot">
+  <div class="wrap">
+    Demo only — synthetic inbox, not client mail. Built by Harry OneZion. <a href="/hire/">Need this run on your own mailbox?</a> · <a href="/demos/">All demos</a>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------- fixtures
+  // Seven invented emails. Every name, address, amount and reference is fake.
+  var EMAILS = [
+    [
+      "From: Studio Tools Billing <billing@studio-tools.example>",
+      "Subject: Invoice ST-88214 for March seats",
+      "Date: Mon, 2 Mar 2026 08:05:00 +0800",
+      "",
+      "Hi Harry,",
+      "",
+      "Your March invoice is ready. Invoice ST-88214 covers 12 seats on the Studio Tools plan.",
+      "",
+      "Subtotal: HK$11,520.00",
+      "Tax (5%): HK$576.00",
+      "Invoice total: HK$12,096.00",
+      "",
+      "Payment is due by 16 March 2026 by bank transfer. Please quote the invoice number with the transfer.",
+      "",
+      "Studio Tools Billing"
+    ].join("\n"),
+    [
+      "From: Ada Wong <ada.wong@northfield-retail.example>",
+      "Subject: Deposit paid — INV-2026-018",
+      "Date: Tue, 3 Mar 2026 14:22:00 +0800",
+      "",
+      "Hi Harry,",
+      "",
+      "We have sent the deposit for the website project this afternoon. The transfer shows as HK$14,400.00 and should reach you within one business day.",
+      "",
+      "Please confirm against invoice INV-2026-018.",
+      "",
+      "Thanks,",
+      "Ada"
+    ].join("\n"),
+    [
+      "From: Printhaus Orders <orders@printhaus.example>",
+      "Subject: Order ORD-10482 confirmed — business cards",
+      "Date: Wed, 4 Mar 2026 10:41:00 +0800",
+      "",
+      "Hello,",
+      "",
+      "Thank you for your order ORD-10482: 500 letterpress business cards on recycled stock.",
+      "",
+      "Order total: HK$2,380.00",
+      "Delivery: 2–3 business days to the address on file.",
+      "",
+      "Printhaus"
+    ].join("\n"),
+    [
+      "From: Marcus Lee <marcus@bright-dental.example>",
+      "Subject: Quote for a six-page site?",
+      "Date: Thu, 5 Mar 2026 09:18:00 +0800",
+      "",
+      "Hi Harry,",
+      "",
+      "We need a new site for the clinic: six pages, a booking form and maybe a blog later. Could you send a quote and a rough timeline?",
+      "",
+      "No rush, but we would like to start in April.",
+      "",
+      "Marcus"
+    ].join("\n"),
+    [
+      "From: Mailbox Pro <receipts@mailbox-host.example>",
+      "Subject: Your receipt for March",
+      "Date: Fri, 6 Mar 2026 03:00:00 +0800",
+      "",
+      "Receipt SUB-2201",
+      "",
+      "Your monthly Mailbox Pro subscription renewed on 6 March 2026.",
+      "",
+      "Amount charged: USD 49.00",
+      "Payment method: card ending 4242",
+      "",
+      "Thank you."
+    ].join("\n"),
+    [
+      "From: Priya Shah <priya@northfield-retail.example>",
+      "Subject: Notes from Tuesday's kick-off",
+      "Date: 03/07/2026 17:35 +0800",
+      "",
+      "Hi both,",
+      "",
+      "Thanks for the call. We agreed the sitemap by Friday and the first design presentation in the week of 16 March.",
+      "",
+      "I will send the brand files tomorrow.",
+      "",
+      "Priya"
+    ].join("\n"),
+    [
+      "From: Mei Chan <mei@ledgerwise.example>",
+      "Subject: Reminder: invoice ST-88214 overdue",
+      "Date: Fri, 20 Mar 2026 11:02:00 +0800",
+      "",
+      "Hi Harry,",
+      "",
+      "Invoice ST-88214 for HK$12,096.00 is now four days past due. Our records show no transfer yet.",
+      "",
+      "Please pay the outstanding balance or reply with the payment date.",
+      "",
+      "Mei"
+    ].join("\n")
+  ];
+
+  // ---------------------------------------------------------------- parsing
+  var MONTHS = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+  };
+
+  var CURRENCIES = {
+    "HK$": "HK$", "HKD": "HK$", "$": "$",
+    "USD": "USD", "US$": "USD",
+    "EUR": "€", "€": "€", "GBP": "£", "£": "£"
+  };
+
+  var AMOUNT_RULES = [
+    [/\btotal\b/, 3],
+    [/\bamount (?:due|charged|paid)\b/, 3],
+    [/\binvoice\b/, 2],
+    [/\bbalance\b/, 2],
+    [/\bdeposit\b/, 2],
+    [/\bquote[ds]?\b/, 2],
+    [/\bfee\b/, 2],
+    [/\bprice\b/, 2],
+    [/\bcharged\b/, 2],
+    [/\bsubtotal\b/, 1]
+  ];
+
+  var CATEGORY_RULES = [
+    ["Reminder", /\b(reminder|overdue|past due|final notice)\b/i],
+    ["Receipt", /\b(receipt|subscription|renewal|renewed)\b/i],
+    ["Payment", /\b(payment|deposit|paid|transfer|remittance)\b/i],
+    ["Invoice", /\b(invoice|bill|amount due)\b/i],
+    ["Order", /\b(order|purchase|dispatch|shipped|delivery)\b/i],
+    ["Enquiry", /\b(quote|quotation|proposal|enquiry|inquiry|rfq)\b/i],
+    ["Meeting", /\b(meeting|call|kick-off|kick off|schedule|notes from)\b/i]
+  ];
+
+  var CATEGORIES = ["Invoice", "Payment", "Order", "Receipt", "Enquiry", "Meeting", "Reminder", "Other"];
+
+  function splitEmail(raw){
+    var text = String(raw).replace(/\r\n?/g, "\n");
+    var lines = text.split("\n");
+    var headers = {};
+    var last = "";
+    var i = 0;
+    for (; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^\s*$/.test(line)) { i++; break; }
+      var m = /^([A-Za-z][A-Za-z-]*):\s*(.*)$/.exec(line);
+      if (m) {
+        last = m[1].toLowerCase();
+        headers[last] = m[2].trim();
+      } else if (last && /^\s+/.test(line)) {
+        headers[last] += " " + line.trim();
+      }
+    }
+    return { headers: headers, body: lines.slice(i).join("\n").trim() };
+  }
+
+  function parseSender(raw){
+    if (!raw) return { value: "", warning: "No From header" };
+    var text = String(raw).trim();
+    var m = /^(.*?)\s*<([^<>\s]+@[^<>\s]+)>\s*$/.exec(text);
+    if (m) {
+      var name = m[1].trim().replace(/^["']+|["']+$/g, "");
+      return { value: name ? name + " <" + m[2] + ">" : m[2] };
+    }
+    if (/^[^<>\s]+@[^<>\s]+$/.test(text)) return { value: text };
+    return { value: text, warning: "From header is not a standard mailbox" };
+  }
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  function isoOf(year, month, day){
+    year = Number(year); month = Number(month); day = Number(day);
+    var lengths = [31, (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (!year || month < 1 || month > 12 || day < 1 || day > lengths[month - 1]) {
+      return { value: "", warning: "Date is out of range" };
+    }
+    return { value: year + "-" + pad2(month) + "-" + pad2(day) };
+  }
+
+  function parseDate(raw){
+    if (!raw) return { value: "", warning: "No Date header" };
+    var text = String(raw).trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2})\b/.exec(text);
+    if (m) return isoOf(m[1], m[2], m[3]);
+
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\b/.exec(text);
+    if (m) {
+      var a = Number(m[1]);
+      var b = Number(m[2]);
+      if (a > 12 && b <= 12) return isoOf(m[3], b, a);
+      if (b > 12 && a <= 12) return isoOf(m[3], a, b);
+      return { value: "", warning: "Date “" + m[0] + "” left empty: day/month order is ambiguous" };
+    }
+
+    m = /(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})/.exec(text);
+    if (m) {
+      var month = MONTHS[m[2].toLowerCase().slice(0, 3)];
+      if (month) return isoOf(m[3], month, m[1]);
+    }
+
+    m = /([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/.exec(text);
+    if (m) {
+      var month2 = MONTHS[m[1].toLowerCase().slice(0, 3)];
+      if (month2) return isoOf(m[3], month2, m[2]);
+    }
+
+    return { value: "", warning: "Date “" + text + "” not recognised" };
+  }
+
+  function formatAmount(currency, number){
+    var label = CURRENCIES[currency] || CURRENCIES[currency.toUpperCase()] || currency;
+    var bits = String(number).replace(/,/g, "").split(".");
+    var whole = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var cents = bits[1] ? "." + bits[1] : "";
+    return label + (/^[A-Z]{3}$/.test(label) ? " " : "") + whole + cents;
+  }
+
+  function parseAmount(body){
+    var re = /(HK\$|HKD|USD|US\$|EUR|GBP|€|£|\$)\s?(\d[\d,]*(?:\.\d{1,2})?)/gi;
+    var candidates = [];
+    var m;
+    while ((m = re.exec(body))) {
+      var lineStart = body.lastIndexOf("\n", m.index) + 1;
+      var before = body.slice(lineStart, m.index).toLowerCase();
+      var score = 0;
+      AMOUNT_RULES.forEach(function(rule){
+        if (rule[0].test(before)) score += rule[1];
+      });
+      candidates.push({ currency: m[1], number: m[2], score: score });
+    }
+    if (!candidates.length) return { value: "", warning: "No amount found" };
+    if (candidates.length === 1) return { value: formatAmount(candidates[0].currency, candidates[0].number) };
+
+    var best = 0;
+    candidates.forEach(function(c){ if (c.score > best) best = c.score; });
+    var winners = candidates.filter(function(c){ return c.score === best; });
+    if (best >= 2 && winners.length === 1) {
+      return { value: formatAmount(winners[0].currency, winners[0].number) };
+    }
+    return { value: "", warning: "Several amounts found, none clearly labelled" };
+  }
+
+  function parseReference(subject, body){
+    var text = (subject || "") + "\n" + (body || "");
+    var m = /(?:^|[^A-Za-z])(?:invoice|inv|order|ref|reference|receipt|tracking|sub|rfq|quote|po)\s*(?:no\.?|number|num|#|id)?\s*[:#-]?\s*([A-Z]{2,6}[-/]?[0-9][A-Z0-9-]*)/i.exec(text);
+    if (m) return { value: m[1].toUpperCase() };
+    m = /\b([A-Z]{2,5}-[0-9][A-Z0-9-]*)\b/.exec(text);
+    if (m) return { value: m[1] };
+    return { value: "", warning: "No reference found" };
+  }
+
+  function guessCategory(subject, body){
+    var i;
+    for (i = 0; i < CATEGORY_RULES.length; i++) {
+      if (CATEGORY_RULES[i][1].test(subject || "")) return { value: CATEGORY_RULES[i][0] };
+    }
+    for (i = 0; i < CATEGORY_RULES.length; i++) {
+      if (CATEGORY_RULES[i][1].test(body || "")) return { value: CATEGORY_RULES[i][0] };
+    }
+    return { value: "Other", warning: "No category keyword matched" };
+  }
+
+  function parseOne(raw){
+    var parts = splitEmail(raw);
+    var sender = parseSender(parts.headers.from);
+    var subject = parts.headers.subject ? { value: parts.headers.subject } : { value: "", warning: "No Subject header" };
+    var date = parseDate(parts.headers.date);
+    var amount = parseAmount(parts.body);
+    var reference = parseReference(subject.value, parts.body);
+    var category = guessCategory(subject.value, parts.body);
+    var warnings = [];
+    [sender, subject, date, amount, reference, category].forEach(function(field){
+      if (field.warning) warnings.push(field.warning);
+    });
+    return {
+      sender: sender.value,
+      subject: subject.value,
+      date: date.value,
+      amount: amount.value,
+      reference: reference.value,
+      category: category.value,
+      warnings: warnings
+    };
+  }
+
+  // -------------------------------------------------------------------- csv
+  function csvCell(value){
+    var text = value == null ? "" : String(value);
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function toCsv(list){
+    var head = ["Sender", "Subject", "Date", "Amount", "Reference", "Category", "Notes"];
+    var lines = [head.map(csvCell).join(",")];
+    list.forEach(function(row){
+      lines.push([
+        row.sender, row.subject, row.date, row.amount, row.reference, row.category,
+        (row.warnings || []).join("; ")
+      ].map(csvCell).join(","));
+    });
+    return lines.join("\r\n");
+  }
+
+  // -------------------------------------------------------------------- dom
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls){ var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+
+  var mailList = $("mail-list");
+  var tbody = $("rows");
+  var status = $("status");
+  var extractBtn = $("extract");
+  var csvBtn = $("csv");
+  var rows = [];
+
+  function renderInbox(){
+    mailList.textContent = "";
+    EMAILS.forEach(function(raw, i){
+      var mail = el("article", "mail");
+      var tag = el("p", "mail-tag");
+      tag.textContent = "Email " + (i + 1);
+      var pre = el("pre", "mail-raw");
+      pre.textContent = raw;
+      mail.appendChild(tag);
+      mail.appendChild(pre);
+      mailList.appendChild(mail);
+    });
+    $("mail-count").textContent = EMAILS.length + " emails";
+  }
+
+  function editableCell(row, key, label, index){
+    var td = el("td", "cell-edit");
+    td.contentEditable = "true";
+    td.spellcheck = false;
+    td.setAttribute("aria-label", label + ", row " + (index + 1));
+    td.textContent = row[key];
+    if (!row[key]) {
+      td.classList.add("is-empty");
+      td.title = "Not found — see Notes";
+    }
+    td.addEventListener("input", function(){
+      row[key] = td.innerText.replace(/\s*\n\s*/g, " ").trim();
+      td.classList.toggle("is-empty", row[key] === "");
+      setStatus("edited — the CSV uses the table as shown");
+    });
+    td.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); td.blur(); }
+    });
+    td.addEventListener("paste", function(e){
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData("text/plain").replace(/\s*\n\s*/g, " ");
+      var sel = window.getSelection();
+      if (!sel.rangeCount) return;
+      sel.deleteFromDocument();
+      var node = document.createTextNode(text);
+      var range = sel.getRangeAt(0);
+      range.insertNode(node);
+      range.setStartAfter(node);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      td.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    return td;
+  }
+
+  function renderRows(){
+    tbody.textContent = "";
+
+    if (!rows.length) {
+      var emptyTr = el("tr", "empty-row");
+      var emptyTd = el("td");
+      emptyTd.colSpan = 8;
+      emptyTd.textContent = "No rows. Press Extract rows to parse the inbox.";
+      emptyTr.appendChild(emptyTd);
+      tbody.appendChild(emptyTr);
+      csvBtn.disabled = true;
+      return;
+    }
+    csvBtn.disabled = false;
+
+    rows.forEach(function(row, index){
+      var tr = el("tr");
+
+      var senderTd = editableCell(row, "sender", "Sender", index);
+      tr.appendChild(senderTd);
+
+      var subjectTd = editableCell(row, "subject", "Subject", index);
+      tr.appendChild(subjectTd);
+
+      var dateTd = editableCell(row, "date", "Date", index);
+      tr.appendChild(dateTd);
+
+      var amountTd = editableCell(row, "amount", "Amount", index);
+      tr.appendChild(amountTd);
+
+      var refTd = editableCell(row, "reference", "Reference", index);
+      tr.appendChild(refTd);
+
+      var catTd = el("td");
+      var select = el("select", "cell-select");
+      select.setAttribute("aria-label", "Category, row " + (index + 1));
+      var options = CATEGORIES.slice();
+      if (options.indexOf(row.category) === -1) options.push(row.category);
+      options.forEach(function(name){
+        var opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      select.value = row.category;
+      select.addEventListener("change", function(){
+        row.category = select.value;
+        setStatus("edited — the CSV uses the table as shown");
+      });
+      catTd.appendChild(select);
+      tr.appendChild(catTd);
+
+      var notesTd = el("td", "notes");
+      if (row.warnings.length) {
+        var list = el("ul", "warn-list");
+        row.warnings.forEach(function(warning){
+          var item = el("li");
+          item.textContent = warning;
+          list.appendChild(item);
+        });
+        notesTd.appendChild(list);
+      } else {
+        notesTd.textContent = "—";
+      }
+      tr.appendChild(notesTd);
+
+      var delTd = el("td", "del-cell");
+      var del = el("button", "del");
+      del.type = "button";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Delete row " + (index + 1) + ": " + (row.subject || "untitled"));
+      del.title = "Delete row";
+      del.addEventListener("click", function(){
+        rows.splice(index, 1);
+        renderRows();
+        var buttons = tbody.querySelectorAll(".del");
+        var next = buttons[index] || buttons[index - 1];
+        if (next) next.focus();
+        else extractBtn.focus();
+        setStatus("row deleted");
+      });
+      delTd.appendChild(del);
+      tr.appendChild(delTd);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function setStatus(note){
+    var count = rows.length;
+    var flagged = rows.filter(function(row){ return row.warnings.length; }).length;
+    var text = count + (count === 1 ? " row" : " rows") + " from " + EMAILS.length + " emails";
+    if (flagged) {
+      text += " · " + flagged + (flagged === 1 ? " row has" : " rows have") + " empty fields, listed in Notes";
+    }
+    if (note) text += " · " + note;
+    status.textContent = text + ".";
+  }
+
+  function extract(){
+    rows = EMAILS.map(parseOne);
+    renderRows();
+    setStatus("every parsed field is editable");
+  }
+
+  function downloadCsv(){
+    if (!rows.length) {
+      setStatus("nothing to export — press Extract rows first");
+      return;
+    }
+    var blob = new Blob(["﻿" + toCsv(rows)], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "emails.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    setStatus("downloaded emails.csv with " + rows.length + (rows.length === 1 ? " row" : " rows"));
+  }
+
+  extractBtn.addEventListener("click", extract);
+  csvBtn.addEventListener("click", downloadCsv);
+
+  renderInbox();
+  extract();
+
+  // Test hook: the build verification pass uses these pure functions.
+  window.__demoEmailSheet = {
+    emails: EMAILS.slice(),
+    parse: function(){ return EMAILS.map(parseOne); },
+    toCsv: toCsv,
+    currentRows: function(){
+      return rows.map(function(row){
+        return {
+          sender: row.sender, subject: row.subject, date: row.date, amount: row.amount,
+          reference: row.reference, category: row.category, warnings: row.warnings.slice()
+        };
+      });
+    },
+    extract: extract
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the contract — document Q&amp;A demo</title>
+<meta name="description" content="A working document Q&A demo: ask a question about a bundled three-page sample contract and a local TF-IDF search finds the answer sentences and highlights them in the document.">
+<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+<style>
+:root{
+  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
+  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.wrap{max-width:62.5rem;margin:0 auto;padding:0 var(--sp-5)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
+.skip:focus{left:var(--sp-4);z-index:10}
+.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.badge{border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text);white-space:nowrap}
+main{padding:var(--sp-6) 0 var(--sp-6)}
+.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
+h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
+.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);max-width:64ch;margin:0 0 var(--sp-3)}
+.note{font:12px/1.7 var(--mono);color:var(--muted);max-width:74ch;margin:0 0 var(--sp-5)}
+.note strong{color:var(--text);font-weight:400}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.panel-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:var(--radius);background:none;color:var(--text);padding:7px 11px;font:12px var(--mono);letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-solid:hover{background:none;color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled:hover{background:none;color:var(--text);border-color:var(--line-strong)}
+.layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:var(--sp-4);align-items:start}
+.chat-panel{display:flex;flex-direction:column;min-height:20rem}
+.suggestions{list-style:none;margin:0 0 var(--sp-3);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.suggestions button{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);color:var(--muted);font:11px/1.4 var(--mono);padding:4px 7px;text-align:left;cursor:pointer}
+.suggestions button:hover{color:var(--text);border-color:var(--line-strong)}
+.transcript{list-style:none;margin:0 0 var(--sp-3);padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.empty{margin:0;border:1px dashed var(--line);border-radius:var(--radius);padding:var(--sp-4);color:var(--muted);font-size:.9375rem;text-align:center}
+.msg{border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-2) var(--sp-3);min-width:0}
+.msg-q{background:var(--surface-2)}
+.msg-a{border-color:var(--line-strong)}
+.who{margin:0 0 2px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.msg p{margin:0}
+.answer{font-size:.96875rem;line-height:1.6}
+.answer .sentence-answer{display:block}
+.answer .sentence-answer + .sentence-answer{margin-top:4px}
+.meta{margin-top:var(--sp-2)!important;font:11px/1.5 var(--mono);color:var(--muted)}
+.meta .sep{color:var(--line-strong)}
+.terms{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1)!important}
+.term{border:1px solid var(--line);border-radius:var(--radius);padding:0 4px;font:10px var(--mono);color:var(--muted)}
+.sources{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-2)!important}
+.source-btn{border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--text);font:11px/1.4 var(--mono);padding:3px 6px;cursor:pointer;text-align:left}
+.source-btn:hover{border-color:var(--text);background:var(--text);color:var(--bg)}
+.ask-row{display:flex;gap:var(--sp-2);margin-top:auto;padding-top:var(--sp-2);border-top:1px solid var(--line)}
+.field-label{display:block;font:12px var(--mono);color:var(--muted);margin:var(--sp-3) 0 var(--sp-1)}
+#q{flex:1;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text);padding:8px 10px;font-size:.9375rem}
+#q::placeholder{color:var(--dim)}
+.hint{font:11px/1.5 var(--mono);color:var(--dim);margin:var(--sp-2) 0 0}
+.doc-panel{padding:0;overflow:hidden}
+.doc-head{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.doc-head h2{font:400 1.25rem/1.2 var(--serif);margin:0}
+.doc-meta{font:11px var(--mono);color:var(--muted)}
+.doc-scroll{padding:var(--sp-4)}
+.page{border:1px solid var(--line);background:var(--bg);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
+.page:last-child{margin-bottom:0}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);border-bottom:1px solid var(--line);padding-bottom:var(--sp-2);margin-bottom:var(--sp-3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.doc-title{font:400 1.05rem/1.3 var(--serif);margin:0 0 var(--sp-3);color:var(--text)}
+.doc-section{margin:0 0 var(--sp-4)}
+.doc-section:last-child{margin-bottom:0}
+.doc-section h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-1)}
+.doc-text{margin:0;font:15px/1.75 var(--serif);color:var(--text)}
+.sentence{border-radius:1px;transition:background .15s ease}
+.sentence:focus{outline:1px solid var(--text);outline-offset:2px}
+.sentence.hit{background:var(--surface-2);box-shadow:0 0 0 2px var(--surface-2)}
+mark{background:var(--text);color:var(--bg);padding:0 1px;border-radius:1px}
+.how{border-top:1px solid var(--line);margin-top:var(--sp-6);padding-top:var(--sp-4)}
+.how h2{font:400 1.5rem/1.2 var(--serif);margin:0 0 var(--sp-2)}
+.how p{color:var(--muted);font-size:.9375rem;max-width:74ch;margin:0 0 var(--sp-3)}
+.how ul{margin:0 0 var(--sp-3);padding-left:18px;color:var(--muted);font-size:.9375rem;max-width:74ch}
+.how li{margin:4px 0}
+.how code{font:12px var(--mono);color:var(--text)}
+.how h3{font:11px var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:var(--sp-4) 0 var(--sp-1)}
+.flow{display:flex;flex-wrap:wrap;gap:var(--sp-1);list-style:none;padding:0;margin:0}
+.flow li{border:1px solid var(--line);border-radius:var(--radius);padding:2px 6px;font:11px var(--mono);color:var(--muted)}
+.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
+.demo-foot a{color:var(--text)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (min-width:900px){.doc-scroll{max-height:46rem;overflow:auto}}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .chat-panel{min-height:0}
+}
+@media (max-width:720px){
+  .wrap{padding:0 var(--sp-4)}
+  .doc-scroll{padding:var(--sp-3)}
+  .page{padding:var(--sp-3)}
+  .ask-row{flex-wrap:wrap}
+  .ask-row .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">Skip to the question box</a>
+<header class="demo-head">
+  <div class="wrap head-row">
+    <a class="back" href="/demos/">← Demo collection</a>
+    <span class="badge">Synthetic document</span>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Sample · document Q&amp;A</p>
+  <h1>Ask the contract</h1>
+  <p class="lede">A three-page sample services agreement, searched in your browser. Ask about fees, dates, revisions or ownership; the page finds the sentences that answer and marks them in the document. No network call and no model API.</p>
+  <p class="note"><strong>What this demonstrates:</strong> retrieval over a fixed document with stop-word filtering, basic stemming and TF-IDF sentence scoring. The agreement and its parties are invented for this page — synthetic data, not a client contract.</p>
+
+  <div class="layout">
+    <section class="panel chat-panel" aria-labelledby="chat-head">
+      <div class="panel-head">
+        <h2 id="chat-head">Ask a question</h2>
+        <div class="panel-actions">
+          <button class="btn" id="clear" type="button">Clear</button>
+        </div>
+      </div>
+      <ul class="suggestions" id="suggestions" aria-label="Suggested questions">
+        <li><button type="button">How much is the deposit?</button></li>
+        <li><button type="button">When is the final payment due?</button></li>
+        <li><button type="button">How many revision rounds are included?</button></li>
+        <li><button type="button">Who owns the final files?</button></li>
+        <li><button type="button">Can I cancel the project?</button></li>
+        <li><button type="button">What happens if feedback is late?</button></li>
+        <li><button type="button">Is hosting included?</button></li>
+      </ul>
+      <p class="empty" id="empty">No questions yet. Pick a suggestion or type your own below.</p>
+      <ol class="transcript" id="transcript" role="log" aria-live="polite" aria-relevant="additions"></ol>
+      <form id="ask-form" novalidate>
+        <label class="field-label" for="q">Your question</label>
+        <div class="ask-row">
+          <input id="q" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. What is the notice period?">
+          <button class="btn btn-solid" type="submit">Ask</button>
+        </div>
+      </form>
+      <p class="hint">Search runs on the bundled text only. If it finds no good match, it says so.</p>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </section>
+
+    <section class="panel doc-panel" id="document-panel" aria-labelledby="doc-head">
+      <div class="doc-head">
+        <h2 id="doc-head">Sample document</h2>
+        <span class="doc-meta" id="doc-meta">3 pages</span>
+      </div>
+      <div class="doc-scroll" id="doc-scroll">
+        <div id="doc-body"></div>
+        <noscript><p class="note">This demo needs JavaScript to render and search the document.</p></noscript>
+      </div>
+    </section>
+  </div>
+
+  <section class="how" aria-labelledby="how-head">
+    <h2 id="how-head">How it works</h2>
+    <p>The document below is a fixture: three pages of plain sentences held in this HTML file. A question is tokenised, stop words are dropped, and each sentence is scored against the query with TF-IDF and cosine similarity. The best one to three sentences become the answer, and the same sentences are highlighted in the document. There is no model, no API key and no network request.</p>
+    <ul>
+      <li><strong>Frontend:</strong> one static HTML file with inline CSS and JavaScript; no framework, fonts or libraries.</li>
+      <li><strong>Retrieval:</strong> lowercase + tokenise &rarr; drop <em>the</em>, <em>how</em>, <em>what</em>, etc. &rarr; light stemming (<em>payments</em> &rarr; <em>payment</em>) &rarr; TF-IDF weights &rarr; cosine score per sentence.</li>
+      <li><strong>Answer rule:</strong> the best sentence, plus adjacent sentences from the same section, capped at three. A question must match enough of its own weighted terms, otherwise the answer says the document does not cover it.</li>
+      <li><strong>Data:</strong> a fictional agreement between Northfield Retail Ltd. and OneZion Studio. Names, amounts, dates and references are invented; nothing leaves the page.</li>
+      <li><strong>State:</strong> the conversation and highlights live in memory only. Reloading resets the page.</li>
+    </ul>
+    <h3>Try this order</h3>
+    <ol class="flow">
+      <li>Ask “How much is the deposit?”</li>
+      <li>Ask “Who owns the final files?”</li>
+      <li>Ask something absent, e.g. “Do you build iOS mobile apps?”</li>
+      <li>Press a source chip to jump to the marked sentence</li>
+      <li>Press Clear</li>
+    </ol>
+    <h3>Known limits</h3>
+    <ul>
+      <li>English only, and the scoring is lexical: a synonym the document never uses will not match.</li>
+      <li>Sentence-level retrieval, not paragraph summarisation; answers quote the document rather than paraphrase it.</li>
+      <li>This is a demo of the retrieval pattern, not a contract review or legal advice.</li>
+    </ul>
+  </section>
+</main>
+<footer class="demo-foot">
+  <div class="wrap">
+    Demo only — synthetic document, not client work or legal advice. Built by Harry OneZion. <a href="/hire/">Need this on your own documents?</a> · <a href="/demos/">All demos</a>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------- fixture
+  var DOC = [
+    {
+      page: 1,
+      sections: [
+        {
+          n: "1", title: "Parties and effective date",
+          sentences: [
+            "This Services Agreement is made between Northfield Retail Ltd. (the Client) and OneZion Studio (the Studio).",
+            "The agreement takes effect on 1 March 2026 and continues until the work in Schedule A is accepted or either party terminates it.",
+            "Notices under this agreement must be sent in writing to the addresses in Schedule B."
+          ]
+        },
+        {
+          n: "2", title: "Scope of work",
+          sentences: [
+            "The Studio will design and build a four-page marketing website for the Client's spring campaign.",
+            "The scope includes a home page, a product page, an about page and a contact form.",
+            "Copywriting, photography and paid advertising are not included unless Schedule A says otherwise.",
+            "Any work outside the scope is handled as a separate change order at the Studio's standard day rate."
+          ]
+        },
+        {
+          n: "3", title: "Fees and payment",
+          sentences: [
+            "The total fee for the project is HK$48,000, excluding third-party costs such as domain registration and hosting.",
+            "The Client pays a deposit of HK$14,400 (30 percent) before work begins.",
+            "The remaining balance of HK$33,600 is due within 14 days of final acceptance.",
+            "Invoices are payable by bank transfer; late payments carry interest of 1.5 percent per month.",
+            "Third-party costs are billed at cost and must be approved in writing before they are purchased.",
+            "Hosting and domain registration are not included in the fee and are paid by the Client."
+          ]
+        }
+      ]
+    },
+    {
+      page: 2,
+      sections: [
+        {
+          n: "4", title: "Timeline",
+          sentences: [
+            "The project starts on 9 March 2026 and the planned delivery date is 24 April 2026.",
+            "The timeline assumes the Client provides brand assets and written content within five business days of the kick-off meeting.",
+            "Each round of Client feedback is due within three business days.",
+            "If feedback is late by more than five business days, the delivery date moves by the same number of days.",
+            "The Studio will send a short progress note every Friday."
+          ]
+        },
+        {
+          n: "5", title: "Revisions and acceptance",
+          sentences: [
+            "The fee includes two rounds of revisions after the first design presentation.",
+            "A revision round means one consolidated list of changes sent in a single email.",
+            "Additional rounds are billed at HK$2,400 per round.",
+            "The Client accepts the work by written confirmation or by using the site in production for 10 days without raising a defect.",
+            "Defects reported within 30 days of launch are fixed at no charge."
+          ]
+        },
+        {
+          n: "6", title: "Client responsibilities",
+          sentences: [
+            "The Client will nominate one project contact who can approve work and release feedback.",
+            "The Client is responsible for the accuracy of text, prices and legal statements it supplies.",
+            "The Client must provide a hosting account and domain access before the build stage begins.",
+            "The Client will not ask the Studio to publish content that infringes copyright or breaks the law."
+          ]
+        }
+      ]
+    },
+    {
+      page: 3,
+      sections: [
+        {
+          n: "7", title: "Intellectual property",
+          sentences: [
+            "On full payment, the Client owns all final files, designs and code created for this project.",
+            "The Studio keeps ownership of its pre-existing tools, libraries and internal templates.",
+            "The Studio may show the finished work in its portfolio unless the Client asks otherwise in writing.",
+            "Third-party fonts and images remain under their own licences."
+          ]
+        },
+        {
+          n: "8", title: "Confidentiality",
+          sentences: [
+            "Both parties will keep the other's non-public business information confidential for three years after the agreement ends.",
+            "Confidential information may be shared with subcontractors only when they need it and have signed a similar duty.",
+            "The duty does not cover information that is already public or must be disclosed by law."
+          ]
+        },
+        {
+          n: "9", title: "Termination",
+          sentences: [
+            "Either party may terminate (cancel) this agreement with 14 days' written notice; the notice period starts when the other party receives it.",
+            "If the Client terminates, it pays for work completed up to the termination date and any non-refundable third-party costs.",
+            "If the Studio terminates without cause, it refunds fees for work not yet started.",
+            "On termination, the Studio hands over completed working files once outstanding invoices are paid."
+          ]
+        },
+        {
+          n: "10", title: "Liability and support",
+          sentences: [
+            "The Studio's total liability is limited to the fees paid under this agreement.",
+            "Neither party is liable for indirect losses such as lost profit or lost data.",
+            "The Studio provides 30 days of email support after launch for bugs in the delivered site.",
+            "Support does not include new features, content updates or hosting troubleshooting.",
+            "This agreement is governed by the laws of the Hong Kong Special Administrative Region."
+          ]
+        }
+      ]
+    }
+  ];
+
+  // ------------------------------------------------------------- retrieval
+  var STOP = new Set(("a an and are as at be been being but by can could did do does doing for from had has have having he her here hers him his how i if in into is it its itself may me might more most much must my no nor not of on once one only or other our ours out over same she should so some such than that the their them then there these they this those through to too under until up us very was we were what when where which while who whom why will with would you your").split(" "));
+
+  function tokenise(text){
+    return String(text).toLowerCase().normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/)
+      .filter(function(w){ return w.length > 1 && !STOP.has(w); });
+  }
+
+  function stem(w){
+    if (w.length <= 3) return w;
+    if (w === "paid") return "pay";
+    if (w === "said") return "say";
+    if (w.endsWith("ies") && w.length > 4) return w.slice(0, -3) + "y";
+    if (w.endsWith("ing") && w.length > 5) return w.slice(0, -3);
+    if (w.endsWith("ed") && w.length > 4) return w.slice(0, -2) + (w.endsWith("eed") ? "ed" : "e");
+    if (w.endsWith("es") && w.length > 4) return w.slice(0, -1);
+    if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) return w.slice(0, -1);
+    return w;
+  }
+
+  function terms(text){
+    var out = [];
+    tokenise(text).forEach(function(w){ out.push(stem(w)); });
+    return out;
+  }
+
+  var SENTENCES = [];
+  var idf = new Map();
+  var maxIdf = 1;
+
+  function buildIndex(){
+    var df = new Map();
+    SENTENCES.forEach(function(s){
+      var seen = new Set();
+      s.terms = new Map();
+      terms(s.text).forEach(function(t){
+        s.terms.set(t, (s.terms.get(t) || 0) + 1);
+        if (!seen.has(t)) { seen.add(t); df.set(t, (df.get(t) || 0) + 1); }
+      });
+      s.seen = seen;
+    });
+    var n = SENTENCES.length;
+    df.forEach(function(count, term){
+      idf.set(term, Math.log((n + 1) / (count + 1)) + 1);
+    });
+    maxIdf = Math.log(n + 1) + 1;
+    SENTENCES.forEach(function(s){
+      var sum = 0;
+      s.weights = new Map();
+      s.terms.forEach(function(tf, term){
+        var w = (1 + Math.log(tf)) * idf.get(term);
+        s.weights.set(term, w);
+        sum += w * w;
+      });
+      s.norm = Math.sqrt(sum) || 1;
+    });
+  }
+
+  function idfOf(term){ return idf.has(term) ? idf.get(term) : maxIdf; }
+
+  function search(query){
+    var qTerms = terms(query);
+    var unique = [];
+    var seen = new Set();
+    qTerms.forEach(function(t){ if (!seen.has(t)) { seen.add(t); unique.push(t); } });
+    if (!unique.length) return { status: "empty" };
+
+    var qWeights = new Map();
+    var qNormSq = 0;
+    unique.forEach(function(t){
+      var w = idfOf(t);
+      qWeights.set(t, w);
+      qNormSq += w * w;
+    });
+    var qNorm = Math.sqrt(qNormSq) || 1;
+    var totalIdf = 0;
+    unique.forEach(function(t){ totalIdf += idfOf(t); });
+
+    var ranked = SENTENCES.map(function(s, i){
+      var dot = 0;
+      var matched = [];
+      qWeights.forEach(function(qw, term){
+        if (s.weights.has(term)) {
+          dot += qw * s.weights.get(term);
+          matched.push(term);
+        }
+      });
+      var matchedIdf = 0;
+      matched.forEach(function(t){ matchedIdf += idfOf(t); });
+      return {
+        i: i,
+        s: s,
+        score: dot / (qNorm * s.norm),
+        matched: matched,
+        coverage: totalIdf ? matchedIdf / totalIdf : 0
+      };
+    }).filter(function(r){ return r.score > 0; }).sort(function(a, b){
+      return b.score - a.score || a.i - b.i;
+    });
+
+    if (!ranked.length || ranked[0].score < 0.08 || ranked[0].coverage < 0.34) {
+      return {
+        status: "miss",
+        query: query,
+        terms: unique,
+        bestCoverage: ranked.length ? ranked[0].coverage : 0
+      };
+    }
+
+    var top = ranked[0];
+    var byIndex = new Map();
+    ranked.forEach(function(r){ byIndex.set(r.i, r); });
+    var picked = [top];
+    var sectionPeers = SENTENCES.map(function(s, i){
+      return { i: i, s: s, rank: byIndex.get(i) || null };
+    }).filter(function(x){
+      return x.s.section === top.s.section && x.i !== top.i;
+    }).sort(function(a, b){
+      var da = Math.abs(a.i - top.i);
+      var db = Math.abs(b.i - top.i);
+      if (da !== db) return da - db;
+      return (b.rank ? b.rank.score : 0) - (a.rank ? a.rank.score : 0);
+    });
+
+    for (var p = 0; p < sectionPeers.length && picked.length < 3; p++) {
+      var peer = sectionPeers[p];
+      var near = Math.abs(peer.i - top.i) === 1;
+      var scored = peer.rank && peer.rank.score >= top.score * 0.25;
+      if (near || scored) picked.push(peer.rank || { i: peer.i, s: peer.s, score: 0, matched: [] });
+      if (picked.length >= 3) break;
+    }
+    picked.sort(function(a, b){ return a.i - b.i; });
+
+    var matchedTerms = [];
+    var seenTerm = new Set();
+    picked.forEach(function(r){
+      r.matched.forEach(function(t){ if (!seenTerm.has(t)) { seenTerm.add(t); matchedTerms.push(t); } });
+    });
+    var sections = [];
+    var sectionSeen = new Set();
+    picked.forEach(function(r){
+      var key = r.s.section.n;
+      if (!sectionSeen.has(key)) { sectionSeen.add(key); sections.push(r.s.section); }
+    });
+
+    return {
+      status: "hit",
+      query: query,
+      picked: picked,
+      terms: unique,
+      matchedTerms: matchedTerms,
+      sections: sections,
+      top: top
+    };
+  }
+
+  // ------------------------------------------------------------------- dom
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls){ var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+
+  var docBody = $("doc-body");
+  var transcript = $("transcript");
+  var empty = $("empty");
+  var input = $("q");
+  var live = $("live");
+  var docScroll = $("doc-scroll");
+  var DOC_META = $("doc-meta");
+
+  function renderDocument(){
+    var sid = 0;
+    DOC.forEach(function(page){
+      var art = el("article", "page");
+      var head = el("div", "page-head");
+      var left = el("span"); left.textContent = "Page " + page.page + " of " + DOC.length;
+      var right = el("span"); right.textContent = "Sample Services Agreement";
+      head.appendChild(left); head.appendChild(right);
+      art.appendChild(head);
+      var title = el("p", "doc-title");
+      title.textContent = page.page === 1 ? "Services Agreement — Northfield Retail Ltd. and OneZion Studio" : "Services Agreement (continued)";
+      art.appendChild(title);
+      page.sections.forEach(function(sec){
+        var section = el("section", "doc-section");
+        section.id = "sec-" + sec.n;
+        var h = el("h3"); h.textContent = sec.n + " · " + sec.title;
+        var p = el("p", "doc-text");
+        sec.sentences.forEach(function(text){
+          var span = el("span", "sentence");
+          span.id = "s-" + sid;
+          span.tabIndex = -1;
+          span.textContent = text;
+          p.appendChild(span);
+          p.appendChild(document.createTextNode(" "));
+          SENTENCES.push({ id: "s-" + sid, text: text, section: sec, page: page.page, el: span });
+          sid++;
+        });
+        section.appendChild(h);
+        section.appendChild(p);
+        art.appendChild(section);
+      });
+      docBody.appendChild(art);
+    });
+    DOC_META.textContent = DOC.length + " pages · " + SENTENCES.length + " sentences";
+    buildIndex();
+  }
+
+  var highlighted = [];
+
+  function clearHighlights(){
+    highlighted.forEach(function(s){
+      s.el.classList.remove("hit");
+      s.el.textContent = s.text;
+    });
+    highlighted = [];
+  }
+
+  function renderSentence(s, termSet){
+    s.el.textContent = "";
+    var text = s.text;
+    var re = /[A-Za-z0-9]+/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) s.el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var tok = m[0];
+      if (termSet.has(stem(tok.toLowerCase()))) {
+        var mark = document.createElement("mark");
+        mark.textContent = tok;
+        s.el.appendChild(mark);
+      } else {
+        s.el.appendChild(document.createTextNode(tok));
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) s.el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function highlight(picked, termList){
+    clearHighlights();
+    var termSet = new Set(termList);
+    picked.forEach(function(r){
+      r.s.el.classList.add("hit");
+      renderSentence(r.s, termSet);
+      highlighted.push(r.s);
+    });
+    if (highlighted.length && window.matchMedia("(min-width: 900px)").matches) {
+      highlighted[0].el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function focusSentence(id){
+    var s = SENTENCES.filter(function(x){ return x.id === id; })[0];
+    if (!s) return;
+    s.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    s.el.focus({ preventScroll: true });
+  }
+
+  function addMessage(role, build){
+    empty.hidden = true;
+    var li = el("li", "msg msg-" + role);
+    var who = el("p", "who");
+    who.textContent = role === "q" ? "You" : "Document search";
+    li.appendChild(who);
+    build(li);
+    transcript.appendChild(li);
+    return li;
+  }
+
+  function answerQuestion(raw){
+    var query = String(raw || "").trim();
+    if (!query) {
+      input.focus();
+      live.textContent = "Type a question first.";
+      return;
+    }
+    addMessage("q", function(li){
+      var p = el("p"); p.textContent = query; li.appendChild(p);
+    });
+
+    var started = performance.now();
+    var result = search(query);
+    var ms = Math.max(0, performance.now() - started);
+
+    var li = addMessage("a", function(li){
+      var answer = el("p", "answer");
+
+      if (result.status === "empty") {
+        answer.textContent = "That question has no searchable words. Try asking about fees, dates, revisions, ownership or termination.";
+        li.appendChild(answer);
+        var note = el("p", "meta");
+        note.textContent = "No terms left after stop-word removal";
+        li.appendChild(note);
+        return;
+      }
+
+      if (result.status === "miss") {
+        answer.textContent = "The document does not cover that. It covers the parties, scope, fees and payment, timeline, revisions, client responsibilities, ownership, confidentiality, termination, liability and support.";
+        li.appendChild(answer);
+        var note = el("p", "meta");
+        var parts = [];
+        parts.push("No sentence passed the match threshold");
+        parts.push("best coverage " + Math.round((result.bestCoverage || 0) * 100) + "%");
+        parts.push(ms.toFixed(1) + " ms");
+        note.textContent = parts.join(" · ");
+        li.appendChild(note);
+        return;
+      }
+
+      result.picked.forEach(function(r){
+        var span = el("span", "sentence-answer");
+        span.textContent = r.s.text;
+        answer.appendChild(span);
+      });
+      li.appendChild(answer);
+
+      var meta = el("p", "meta");
+      var parts = [];
+      parts.push("Matched " + result.matchedTerms.length + " of " + result.terms.length + " terms");
+      parts.push("§" + result.top.s.section.n + " " + result.top.s.section.title);
+      parts.push("similarity " + result.top.score.toFixed(2));
+      parts.push(ms.toFixed(1) + " ms");
+      meta.textContent = parts.join(" · ");
+      li.appendChild(meta);
+
+      if (result.matchedTerms.length) {
+        var termRow = el("p", "terms");
+        result.matchedTerms.forEach(function(t){
+          var chip = el("span", "term"); chip.textContent = t; termRow.appendChild(chip);
+        });
+        li.appendChild(termRow);
+      }
+
+      var sources = el("p", "sources");
+      result.sections.forEach(function(sec){
+        var btn = el("button", "source-btn");
+        btn.type = "button";
+        btn.textContent = "§" + sec.n + " " + sec.title;
+        btn.addEventListener("click", function(){
+          var first = result.picked.filter(function(r){ return r.s.section === sec; })[0];
+          if (first) focusSentence(first.s.id);
+        });
+        sources.appendChild(btn);
+      });
+      li.appendChild(sources);
+    });
+
+    if (result.status === "hit") {
+      highlight(result.picked, result.terms.concat(result.matchedTerms));
+      live.textContent = "Answer found in section " + result.top.s.section.n + ", " + result.top.s.section.title + ".";
+    } else if (result.status === "miss") {
+      clearHighlights();
+      live.textContent = "The document does not cover that question.";
+    } else {
+      clearHighlights();
+      live.textContent = "That question had no searchable words.";
+    }
+
+    input.value = "";
+    input.focus();
+    return li;
+  }
+
+  // ------------------------------------------------------------- listeners
+  $("ask-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    answerQuestion(input.value);
+  });
+
+  $("suggestions").addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    answerQuestion(btn.textContent);
+  });
+
+  $("clear").addEventListener("click", function(){
+    transcript.textContent = "";
+    empty.hidden = false;
+    clearHighlights();
+    input.value = "";
+    input.focus();
+    live.textContent = "Conversation cleared.";
+  });
+
+  renderDocument();
+
+  // Test hook: pure functions are exposed for the build verification pass.
+  window.__demoPdfChat = {
+    search: search,
+    sentences: function(){ return SENTENCES.map(function(s){ return { id: s.id, text: s.text, section: s.section.n }; }); }
+  };
+})();
+</script>
+</body>
+</html>
