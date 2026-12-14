@@ -1,199 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The History of AI, in 44 seconds — Demo collection</title>
-<meta name="description" content="A 44-second motion-graphics explainer about the history of AI, produced by a script → visuals → TTS → render pipeline. Embedded 720p preview with captions; sample production.">
-<link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
-<style>
-:root{
-  --bg:#0b0b0c;--surface:#131314;--surface-2:#1a1a1c;--line:#2c2c2f;--line-strong:#4a4a4e;
-  --text:#f2f2f2;--muted:#a3a3a6;--dim:#747477;
-  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-  --radius:2px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){
-  :root{--bg:#f6f6f3;--surface:#ffffff;--surface-2:#efeeea;--line:#d9d8d2;--line-strong:#a5a49d;--text:#171716;--muted:#5e5d58;--dim:#8a8983;color-scheme:light;}
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible,video:focus-visible{outline:1px solid var(--text);outline-offset:2px}
-.wrap{max-width:68rem;margin:0 auto;padding:0 var(--sp-5)}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:var(--sp-2)}
-.skip:focus{left:var(--sp-4);z-index:10}
-.demo-head{border-bottom:1px solid var(--line);padding:var(--sp-3) 0}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
-.back{font:12px var(--mono);color:var(--muted);text-decoration:none}
-.back:hover{color:var(--text)}
-.badge{display:inline-block;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 5px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
-main{padding:var(--sp-6) 0 var(--sp-6)}
-.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp-3)}
-h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 var(--sp-3)}
-.what{border-left:2px solid var(--line-strong);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);max-width:80ch;font-size:1rem;line-height:1.55}
-.what b{display:block;font:11px var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.note{font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 var(--sp-4)}
-.meta{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-5)}
-.meta span{border:1px solid var(--line);border-radius:var(--radius);padding:1px 6px;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--sp-4);margin:0 0 var(--sp-4)}
-.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-3)}
-.panel h2{font:400 1.25rem/1.2 var(--serif);margin:0}
-.hint{font:12px var(--mono);color:var(--muted)}
-.player{padding:0;overflow:hidden}
-.player .panel-head{padding:var(--sp-4) var(--sp-4) 0}
-.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg);border-top:1px solid var(--line);margin-top:var(--sp-3)}
-.player video::cue{font:500 clamp(13px,1.6vw,20px)/1.45 var(--ui);color:#fff;background-color:rgb(0 0 0 / 72%)}
-.player-note{font:11px/1.6 var(--mono);color:var(--muted);margin:0;padding:var(--sp-2) var(--sp-4);border-top:1px solid var(--line)}
-.player-error{margin:0;padding:var(--sp-2) var(--sp-4);border-top:1px solid var(--line);background:var(--surface-2);font:11px/1.6 var(--mono);color:var(--text)}
-.player-error a{text-decoration:underline;text-underline-offset:2px}
-.transcript{padding:0 var(--sp-4) var(--sp-3);border-top:1px solid var(--line)}
-.transcript summary{cursor:pointer;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:var(--sp-2) 0}
-.transcript summary:hover{color:var(--text)}
-.transcript summary:focus-visible{outline:1px solid var(--text);outline-offset:2px}
-.transcript[open] summary{margin-bottom:var(--sp-1)}
-.transcript ol{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:.875rem;line-height:1.55}
-.transcript li{margin:0 0 var(--sp-1)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4);list-style:none;margin:0;padding:0}
-.step{border-top:1px solid var(--line-strong);padding-top:var(--sp-3);min-width:0}
-.step .n{font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
-.step h3{font:400 1.0625rem/1.3 var(--serif);margin:2px 0 var(--sp-1)}
-.step p{margin:0;font-size:.875rem;line-height:1.55;color:var(--muted)}
-.how-note{margin:var(--sp-4) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--line);font:11px/1.6 var(--mono);color:var(--muted);max-width:90ch}
-.how-note code{color:var(--text)}
-.scenes{list-style:none;margin:0;padding:var(--sp-3) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3)}
-.scenes li{min-width:0}
-.scenes .year{display:block;font:400 1.25rem/1.1 var(--serif)}
-.scenes .what{display:block;font:10.5px/1.5 var(--mono);color:var(--muted);margin-top:2px}
-.demo-foot{border-top:1px solid var(--line);padding:var(--sp-4) 0 var(--sp-6);color:var(--muted);font:12px/1.7 var(--mono)}
-.demo-foot p{margin:0 0 var(--sp-2);max-width:90ch}
-.demo-foot a{color:var(--text)}
-@media (max-width:900px){
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scenes{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:620px){
-  .wrap{padding:0 var(--sp-4)}
-  .steps{grid-template-columns:1fr}
-  .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .player .panel-head{padding:var(--sp-3) var(--sp-3) 0}
-  .player-note{padding:var(--sp-2) var(--sp-3) var(--sp-3)}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The History of AI | A 44-second film by Harry OneZion</title>
+  <meta name="description" content="Watch six lines of script become a 44-second motion graphics film by Harry OneZion. English captions, a transcript and six chapter links.">
+  <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+  <link rel="preload" href="poster.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="film.css">
+  <script src="film.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#film">Skip to the film</a>
-<header class="demo-head">
-  <div class="wrap head-row">
-    <a class="back" href="/demos/">← Demo collection</a>
-    <span class="badge">Sample</span>
-  </div>
-</header>
-<main class="wrap">
-  <p class="eyebrow">Sample · motion graphics</p>
-  <h1>The History of AI, in 44 seconds</h1>
-  <p class="what"><b>What this demonstrates</b>A motion-graphics explainer produced end to end by the same pipeline we use for client films: script → visuals → synthetic narration → frame-accurate render.</p>
-
-  <div class="meta">
-    <span>44.4 s</span>
-    <span>1280 × 720 preview</span>
-    <span>30 fps</span>
-    <span>English narration + captions</span>
-  </div>
-
-  <section class="panel player" id="film" aria-labelledby="film-head">
-    <div class="panel-head">
-      <h2 id="film-head">The History of AI · 1950—now</h2>
-      <span class="hint">3.8 MB · embedded preview</span>
+  <a class="skip" href="#film">Skip to film</a>
+  <header class="mast">
+    <div class="wrap row">
+      <a class="brand" href="/">
+        <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+          <path d="M1 21 10 3h5L6 21Zm9 0 9-18h5l-9 18Z" fill="currentColor"/>
+        </svg>
+        Harry OneZion
+      </a>
+      <a class="back" href="/demos/"><span aria-hidden="true">←</span> All demos</a>
     </div>
-    <video controls preload="metadata" playsinline width="1280" height="720" poster="/demos/ai-history/poster.jpg" aria-label="The History of AI, a 44-second motion-graphics explainer">
-      <source src="/demos/ai-history/ai-history-preview.mp4" type="video/mp4">
-      <track kind="captions" src="/demos/ai-history/ai-history.vtt" srclang="en" label="English">
-      Your browser cannot play this video. <a href="/demos/ai-history/ai-history-preview.mp4">Download the MP4</a>.
-    </video>
-    <p class="player-error" id="video-error" role="alert" hidden>This preview could not load. <a href="/demos/ai-history/ai-history-preview.mp4">Download the MP4</a> and play it locally.</p>
-    <p class="player-note">Preview render · 720p · H.264 + AAC. Sound on — the narration carries the piece. Captions are available from the player’s CC control; the full transcript is below. The 1080p master is not embedded.</p>
-    <details class="transcript">
-      <summary>Read the transcript</summary>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="kicker">Motion graphics <span aria-hidden="true">/</span> 44 seconds</p>
+        <h1>The History of <em>AI</em></h1>
+      </div>
+      <div>
+        <p class="lede">I turned six lines of script into a narrated film using archival photos and animated diagrams.</p>
+        <p class="credit">My own production, not client work.</p>
+      </div>
+    </div>
+
+    <div class="screening">
+      <section id="film" aria-label="Watch The History of AI" tabindex="-1">
+        <div class="player" id="player">
+          <div class="stage">
+            <video id="video" controls playsinline preload="none" width="1280" height="720"
+                   poster="poster.jpg" aria-label="The History of AI, a 44-second film in English">
+              <source src="ai-history-preview.mp4" type="video/mp4">
+              <source src="ai-history-preview.webm" type="video/webm">
+              <track kind="captions" label="English" srclang="en" src="ai-history.vtt" default>
+              Video playback is unavailable. Use the transcript or download links below.
+            </video>
+            <button class="cover" type="button" id="start" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z" fill="currentColor"/></svg>
+              Play film
+            </button>
+            <span id="status" role="status"></span>
+          </div>
+          <div class="controls" role="group" aria-label="Playback controls" hidden>
+            <button id="toggle" type="button" aria-label="Play" title="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path class="play-icon" d="M6 3v18l15-9Z"/>
+                <path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+              </svg>
+            </button>
+            <time id="time" datetime="PT0S">0:00</time>
+            <input id="seek" type="range" aria-label="Seek in film" min="0" max="44.4" value="0" step="0.1" aria-valuetext="0:00 of 0:44">
+            <span class="duration">0:44</span>
+            <button id="sound" type="button" aria-label="Mute" title="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/>
+                <g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round">
+                  <path class="volume-icon" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+                  <path class="muted-icon" d="m16 9 6 6m-6 0 6-6"/>
+                </g>
+              </svg>
+            </button>
+            <button id="captions" type="button" aria-label="English captions" aria-pressed="true" title="English captions"><span>CC</span></button>
+            <button id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="video-error" class="notice" role="alert" hidden>
+          <strong>The film couldn’t play here.</strong> Try downloading a copy or read the transcript.
+          <div class="links">
+            <button type="button" id="retry">Retry</button>
+            <a href="ai-history-preview.mp4" download>MP4</a>
+            <a href="ai-history-preview.webm" download>WebM</a>
+            <a href="#transcript">Transcript</a>
+          </div>
+        </div>
+        <p id="cc-error" class="notice" role="status" hidden>Captions couldn’t load. The full transcript is below.</p>
+        <div class="specs row">
+          <span>English audio · <span id="caption-info">English captions</span></span>
+          <span id="format">720p MP4</span>
+        </div>
+        <details id="transcript">
+          <summary>Read the transcript</summary>
+          <p class="muted">Soft electronic music plays under the narration.</p>
+          <ol>
+            <li><time datetime="PT0S">0:00</time> In 1950, Alan Turing asked a simple question: can machines think?</li>
+            <li><time datetime="PT7S">0:07</time> By 1956, the question had a name: artificial intelligence. Then came two long winters.</li>
+            <li><time datetime="PT16S">0:16</time> In 1986, backpropagation taught neural networks to learn from error.</li>
+            <li><time datetime="PT22S">0:22</time> In 2012, AlexNet cut ImageNet’s error rate in half. The deep learning era began.</li>
+            <li><time datetime="PT31S">0:31</time> In 2017, attention replaced recurrence. Scale followed — and language models began to talk.</li>
+            <li><time datetime="PT40S">0:40</time> The history of AI is still being written.</li>
+          </ol>
+          <p class="note"><strong>About the 2012 scene:</strong> “In half” is an overstatement. The winning top-5 error rate was 15.3% versus the runner-up’s 26.2%, a difference of 10.9 percentage points.</p>
+          <a href="https://papers.nips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">Read the original AlexNet paper (PDF)</a>
+        </details>
+      </section>
+
+      <section class="chapters" aria-labelledby="chapters-title">
+        <h2 id="chapters-title">Scenes</h2>
+        <ol>
+          <li><button type="button" disabled data-start="0"><span>1950</span>The Turing question<time datetime="PT0S">0:00</time></button></li>
+          <li><button type="button" disabled data-start="7"><span>1956</span>AI gets its name<time datetime="PT7S">0:07</time></button></li>
+          <li><button type="button" disabled data-start="16"><span>1986</span>Learning from error<time datetime="PT16S">0:16</time></button></li>
+          <li><button type="button" disabled data-start="22.6"><span>2012</span>The ImageNet leap<time datetime="PT22S">0:22</time></button></li>
+          <li><button type="button" disabled data-start="31"><span>2017</span>Attention at scale<time datetime="PT31S">0:31</time></button></li>
+          <li><button type="button" disabled data-start="40.5"><span>Now</span>The next chapter<time datetime="PT40S">0:40</time></button></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="making" aria-labelledby="making-title">
+      <h2 id="making-title">From script to screen</h2>
       <ol>
-        <li>In 1950, Alan Turing asked a simple question: can machines think?</li>
-        <li>By 1956, the question had a name: artificial intelligence. Then came two long winters.</li>
-        <li>In 1986, backpropagation taught neural networks to learn from error.</li>
-        <li>In 2012, AlexNet cut ImageNet’s error rate in half. The deep learning era began.</li>
-        <li>In 2017, attention replaced recurrence. Scale followed — and language models began to talk.</li>
-        <li>The history of AI is still being written.</li>
+        <li><h3>Script</h3><p>“Can machines think?” opens the film. Each of the six lines pairs a turning point in AI with one image or idea.</p></li>
+        <li><h3>Motion</h3><p>Archive photographs sit alongside diagrams built with HTML, CSS and SVG. The 2017 scene shows how each token attends to the others.</p></li>
+        <li><h3>Sound and render</h3><p>A synthetic Kokoro voice reads the script over an original score. The animation was rendered frame by frame at 30 fps.</p></li>
       </ol>
-    </details>
-  </section>
+    </section>
 
-  <p class="note">Sample production. The narration is synthetic TTS (Kokoro, voice am_michael); archive photographs are public-domain or CC-licensed; every diagram, chart and title card is generated. No client material is used.</p>
-
-  <section class="panel" aria-labelledby="how-head">
-    <div class="panel-head">
-      <h2 id="how-head">How it works</h2>
-      <span class="hint">Four stages, no manual editing</span>
-    </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="n">01</span>
-        <h3>Script</h3>
-        <p>Six narration lines, one per era, set the spine. Every on-screen claim carries a date and a source line.</p>
-      </li>
-      <li class="step">
-        <span class="n">02</span>
-        <h3>Visuals</h3>
-        <p>Each scene is HTML, CSS and SVG on one paper-and-ink system: archive photos, document cards, timelines and kinetic type.</p>
-      </li>
-      <li class="step">
-        <span class="n">03</span>
-        <h3>Narration</h3>
-        <p>A self-hosted Kokoro voice reads the six lines; an original synthesized music bed is ducked under the voice.</p>
-      </li>
-      <li class="step">
-        <span class="n">04</span>
-        <h3>Render</h3>
-        <p>The timeline is seeked frame by frame at 30 fps, then encoded H.264 + AAC. No timers, no randomness: the same source renders the same film.</p>
-      </li>
-    </ol>
-    <p class="how-note">Static page plus one MP4 and one WebVTT file; no backend, no tracking. Serve <code>dist/</code> and open <code>/demos/ai-history/</code>. Limit: the embedded preview is 720p — the 1080p master is not published, and the film is a sample, not a client deliverable.</p>
-  </section>
-
-  <section class="panel" aria-labelledby="scenes-head">
-    <div class="panel-head">
-      <h2 id="scenes-head">Six scenes</h2>
-      <span class="hint">44.4 s · 30 fps</span>
-    </div>
-    <ol class="scenes">
-      <li><span class="year">1950</span><span class="what">The question</span></li>
-      <li><span class="year">1956</span><span class="what">The name</span></li>
-      <li><span class="year">1986</span><span class="what">Learning from error</span></li>
-      <li><span class="year">2012</span><span class="what">The ImageNet moment</span></li>
-      <li><span class="year">2017</span><span class="what">Attention</span></li>
-      <li><span class="year">Now</span><span class="what">Still being written</span></li>
-    </ol>
-  </section>
-</main>
-<footer class="demo-foot">
-  <div class="wrap">
-    <p>Sample production: synthetic narration, public-domain or CC-licensed archive photographs, and generated graphics. Demo only — not client work.</p>
-    <p>Built by Harry OneZion. <a href="/hire/">Need a film like this?</a> · <a href="/demos/">All demos</a></p>
-  </div>
-</footer>
-<script>
-(function(){
-  "use strict";
-  var video = document.querySelector(".player video");
-  var box = document.getElementById("video-error");
-  if (!video || !box) return;
-  function fail(){ box.hidden = false; }
-  video.addEventListener("error", fail);
-  var source = video.querySelector("source");
-  if (source) source.addEventListener("error", fail);
-})();
-</script>
+    <section class="files" aria-labelledby="files-title">
+      <h2 id="files-title">Download the film</h2>
+      <div class="links">
+        <a href="ai-history-preview.mp4" download>MP4 · 720p · 3.9 MB</a>
+        <a href="ai-history-preview.webm" download>WebM · 540p · 1.3 MB</a>
+        <a href="ai-history.vtt" download>Captions · VTT</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap row">
+    <span>Harry OneZion</span>
+    <a href="/hire/">Discuss a film <span aria-hidden="true">→</span></a>
+  </footer>
 </body>
 </html>
