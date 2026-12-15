@@ -491,7 +491,8 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
   padding: 0;
 }
 
-.channels a {
+.channels a,
+.channels button.channel-copy {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -501,7 +502,27 @@ h2 { font: 400 1.5rem/1.25 var(--serif); margin: 0 0 var(--sp-3); }
   text-decoration: none;
 }
 
-.channels a:hover .contact-name { text-decoration: underline; text-underline-offset: 3px; }
+.channels button.channel-copy {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.channels a:hover .contact-name,
+.channels button.channel-copy:hover .contact-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.channels .copy-hint {
+  color: var(--dim);
+  font: 10px var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
 
 .btn {
   display: inline-flex;

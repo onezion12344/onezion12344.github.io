@@ -40,6 +40,30 @@ const experienceUrl = (lang, url) => url.startsWith("/") ? urlFor(lang, url.slic
 const paragraphs = (list, lang) =>
   list.map((p) => `<p>${esc(loc(p, lang))}</p>`).join("\n        ");
 
+const CHANNEL_COPY_SCRIPT = `<script>(function(){
+var btns=[].slice.call(document.querySelectorAll("[data-copy-text]"));
+for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+  var b=this;
+  var text=b.getAttribute("data-copy-text")||"";
+  var hint=b.querySelector(".copy-hint");
+  var original=hint?hint.textContent:"";
+  var done=function(){
+    if(!hint)return;
+    hint.textContent=b.getAttribute("data-copied-label")||original;
+    setTimeout(function(){hint.textContent=original},1600);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){});
+  }else{
+    var t=document.createElement("textarea");
+    t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";
+    document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(t);
+  }
+});}
+})();</script>`;
+
 // Sitemap freshness. A shallow CI checkout cannot see a file's last change, so
 // `git log` may only return the branch tip; falling back to the build date is
 // honest (it is when the sitemap was produced), never a hand-written content
@@ -250,6 +274,15 @@ function renderHome(lang) {
           t(strings, "contacts.email", lang),
         )}</span><span class="contact-handle">${esc(profile.email)}</span></a></li>`
       : "",
+    profile.wechat
+      ? `<li><button type="button" class="channel-copy" data-copy-text="${esc(
+          profile.wechat,
+        )}" data-copied-label="${esc(t(strings, "contacts.copied", lang))}"><span class="contact-name">${esc(
+          t(strings, "contacts.wechat", lang),
+        )}</span><span class="contact-handle">${esc(
+          profile.wechat,
+        )}</span><span class="copy-hint">${esc(t(strings, "contacts.copy", lang))}</span></button></li>`
+      : "",
     ...profile.links.map(
       (l) => `<li><a href="${esc(l.url)}" rel="me noopener"><span class="contact-name">${esc(
         loc(l.label, lang),
@@ -362,6 +395,7 @@ function renderHome(lang) {
     profile,
     reviewed,
     jsonLd: [personJsonLd(lang)],
+    extraScript: CHANNEL_COPY_SCRIPT,
   });
 }
 

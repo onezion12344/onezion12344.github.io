@@ -322,6 +322,18 @@
       "en": "Email",
       "zh-Hant": "電郵"
     },
+    "contacts.wechat": {
+      "en": "WeChat",
+      "zh-Hant": "微信"
+    },
+    "contacts.copy": {
+      "en": "Copy",
+      "zh-Hant": "複製"
+    },
+    "contacts.copied": {
+      "en": "Copied",
+      "zh-Hant": "已複製"
+    },
     "footer.rights": {
       "en": "© {year} Harry OneZion",
       "zh-Hant": "© {year} Harry OneZion"
