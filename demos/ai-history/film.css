@@ -6,8 +6,7 @@
   --accent: #215477;
   --rule: #c9cfcd;
   --tint: #e4ecf0;
-  --serif: Georgia, "Times New Roman", serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -23,13 +22,13 @@
 [hidden] { display: none !important; }
 body {
   margin: 0;
-  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: var(--fw-body) 1rem/1.55 var(--family);
   background: var(--paper);
   color: var(--ink);
 }
 h1, h2, h3, p, ol { margin: 0; }
 ol { list-style: none; padding: 0; }
-h1, h2 { font: 400 2rem/1.1 var(--serif); letter-spacing: -.035em; }
+h1, h2 { font: 400 2rem/1.1 var(--family); letter-spacing: -.035em; }
 h3 { font-size: 1.0625rem; }
 button, input { font: inherit; margin: 0; color: inherit; }
 button { background: none; border: 0; padding: 0; }
@@ -70,8 +69,8 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: clamp(2rem, 3.3vw, 3rem);
 }
 .kicker {
-  font: 600 .8125rem/1.4 var(--mono);
-  letter-spacing: .075em;
+  font: 600 .8125rem/1.4 var(--family);
+  letter-spacing: .09em;
   text-transform: uppercase;
   margin-bottom: .65rem;
 }
@@ -103,7 +102,7 @@ video {
   border-radius: 6px 6px 0 0;
 }
 video::cue {
-  font: 500 clamp(16px, 1.6vw, 26px)/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 500 clamp(16px, 1.6vw, 26px)/1.4 var(--family);
   color: white;
   background-color: rgb(0 0 0 / 93%);
 }
@@ -144,7 +143,9 @@ video::cue {
   align-items: center;
   gap: .25rem;
   padding: .25rem .5rem;
-  font: .8125rem/1.25 var(--mono);
+  font: 600 .8125rem/1.25 var(--family);
+  letter-spacing: .05em;
+  text-transform: uppercase;
 }
 .controls button {
   display: grid;
@@ -166,7 +167,7 @@ details { border-block: 1px solid var(--rule); }
 summary { padding: .85rem .25rem; font-weight: 600; }
 summary:hover, summary::marker { color: var(--accent); }
 #transcript ol { padding-block: .5rem; }
-#transcript time { font: .875rem var(--mono); color: var(--accent); margin-right: .75rem; }
+#transcript time { font: var(--font-status); color: var(--accent); margin-right: .75rem; font-variant-numeric: tabular-nums; }
 #transcript li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; padding-block: .45rem; }
 #transcript li .muted { grid-column: 2; margin-top: .25rem; font-size: .9375rem; }
 .sources { margin-bottom: 2rem; }
@@ -197,8 +198,8 @@ summary:hover, summary::marker { color: var(--accent); }
 }
 .chapters button:enabled:hover { background: var(--tint); }
 .chapters button[aria-current] { box-shadow: inset 3px 0 var(--accent); background: var(--tint); }
-.chapters button span { font: 400 1.25rem var(--serif); color: var(--accent); white-space: nowrap; }
-.chapters time { font: .8125rem var(--mono); color: var(--secondary); }
+.chapters button span { font: 400 1.25rem var(--family); color: var(--accent); white-space: nowrap; }
+.chapters time { font: var(--font-status); color: var(--secondary); font-variant-numeric: tabular-nums; }
 .making { margin-top: 3rem; }
 .making ol {
   display: grid;

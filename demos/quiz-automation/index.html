@@ -13,7 +13,7 @@
 .demo-hero { padding-block: var(--sp-5); }
   .demo-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-4); }
   .how { margin-top: var(--sp-5); }
-  .how summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .how summary { cursor: pointer; font: 12px var(--family); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .how summary:hover { color: var(--text); }
   .how[open] summary { margin-bottom: var(--sp-3); }
   .how-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9375rem; max-width: 72ch; }
@@ -21,13 +21,13 @@
   .demo-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: var(--sp-4); align-items: start; }
   @media (max-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
   .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--sp-4); }
-  .panel h2 { font: 400 1.125rem/1.25 var(--serif); margin: 0 0 var(--sp-1); }
+  .panel h2 { font: 400 1.125rem/1.25 var(--family); margin: 0 0 var(--sp-1); }
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
-  .panel-head p { margin: 0; font: 12px var(--mono); color: var(--muted); }
-  .source { width: 100%; min-height: 19rem; resize: vertical; font: 1rem/1.5 var(--mono); white-space: pre-wrap; }
+  .panel-head p { margin: 0; font: 12px var(--family); color: var(--muted); }
+  .source { width: 100%; min-height: 19rem; resize: vertical; font: 1rem/1.5 var(--family); white-space: pre-wrap; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
   .actions .btn { padding: 7px 11px; }
-  .status { margin: var(--sp-3) 0 0; font: 12px var(--mono); color: var(--muted); min-height: 1.5em; }
+  .status { margin: var(--sp-3) 0 0; font: 12px var(--family); color: var(--muted); min-height: 1.5em; }
   .status[data-tone="warn"] { color: var(--text); }
   .key-table { width: 100%; font-size: 12px; margin-top: var(--sp-2); }
   .key-table th { padding: var(--sp-2) 4px; }
@@ -35,18 +35,18 @@
   .key-table td:first-child { font: 12px var(--mono); color: var(--muted); white-space: normal; }
   .key-table .type { font: 12px var(--mono); color: var(--muted); white-space: normal; }
   details.key { margin-top: var(--sp-4); border-top: 1px solid var(--line); padding-top: var(--sp-3); }
-  details.key summary { cursor: pointer; font: 12px var(--mono); letter-spacing: .04em; color: var(--muted); }
+  details.key summary { cursor: pointer; font: 12px var(--family); letter-spacing: .04em; color: var(--muted); }
   details.key summary:hover { color: var(--text); }
   .quiz-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
-  .quiz-top p { margin: 0; font: 12px var(--mono); color: var(--muted); }
+  .quiz-top p { margin: 0; font: 12px var(--family); color: var(--muted); }
   .score-card { border: 1px solid var(--line-strong); background: var(--surface-2); padding: var(--sp-3); margin: 0 0 var(--sp-4); }
   .score-card[hidden] { display: none; }
   .score-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); }
-  .score-line strong { font: 400 1.75rem/1 var(--serif); }
-  .score-line span { font: 12px var(--mono); color: var(--muted); }
-  .score-break { margin: var(--sp-2) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
+  .score-line strong { font: 400 1.75rem/1 var(--family); }
+  .score-line span { font: 12px var(--family); color: var(--muted); }
+  .score-break { margin: var(--sp-2) 0 0; font: 12px/1.6 var(--family); color: var(--muted); }
   .q { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3); margin: 0 0 var(--sp-3); background: var(--bg); }
-  .q legend { padding: 0 5px; font: 12px var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+  .q legend { padding: 0 5px; font: 12px var(--family); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
   .q-prompt { margin: 0 0 var(--sp-2); font-size: .9375rem; line-height: 1.5; }
   .opts { display: grid; gap: var(--sp-1); }
   .opt { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border: 1px solid var(--muted); padding: 8px 10px; cursor: pointer; font-size: .875rem; line-height: 1.4; }
@@ -55,18 +55,18 @@
   .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
   .dz-page .opt:has(input:focus-visible) input { outline: none; }
   .opt input { margin: 0; width: 18px; height: 18px; accent-color: var(--text); flex: none; }
-  .opt-letter { font: 12px var(--mono); flex: none; }
+  .opt-letter { font: 12px var(--family); flex: none; }
   .short-answer { width: 100%; margin-top: var(--sp-2); }
-  .q-feedback { margin: var(--sp-2) 0 0; font: 12px/1.5 var(--mono); color: var(--muted); display: none; }
+  .q-feedback { margin: var(--sp-2) 0 0; font: 12px/1.5 var(--family); color: var(--muted); display: none; }
   .q.is-graded .q-feedback { display: block; }
   .q-feedback strong { color: var(--text); font-weight: 400; }
-  .q-score { display: inline-block; border: 1px solid var(--line); padding: 0 5px; font: 12px var(--mono); margin-right: var(--sp-2); }
+  .q-score { display: inline-block; border: 1px solid var(--line); padding: 0 5px; font: 12px var(--family); margin-right: var(--sp-2); }
   .q.is-graded .q-score.full { background: var(--text); color: var(--bg); border-color: var(--text); }
   .q.is-graded .q-score.zero { border-style: dashed; }
   .quiz-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); }
   .quiz-actions-top { margin: 0 0 var(--sp-3); }
   .empty { border: 1px dashed var(--line-strong); padding: var(--sp-4); color: var(--muted); font-size: .9375rem; }
-  .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--mono); color: var(--muted); }
+  .foot-note { margin: var(--sp-5) 0 0; font: 12px/1.6 var(--family); color: var(--muted); }
 
   .panel, .q, .opts, .opt > span, .demo-grid > * { min-width: 0; }
   .section-note, .status, .quiz-top p, .panel-head p, .q-feedback, .key-table { font-size: .875rem; line-height: 1.5; }

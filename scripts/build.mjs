@@ -1077,7 +1077,7 @@ function renderRedirect({ to, title }) {
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <link rel="stylesheet" href="/assets/tokens.css">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: var(--sp-5); background: var(--bg); color: var(--text); font-family: var(--ui); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: var(--sp-5); background: var(--bg); color: var(--text); font-family: var(--family); }
   p { margin: 0; color: var(--muted); }
   a { color: var(--text); text-underline-offset: 3px; }
 </style>
