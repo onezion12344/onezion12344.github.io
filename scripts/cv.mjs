@@ -12,9 +12,9 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { BuildError, LANGS, canonical, esc, fileFor, loc, t } from "./lib/render.mjs";
+import { BuildError, LANGS, analyticsBeacon, canonical, esc, fileFor, loc, t } from "./lib/render.mjs";
 import { DIST, loadData } from "./lib/load-data.mjs";
-import { checkLinks } from "./lib/verify.mjs";
+import { checkBeacon, checkLinks } from "./lib/verify.mjs";
 
 const { profile, resume, projects, strings } = loadData();
 
@@ -372,6 +372,7 @@ ${printBar}
 
   <p class="pdf-hint">${esc(t(strings, "cv.note", lang))}</p>
 </div>
+${analyticsBeacon()}
 </body>
 </html>
 `;
@@ -411,6 +412,12 @@ const { fails, legacyWarns } = checkLinks({ dist: DIST, generated: generatedSet 
 if (fails.length) {
   console.error("Broken internal links:");
   for (const f of fails) console.error(`  ✗ ${f}`);
+  process.exit(1);
+}
+const beaconFails = checkBeacon(DIST, LANGS.map((l) => `cv/${l.code}.html`));
+if (beaconFails.length) {
+  console.error("Analytics beacon missing or duplicated:");
+  for (const f of beaconFails) console.error(`  ✗ ${f}`);
   process.exit(1);
 }
 

@@ -8,6 +8,21 @@ export const LANGS = [
 
 export const BASE = "https://onezion12344.github.io";
 
+// Cloudflare Web Analytics site token for onezion12344.github.io. It is public
+// (it ships in every page's HTML), not a secret. Replace the placeholder with
+// the token from Cloudflare dashboard → Web Analytics → onezion12344.github.io
+// → Manage site (manual JS snippet).
+export const CF_WEB_ANALYTICS_TOKEN = "REPLACE_WITH_CLOUDFLARE_WEB_ANALYTICS_TOKEN";
+
+/**
+ * Cookieless Cloudflare Web Analytics beacon (manual JS snippet). One
+ * analytics site for the onezion12344.github.io hostname covers this site and
+ * the /onezion-qr/ relay pages; a page must include it exactly once.
+ */
+export function analyticsBeacon() {
+  return `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CF_WEB_ANALYTICS_TOKEN}"}'></script>`;
+}
+
 export class BuildError extends Error {
   constructor(message) {
     super(message);
@@ -283,6 +298,7 @@ ${body}
   ${footer({ strings, lang, profile, reviewed })}
   ${THEME_SCRIPT}
   ${extraScript}
+  ${analyticsBeacon()}
 </body>
 </html>
 `;

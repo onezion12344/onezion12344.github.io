@@ -15,6 +15,7 @@ import {
   BASE,
   BuildError,
   LANGS,
+  analyticsBeacon,
   canonical,
   esc,
   fileFor,
@@ -27,7 +28,7 @@ import {
   urlFor,
 } from "./lib/render.mjs";
 import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
-import { checkLinks, checkNoindex } from "./lib/verify.mjs";
+import { checkBeacon, checkLinks, checkNoindex } from "./lib/verify.mjs";
 
 const { profile, resume, projects, hire, demos, strings, reviewed, todos } = loadData();
 
@@ -1084,6 +1085,7 @@ function renderRedirect({ to, title }) {
 </head>
 <body>
 <p>Moved to <a href="${esc(target)}">${esc(canonicalUrl)}</a>.</p>
+${analyticsBeacon()}
 </body>
 </html>
 `;
@@ -1254,7 +1256,7 @@ for (const langMeta of LANGS) {
         canonical(lang, `projects/${proj.slug}/`),
       )}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(
         to,
-      )}">${esc(loc(proj.title, lang))}</a></p></body></html>\n`;
+      )}">${esc(loc(proj.title, lang))}</a></p>${analyticsBeacon()}</body></html>\n`;
       write(fileFor(lang, `projects/${alias}/`), html);
       generated.push(fileFor(lang, `projects/${alias}/`));
     }
@@ -1328,6 +1330,7 @@ const { fails: internalFails, legacyWarns } = checkLinks({
   ignore: CV_DOCS,
 });
 const noindexMissing = checkNoindex(DIST, LEGACY_NOINDEX);
+const beaconFails = checkBeacon(DIST, generated);
 
 // ------------------------------------------------------------------ report
 
@@ -1350,6 +1353,7 @@ const report = [
   `Internal links: ${internalFails.length} broken in generated pages.`,
   `Legacy pages: ${legacyWarns.length} pre-existing unresolved internal links.`,
   `noindex missing on ${noindexMissing.length} personal-document page(s).`,
+  `Analytics beacon missing or duplicated on ${beaconFails.length} generated page(s).`,
   `TODO(owner) fields: ${todos.length}.`,
   ...todos.map((x) => `  - ${x}`),
 ];
@@ -1367,4 +1371,8 @@ if (noindexMissing.length) {
   console.error("\nMissing noindex:");
   for (const f of noindexMissing) console.error(`  ✗ ${f}`);
 }
-if (internalFails.length || noindexMissing.length) process.exit(1);
+if (beaconFails.length) {
+  console.error("\nAnalytics beacon missing or duplicated:");
+  for (const f of beaconFails) console.error(`  ✗ ${f}`);
+}
+if (internalFails.length || noindexMissing.length || beaconFails.length) process.exit(1);
