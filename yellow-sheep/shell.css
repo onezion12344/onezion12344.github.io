@@ -8,7 +8,7 @@
 .ys-card .shot { display: block; background: var(--surface-2); }
 .ys-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .ys-card .body { display: block; padding: var(--sp-4); border-top: 1px solid var(--line); }
-.ys-card h3 { font: 400 1.25rem/1.25 var(--serif); margin: 0 0 var(--sp-2); }
+.ys-card h3 { font: var(--fw-h3) 1.25rem/1.25 var(--family); margin: 0 0 var(--sp-2); }
 .ys-card p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
 .ys-card .meta { display: block; font: var(--font-caption); color: var(--muted); margin-top: var(--sp-3); }
 .ys-card:hover img { opacity: .92; }
@@ -29,7 +29,7 @@
 .ys-buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px;
   background: var(--line); border: 1px solid var(--line); margin: var(--sp-5) 0 0; }
 .ys-price { background: var(--surface); padding: var(--sp-5); }
-.ys-price h3 { font: 400 1.375rem/1.25 var(--serif); margin: 0 0 var(--sp-2); }
+.ys-price h3 { font: var(--fw-h3) 1.375rem/1.25 var(--family); margin: 0 0 var(--sp-2); }
 .ys-price .amount { font: var(--fw-h2) 2rem/1 var(--family); letter-spacing: -.02em; font-variant-numeric: tabular-nums; display: block; margin: var(--sp-3) 0 var(--sp-2); }
 .ys-price p { margin: 0 0 var(--sp-4); color: var(--muted); font-size: .9375rem; line-height: 1.6; }
 .ys-price .btn { width: 100%; text-align: center; }

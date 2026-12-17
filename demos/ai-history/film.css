@@ -6,7 +6,7 @@
   --accent: #215477;
   --rule: #c9cfcd;
   --tint: #e4ecf0;
-  --family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -28,7 +28,7 @@ body {
 }
 h1, h2, h3, p, ol { margin: 0; }
 ol { list-style: none; padding: 0; }
-h1, h2 { font: 400 2rem/1.1 var(--family); letter-spacing: -.035em; }
+h1, h2 { font: 600 2rem/1.1 var(--family); letter-spacing: -.035em; }
 h3 { font-size: 1.0625rem; }
 button, input { font: inherit; margin: 0; color: inherit; }
 button { background: none; border: 0; padding: 0; }
@@ -198,7 +198,7 @@ summary:hover, summary::marker { color: var(--accent); }
 }
 .chapters button:enabled:hover { background: var(--tint); }
 .chapters button[aria-current] { box-shadow: inset 3px 0 var(--accent); background: var(--tint); }
-.chapters button span { font: 400 1.25rem var(--family); color: var(--accent); white-space: nowrap; }
+.chapters button span { font: 600 1.25rem var(--family); color: var(--accent); white-space: nowrap; }
 .chapters time { font: var(--font-status); color: var(--secondary); font-variant-numeric: tabular-nums; }
 .making { margin-top: 3rem; }
 .making ol {

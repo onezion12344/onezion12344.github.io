@@ -92,8 +92,8 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 }
 
 .brand {
-  font: 600 18px/1 var(--family);
-  letter-spacing: .08em;
+  font: var(--fw-brand) 18px/1 var(--family);
+  letter-spacing: var(--ls-brand);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -186,7 +186,7 @@ main > .section:first-of-type { border-top: 0; }
 
 .marker {
   font: var(--font-h1);
-  letter-spacing: -.01em;
+  letter-spacing: var(--ls-h1);
   color: var(--text);
   margin: 0 0 var(--sp-4);
 }
@@ -201,8 +201,15 @@ main > .section:first-of-type { border-top: 0; }
 
 h1 {
   font: var(--font-display);
-  letter-spacing: -.02em;
+  letter-spacing: var(--ls-display);
   margin: 0 0 var(--sp-3);
+}
+
+/* The name beside the avatar is the same voice as the header wordmark:
+ * same weight and tracking, title case, its own display size. */
+.hero-top h1 {
+  font-weight: var(--fw-brand);
+  letter-spacing: var(--ls-brand);
 }
 
 h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3); }
@@ -219,15 +226,10 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 .hero-intro .lede { margin-bottom: var(--sp-3); }
 
 .bio-note {
-  display: inline-block;
   max-width: 60ch;
-  margin: calc(var(--sp-3) * -1) 0 var(--sp-4);
+  margin: 0 0 var(--sp-4);
   color: var(--muted);
-  font-family: var(--family);
-  font-style: italic;
-  font-size: .9375rem;
-  line-height: 1.5;
-  transform: rotate(-1deg);
+  font: var(--font-body);
 }
 
 .lede-points {
@@ -1078,8 +1080,8 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 }
 
 .dz-brand {
-  font: 600 18px/1 var(--family);
-  letter-spacing: .08em;
+  font: var(--fw-brand) 18px/1 var(--family);
+  letter-spacing: var(--ls-brand);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -1137,7 +1139,7 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 /* Tool demos share one skeleton: title, what it proves, the live demo, method. */
 .dz-tool h1 {
   font: var(--font-display);
-  letter-spacing: -.02em;
+  letter-spacing: var(--ls-display);
 }
 
 .dz-tool .lede {

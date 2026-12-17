@@ -199,7 +199,7 @@ extensions live in `assets/site.css` and add no new colours.
 Dark (default) and light palettes exactly as in `tokens.css`; light also applies via
 `@media (prefers-color-scheme: light)` when no `data-theme` is set.
 
-- Type: one family for every text role (`--family`, the serif stack with CJK
+- Type: one family for every text role (`--family`, the system sans stack with CJK
   fallbacks); roles are size/weight/letter-spacing tokens (`display`, `h1`–`h3`,
   `body`, `lede`, `label`, `status`, `caption`), never smaller than 12 px for
   labels. `--mono` only for code, file paths and aligned terminal data.

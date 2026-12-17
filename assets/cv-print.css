@@ -16,8 +16,8 @@
   --ink-muted: #444444;
   --ink-dim: #6a6a6a;
   --rule: #c9c9c4;
-  --family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia,
-    "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
 
 * { box-sizing: border-box; }

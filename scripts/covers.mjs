@@ -164,15 +164,15 @@ function cover(project) {
   <rect width="${W}" height="${H}" fill="#0b0b0c"/>
   <g>${motif(kind, project.slug)}</g>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="#2c2c2f"/>
-  <text x="40" y="52" fill="#747477" font-family="ui-serif, Iowan Old Style, Palatino Linotype, Georgia, Noto Serif SC, Songti SC, Source Han Serif SC, Noto Serif CJK SC, serif" font-size="15" font-weight="600" letter-spacing="2" style="text-transform:uppercase">${project.year}${project.status ? " · " + esc(project.status) : ""}</text>
+  <text x="40" y="52" fill="#747477" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" letter-spacing="2" style="text-transform:uppercase">${project.year}${project.status ? " · " + esc(project.status) : ""}</text>
   <rect x="40" y="${startY - 70}" width="44" height="3" fill="#f2f2f2"/>
 ${lines
   .map(
     (l, i) =>
-      `<text x="40" y="${startY + i * 34}" fill="#f2f2f2" font-family="ui-serif, Iowan Old Style, Palatino Linotype, Georgia, Noto Serif SC, Songti SC, Source Han Serif SC, Noto Serif CJK SC, serif" font-size="30">${esc(l)}</text>`,
+      `<text x="40" y="${startY + i * 34}" fill="#f2f2f2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="30">${esc(l)}</text>`,
   )
   .join("\n")}
-  <text x="40" y="${H - 44}" fill="#a3a3a6" font-family="ui-serif, Iowan Old Style, Palatino Linotype, Georgia, Noto Serif SC, Songti SC, Source Han Serif SC, Noto Serif CJK SC, serif" font-size="13" font-weight="600" letter-spacing="1.5" style="text-transform:uppercase">${esc(tags)}</text>
+  <text x="40" y="${H - 44}" fill="#a3a3a6" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" style="text-transform:uppercase">${esc(tags)}</text>
 </svg>
 `;
 }
