@@ -65,9 +65,13 @@
   --lh-lede: 1.55;
   --ls-lede: 0;
 
-  /* brand: header wordmark and the home hero name share weight + tracking */
+  /* brand: header wordmark weight; the home hero name keeps that weight but
+   * has its own tighter tracking and size so it stays on one line beside the
+   * avatar. */
   --fw-brand: 600;
   --ls-brand: .08em;
+  --fs-hero: clamp(2.5rem, 7vw, 4rem);
+  --ls-hero: .01em;
 
   /* label: uppercase UI labels — nav, kickers, chips, badges, buttons */
   --fs-label: .75rem;
