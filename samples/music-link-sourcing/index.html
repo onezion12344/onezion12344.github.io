@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music purchase-link sourcing — sample delivery · OneZion Studio</title>
+  <meta name="description" content="A sample delivery for OneZion Studio's music purchase-link sourcing: send a track list in Excel, CSV, Google Sheets, plain text or PDF, and get back verified official-store purchase links — WAV first, then AIFF or 320 kbps MP3.">
+  <link rel="canonical" href="https://onezion12344.github.io/samples/music-link-sourcing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneZion Studio">
+  <meta property="og:title" content="Music purchase-link sourcing — sample delivery">
+  <meta property="og:description" content="Send a track list; get back a spreadsheet of verified purchase links from official stores. WAV first, then AIFF or 320 kbps MP3.">
+  <meta property="og:url" content="https://onezion12344.github.io/samples/music-link-sourcing/">
+  <meta property="og:image" content="https://onezion12344.github.io/assets/onezion.png">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="960">
+  <meta property="og:locale" content="en_HK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Music purchase-link sourcing — sample delivery">
+  <meta name="twitter:description" content="Send a track list; get back a spreadsheet of verified purchase links from official stores.">
+  <meta name="twitter:image" content="https://onezion12344.github.io/assets/onezion.png">
+  <meta name="twitter:creator" content="@onezion12344">
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Music purchase-link sourcing — sample delivery","description":"A sample delivery sheet of verified official-store purchase links for a supplied track list.","url":"https://onezion12344.github.io/samples/music-link-sourcing/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"OneZion Studio","url":"https://onezion12344.github.io/"}}
+  </script>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/onezion-avatar.png" type="image/png">
+  <style>
+    /* Delivery sheet: the one component the site styles do not carry. */
+    .mls-hero { padding-top: 56px; }
+    .mls-hero h1 { max-width: 19ch; }
+    .mls-facts { margin: var(--sp-5) 0 0; }
+    .mls-facts dt {
+      font: 11px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mls-facts dd { margin: 2px 0 0; font: 400 1.5rem/1.2 var(--serif); }
+    .mls-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-5) 0 0; }
+
+    .mls-formats {
+      list-style: none;
+      margin: 0 0 var(--sp-4);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--sp-2);
+    }
+    .mls-formats li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: var(--sp-3);
+    }
+    .mls-formats b { font-weight: 500; font-size: .9375rem; line-height: 1.3; }
+    .mls-formats span { font: 11px var(--mono); color: var(--muted); }
+
+    .sheet-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table.sheet {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: .875rem;
+      line-height: 1.45;
+    }
+    .sheet-caption {
+      margin: 0 0 var(--sp-2);
+      font: 11px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sheet th,
+    .sheet td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .sheet thead th {
+      font: 11px var(--mono);
+      font-weight: 400;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--surface);
+    }
+    .sheet tbody tr:last-child td { border-bottom: 0; }
+    .sheet .sheet-num { width: 36px; font: 12px var(--mono); color: var(--muted); }
+    .sheet .sheet-track { min-width: 168px; font-weight: 500; }
+    .sheet .sheet-artist { white-space: nowrap; }
+    .sheet .sheet-store span,
+    .sheet .sheet-format span { display: block; }
+    .sheet .sheet-sub { font: 11px var(--mono); color: var(--muted); }
+    .sheet .sheet-link { max-width: 300px; }
+    .sheet .sheet-link a {
+      font: 12px/1.5 var(--mono);
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-strong);
+      word-break: break-all;
+    }
+    .sheet .sheet-link a:hover { text-decoration-color: var(--text); }
+    .sheet .sheet-price { white-space: nowrap; font: 12px var(--mono); }
+    .status-pill {
+      display: inline-block;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 1px 6px;
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .status-ok { color: var(--muted); }
+    .status-missing { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .sheet tr.is-missing td { background: var(--surface-2); }
+    .sheet tr.is-missing td:first-child { box-shadow: inset 3px 0 0 var(--text); }
+    .sheet .missing-note { color: var(--muted); font-size: .8125rem; }
+    .sheet-note {
+      font: 12px/1.7 var(--mono);
+      color: var(--muted);
+      max-width: 90ch;
+      margin: var(--sp-3) 0 0;
+    }
+
+    .mls-price {
+      max-width: 760px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: var(--sp-5);
+    }
+    .mls-price-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-4) var(--sp-6);
+      margin: 0 0 var(--sp-4);
+    }
+    .mls-amount { margin: 0; font: 400 clamp(2.5rem, 6vw, 3.5rem)/1 var(--serif); letter-spacing: -.02em; }
+    .mls-price-sub { margin: var(--sp-2) 0 0; color: var(--muted); }
+    .mls-price ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .mls-price li { margin: 4px 0; }
+
+    .mls-honesty {
+      max-width: 68ch;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: var(--sp-4) var(--sp-5);
+    }
+    .mls-honesty p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 860px) {
+      .mls-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .mls-formats { grid-template-columns: minmax(0, 1fr); }
+      .mls-facts { gap: var(--sp-4); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap-wide head-row">
+      <a class="brand" href="/">OneZion Studio</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/hire/">Freelancing</a>
+        <a href="/samples/">Samples</a>
+      </nav>
+      <div class="head-tools">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" class="theme-opt" data-theme-set="system" title="System" aria-label="System"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="9" rx="1"/><path d="M5.5 14h5"/></svg></button>
+          <button type="button" class="theme-opt" data-theme-set="light" title="Light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.1 3.1l1.3 1.3M11.6 11.6l1.3 1.3M12.9 3.1l-1.3 1.3M4.4 11.6l-1.3 1.3"/></svg></button>
+          <button type="button" class="theme-opt" data-theme-set="dark" title="Dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.9 5.9 0 1 0 7.7 7.7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section mls-hero">
+      <div class="wrap">
+        <p class="eyebrow">OneZion Studio · Sample delivery</p>
+        <h1>Music purchase-link sourcing — sample delivery</h1>
+        <p class="lede">Send a song list. Get back a sheet of verified purchase links from official stores — WAV first, then AIFF or 320 kbps MP3 — with your order kept row for row.</p>
+        <dl class="facts mls-facts">
+          <div><dt>Sample rows</dt><dd>7</dd></div>
+          <div><dt>Verified links</dt><dd>6</dd></div>
+          <div><dt>Turnaround</dt><dd>48 hours</dd></div>
+          <div><dt>Links checked</dt><dd>9 Dec 2026</dd></div>
+        </dl>
+        <p class="mls-actions">
+          <a class="btn btn-solid" href="/hire/">Send your list →</a>
+          <a class="btn" href="#delivery">See the delivered sheet</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="send">
+      <div class="wrap">
+        <h2 class="marker"><span class="hash" aria-hidden="true">#</span>What you send</h2>
+        <p class="lede">Any list you already have. One track per row, with the artist and any version or remix name in the row.</p>
+        <ul class="mls-formats">
+          <li><b>Excel</b><span>.xlsx</span></li>
+          <li><b>CSV</b><span>.csv</span></li>
+          <li><b>Google Sheets</b><span>shared link</span></li>
+          <li><b>Plain text</b><span>one track per line</span></li>
+          <li><b>PDF</b><span>track list or label sheet</span></li>
+        </ul>
+        <p class="section-note">The order is kept exactly as given — row 1 in your list is row 1 in the sheet, including rows that need a flag.</p>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="wrap-wide">
+        <h2 class="marker"><span class="hash" aria-hidden="true">#</span>What you get back</h2>
+        <p class="lede">A spreadsheet-shaped delivery: one row per track, the store and format that can actually be bought, the live link, the price in the store's currency, and a status.</p>
+
+        <p class="sheet-caption">Sample delivery sheet · 7 rows, in the order received</p>
+        <div class="sheet-scroll">
+          <table class="sheet">
+            <thead>
+              <tr>
+                <th scope="col" class="sheet-num">#</th>
+                <th scope="col">Track (as sent)</th>
+                <th scope="col">Artist</th>
+                <th scope="col">Version/Remix</th>
+                <th scope="col">Store</th>
+                <th scope="col">Format</th>
+                <th scope="col">Purchase link</th>
+                <th scope="col">Price</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sheet-num">1</td>
+                <td class="sheet-track">Two Thousand And Seventeen</td>
+                <td class="sheet-artist">Four Tet</td>
+                <td>Original</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official artist page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">24-bit/44.1 kHz</span></td>
+                <td class="sheet-link"><a href="https://fourtet.bandcamp.com/track/two-thousand-and-seventeen-2" target="_blank" rel="noopener">fourtet.bandcamp.com/track/two-thousand-and-seventeen-2 ↗</a></td>
+                <td class="sheet-price">£1+ GBP</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="sheet-num">2</td>
+                <td class="sheet-track">Last Bloom</td>
+                <td class="sheet-artist">Floating Points</td>
+                <td>Original</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official artist page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">24-bit/96 kHz</span></td>
+                <td class="sheet-link"><a href="https://floatingpoints.bandcamp.com/track/last-bloom" target="_blank" rel="noopener">floatingpoints.bandcamp.com/track/last-bloom ↗</a></td>
+                <td class="sheet-price">$1.30+ USD</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="sheet-num">3</td>
+                <td class="sheet-track">Falaise</td>
+                <td class="sheet-artist">Floating Points</td>
+                <td>Original</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official artist page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">24-bit/96 kHz</span></td>
+                <td class="sheet-link"><a href="https://floatingpoints.bandcamp.com/track/falaise" target="_blank" rel="noopener">floatingpoints.bandcamp.com/track/falaise ↗</a></td>
+                <td class="sheet-price">$1.30+ USD</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="sheet-num">4</td>
+                <td class="sheet-track">Rev8617</td>
+                <td class="sheet-artist">Skee Mask</td>
+                <td>Original</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official label page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">24-bit/48 kHz</span></td>
+                <td class="sheet-link"><a href="https://iliantape.bandcamp.com/track/rev8617" target="_blank" rel="noopener">iliantape.bandcamp.com/track/rev8617 ↗</a></td>
+                <td class="sheet-price">€1.75+ EUR</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="sheet-num">5</td>
+                <td class="sheet-track">Calimance (Delay Mix)</td>
+                <td class="sheet-artist">Skee Mask</td>
+                <td>Delay Mix</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official label page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">24-bit/48 kHz</span></td>
+                <td class="sheet-link"><a href="https://iliantape.bandcamp.com/track/calimance-delay-mix" target="_blank" rel="noopener">iliantape.bandcamp.com/track/calimance-delay-mix ↗</a></td>
+                <td class="sheet-price">€1.75+ EUR</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="sheet-num">6</td>
+                <td class="sheet-track">Archangel</td>
+                <td class="sheet-artist">Burial</td>
+                <td>Original</td>
+                <td class="sheet-store"><span>Bandcamp</span><span class="sheet-sub">official artist page</span></td>
+                <td class="sheet-format"><span>WAV / AIFF / MP3 320</span><span class="sheet-sub">16-bit/44.1 kHz</span></td>
+                <td class="sheet-link"><a href="https://burial.bandcamp.com/track/archangel" target="_blank" rel="noopener">burial.bandcamp.com/track/archangel ↗</a></td>
+                <td class="sheet-price">£1+ GBP</td>
+                <td><span class="status-pill status-ok" title="HTTP 200 on 9 Dec 2026">Verified</span></td>
+              </tr>
+              <tr class="is-missing">
+                <td class="sheet-num">7</td>
+                <td class="sheet-track">Last Bloom (Extended Mix)</td>
+                <td class="sheet-artist">Floating Points</td>
+                <td>Extended Mix</td>
+                <td class="sheet-store"><span>—</span></td>
+                <td class="sheet-format"><span>—</span></td>
+                <td class="sheet-link"><span class="missing-note">Not found — no extended mix on the artist's Bandcamp; only the 5:53 album version is listed.</span></td>
+                <td class="sheet-price">—</td>
+                <td><span class="status-pill status-missing">Not found</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sheet-note">Bandcamp prices are “or more” minimums in the store's currency (GBP, USD or EUR); the buyer can pay above. Bandcamp purchases include WAV, AIFF, FLAC, ALAC and MP3 320 — the bit depth shown is from the release page. Every link above returned HTTP 200 and showed the artist and track on the page when checked on 9 December 2026. Row 7 is an example of a missing version: flagged, not guessed.</p>
+      </div>
+    </section>
+
+    <section class="section" id="price">
+      <div class="wrap">
+        <h2 class="marker"><span class="hash" aria-hidden="true">#</span>Price and turnaround</h2>
+        <p class="lede"><strong>US$30 for lists up to 100 tracks (US$0.30 for each additional track) — delivered within 48 hours.</strong></p>
+        <div class="mls-price">
+          <div class="mls-price-top">
+            <div>
+              <p class="mls-amount">US$30</p>
+              <p class="mls-price-sub">for lists up to 100 tracks</p>
+            </div>
+            <ul>
+              <li>US$0.30 for each additional track</li>
+              <li>Delivered within 48 hours</li>
+              <li>WAV first, then AIFF / 320 kbps MP3</li>
+            </ul>
+          </div>
+          <a class="btn btn-solid" href="/hire/">Send your list →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about-this-sample">
+      <div class="wrap">
+        <div class="mls-honesty">
+          <p class="eyebrow">About this sample</p>
+          <p>This sample was built for demonstration: the six releases and their prices are real, and every purchase link was opened and checked on 9 December 2026, but the list itself is illustrative. Your list, your order — the delivered sheet follows your rows exactly, and anything missing is flagged rather than guessed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap-wide">
+      <ul class="foot-links">
+        <li><a href="https://github.com/onezion12344" rel="me noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/harry-onezion" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/onezion12344" rel="me noopener">X</a></li>
+        <li><a href="/samples/">All samples</a></li>
+      </ul>
+      <p>© 2026 OneZion Studio</p>
+      <p class="footer-note">Static HTML · no trackers</p>
+      <p><a class="foot-top" href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script>(function(){
+var r=document.documentElement;
+var btns=[].slice.call(document.querySelectorAll("[data-theme-set]"));
+if(!btns.length)return;
+var mq=matchMedia("(prefers-color-scheme: light)");
+function mode(){var t=r.dataset.theme;return t==="light"||t==="dark"?t:"system";}
+function paint(){
+  var cur=mode();
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-theme-set")===cur;
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+    btns[i].classList.toggle("on",on);
+  }
+}
+for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+  var v=this.getAttribute("data-theme-set");
+  if(v==="system"){delete r.dataset.theme}else{r.dataset.theme=v}
+  try{localStorage.setItem("theme",v)}catch(e){}
+  paint();
+});}
+if(mq.addEventListener){mq.addEventListener("change",paint)}
+paint();
+})();</script>
+</body>
+</html>
