@@ -116,6 +116,14 @@
       "zh-Hant": "去邊度睇",
       "zh-Hans": "去哪里看"
     },
+    "home.avatarLink": {
+      "en": "Play Code Climb",
+      "zh-Hant": "玩 Code Climb 小遊戲"
+    },
+    "home.avatarHint": {
+      "en": "Click the sheep to play →",
+      "zh-Hant": "點擊頭像，玩一個小遊戲 →"
+    },
     "home.workMore": {
       "en": "Project hub",
       "zh-Hant": "項目總匯",

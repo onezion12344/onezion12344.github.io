@@ -295,6 +295,40 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   animation: reveal 400ms ease both;
 }
 
+/* The avatar is the door to Code Climb. The hint sits inside the link so the
+ * target is visible without hover; the picture lifts and the hint brightens on
+ * hover and keyboard focus. It is a caption, not a button: no border, no fill. */
+.avatar-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: none;
+  width: 176px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.avatar-link .avatar { display: block; transition: border-color 160ms ease; }
+
+.avatar-hint {
+  font: var(--font-label);
+  letter-spacing: .04em;
+  line-height: 1.35;
+  text-align: center;
+  transition: color 160ms ease;
+}
+
+.avatar-link:hover { transform: translateY(-2px); }
+.avatar-link:hover .avatar,
+.avatar-link:focus-visible .avatar { border-color: var(--line-strong); }
+.avatar-link:hover .avatar-hint,
+.avatar-link:focus-visible .avatar-hint { color: var(--text); }
+.avatar-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
 @keyframes reveal {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
@@ -1105,6 +1139,7 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   .head-tools { margin-left: auto; padding-left: var(--sp-3); border-left: 0; }
   .hero-top { flex-direction: column; gap: var(--sp-4); }
   .avatar { width: 136px; height: 136px; }
+  .avatar-link { width: 136px; }
   .marker { font-size: 1.85rem; }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
   /* The summary is a paragraph, not a caption. Held inside the text column it
@@ -1125,6 +1160,8 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
  * first-paint reveal is absent. */
 @media (prefers-reduced-motion: reduce) {
   .avatar { animation: none; transition: none; }
+  .avatar-link, .avatar-hint { transition: none; }
+  .avatar-link:hover { transform: none; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 

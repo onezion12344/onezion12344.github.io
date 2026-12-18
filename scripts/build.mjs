@@ -315,12 +315,17 @@ function renderHome(lang) {
       <div class="wrap">
         ${marker(strings, "section.about", lang)}
         <div class="hero-top">
-          <picture>
-            <source srcset="/assets/onezion-avatar.webp" type="image/webp">
-            <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
-              loc(profile.photoAlt, lang),
-            )}">
-          </picture>
+          <a class="avatar-link" href="/projects/code-climb/" aria-label="${esc(
+            t(strings, "home.avatarLink", lang),
+          )}">
+            <picture>
+              <source srcset="/assets/onezion-avatar.webp" type="image/webp">
+              <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
+                loc(profile.photoAlt, lang),
+              )}">
+            </picture>
+            <span class="avatar-hint">${esc(t(strings, "home.avatarHint", lang))}</span>
+          </a>
           <div>
             <h1>${esc(loc(profile.name, lang))}</h1>
             <p class="headline">${esc(loc(profile.headline, lang))}</p>
@@ -1379,6 +1384,12 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
+// Code Climb: a static Vite build copied as-is. Its own assets are referenced
+// with relative URLs, so it runs from this sub-path on GitHub Pages with no
+// server or .env (rule-based opponents).
+fs.cpSync(path.join(ROOT, "projects/code-climb"), path.join(DIST, "projects/code-climb"), {
+  recursive: true,
+});
 // Working demo previews. They are self-contained static pages, unindexed, and
 // share the site's tokens rather than the generated three-language shell; the
 // /demos/ index itself is generated from data/demos.json above.
