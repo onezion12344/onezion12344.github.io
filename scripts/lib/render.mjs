@@ -8,11 +8,10 @@ export const LANGS = [
 
 export const BASE = "https://onezion12344.github.io";
 
-// Cloudflare Web Analytics site token for onezion12344.github.io. It is public
-// (it ships in every page's HTML), not a secret. Replace the placeholder with
-// the token from Cloudflare dashboard → Web Analytics → onezion12344.github.io
-// → Manage site (manual JS snippet).
-export const CF_WEB_ANALYTICS_TOKEN = "REPLACE_WITH_CLOUDFLARE_WEB_ANALYTICS_TOKEN";
+// Cloudflare Web Analytics site token for onezion12344.github.io (site created
+// 2026-12-18, manual JS snippet). It is public (it ships in every page's HTML),
+// not a secret.
+export const CF_WEB_ANALYTICS_TOKEN = "27b7ee60997e695a1ddc25d2f4c633df";
 
 /**
  * Cookieless Cloudflare Web Analytics beacon (manual JS snippet). One
