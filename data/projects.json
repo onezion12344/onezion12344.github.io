@@ -725,9 +725,9 @@
       "zh-Hans": "一个原生 macOS 菜单栏应用：合上盖子也保持机器不睡，还能按 agent 的工作量调度——给通宵运行 Claude Code、Codex 或其他 agent 的人用。"
     },
     "what": {
-      "en": "Mac Agent Flow (formerly MacClosedAwake) is a native macOS 14+ app, 3.0.0 build 303. It keeps the Mac awake with the lid closed, schedules Eco or Full per app or session, and lets agents declare work with wake leases and a decision log. A Status companion shows per-core load, heat and energy; Focus modes add Hide, Block and Vault; a disk scan and a sleep-blocker audit cover the rest.",
-      "zh-Hant": "Mac Agent Flow（前身 MacClosedAwake）係 macOS 14+ 嘅 native app，3.0.0 build 303。合蓋保持喚醒；可以逐個 app 或 session 排 Eco / Full；agent 可以用 wake lease 同 decision log 宣告自己做緊乜。Status companion 睇每核負載、熱度同電量；Focus 有 Hide / Block / Vault；另外有 disk scan 同 sleep-blocker audit。",
-      "zh-Hans": "Mac Agent Flow（前身 MacClosedAwake）是 macOS 14+ 的原生应用，3.0.0 build 303。合盖保持唤醒；可按应用或会话安排 Eco / Full；agent 可以用 wake lease 和 decision log 声明自己在做什么。Status companion 查看每核负载、热量和电量；Focus 有 Hide / Block / Vault；另有磁盘扫描与 sleep-blocker 审计。"
+      "en": "Mac Agent Flow (formerly MacClosedAwake) is a native macOS 14+ app, 3.0 beta. It keeps the Mac awake with the lid closed, schedules Eco or Full per app or session, and lets agents declare work with wake leases and a decision log. A Status companion shows per-core load, heat and energy; Focus modes add Hide, Block and Vault; a disk scan and a sleep-blocker audit cover the rest.",
+      "zh-Hant": "Mac Agent Flow（前身 MacClosedAwake）係 macOS 14+ 嘅 native app，3.0 beta 版。合蓋保持喚醒；可以逐個 app 或 session 排 Eco / Full；agent 可以用 wake lease 同 decision log 宣告自己做緊乜。Status companion 睇每核負載、熱度同電量；Focus 有 Hide / Block / Vault；另外有 disk scan 同 sleep-blocker audit。",
+      "zh-Hans": "Mac Agent Flow（前身 MacClosedAwake）是 macOS 14+ 的原生应用，3.0 beta 版。合盖保持唤醒；可按应用或会话安排 Eco / Full；agent 可以用 wake lease 和 decision log 声明自己在做什么。Status companion 查看每核负载、热量和电量；Focus 有 Hide / Block / Vault；另有磁盘扫描与 sleep-blocker 审计。"
     },
     "why": {
       "en": "A closed MacBook stopped work and got hot. App schedulers understand app intent, not agent intent. This app is the interpreter between them.",
@@ -764,9 +764,9 @@
     "evidence": [
       {
         "text": {
-          "en": "3.0.0 build 303, released 2026-12-10",
-          "zh-Hant": "3.0.0 build 303，2026-12-10 發佈",
-          "zh-Hans": "3.0.0 build 303，2026-12-10 发布"
+          "en": "3.0 beta, released 2026-12-10",
+          "zh-Hant": "3.0 beta 版，2026-12-10 發佈",
+          "zh-Hans": "3.0 beta 版，2026-12-10 发布"
         },
         "source": "GitHub release v3.0.0-beta"
       },
