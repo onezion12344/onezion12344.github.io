@@ -281,6 +281,11 @@
       "zh-Hant": "測試版",
       "zh-Hans": "测试版"
     },
+    "status.in-progress": {
+      "en": "in progress",
+      "zh-Hant": "開發中",
+      "zh-Hans": "开发中"
+    },
     "status.local": {
       "en": "local",
       "zh-Hant": "本地"
