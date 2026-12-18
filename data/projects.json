@@ -928,50 +928,7 @@
       "zh-Hant": "新網站開發中；部分功能喺內部測試。",
       "zh-Hans": "新网站正在开发中；部分功能在内测。"
     },
-    "signup": {
-      "note": {
-        "en": "Both buttons open your email app, addressed to me. I add you by hand; nothing is tracked.",
-        "zh-Hant": "兩個掣都會開你嘅電郵 app，收件人係我。我人手加你，冇任何追蹤。",
-        "zh-Hans": "这两个按钮会打开你的邮件应用，收件人是我。我会手动添加你，不做任何追踪。"
-      },
-      "actions": [
-        {
-          "label": {
-            "en": "Tell me when it opens",
-            "zh-Hant": "開放時通知我",
-            "zh-Hans": "开放时通知我"
-          },
-          "subject": {
-            "en": "OneDSE early access",
-            "zh-Hant": "OneDSE 開放通知",
-            "zh-Hans": "OneDSE 开放通知"
-          },
-          "body": {
-            "en": "Hi, please tell me when OneDSE opens.",
-            "zh-Hant": "你好，OneDSE 開放時請通知我。",
-            "zh-Hans": "你好，OneDSE 开放时请通知我。"
-          },
-          "primary": true
-        },
-        {
-          "label": {
-            "en": "Subscribe to my blog and newsletter",
-            "zh-Hant": "訂閱我的博客和 newsletter",
-            "zh-Hans": "订阅我的博客和 newsletter"
-          },
-          "subject": {
-            "en": "Subscribe to your blog and newsletter",
-            "zh-Hant": "訂閱博客和 newsletter",
-            "zh-Hans": "订阅博客和 newsletter"
-          },
-          "body": {
-            "en": "Hi, please subscribe me to your blog and newsletter updates.",
-            "zh-Hant": "你好，請將我加入你嘅博客和 newsletter 更新。",
-            "zh-Hans": "你好，请把我加入你的博客和 newsletter 更新。"
-          }
-        }
-      ]
-    },
+    "signup": true,
     "logo": {
       "src": "/assets/shots/onedse/onedse-logo.jpg",
       "width": 530,

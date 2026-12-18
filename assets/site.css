@@ -667,6 +667,44 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 .prose .flow p { margin: 0; color: var(--muted); max-width: 62ch; }
 .prose .flow-loop { margin: 0; color: var(--muted); font: var(--font-status); }
 
+/* ---------- blog ---------- */
+
+.post-list {
+  list-style: none;
+  margin: 0 0 var(--sp-5);
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.post-row { border-bottom: 1px solid var(--line); }
+
+.post-row a {
+  display: block;
+  padding: var(--sp-4) 0;
+  text-decoration: none;
+}
+
+.post-row a:hover .post-title { text-decoration: underline; text-underline-offset: 3px; }
+
+.post-title { display: block; font: var(--font-h3-sm); }
+
+.post-date {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--muted);
+  font: var(--font-status);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-row p { margin: var(--sp-1) 0 0; color: var(--muted); max-width: 62ch; }
+
+.empty-state {
+  margin: 0 0 var(--sp-5);
+  color: var(--muted);
+}
+
+.blog-subscribe { margin-top: var(--sp-6); }
+
 .still { margin: 0 0 var(--sp-6); padding: 0; }
 
 .still img {

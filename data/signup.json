@@ -1,0 +1,46 @@
+{
+  "note": {
+    "en": "These buttons open your email app.",
+    "zh-Hant": "點擊後會打開你的電郵應用。",
+    "zh-Hans": "点击后会打开你的邮件应用。"
+  },
+  "actions": [
+    {
+      "id": "onedse-launch",
+      "label": {
+        "en": "Tell me when it opens",
+        "zh-Hant": "開放時通知我",
+        "zh-Hans": "开放时通知我"
+      },
+      "subject": {
+        "en": "OneDSE early access",
+        "zh-Hant": "OneDSE 開放通知",
+        "zh-Hans": "OneDSE 开放通知"
+      },
+      "body": {
+        "en": "Hi, please tell me when OneDSE opens.",
+        "zh-Hant": "你好，OneDSE 開放時請通知我。",
+        "zh-Hans": "你好，OneDSE 开放时请通知我。"
+      },
+      "primary": true
+    },
+    {
+      "id": "blog-newsletter",
+      "label": {
+        "en": "Subscribe to my blog and newsletter",
+        "zh-Hant": "訂閱我的博客和 newsletter",
+        "zh-Hans": "订阅我的博客和 newsletter"
+      },
+      "subject": {
+        "en": "Subscribe to your blog and newsletter",
+        "zh-Hant": "訂閱博客和 newsletter",
+        "zh-Hans": "订阅博客和 newsletter"
+      },
+      "body": {
+        "en": "Hi, please subscribe me to your blog and newsletter updates.",
+        "zh-Hant": "你好，請將我加入你嘅博客和 newsletter 更新。",
+        "zh-Hans": "你好，请把我加入你的博客和 newsletter 更新。"
+      }
+    }
+  ]
+}

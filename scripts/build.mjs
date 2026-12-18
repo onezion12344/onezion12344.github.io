@@ -29,7 +29,8 @@ import {
 import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
 import { checkLinks, checkNoindex } from "./lib/verify.mjs";
 
-const { profile, resume, projects, hire, demos, strings, reviewed, todos } = loadData();
+const { profile, resume, projects, hire, demos, posts, signup, strings, reviewed, todos } =
+  loadData();
 
 // -------------------------------------------------------------- small helpers
 
@@ -729,7 +730,7 @@ function renderProject(project, lang) {
             ? `<p class="project-status">${esc(loc(project.statusNote, lang))}</p>`
             : ""
         }
-        ${project.signup ? signupBlock(project.signup, lang, profile) : ""}
+        ${project.signup ? signupBlock(signup, lang, profile) : ""}
         ${links}
         ${
           project.now
@@ -756,7 +757,7 @@ function renderProject(project, lang) {
             )
             .join("")}</ul>
         </div>
-        ${project.signup ? signupBlock(project.signup, lang, profile, true) : ""}
+        ${project.signup ? signupBlock(signup, lang, profile, true) : ""}
         <nav class="pager" aria-label="Projects">
           ${
             prev
@@ -787,6 +788,48 @@ function renderProject(project, lang) {
     reviewed,
     jsonLd: [projectJsonLd(project, lang)],
     path: `projects/${project.slug}/`,
+  });
+}
+
+function postRow(post, lang) {
+  const external = post.url && /^https?:/i.test(post.url);
+  const title = `<span class="post-title">${esc(loc(post.title, lang))}</span>`;
+  const date = post.date ? `<span class="post-date">${esc(post.date)}</span>` : "";
+  const summary = post.summary ? `<p>${esc(loc(post.summary, lang))}</p>` : "";
+  const inner = `${title}${date}${summary}`;
+  return post.url
+    ? `<li class="post-row"><a href="${esc(post.url)}"${
+        external ? ' rel="noopener"' : ""
+      }>${inner}</a></li>`
+    : `<li class="post-row">${inner}</li>`;
+}
+
+function renderBlog(lang) {
+  const meta = metaFor(lang, "blog");
+  const list = posts.length
+    ? `<ul class="post-list">${posts.map((post) => postRow(post, lang)).join("\n          ")}</ul>`
+    : `<p class="empty-state">${esc(t(strings, "blog.empty", lang))}</p>`;
+  const body = `<section class="section">
+      <div class="wrap">
+        <h1>${esc(t(strings, "blog.heading", lang))}</h1>
+        <p class="lede">${esc(t(strings, "blog.intro", lang))}</p>
+        ${marker(strings, "blog.posts", lang)}
+        ${list}
+        <div class="blog-subscribe">
+          ${marker(strings, "blog.subscribe", lang)}
+          ${signupBlock(signup, lang, profile)}
+        </div>
+      </div>
+    </section>`;
+  return page({
+    lang,
+    path: "blog/",
+    title: meta.title,
+    description: meta.description,
+    body,
+    strings,
+    profile,
+    reviewed,
   });
 }
 
@@ -1208,12 +1251,15 @@ function sitemap() {
     "data/projects.json",
     "data/resume.json",
     "data/profile.json",
+    "data/posts.json",
+    "data/signup.json",
   );
   const entries = [];
   for (const lang of LANGS) {
     entries.push({ loc: canonical(lang.code), lastmod: generatedLastmod, priority: "1.0" });
     entries.push({ loc: canonical(lang.code, "cv/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "projects/"), lastmod: generatedLastmod });
+    entries.push({ loc: canonical(lang.code, "blog/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "hire/"), lastmod: generatedLastmod });
     entries.push({ loc: canonical(lang.code, "demos/"), lastmod: generatedLastmod });
     for (const p of projects) {
@@ -1258,6 +1304,7 @@ function llmsTxt() {
     "## About",
     link(`${BASE}/`, "Home", "profile, bio and flagship work."),
     link(`${BASE}/cv/`, "CV", "education, experience and skills."),
+    link(`${BASE}/blog/`, "Blog", "casual posts and a newsletter."),
     link(`${BASE}/hire/`, "Freelancing", "fixed-price data and automation work, HK$380–1,800."),
     link(`${BASE}/demos/`, "Demos", "working samples: spreadsheet cleanup, extraction, dashboards, agents, lectures."),
     "",
@@ -1319,6 +1366,7 @@ for (const langMeta of LANGS) {
     ["", renderHome(lang)],
     ["cv/", renderCv(lang)],
     ["projects/", renderProjectIndex(lang)],
+    ["blog/", renderBlog(lang)],
     ["hire/", renderHire(lang)],
     ["demos/", renderDemos(lang)],
     ...projects.map((p) => [`projects/${p.slug}/`, renderProject(p, lang)]),

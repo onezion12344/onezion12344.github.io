@@ -152,6 +152,9 @@ function header({ strings, lang, path, profile, home = false }) {
     `<a href="${esc(urlFor(lang, "#business"))}">${esc(
       t(strings, "nav.business", lang),
     )}</a>`,
+    `<a href="${esc(urlFor(lang, "blog/"))}"${
+      path.startsWith("blog") ? ' aria-current="page"' : ""
+    }>${esc(t(strings, "nav.blog", lang))}</a>`,
   ].join("");
 
   return `<header class="site-head">
