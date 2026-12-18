@@ -555,7 +555,15 @@
         }
       ]
     },
-    "rank": 5
+    "rank": 5,
+    "now": {
+      "label": {
+        "en": "Now building: OneDSE →",
+        "zh-Hant": "現在在做：壹 DSE →",
+        "zh-Hans": "现在在做：壹 DSE →"
+      },
+      "url": "/projects/onedse/"
+    }
   },
   {
     "id": "wewrites-site",
@@ -873,6 +881,319 @@
       "width": 1280,
       "height": 720
     }
+  },
+  {
+    "id": "onedse",
+    "slug": "onedse",
+    "group": "flagship",
+    "rank": 4,
+    "year": 2026,
+    "featured": true,
+    "status": "in-progress",
+    "visibility": "public",
+    "cv": false,
+    "title": {
+      "en": "OneDSE — a DSE study platform",
+      "zh-Hant": "壹 DSE / OneDSE——DSE 助學平台",
+      "zh-Hans": "壹 DSE / OneDSE——DSE 助学平台"
+    },
+    "role": {
+      "en": "Designer, Engineer",
+      "zh-Hant": "設計師、工程師",
+      "zh-Hans": "设计师、工程师"
+    },
+    "tags": [
+      "DSE",
+      "Education",
+      "AI agents",
+      "Voice"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Where it started: WeWrites",
+          "zh-Hant": "起點：WeWrites",
+          "zh-Hans": "起点：WeWrites"
+        },
+        "url": "/projects/we-writes/"
+      }
+    ],
+    "summary": {
+      "en": "Teachers carry years of exam knowledge, but they are expensive, have little time per student, and teach a whole class one way. AI is cheap, can be adapted to one student, and answers at once, but is weak on exam-specific knowledge. OneDSE puts the two together.",
+      "zh-Hant": "老師累積多年考試知識，但收費高，每個學生分到嘅時間少，成班亦只有一種教法。AI 成本低、可以按每個學生調整、即刻有回饋，但對考試專門知識較弱。壹 DSE 將兩者放埋一齊。",
+      "zh-Hans": "老师有多年的考试知识，但收费高，分给每个学生的时间少，而且全班只有一种教法。AI 成本低，可以针对每个学生调整，还能立刻给出反馈，但对考试本身的知识掌握较弱。壹 DSE 把两者结合起来。"
+    },
+    "statusNote": {
+      "en": "New site in progress; parts are in internal testing.",
+      "zh-Hant": "新網站開發中；部分功能喺內部測試。",
+      "zh-Hans": "新网站正在开发中；部分功能在内测。"
+    },
+    "signup": {
+      "note": {
+        "en": "Both buttons open your email app, addressed to me. I add you by hand; nothing is tracked.",
+        "zh-Hant": "兩個掣都會開你嘅電郵 app，收件人係我。我人手加你，冇任何追蹤。",
+        "zh-Hans": "这两个按钮会打开你的邮件应用，收件人是我。我会手动添加你，不做任何追踪。"
+      },
+      "actions": [
+        {
+          "label": {
+            "en": "Tell me when it opens",
+            "zh-Hant": "開放時通知我",
+            "zh-Hans": "开放时通知我"
+          },
+          "subject": {
+            "en": "OneDSE early access",
+            "zh-Hant": "OneDSE 開放通知",
+            "zh-Hans": "OneDSE 开放通知"
+          },
+          "body": {
+            "en": "Hi, please tell me when OneDSE opens.",
+            "zh-Hant": "你好，OneDSE 開放時請通知我。",
+            "zh-Hans": "你好，OneDSE 开放时请通知我。"
+          },
+          "primary": true
+        },
+        {
+          "label": {
+            "en": "Subscribe to my blog and newsletter",
+            "zh-Hant": "訂閱我的博客和 newsletter",
+            "zh-Hans": "订阅我的博客和 newsletter"
+          },
+          "subject": {
+            "en": "Subscribe to your blog and newsletter",
+            "zh-Hant": "訂閱博客和 newsletter",
+            "zh-Hans": "订阅博客和 newsletter"
+          },
+          "body": {
+            "en": "Hi, please subscribe me to your blog and newsletter updates.",
+            "zh-Hant": "你好，請將我加入你嘅博客和 newsletter 更新。",
+            "zh-Hans": "你好，请把我加入你的博客和 newsletter 更新。"
+          }
+        }
+      ]
+    },
+    "logo": {
+      "src": "/assets/shots/onedse/onedse-logo.jpg",
+      "width": 530,
+      "height": 530,
+      "alt": {
+        "en": "OneDSE logo: a dark figure in a boat under a red star and a white flag, with birds and the words ONE DSE around the ring",
+        "zh-Hant": "壹 DSE 標誌：紅星同白旗下面，一個深色人影坐喺小艇上，周圍有飛鳥，外圈寫住 ONE DSE",
+        "zh-Hans": "壹 DSE 标志：红星和白旗下面，一个深色人影坐在小船上，周围有飞鸟，外圈写着 ONE DSE"
+      }
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The loop",
+          "zh-Hant": "循環",
+          "zh-Hans": "循环"
+        },
+        "body": [
+          {
+            "en": "One paper runs through four steps, then starts the next one.",
+            "zh-Hant": "一份卷行完四步，就會帶出下一份卷。",
+            "zh-Hans": "一份试卷走完四步，就会带出下一份试卷。"
+          }
+        ],
+        "steps": [
+          {
+            "label": {
+              "en": "Set the paper",
+              "zh-Hant": "出卷",
+              "zh-Hans": "出卷"
+            },
+            "text": {
+              "en": "One run produces a full listening paper — question book, recording, marking scheme and tapescript — calibrated to the exam.",
+              "zh-Hant": "跑一次就出齊一份聆聽卷——試題、錄音、評分參考同 tapescript——按考試程度校準。",
+              "zh-Hans": "运行一次就生成一整套听力试卷——试题、录音、评分参考和 tapescript——按考试要求校准。"
+            }
+          },
+          {
+            "label": {
+              "en": "Mark",
+              "zh-Hant": "批改",
+              "zh-Hans": "批改"
+            },
+            "text": {
+              "en": "Answers are graded with a confidence level. Only the ones the system is unsure about go to a person.",
+              "zh-Hant": "批改會同時畀出信心程度。只有系統唔肯定嘅題目，先會交返畀人。",
+              "zh-Hans": "批改时会同时给出信心程度。只有系统不确定的题目，才会交给人处理。"
+            }
+          },
+          {
+            "label": {
+              "en": "Analyse",
+              "zh-Hant": "分析",
+              "zh-Hans": "分析"
+            },
+            "text": {
+              "en": "The data shows which exam points a student has been weak on over time, not just on one paper.",
+              "zh-Hant": "數據會顯示一個學生長期以來邊啲考點較弱，唔止睇一份卷。",
+              "zh-Hans": "数据会显示一个学生长期哪些考点比较弱，而不只是看一份试卷。"
+            }
+          },
+          {
+            "label": {
+              "en": "Explain",
+              "zh-Hant": "講解",
+              "zh-Hans": "讲解"
+            },
+            "text": {
+              "en": "Every question comes with its reasoning and the exam point it is testing.",
+              "zh-Hant": "每一題都會附上推論過程，同埋嗰題考緊嘅考點。",
+              "zh-Hans": "每道题都会附上推理过程，以及这道题考查的考点。"
+            }
+          }
+        ],
+        "loop": {
+          "en": "↺ Back to setting the paper, aimed at those weak points.",
+          "zh-Hant": "↺ 返去出卷，針對呢啲弱點。",
+          "zh-Hans": "↺ 回到出卷，针对这些薄弱点。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Speaking (Paper 4)",
+          "zh-Hant": "口語（Paper 4）",
+          "zh-Hans": "口语（Paper 4）"
+        },
+        "body": [
+          {
+            "en": "A practice room for the Paper 4 group discussion. The examiner is pre-recorded, so the rules never drift; the other candidate is generated live; and the report afterwards quotes the student's own sentences.",
+            "zh-Hant": "Paper 4 小組討論嘅練習房。考官係預先錄音，所以規則唔會走樣；另一位考生即時生成；做完之後嘅報告，會引用學生自己講過嘅句子。",
+            "zh-Hans": "Paper 4 小组讨论的练习室。考官是预先录好的，所以规则不会走样；另一位考生实时生成；事后的报告会引用学生自己说过的话。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Direction",
+          "zh-Hant": "方向",
+          "zh-Hans": "方向"
+        },
+        "label": {
+          "en": "Not finished",
+          "zh-Hant": "未完成",
+          "zh-Hans": "未完成"
+        },
+        "body": [
+          {
+            "en": "The direction is a full DSE study agent, looking at the HKUDS DeepTutor framework as a possible base. This part is not finished.",
+            "zh-Hant": "方向係做一個完整嘅 DSE 學習 agent，正考慮以 HKUDS 嘅 DeepTutor 框架做基礎。呢部分仲未完成。",
+            "zh-Hans": "方向是做一个完整的 DSE 学习 agent，正在考虑以 HKUDS 的 DeepTutor 框架为基础。这部分还没有完成。"
+          }
+        ]
+      }
+    ],
+    "media": {
+      "poster": "/assets/shots/onedse/marking-review-confidence.png",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "en": "Marking Deck review for one student: each question with the answer key, lenient and strict judgments, and a change button, beside the scanned answer sheet (sample data)",
+        "zh-Hant": "登分台逐題覆核一個學生：每題有參考答案、寬鬆判同嚴格判，仲有改分掣，旁邊係掃描答卷（示範資料）",
+        "zh-Hans": "登分台逐题复核一个学生：每题有参考答案、宽松判和严格判，还有改分按钮，旁边是扫描答卷（示范数据）"
+      },
+      "caption": {
+        "en": "Marking Deck: graded by confidence, with the uncertain questions left for a person to decide (sample data)",
+        "zh-Hant": "登分台：按信心程度批改，唔肯定嘅題目留返畀人決定（示範資料）",
+        "zh-Hans": "登分台：按信心程度批改，不确定的题目留给人来决定（示范数据）"
+      },
+      "galleryLayout": "interfaces",
+      "more": [
+        {
+          "src": "/assets/shots/onedse/marking-workbench.png",
+          "width": 1440,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "Drill Deck analytics: a score-trend line over seven attempts, score by task, and exam-point strength bars (sample data)",
+            "zh-Hant": "刷題台數據：七次交卷嘅得分趨勢、分 task 得分，同考點強弱橫條圖（示範資料）",
+            "zh-Hans": "刷题台数据：七次交卷的得分趋势、分 task 得分，和考点强弱条形图（示范数据）"
+          },
+          "caption": {
+            "en": "Analyse: long-term weak exam points across papers (sample data)",
+            "zh-Hant": "分析：跨卷睇長期較弱嘅考點（示範資料）",
+            "zh-Hans": "分析：跨试卷查看长期薄弱的考点（示范数据）"
+          }
+        },
+        {
+          "src": "/assets/shots/onedse/drill-question-feedback.png",
+          "width": 1440,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "Drill question page: a reading passage on the left and a question with the correct answer, the student's answer and common mistakes on the right (sample data)",
+            "zh-Hant": "刷題頁：左邊係閱讀篇章，右邊係題目、正確答案、學生寫嘅答案同常見失分（示範資料）",
+            "zh-Hans": "刷题页：左边是阅读文章，右边是题目、正确答案、学生写的答案和常见失分（示范数据）"
+          },
+          "caption": {
+            "en": "Explain: the reasoning and common mistakes for each question (sample data)",
+            "zh-Hant": "講解：每題嘅推論同常見失分（示範資料）",
+            "zh-Hans": "讲解：每道题的推理和常见失分（示范数据）"
+          }
+        },
+        {
+          "src": "/assets/shots/onedse/speaking-session.png",
+          "width": 1440,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "Speaking Studio live room: the examiner's prompt, another candidate's replies and the student's own turns, with timers at the top (sample data)",
+            "zh-Hant": "Speaking Studio 即時房間：考官提示、另一位考生嘅回應同學生自己嘅發言，頂部有時計（示範資料）",
+            "zh-Hans": "Speaking Studio 实时房间：考官提示、另一位考生的回应和学生自己的发言，顶部有计时（示范数据）"
+          },
+          "caption": {
+            "en": "Speaking (Paper 4): the examiner is pre-recorded; Candidate B is generated live (sample data)",
+            "zh-Hant": "口語（Paper 4）：考官預先錄音；Candidate B 即時生成（示範資料）",
+            "zh-Hans": "口语（Paper 4）：考官预先录好；Candidate B 实时生成（示范数据）"
+          }
+        },
+        {
+          "src": "/assets/shots/onedse/speaking-report.png",
+          "width": 1440,
+          "height": 900,
+          "gallery": true,
+          "alt": {
+            "en": "Practice Report: scores by dimension with the student's own sentences quoted and marked (sample data)",
+            "zh-Hant": "練習報告：按維度評分，引用學生自己講過嘅句子並加上標記（示範資料）",
+            "zh-Hans": "练习报告：按维度评分，引用学生自己说过的话并加上标记（示范数据）"
+          },
+          "caption": {
+            "en": "Afterwards: a report that quotes the student's own words (sample data)",
+            "zh-Hant": "做完之後：一份引用學生自己原話嘅報告（示範資料）",
+            "zh-Hans": "做完之后：一份引用学生自己原话的报告（示范数据）"
+          }
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "text": {
+          "en": "Paper generation and marking are live in WeWrites",
+          "zh-Hant": "出卷同批改已經喺 WeWrites 上線",
+          "zh-Hans": "出卷和批改已在 WeWrites 上线"
+        },
+        "source": "owner, 2026-12-03"
+      },
+      {
+        "text": {
+          "en": "Screenshots show sample data from a demo workspace",
+          "zh-Hant": "截圖係示範工作區嘅示範資料",
+          "zh-Hans": "截图是演示工作区的示范数据"
+        },
+        "source": "studio-work, 2026-12-18"
+      },
+      {
+        "text": {
+          "en": "New site in progress; parts in internal testing",
+          "zh-Hant": "新網站開發中；部分功能喺內部測試",
+          "zh-Hans": "新网站正在开发中；部分功能在内测"
+        },
+        "source": "owner, 2026-12-18"
+      }
+    ]
   },
   {
     "id": "comp2119-lectures",

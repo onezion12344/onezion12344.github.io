@@ -622,6 +622,60 @@ function projectOverview(project, lang) {
             `<li class="highlight"><p>${esc(loc(h, lang))}</p></li>`).join("")}</ul>`;
 }
 
+// Sign-up buttons are plain mailto links: no third-party service, no script,
+// no tracking. The owner adds each visitor by hand.
+function signupBlock(signup, lang, profile, atEnd = false) {
+  if (!profile.email) {
+    throw new BuildError("profile.email is empty; the sign-up buttons need an address");
+  }
+  const actions = signup.actions
+    .map((a) => {
+      const href = `mailto:${profile.email}?subject=${encodeURIComponent(
+        loc(a.subject, lang),
+      )}&body=${encodeURIComponent(loc(a.body, lang))}`;
+      return `<a class="btn${a.primary ? " btn-solid" : ""}" href="${esc(href)}">${esc(
+        loc(a.label, lang),
+      )}</a>`;
+    })
+    .join("");
+  return `<div class="signup${atEnd ? " signup--end" : ""}">
+          <p class="signup-actions">${actions}</p>
+          <p class="signup-note">${esc(loc(signup.note, lang))}</p>
+        </div>`;
+}
+
+// Project-specific sections in place of the standard what/why/highlights
+// overview, for pages whose story is a sequence or a status rather than a spec.
+function projectSections(project, lang) {
+  return project.sections
+    .map((s) => {
+      const label = s.label
+        ? `<p class="section-label"><span class="badge">${esc(loc(s.label, lang))}</span></p>`
+        : "";
+      const steps = s.steps?.length
+        ? `<ol class="flow">${s.steps
+            .map(
+              (step) =>
+                `<li><h3>${esc(loc(step.label, lang))}</h3><p>${esc(
+                  loc(step.text, lang),
+                )}</p></li>`,
+            )
+            .join("")}</ol>`
+        : "";
+      const loop = s.loop ? `<p class="flow-loop">${esc(loc(s.loop, lang))}</p>` : "";
+      return `<section class="project-part">
+          <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(
+            loc(s.heading, lang),
+          )}</h2>
+          ${label}
+          ${paragraphs(s.body ?? [], lang)}
+          ${steps}
+          ${loop}
+        </section>`;
+    })
+    .join("\n          ");
+}
+
 function renderProject(project, lang) {
   const title = loc(project.title, lang);
   const description = loc(project.summary, lang);
@@ -646,6 +700,15 @@ function renderProject(project, lang) {
         <p class="back"><a href="${esc(urlFor(lang, "projects/"))}">← ${esc(
           t(strings, "project.back", lang),
         )}</a></p>
+        ${
+          project.logo
+            ? `<img class="project-mark" src="${esc(project.logo.src)}" width="${
+                project.logo.width ?? 72
+              }" height="${project.logo.height ?? 72}" loading="lazy" decoding="async" alt="${esc(
+                loc(project.logo.alt, lang),
+              )}">`
+            : ""
+        }
         <h1>${esc(title)}</h1>
         ${project.writeup ? "" : `<p class="lede">${esc(description)}</p>`}
         <dl class="facts">
@@ -661,11 +724,30 @@ function renderProject(project, lang) {
             t(strings, `visibility.${project.visibility}`, lang),
           )}</span></dd></div>
         </dl>
+        ${
+          project.statusNote
+            ? `<p class="project-status">${esc(loc(project.statusNote, lang))}</p>`
+            : ""
+        }
+        ${project.signup ? signupBlock(project.signup, lang, profile) : ""}
         ${links}
+        ${
+          project.now
+            ? `<p class="project-now"><a href="${esc(project.now.url)}">${esc(
+                loc(project.now.label, lang),
+              )}</a></p>`
+            : ""
+        }
         ${project.writeup ? projectWriteup(project.writeup, lang) : ""}
         ${stillBlock(project, lang)}
         <div class="prose">
-          ${project.writeup ? "" : projectOverview(project, lang)}
+          ${
+            project.sections?.length
+              ? projectSections(project, lang)
+              : project.writeup
+                ? ""
+                : projectOverview(project, lang)
+          }
           <h2 class="marker"><span class="hash" aria-hidden="true">#</span>${esc(t(strings, "project.evidence", lang))}</h2>
           <ul class="evidence">${project.evidence
             .map(
@@ -674,6 +756,7 @@ function renderProject(project, lang) {
             )
             .join("")}</ul>
         </div>
+        ${project.signup ? signupBlock(project.signup, lang, profile, true) : ""}
         <nav class="pager" aria-label="Projects">
           ${
             prev

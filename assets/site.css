@@ -586,6 +586,87 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   margin: 0 0 var(--sp-5);
 }
 
+.project-mark {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 0 var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project-status {
+  margin: 0 0 var(--sp-5);
+  max-width: 62ch;
+  color: var(--muted);
+  font: var(--font-body);
+}
+
+/* Two mailto buttons and one line saying what they do; repeated at the end. */
+.signup {
+  margin: 0 0 var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.signup--end { margin: var(--sp-6) 0 0; }
+
+.signup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+}
+
+.signup-note {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font: var(--font-caption);
+}
+
+.project-now { margin: 0 0 var(--sp-4); font: var(--font-status); }
+.project-now a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.project-now a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+.project-part { margin: 0 0 var(--sp-6); }
+.project-part:last-child { margin-bottom: 0; }
+.prose .project-part > .marker { margin-top: 0; }
+.prose .section-label { margin: 0 0 var(--sp-4); }
+
+/* A sequence of steps, numbered down the left, ending in a loop line. */
+.flow { list-style: none; counter-reset: flow; margin: 0 0 var(--sp-4); padding: 0; }
+
+.flow li {
+  position: relative;
+  counter-increment: flow;
+  padding: var(--sp-4) 0 var(--sp-4) 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.flow li::before {
+  content: counter(flow);
+  position: absolute;
+  left: 0;
+  top: calc(var(--sp-4) + 2px);
+  color: var(--muted);
+  font: var(--font-status);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow h3 { font: var(--font-h3-sm); margin: 0 0 var(--sp-1); }
+.prose .flow p { margin: 0; color: var(--muted); max-width: 62ch; }
+.prose .flow-loop { margin: 0; color: var(--muted); font: var(--font-status); }
+
 .still { margin: 0 0 var(--sp-6); padding: 0; }
 
 .still img {
