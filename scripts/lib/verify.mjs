@@ -59,3 +59,18 @@ export function checkNoindex(dist, files) {
     return !/name="robots"[^>]*noindex/i.test(fs.readFileSync(abs, "utf8"));
   });
 }
+
+const BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
+
+/** Generated pages must carry the Cloudflare Web Analytics beacon exactly once. */
+export function checkBeacon(dist, files) {
+  const fails = [];
+  for (const rel of files) {
+    const abs = path.join(dist, rel);
+    if (!fs.existsSync(abs)) continue;
+    const html = fs.readFileSync(abs, "utf8");
+    const count = html.split(BEACON_SRC).length - 1;
+    if (count !== 1) fails.push(`${rel} (beacon x${count})`);
+  }
+  return fails;
+}

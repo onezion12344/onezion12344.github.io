@@ -344,8 +344,8 @@
       "zh-Hant": "© {year} Harry OneZion"
     },
     "footer.built": {
-      "en": "Built from data/ — no framework, no analytics, no cookies.",
-      "zh-Hant": "由 data/ 生成——沒有框架、沒有分析、沒有 cookie。"
+      "en": "Built from data/ — no framework, no cookies; cookieless Cloudflare Web Analytics counts visits.",
+      "zh-Hant": "由 data/ 生成——沒有框架、沒有 cookie；瀏覽用無 cookie 的 Cloudflare Web Analytics 統計。"
     },
     "footer.translation": {
       "en": "The two Chinese versions are written separately: Traditional for Hong Kong, Simplified in Mandarin. They differ in wording, not only in characters.",
