@@ -21,10 +21,94 @@
   --scrim-soft: rgb(0 0 0 / 38%);
   --scrim-faint: rgb(0 0 0 / 18%);
 
-  /* type */
-  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  /* type family — one family for every text role. Roles differ by size,
+   * weight, letter-spacing and layout, never by family. System fonts only:
+   * no webfont is requested. Mono is reserved for code, file paths and
+   * terminal text. */
+  --family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  /* Legacy names resolve to the one family so older pages keep working. */
+  --ui: var(--family);
+  --serif: var(--family);
+
+  /* type roles: size / weight / line-height / letter-spacing */
+  --fs-display: clamp(2.5rem, 7vw, 4rem);
+  --fw-display: 600;
+  --lh-display: 1.04;
+  --ls-display: -.03em;
+
+  --fs-h1: clamp(1.85rem, 2.8vw, 2.25rem);
+  --fw-h1: 600;
+  --lh-h1: 1.15;
+  --ls-h1: -.02em;
+
+  --fs-h2: 1.5rem;
+  --fw-h2: 600;
+  --lh-h2: 1.25;
+  --ls-h2: -.015em;
+
+  --fs-h3: 1.25rem;
+  --fw-h3: 600;
+  --lh-h3: 1.25;
+  --ls-h3: 0;
+  --fs-h3-sm: 1.125rem;
+  --lh-h3-sm: 1.3;
+
+  --fs-body: 1rem;
+  --fw-body: 400;
+  --lh-body: 1.65;
+  --ls-body: 0;
+
+  --fs-lede: 1.125rem;
+  --fw-lede: 400;
+  --lh-lede: 1.55;
+  --ls-lede: 0;
+
+  /* brand: header wordmark weight; the home hero name keeps that weight but
+   * has its own tighter tracking and size so it stays on one line beside the
+   * avatar. */
+  --fw-brand: 600;
+  --ls-brand: .08em;
+  --fs-hero: clamp(2.5rem, 7vw, 4rem);
+  --ls-hero: .01em;
+
+  /* label: uppercase UI labels — nav, kickers, chips, badges, buttons */
+  --fs-label: .75rem;
+  --fw-label: 600;
+  --lh-label: 1.4;
+  --ls-label: .08em;
+
+  /* status: state hints, dates, counts, aligned metadata */
+  --fs-status: .8125rem;
+  --fw-status: 500;
+  --lh-status: 1.45;
+  --ls-status: .04em;
+
+  /* caption: notes, figcaptions, roles, source lines, footer metadata */
+  --fs-caption: .85rem;
+  --fw-caption: 400;
+  --lh-caption: 1.5;
+  --ls-caption: .01em;
+
+  /* code: code blocks, inline code, file paths, terminal text only */
+  --fs-code: .8125rem;
+  --fw-code: 400;
+  --lh-code: 1.55;
+  --ls-code: 0;
+
+  /* role shorthands */
+  --font-display: var(--fw-display) var(--fs-display)/var(--lh-display) var(--family);
+  --font-h1: var(--fw-h1) var(--fs-h1)/var(--lh-h1) var(--family);
+  --font-h2: var(--fw-h2) var(--fs-h2)/var(--lh-h2) var(--family);
+  --font-h3: var(--fw-h3) var(--fs-h3)/var(--lh-h3) var(--family);
+  --font-h3-sm: var(--fw-h3) var(--fs-h3-sm)/var(--lh-h3-sm) var(--family);
+  --font-body: var(--fw-body) var(--fs-body)/var(--lh-body) var(--family);
+  --font-lede: var(--fw-lede) var(--fs-lede)/var(--lh-lede) var(--family);
+  --font-label: var(--fw-label) var(--fs-label)/var(--lh-label) var(--family);
+  --font-status: var(--fw-status) var(--fs-status)/var(--lh-status) var(--family);
+  --font-caption: var(--fw-caption) var(--fs-caption)/var(--lh-caption) var(--family);
+  --font-code: var(--fw-code) var(--fs-code)/var(--lh-code) var(--mono);
 
   /* shape and rhythm */
   --radius: 2px;
@@ -61,6 +145,13 @@
 *::after { box-sizing: border-box; }
 
 /* ---------- base elements ---------- */
+
+body { font: var(--font-body); }
+
+code,
+kbd,
+samp,
+pre { font-family: var(--mono); }
 
 button,
 input,
@@ -104,9 +195,9 @@ td { text-align: left; vertical-align: top; }
 
 th {
   color: var(--muted);
-  font: 11px var(--mono);
-  font-weight: 400;
-  letter-spacing: .06em;
+  font: var(--font-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -123,20 +214,23 @@ th {
   display: inline-block;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1px 6px;
+  padding: 2px 7px;
   color: var(--muted);
-  font: 10px var(--mono);
+  font: var(--font-label);
+  letter-spacing: var(--ls-status);
+  text-transform: none;
 }
 
 .badge {
   display: inline-block;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 0 5px;
+  padding: 1px 6px;
   color: var(--muted);
-  font: 10px var(--mono);
+  font: var(--font-status);
+  font-weight: var(--fw-label);
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: var(--ls-label);
 }
 
 /* 中 / EN switch, mounted by i18n.js into [data-lang-toggle]. */
@@ -144,7 +238,7 @@ th {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
-  font: 10px var(--mono);
+  font: var(--font-label);
   color: var(--muted);
 }
 

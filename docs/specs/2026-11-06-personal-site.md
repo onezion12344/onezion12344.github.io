@@ -199,9 +199,10 @@ extensions live in `assets/site.css` and add no new colours.
 Dark (default) and light palettes exactly as in `tokens.css`; light also applies via
 `@media (prefers-color-scheme: light)` when no `data-theme` is set.
 
-- Type: `--ui` 16 px/1.65 body; `--serif` for display headlines **and** every
-  section heading; `--mono` for labels, dates, stack tags and metadata, never
-  below 12 px.
+- Type: one family for every text role (`--family`, the system sans stack with CJK
+  fallbacks); roles are size/weight/letter-spacing tokens (`display`, `h1`–`h3`,
+  `body`, `lede`, `label`, `status`, `caption`), never smaller than 12 px for
+  labels. `--mono` only for code, file paths and aligned terminal data.
 - `--radius: 2px`; 1 px hairlines only; spacing scale 4/8/12/16/24/32.
 - **No accent colour.** Emphasis is inversion: text on background, background on text.
 - Existing `.card`, `.chip`, `.badge`, `.lang-toggle` reused.
