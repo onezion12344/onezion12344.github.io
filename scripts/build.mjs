@@ -1098,6 +1098,7 @@ function write(relPath, contents) {
 function copyLegacy() {
   const legacyFiles = [
     "advx-research.html",
+    "blog/education-ai/index.html",
     "builder-profile.html",
     "casual-research.html",
     "hku-leave-of-absence-max-registration-report.html",
