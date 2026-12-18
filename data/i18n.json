@@ -37,6 +37,16 @@
       "zh-Hant": "Harry OneZion 交過或者自己整嘅每一個項目——每項都附網址、倉，或者老實講明只喺我部機度行。",
       "zh-Hans": "Harry OneZion 交过或者自己做的每一个项目——每一项都附网址、仓库，或者老实说明只在我自己的机器上跑。"
     },
+    "meta.title.blog": {
+      "en": "Blog — Harry OneZion",
+      "zh-Hant": "博客 — Harry OneZion",
+      "zh-Hans": "博客 — Harry OneZion"
+    },
+    "meta.desc.blog": {
+      "en": "Casual posts and a newsletter from Harry OneZion.",
+      "zh-Hant": "Harry OneZion 嘅隨筆同 newsletter。",
+      "zh-Hans": "Harry OneZion 的随笔和 newsletter。"
+    },
     "meta.title.project": {
       "en": "{title} — Harry OneZion",
       "zh-Hant": "{title} — Harry OneZion"
@@ -439,6 +449,36 @@
       "en": "Business",
       "zh-Hant": "業務",
       "zh-Hans": "业务"
+    },
+    "nav.blog": {
+      "en": "Blog",
+      "zh-Hant": "博客",
+      "zh-Hans": "博客"
+    },
+    "blog.heading": {
+      "en": "Blog",
+      "zh-Hant": "博客",
+      "zh-Hans": "博客"
+    },
+    "blog.intro": {
+      "en": "Things I am building, breaking and learning, written down when there is something worth saying. There is also a newsletter.",
+      "zh-Hant": "寫低我整緊、撞緊板同學緊嘅嘢，有值得講嘅先寫。另外仲有一份 newsletter。",
+      "zh-Hans": "写下我正在做、正在踩坑和正在学的东西，有值得说的才写。另外还有一份 newsletter。"
+    },
+    "blog.posts": {
+      "en": "Posts",
+      "zh-Hant": "文章",
+      "zh-Hans": "文章"
+    },
+    "blog.empty": {
+      "en": "No posts yet.",
+      "zh-Hant": "暫時未有文章。",
+      "zh-Hans": "暂时还没有文章。"
+    },
+    "blog.subscribe": {
+      "en": "Subscribe",
+      "zh-Hant": "訂閱",
+      "zh-Hans": "订阅"
     },
     "section.business": {
       "en": "business",
