@@ -316,12 +316,19 @@ function renderHome(lang) {
       <div class="wrap">
         ${marker(strings, "section.about", lang)}
         <div class="hero-top">
-          <picture>
-            <source srcset="/assets/onezion-avatar.webp" type="image/webp">
-            <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
-              loc(profile.photoAlt, lang),
+          <div class="hero-avatar">
+            <a class="hero-avatar-link" href="/projects/yellow-sheep-voyage/" aria-label="${esc(
+              t(strings, "home.playGame", lang),
             )}">
-          </picture>
+              <picture>
+                <source srcset="/assets/onezion-avatar.webp" type="image/webp">
+                <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
+                  loc(profile.photoAlt, lang),
+                )}">
+              </picture>
+              <span class="hero-avatar-hint">${esc(t(strings, "home.playGameHint", lang))}</span>
+            </a>
+          </div>
           <div>
             <h1>${esc(loc(profile.name, lang))}</h1>
             <p class="headline">${esc(loc(profile.headline, lang))}</p>
@@ -1427,6 +1434,13 @@ Sitemap: ${BASE}/sitemap.xml
 write(".nojekyll", "");
 copyLegacy();
 fs.cpSync(path.join(ROOT, "yellow-sheep"), path.join(DIST, "yellow-sheep"), { recursive: true });
+// The Yellow Sheep sailing game is one self-contained HTML file with no
+// external requests; ship the folder untouched under a stable path.
+fs.cpSync(
+  path.join(ROOT, "projects/yellow-sheep-voyage"),
+  path.join(DIST, "projects/yellow-sheep-voyage"),
+  { recursive: true },
+);
 // Working demo previews. They are self-contained static pages, unindexed, and
 // share the site's tokens rather than the generated three-language shell; the
 // /demos/ index itself is generated from data/demos.json above.

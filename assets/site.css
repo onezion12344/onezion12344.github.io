@@ -295,6 +295,46 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   animation: reveal 400ms ease both;
 }
 
+/* The hero avatar opens the Yellow Sheep sailing game. The caption stays
+ * visible without hover because touch screens have none; the link reads as
+ * the illustration, not as a text link. */
+.hero-avatar { flex: none; width: 176px; }
+
+.hero-avatar-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.hero-avatar-link picture { display: block; }
+
+.hero-avatar-link .avatar {
+  display: block;
+  transition: border-color .2s ease;
+}
+
+.hero-avatar-link:hover .avatar,
+.hero-avatar-link:focus-visible .avatar { border-color: var(--line-strong); }
+
+.hero-avatar-hint {
+  margin-top: var(--sp-2);
+  font: var(--font-label);
+  letter-spacing: var(--ls-label);
+  color: var(--muted);
+  text-align: center;
+  transition: color .2s ease;
+}
+
+.hero-avatar-link:hover .hero-avatar-hint,
+.hero-avatar-link:focus-visible .hero-avatar-hint { color: var(--text); }
+
+.hero-avatar-link:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
 @keyframes reveal {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
@@ -1143,6 +1183,7 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   .head-tools { margin-left: auto; padding-left: var(--sp-3); border-left: 0; }
   .hero-top { flex-direction: column; gap: var(--sp-4); }
   .avatar { width: 136px; height: 136px; }
+  .hero-avatar { width: 136px; }
   .marker { font-size: 1.85rem; }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
   /* The summary is a paragraph, not a caption. Held inside the text column it

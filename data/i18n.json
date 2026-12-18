@@ -135,6 +135,16 @@
       "en": "{n} projects, all self-run",
       "zh-Hant": "{n} 個項目，全部自己做"
     },
+    "home.playGame": {
+      "en": "Play 黄羊航海者 · 听潮归航",
+      "zh-Hant": "玩《黃羊航海者 · 聽潮歸航》",
+      "zh-Hans": "玩《黄羊航海者 · 听潮归航》"
+    },
+    "home.playGameHint": {
+      "en": "Click the sheep to sail →",
+      "zh-Hant": "點擊黃羊，出海 →",
+      "zh-Hans": "点击黄羊，出海 →"
+    },
     "hire.doneLabel": {
       "en": "Done means",
       "zh-Hant": "完成的意思"
