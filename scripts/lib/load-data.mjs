@@ -10,6 +10,9 @@ export const ROOT = path.resolve(import.meta.dirname, "../..");
 export const DATA = path.join(ROOT, "data");
 export const DIST = path.join(ROOT, "dist");
 
+/** The blog has exactly three post types; data/posts.json entries carry `type`. */
+export const BLOG_TYPES = ["notes", "reflections", "news"];
+
 function readJson(name) {
   const raw = fs.readFileSync(path.join(DATA, name), "utf8");
   try {
@@ -49,6 +52,29 @@ export function loadData() {
 
   if (!Array.isArray(posts)) {
     throw new BuildError("data/posts.json must be a JSON array");
+  }
+  posts.forEach((post, i) => {
+    if (!post || typeof post !== "object" || Array.isArray(post)) {
+      throw new BuildError(`data/posts.json[${i}] must be an object`);
+    }
+    if (!BLOG_TYPES.includes(post.type)) {
+      throw new BuildError(
+        `data/posts.json[${i}].type must be one of: ${BLOG_TYPES.join(", ")} (got ${JSON.stringify(post.type)})`,
+      );
+    }
+  });
+  posts.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+  if (!signup || typeof signup !== "object" || typeof signup.endpoint !== "string") {
+    throw new BuildError("data/signup.json must have a string endpoint");
+  }
+  if (!signup.lists || typeof signup.lists !== "object" || Array.isArray(signup.lists)) {
+    throw new BuildError("data/signup.json must have a lists object");
+  }
+  for (const [id, list] of Object.entries(signup.lists)) {
+    if (!list || typeof list !== "object" || typeof list.project !== "string") {
+      throw new BuildError(`data/signup.json lists.${id} must have a string project`);
+    }
   }
 
   if (problems.length) {

@@ -604,7 +604,8 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   font: var(--font-body);
 }
 
-/* Two mailto buttons and one line saying what they do; repeated at the end. */
+/* Inline subscription form (OneDSE open notice, blog); repeated at the end of
+ * the OneDSE page. The input reuses the button height, border and radius. */
 .signup {
   margin: 0 0 var(--sp-5);
   padding: var(--sp-4) 0;
@@ -614,18 +615,74 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 
 .signup--end { margin: var(--sp-6) 0 0; }
 
-.signup-actions {
+.signup-form { max-width: 34rem; }
+
+.signup-label {
+  display: block;
+  margin: 0 0 var(--sp-1);
+  color: var(--muted);
+  font: var(--font-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.signup-row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
+  align-items: stretch;
   margin: 0 0 var(--sp-2);
 }
+
+.signup-input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: var(--font-body);
+}
+
+.signup-input::placeholder { color: var(--dim); }
+.signup-input:hover { border-color: var(--text); }
+.signup-input[aria-invalid="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+
+.signup-submit { white-space: nowrap; }
+.signup-submit:disabled { opacity: .55; cursor: default; }
+.signup-submit:disabled:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.signup-form[data-state="loading"] .signup-submit { cursor: progress; }
 
 .signup-note {
   margin: 0;
   max-width: 62ch;
   color: var(--muted);
   font: var(--font-caption);
+}
+
+.signup-status {
+  margin: var(--sp-2) 0 0;
+  max-width: 62ch;
+  color: var(--text);
+  font: var(--font-status);
+}
+
+.signup-status:empty { display: none; }
+.signup-status[data-state="error"],
+.signup-status[data-state="success"] {
+  padding-left: var(--sp-2);
+  border-left: 2px solid var(--text);
+}
+
+.signup-form[data-state="error"] .signup-input { border-color: var(--text); }
+.signup-form[data-state="success"] .signup-input,
+.signup-form[data-state="success"] .signup-submit { opacity: .55; }
+
+@media (max-width: 520px) {
+  .signup-input,
+  .signup-submit { flex-basis: 100%; width: 100%; }
 }
 
 .project-now { margin: 0 0 var(--sp-4); font: var(--font-status); }
@@ -669,6 +726,31 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 
 /* ---------- blog ---------- */
 
+.post-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+}
+
+.post-filter {
+  min-height: 36px;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  background: none;
+}
+
+.post-filter:hover { color: var(--text); border-color: var(--line-strong); }
+.post-filter[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.filter-count { color: var(--dim); font-variant-numeric: tabular-nums; }
+.post-filter[aria-pressed="true"] .filter-count { color: inherit; opacity: .7; }
+
 .post-list {
   list-style: none;
   margin: 0 0 var(--sp-5);
@@ -677,6 +759,7 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 }
 
 .post-row { border-bottom: 1px solid var(--line); }
+.post-row[hidden] { display: none; }
 
 .post-row a {
   display: block;
@@ -688,6 +771,14 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
 
 .post-title { display: block; font: var(--font-h3-sm); }
 
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
 .post-date {
   display: block;
   margin-top: var(--sp-1);
@@ -696,12 +787,17 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   font-variant-numeric: tabular-nums;
 }
 
+.post-meta .post-date { display: inline; margin-top: 0; }
+.post-type { text-transform: none; letter-spacing: var(--ls-status); }
+
 .post-row p { margin: var(--sp-1) 0 0; color: var(--muted); max-width: 62ch; }
 
 .empty-state {
   margin: 0 0 var(--sp-5);
   color: var(--muted);
 }
+
+.empty-state[hidden] { display: none; }
 
 .blog-subscribe { margin-top: var(--sp-6); }
 

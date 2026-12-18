@@ -26,7 +26,7 @@ import {
   tagChips,
   urlFor,
 } from "./lib/render.mjs";
-import { DIST, ROOT, loadData } from "./lib/load-data.mjs";
+import { BLOG_TYPES, DIST, ROOT, loadData } from "./lib/load-data.mjs";
 import { checkLinks, checkNoindex } from "./lib/verify.mjs";
 
 const { profile, resume, projects, hire, demos, posts, signup, strings, reviewed, todos } =
@@ -623,27 +623,147 @@ function projectOverview(project, lang) {
             `<li class="highlight"><p>${esc(loc(h, lang))}</p></li>`).join("")}</ul>`;
 }
 
-// Sign-up buttons are plain mailto links: no third-party service, no script,
-// no tracking. The owner adds each visitor by hand.
-function signupBlock(signup, lang, profile, atEnd = false) {
-  if (!profile.email) {
-    throw new BuildError("profile.email is empty; the sign-up buttons need an address");
-  }
-  const actions = signup.actions
-    .map((a) => {
-      const href = `mailto:${profile.email}?subject=${encodeURIComponent(
-        loc(a.subject, lang),
-      )}&body=${encodeURIComponent(loc(a.body, lang))}`;
-      return `<a class="btn${a.primary ? " btn-solid" : ""}" href="${esc(href)}">${esc(
-        loc(a.label, lang),
-      )}</a>`;
-    })
-    .join("");
+// Inline subscription form shared by the OneDSE page and the blog. The list
+// and project are explicit; the endpoint is the one configurable constant in
+// data/signup.json (`endpoint`), emitted here as SIGNUP_ENDPOINT.
+function signupBlock(signup, listId, lang, source, atEnd = false) {
+  const list = signup.lists[listId];
+  if (!list) throw new BuildError(`Unknown signup list: ${listId}`);
+  const uid = `signup-${listId}-${atEnd ? "end" : "top"}`;
   return `<div class="signup${atEnd ? " signup--end" : ""}">
-          <p class="signup-actions">${actions}</p>
-          <p class="signup-note">${esc(loc(signup.note, lang))}</p>
+          <form class="signup-form" data-subscribe-form data-list="${esc(listId)}" data-project="${esc(list.project)}" data-source="${esc(source)}" data-locale="${esc(lang)}" data-success="${esc(loc(list.success, lang))}" data-error="${esc(loc(list.error, lang))}" data-invalid="${esc(loc(list.invalid, lang))}" novalidate>
+            <label class="signup-label" for="${esc(uid)}">${esc(t(strings, "signup.emailLabel", lang))}</label>
+            <div class="signup-row">
+              <input class="signup-input" id="${esc(uid)}" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="${esc(t(strings, "signup.placeholder", lang))}" required aria-describedby="${esc(uid)}-note ${esc(uid)}-status">
+              <button class="btn btn-solid signup-submit" type="submit" data-sending-label="${esc(t(strings, "signup.sending", lang))}">${esc(loc(list.button, lang))}</button>
+            </div>
+            <p class="signup-note" id="${esc(uid)}-note">${esc(loc(list.note, lang))}</p>
+            <p class="signup-status" id="${esc(uid)}-status" role="status" aria-live="polite"></p>
+          </form>
         </div>`;
 }
+
+function signupScript(endpoint) {
+  const endpointJson = JSON.stringify(endpoint || "").replace(/</g, "\\u003c");
+  return `<script>(function(){
+var SIGNUP_ENDPOINT = ${endpointJson};
+var EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+var forms = [].slice.call(document.querySelectorAll("[data-subscribe-form]"));
+function setStatus(form, status, message, state) {
+  status.textContent = message;
+  if (state) {
+    form.setAttribute("data-state", state);
+    status.setAttribute("data-state", state);
+  } else {
+    form.removeAttribute("data-state");
+    status.removeAttribute("data-state");
+  }
+}
+forms.forEach(function(form){
+  var input = form.querySelector("input[type=email]");
+  var button = form.querySelector("button[type=submit]");
+  var status = form.querySelector(".signup-status");
+  if (!input || !button || !status) return;
+  var label = button.textContent;
+  var sendingLabel = button.getAttribute("data-sending-label") || label;
+  var busy = false;
+  function resetControls() {
+    input.readOnly = false;
+    input.disabled = false;
+    button.disabled = false;
+    button.textContent = label;
+    form.removeAttribute("aria-busy");
+  }
+  input.addEventListener("input", function(){
+    if (input.getAttribute("aria-invalid") === "true") {
+      input.removeAttribute("aria-invalid");
+      if (form.getAttribute("data-state") === "error") setStatus(form, status, "", "");
+    }
+  });
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+    if (busy || form.getAttribute("data-state") === "success") return;
+    var email = input.value.trim();
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
+      input.setAttribute("aria-invalid", "true");
+      setStatus(form, status, form.getAttribute("data-invalid") || "", "error");
+      input.focus();
+      return;
+    }
+    if (!SIGNUP_ENDPOINT) {
+      setStatus(form, status, form.getAttribute("data-error") || "", "error");
+      input.focus();
+      return;
+    }
+    busy = true;
+    form.setAttribute("aria-busy", "true");
+    form.setAttribute("data-state", "loading");
+    status.removeAttribute("data-state");
+    status.textContent = "";
+    input.readOnly = true;
+    button.disabled = true;
+    button.textContent = sendingLabel;
+    fetch(SIGNUP_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email,
+        list: form.getAttribute("data-list") || "",
+        project: form.getAttribute("data-project") || "",
+        source: form.getAttribute("data-source") || "",
+        locale: form.getAttribute("data-locale") || "en"
+      })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        busy = false;
+        form.removeAttribute("aria-busy");
+        if (res.ok) {
+          input.value = "";
+          input.removeAttribute("aria-invalid");
+          input.disabled = true;
+          button.disabled = true;
+          button.textContent = label;
+          setStatus(form, status, form.getAttribute("data-success") || "", "success");
+          return;
+        }
+        var invalid = res.status === 400 && data && data.error === "invalid_email";
+        if (invalid) input.setAttribute("aria-invalid", "true");
+        resetControls();
+        setStatus(form, status, form.getAttribute(invalid ? "data-invalid" : "data-error") || "", "error");
+        input.focus();
+      });
+    }, function(){
+      busy = false;
+      resetControls();
+      setStatus(form, status, form.getAttribute("data-error") || "", "error");
+      input.focus();
+    });
+  });
+});
+})();</script>`;
+}
+
+const BLOG_FILTER_SCRIPT = `<script>(function(){
+var buttons = [].slice.call(document.querySelectorAll("[data-post-filter]"));
+var rows = [].slice.call(document.querySelectorAll("[data-post-type]"));
+var empty = document.querySelector("[data-post-filter-empty]");
+if (!buttons.length) return;
+function apply(filter) {
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-post-filter") === filter ? "true" : "false");
+  }
+  var shown = 0;
+  for (var j = 0; j < rows.length; j++) {
+    var match = filter === "all" || rows[j].getAttribute("data-post-type") === filter;
+    rows[j].hidden = !match;
+    if (match) shown++;
+  }
+  if (empty) empty.hidden = !(rows.length > 0 && shown === 0);
+}
+for (var k = 0; k < buttons.length; k++) {
+  buttons[k].addEventListener("click", function () { apply(this.getAttribute("data-post-filter")); });
+}
+})();</script>`;
 
 // Project-specific sections in place of the standard what/why/highlights
 // overview, for pages whose story is a sequence or a status rather than a spec.
@@ -730,7 +850,7 @@ function renderProject(project, lang) {
             ? `<p class="project-status">${esc(loc(project.statusNote, lang))}</p>`
             : ""
         }
-        ${project.signup ? signupBlock(signup, lang, profile) : ""}
+        ${project.signup ? signupBlock(signup, project.signup, lang, `projects/${project.slug}/`) : ""}
         ${links}
         ${
           project.now
@@ -757,7 +877,7 @@ function renderProject(project, lang) {
             )
             .join("")}</ul>
         </div>
-        ${project.signup ? signupBlock(signup, lang, profile, true) : ""}
+        ${project.signup ? signupBlock(signup, project.signup, lang, `projects/${project.slug}/`, true) : ""}
         <nav class="pager" aria-label="Projects">
           ${
             prev
@@ -787,37 +907,61 @@ function renderProject(project, lang) {
     profile,
     reviewed,
     jsonLd: [projectJsonLd(project, lang)],
+    extraScript: project.signup ? signupScript(signup.endpoint) : "",
     path: `projects/${project.slug}/`,
   });
+}
+
+function postTypeLabel(type, lang) {
+  return t(strings, `blog.type.${type}`, lang);
 }
 
 function postRow(post, lang) {
   const external = post.url && /^https?:/i.test(post.url);
   const title = `<span class="post-title">${esc(loc(post.title, lang))}</span>`;
-  const date = post.date ? `<span class="post-date">${esc(post.date)}</span>` : "";
+  const meta = `<span class="post-meta"><span class="badge post-type">${esc(
+    postTypeLabel(post.type, lang),
+  )}</span>${post.date ? `<span class="post-date">${esc(post.date)}</span>` : ""}</span>`;
   const summary = post.summary ? `<p>${esc(loc(post.summary, lang))}</p>` : "";
-  const inner = `${title}${date}${summary}`;
+  const inner = `${title}${meta}${summary}`;
   return post.url
-    ? `<li class="post-row"><a href="${esc(post.url)}"${
+    ? `<li class="post-row" data-post-type="${esc(post.type)}"><a href="${esc(post.url)}"${
         external ? ' rel="noopener"' : ""
       }>${inner}</a></li>`
-    : `<li class="post-row">${inner}</li>`;
+    : `<li class="post-row" data-post-type="${esc(post.type)}">${inner}</li>`;
+}
+
+function blogFilters(lang) {
+  const counts = {};
+  for (const type of BLOG_TYPES) counts[type] = posts.filter((p) => p.type === type).length;
+  const chip = (id, label, count) =>
+    `<button type="button" class="chip post-filter" data-post-filter="${esc(id)}" aria-pressed="${
+      id === "all" ? "true" : "false"
+    }">${esc(label)} <span class="filter-count">${count}</span></button>`;
+  return `<div class="post-filters" role="group" aria-label="${esc(
+    t(strings, "blog.filterLabel", lang),
+  )}">
+          ${chip("all", t(strings, "blog.type.all", lang), posts.length)}
+          ${BLOG_TYPES.map((type) => chip(type, postTypeLabel(type, lang), counts[type])).join("\n          ")}
+        </div>`;
 }
 
 function renderBlog(lang) {
   const meta = metaFor(lang, "blog");
   const list = posts.length
-    ? `<ul class="post-list">${posts.map((post) => postRow(post, lang)).join("\n          ")}</ul>`
+    ? `<ul class="post-list">${posts.map((post) => postRow(post, lang)).join("\n          ")}</ul>
+        <p class="empty-state" data-post-filter-empty hidden>${esc(t(strings, "blog.filterEmpty", lang))}</p>`
     : `<p class="empty-state">${esc(t(strings, "blog.empty", lang))}</p>`;
   const body = `<section class="section">
       <div class="wrap">
         <h1>${esc(t(strings, "blog.heading", lang))}</h1>
         <p class="lede">${esc(t(strings, "blog.intro", lang))}</p>
         ${marker(strings, "blog.posts", lang)}
+        ${blogFilters(lang)}
         ${list}
         <div class="blog-subscribe">
           ${marker(strings, "blog.subscribe", lang)}
-          ${signupBlock(signup, lang, profile)}
+          ${signupBlock(signup, "blog", lang, "blog/")}
         </div>
       </div>
     </section>`;
@@ -830,6 +974,7 @@ function renderBlog(lang) {
     strings,
     profile,
     reviewed,
+    extraScript: signupScript(signup.endpoint) + BLOG_FILTER_SCRIPT,
   });
 }
 

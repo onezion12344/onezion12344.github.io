@@ -928,7 +928,7 @@
       "zh-Hant": "新網站開發中；部分功能喺內部測試。",
       "zh-Hans": "新网站正在开发中；部分功能在内测。"
     },
-    "signup": true,
+    "signup": "onedse-open",
     "logo": {
       "src": "/assets/shots/onedse/onedse-logo.jpg",
       "width": 530,

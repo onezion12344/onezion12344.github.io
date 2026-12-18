@@ -1,46 +1,61 @@
 {
-  "note": {
-    "en": "These buttons open your email app.",
-    "zh-Hant": "點擊後會打開你的電郵應用。",
-    "zh-Hans": "点击后会打开你的邮件应用。"
-  },
-  "actions": [
-    {
-      "id": "onedse-launch",
-      "label": {
+  "endpoint": "",
+  "lists": {
+    "onedse-open": {
+      "project": "onedse",
+      "button": {
         "en": "Tell me when it opens",
         "zh-Hant": "開放時通知我",
         "zh-Hans": "开放时通知我"
       },
-      "subject": {
-        "en": "OneDSE early access",
-        "zh-Hant": "OneDSE 開放通知",
-        "zh-Hans": "OneDSE 开放通知"
+      "note": {
+        "en": "One email when OneDSE opens. Nothing else.",
+        "zh-Hant": "OneDSE 開放時會寄一封電郵通知你，冇其他通知。",
+        "zh-Hans": "OneDSE 开放时会发一封邮件通知你，没有其他通知。"
       },
-      "body": {
-        "en": "Hi, please tell me when OneDSE opens.",
-        "zh-Hant": "你好，OneDSE 開放時請通知我。",
-        "zh-Hans": "你好，OneDSE 开放时请通知我。"
+      "success": {
+        "en": "Got it — we will email you when it opens.",
+        "zh-Hant": "已收到，開放時會電郵通知你。",
+        "zh-Hans": "已收到，开放时会邮件通知你。"
       },
-      "primary": true
+      "error": {
+        "en": "Couldn't save that just now. Please try again in a moment.",
+        "zh-Hant": "暫時未能儲存，請稍後再試。",
+        "zh-Hans": "暂时无法保存，请稍后再试。"
+      },
+      "invalid": {
+        "en": "Enter a valid email address.",
+        "zh-Hant": "請輸入有效的電郵地址。",
+        "zh-Hans": "请输入有效的邮箱地址。"
+      }
     },
-    {
-      "id": "blog-newsletter",
-      "label": {
-        "en": "Subscribe to my blog and newsletter",
-        "zh-Hant": "訂閱我的博客和 newsletter",
-        "zh-Hans": "订阅我的博客和 newsletter"
+    "blog": {
+      "project": "",
+      "button": {
+        "en": "Subscribe",
+        "zh-Hant": "訂閱",
+        "zh-Hans": "订阅"
       },
-      "subject": {
-        "en": "Subscribe to your blog and newsletter",
-        "zh-Hant": "訂閱博客和 newsletter",
-        "zh-Hans": "订阅博客和 newsletter"
+      "note": {
+        "en": "One list for the whole blog: notes, reflections and news.",
+        "zh-Hant": "一個清單包晒成個博客：隨筆、深思同新聞。",
+        "zh-Hans": "一个列表涵盖整个博客：随笔、深思和新闻。"
       },
-      "body": {
-        "en": "Hi, please subscribe me to your blog and newsletter updates.",
-        "zh-Hant": "你好，請將我加入你嘅博客和 newsletter 更新。",
-        "zh-Hans": "你好，请把我加入你的博客和 newsletter 更新。"
+      "success": {
+        "en": "Got it — we will email you when there is a new post.",
+        "zh-Hant": "已收到，有新文章時會電郵通知你。",
+        "zh-Hans": "已收到，有新文章时会邮件通知你。"
+      },
+      "error": {
+        "en": "Couldn't save that just now. Please try again in a moment.",
+        "zh-Hant": "暫時未能儲存，請稍後再試。",
+        "zh-Hans": "暂时无法保存，请稍后再试。"
+      },
+      "invalid": {
+        "en": "Enter a valid email address.",
+        "zh-Hant": "請輸入有效的電郵地址。",
+        "zh-Hans": "请输入有效的邮箱地址。"
       }
     }
-  ]
+  }
 }
