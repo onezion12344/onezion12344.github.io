@@ -534,6 +534,10 @@ h2 { font: var(--font-h2); letter-spacing: var(--ls-h2); margin: 0 0 var(--sp-3)
   text-transform: uppercase;
 }
 
+/* The order notes sit tight under the platform links. */
+.order-service,
+.order-footer { margin: var(--sp-3) 0 0; }
+
 .btn {
   display: inline-flex;
   align-items: center;

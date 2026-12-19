@@ -1,0 +1,29 @@
+# Pull-request build check only.
+#
+# Renders the site with the same command and Node version as the Pages
+# workflow, but never uploads or deploys anything and reads no secrets. Its
+# only job is to say whether a pull request builds.
+
+name: Build check (pull request)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site
+        run: node scripts/build.mjs
