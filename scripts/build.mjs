@@ -316,12 +316,23 @@ function renderHome(lang) {
       <div class="wrap">
         ${marker(strings, "section.about", lang)}
         <div class="hero-top">
-          <picture>
-            <source srcset="/assets/onezion-avatar.webp" type="image/webp">
-            <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
-              loc(profile.photoAlt, lang),
-            )}">
-          </picture>
+          <a class="voyage-link" href="/yellow-sheep/voyage/?lang=${esc(lang)}" aria-label="${esc(
+            t(strings, "home.voyageLabel", lang),
+          )}">
+            <picture>
+              <source srcset="/assets/onezion-avatar.webp" type="image/webp">
+              <img class="avatar" src="/assets/onezion-avatar.png" width="176" height="176" alt="${esc(
+                t(strings, "home.voyagePortrait", lang),
+              )}">
+            </picture>
+            <span class="voyage-badge" aria-hidden="true">
+              <span>${esc(t(strings, "home.voyageHint", lang))}</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" focusable="false">
+                <path d="M9 2h2v10H9zM8 4v8H2zM12 6l5 6h-5zM1 13h18l-3 3H4z"/>
+                <path d="M2 18h5m2 0h3m2 0h4" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+          </a>
           <div>
             <h1>${esc(loc(profile.name, lang))}</h1>
             <p class="headline">${esc(loc(profile.headline, lang))}</p>

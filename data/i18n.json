@@ -126,6 +126,21 @@
       "zh-Hant": "去邊度睇",
       "zh-Hans": "去哪里看"
     },
+    "home.voyageHint": {
+      "en": "Play",
+      "zh-Hant": "出海",
+      "zh-Hans": "出海"
+    },
+    "home.voyageLabel": {
+      "en": "Play Yellow Sheep Voyager · Homeward, a 3D game",
+      "zh-Hant": "出海：玩 3D 遊戲《黃羊航海者 · 歸航》",
+      "zh-Hans": "出海：玩 3D 游戏《黄羊航海者 · 归航》"
+    },
+    "home.voyagePortrait": {
+      "en": "Pixel art of a yellow sheep on a boat with a blue ONE ZION flag.",
+      "zh-Hant": "像素畫：小黃羊站喺一艘掛住藍色 ONE ZION 旗嘅船上。",
+      "zh-Hans": "像素画：小黄羊站在一艘挂着蓝色 ONE ZION 旗的船上。"
+    },
     "home.workMore": {
       "en": "Project hub",
       "zh-Hant": "項目總匯",
