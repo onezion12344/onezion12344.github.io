@@ -480,6 +480,51 @@
       "zh-Hant": "訂閱",
       "zh-Hans": "订阅"
     },
+    "blog.filterLabel": {
+      "en": "Filter posts by type",
+      "zh-Hant": "按類型篩選文章",
+      "zh-Hans": "按类型筛选文章"
+    },
+    "blog.filterEmpty": {
+      "en": "No posts of this type yet.",
+      "zh-Hant": "暫時未有呢類文章。",
+      "zh-Hans": "暂时还没有这类文章。"
+    },
+    "blog.type.all": {
+      "en": "All",
+      "zh-Hant": "全部",
+      "zh-Hans": "全部"
+    },
+    "blog.type.notes": {
+      "en": "Notes",
+      "zh-Hant": "隨筆",
+      "zh-Hans": "随笔"
+    },
+    "blog.type.reflections": {
+      "en": "Reflections",
+      "zh-Hant": "深思",
+      "zh-Hans": "深思"
+    },
+    "blog.type.news": {
+      "en": "News",
+      "zh-Hant": "新聞",
+      "zh-Hans": "新闻"
+    },
+    "signup.emailLabel": {
+      "en": "Email",
+      "zh-Hant": "電郵",
+      "zh-Hans": "邮箱"
+    },
+    "signup.placeholder": {
+      "en": "you@example.com",
+      "zh-Hant": "you@example.com",
+      "zh-Hans": "you@example.com"
+    },
+    "signup.sending": {
+      "en": "Sending…",
+      "zh-Hant": "傳送中…",
+      "zh-Hans": "发送中…"
+    },
     "section.business": {
       "en": "business",
       "zh-Hant": "業務",

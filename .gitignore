@@ -8,3 +8,6 @@ video/renders/
 
 # Local memory store, not part of the site.
 .neuralmemory/
+
+# Signup service runtime data (PII — never committed).
+signup/data/
