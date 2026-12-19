@@ -1,5 +1,5 @@
 {
-  "endpoint": "",
+  "endpoint": "https://onezion-signup.onezion12344.workers.dev/subscribe",
   "lists": {
     "onedse-open": {
       "project": "onedse",
